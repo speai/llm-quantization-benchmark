@@ -3,8 +3,10 @@
 var DATA=JSON.parse(document.getElementById('pkData').textContent),T=DATA.T;
 var $=function(id){return document.getElementById(id)};
 function esc(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
-function sn(n){return n==='Qwen3.8-Flash-Next'?(DATA.en?'Flash-Next':'Flash-Next'):n==='Qwen3.8-27B'?'27B':n==='Qwen4-35B-A3B'?'Qwen4':n==='Inkling2 Mini'?(DATA.en?'Inkling':'Inkling'):n.split('-')[0]}
+function sn(n){var m=DATA.models.filter(function(x){return x.name===n})[0];if(m&&m.short)return m.short;return n==='Qwen3.8-Flash-Next'?'Flash-Next':n==='Qwen3.8-27B'?'27B':n==='Qwen4-35B-A3B'?'Qwen4':n==='Inkling2 Mini'?'Inkling':n.split('-')[0]}
 function mcolor(n){var m=DATA.models.filter(function(x){return x.name===n})[0];return m?m.color:'#888'}
+function mcomp(n){var m=DATA.models.filter(function(x){return x.name===n})[0];return m?{cov:m.compCov||0,full:(m.compCov||0)===DATA.metrics.filter(function(x){return !x.composite&&x.key!=='comp'}).length}:{cov:0,full:false}}
+function isPartial(n){return state.metric==='comp'&&!mcomp(n).full}
 var state={model:DATA.fixedModel||'ALL',vramTier:[],quantFamily:[],bits:[],provider:[],protocol:[],primaryOnly:false,only24:false,metric:DATA.metrics[0].key,lockedId:null,showLabels:false};
 var byLayer={vramTier:DATA.vramTier,quantFamily:DATA.quantFamily,bits:DATA.bits,provider:DATA.provider,protocol:DATA.protocol};
 var LAYERS=[['vramTier','pkVram'],['quantFamily','pkQuant'],['bits','pkBits'],['provider','pkProvider'],['protocol','pkProtocol']];
@@ -12,7 +14,7 @@ function scoped(){return DATA.tiers.filter(function(t){return state.model==='ALL
 function est(t){
   var m=DATA.models.filter(function(x){return x.name===t.model})[0];if(!m)return null;
   var metric=DATA.metrics.filter(function(x){return x.key===state.metric})[0];
-  var base=metric&&metric.elo?(m.elo.brief||null):(metric&&m.scores[metric.key]!=null?m.scores[metric.key]:null);
+  var base=metric&&metric.elo?((m.elo&&m.elo.brief!=null)?m.elo.brief:null):(m.scores&&m.scores[metric.key]!=null?m.scores[metric.key]:null);
   if(base==null)return null;return {base:base,val:base*t.fidelity/100};
 }
 function match(t){
@@ -67,7 +69,7 @@ function drawChart(rows){
   var s='<svg class="pk-plot" viewBox="0 0 '+PW+' '+PH+'" role="img" aria-label="size vs estimated score">';
   for(var g=0;g<=4;g++){var gy=PT+g*ih/4;s+='<line class="gl" x1="'+PL+'" x2="'+(PW-PR)+'" y1="'+gy+'" y2="'+gy+'"/><text class="tk" x="'+(PL-8)+'" y="'+(gy+4)+'" text-anchor="end">'+fy(ymax-g*(ymax-ymin)/4)+'</text>'}
   [0,.25,.5,.75,1].forEach(function(f){var gx=PL+f*iw;s+='<line class="gv" x1="'+gx+'" x2="'+gx+'" y1="'+PT+'" y2="'+(PH-PB)+'"/><text class="tk" x="'+gx+'" y="'+(PH-PB+18)+'" text-anchor="middle">'+fx(xmin+f*(xmax-xmin))+'</text>'});
-  s+='<text class="ax" x="'+PL+'" y="'+(PT-12)+'">'+esc(DATA.en?'Estimated score ↑':'估算分 ↑')+'</text>';
+  s+='<text class="ax" x="'+PL+'" y="'+(PT-12)+'">'+esc(state.metric==='comp'&&T.compAxis?T.compAxis:(DATA.en?'Estimated score ↑':'估算分 ↑'))+'</text>';
   s+='<text class="ax" x="'+(PW-PR)+'" y="'+(PH-6)+'" text-anchor="end">'+esc(DATA.en?'Size GB →':'体积 GB →')+'</text>';
   var sx=X(24);
   if(sx>=PL&&sx<=PW-PR){s+='<line class="sweet" x1="'+sx+'" x2="'+sx+'" y1="'+PT+'" y2="'+(PH-PB)+'"/><text class="sweetlab" x="'+(sx+5)+'" y="'+(PT+13)+'">24GB</text>'}
@@ -79,7 +81,7 @@ function drawChart(rows){
     var rad=t.primary?8:(isF?7:6);
     if(lock===t.id||lock===(t.model+'|'+t.q)){s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(rad+6)+'" fill="none" stroke="'+p.c+'" stroke-width="2"/>'}
     if(sweet)s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(rad+3)+'" fill="none" stroke="var(--cat-teal-ink)" stroke-width="1.6" opacity=".75"/>';
-    s+='<circle class="pt" data-id="'+esc(t.id||t.model+'|'+t.q)+'" cx="'+cx+'" cy="'+cy+'" r="'+rad+'" fill="'+p.c+'" stroke="var(--plot-bg)" stroke-width="2" opacity="'+(t.primary?1:.88)+'"><title>'+esc(t.model+' · '+t.q+' · '+t.gb+'GB · '+T.colEst+' '+p.e.val.toFixed(1)+' · fidelity '+t.fidelity+'%')+'</title></circle>';
+    s+='<circle class="pt" data-id="'+esc(t.id||t.model+'|'+t.q)+'" cx="'+cx+'" cy="'+cy+'" r="'+rad+'" fill="'+p.c+'" stroke="var(--plot-bg)" stroke-width="2" opacity="'+(t.primary?1:.88)+'"'+(isPartial(t.model)?' stroke-dasharray="2.5 2"':'')+'><title>'+esc(t.model+' · '+t.q+' · '+t.gb+'GB · '+T.colEst+' '+p.e.val.toFixed(1)+' · fidelity '+t.fidelity+'%')+'</title></circle>';
     if(t.primary)s+='<circle cx="'+cx+'" cy="'+cy+'" r="2.4" fill="var(--plot-bg)"/>';
     if(state.showLabels){
       var txt=sn(t.model)+' '+t.q,tw=txt.length*5.4+6,th=11;
@@ -94,14 +96,17 @@ function drawChart(rows){
   s+='</svg>';host.innerHTML=s;
   $('pkChartStat').textContent=T.ptsIn+' '+rows.length+' '+T.points+(state.lockedId?' · '+T.locked+' '+state.lockedId:'');
   var seen={};pts.forEach(function(p){seen[p.t.model]=p.c});
-  $('pkLegend').innerHTML='<b style="color:var(--ink)">'+esc(T.legendModel)+':</b>'+Object.keys(seen).map(function(m){return '<span><i style="background:'+seen[m]+'"></i>'+esc(sn(m))+'</span>'}).join('')+
-    '<span>● '+esc(T.solidMain)+'</span><span>◎ '+esc(T.sweetPt)+'</span>';
+  var partials=[];Object.keys(seen).forEach(function(m){if(isPartial(m))partials.push(sn(m)+' '+mcomp(m).cov+'/'+DATA.metrics.filter(function(x){return x.key!=='comp'}).length)});
+  $('pkLegend').innerHTML='<b style="color:var(--ink)">'+esc(T.legendModel)+':</b>'+Object.keys(seen).map(function(m){return '<span><i style="background:'+seen[m]+'"></i>'+esc(sn(m))+(isPartial(m)?'†':'')+'</span>'}).join('')+
+    '<span>● '+esc(T.solidMain)+'</span><span>◎ '+esc(T.sweetPt)+'</span>'+
+    (partials.length?'<span style="flex-basis:100%;color:var(--ink-dim)">'+esc(T.partialTip)+'（'+esc(partials.join(' · '))+'）</span>':'');
 }
 function showTip(t,ev){
   var e=est(t),tip=$('pkTip');
   tip.innerHTML='<div class="tt" style="color:'+mcolor(t.model)+'">'+esc(sn(t.model)+' · '+t.q)+'</div>'+
     '<div class="tr">'+esc(T.colGB)+' <b>'+t.gb+'GB</b> · '+esc(T.colFid)+' <b>'+t.fidelity.toFixed(2)+'%</b></div>'+
     '<div class="tr">'+esc(T.colEst)+' <b>'+(e?e.val.toFixed(1):'—')+'</b> · '+esc(T.colRel)+' <b>'+(e?(e.val/e.base*100).toFixed(1):'—')+'%</b></div>'+
+    (state.metric==='comp'?'<div class="tr">'+esc(T.compCov)+' <b>'+mcomp(t.model).cov+'/'+DATA.metrics.filter(function(x){return x.key!=='comp'}).length+'</b></div>':'')+
     '<div class="tr">'+esc(T.colBy)+'：'+esc(t.provider)+'</div>'+
     '<div class="tr">'+esc(t.protocol)+'</div>'+
     (t.primary?'<div class="tr"><b>'+esc(T.primary)+'</b></div>':'');
@@ -124,7 +129,7 @@ function render(){
     var pm=t.primary?'<span class="pk-tag">'+esc(T.primary)+'</span>':'';
     var src=/^https?:\/\//.test(t.source||'')?'<a href="'+esc(t.source)+'" target="_blank" rel="noopener">'+esc(t.panel)+'</a>':esc(t.source||t.panel);
     return '<tr data-id="'+esc(id)+'"'+(state.lockedId===id?' style="background:color-mix(in srgb,var(--brand) 14%,transparent)"':'')+'>'+
-      '<td>'+pm+esc(t.q)+'</td><td>'+esc(sn(t.model))+'</td><td>'+esc(t.provider)+'<div style="font-size:.85em;color:var(--ink-dim)">'+esc(t.protocol)+'</div></td>'+
+      '<td>'+pm+esc(t.q)+'</td><td>'+esc(sn(t.model))+(isPartial(t.model)?'†':'')+'</td><td>'+esc(t.provider)+'<div style="font-size:.85em;color:var(--ink-dim)">'+esc(t.protocol)+'</div></td>'+
       '<td class="num">'+t.gb+'</td><td class="num">'+t.fidelity.toFixed(2)+'%</td><td class="num"><b>'+e.val.toFixed(1)+'</b></td><td class="num">'+rel.toFixed(1)+'%</td><td>'+src+'</td></tr>';
   }).join('');
 }

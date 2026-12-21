@@ -11,10 +11,26 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { computeComposites } from './compute.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const data = JSON.parse(read('data/matrix4d.json'));
+const comp = computeComposites(data);
+
+function metricsFor(lang) {
+  const composite = { key: 'comp', name: data.labels[lang].metricComp, elo: false, composite: true };
+  return [composite].concat(data.benchmarks.map((b) => ({ key: b.key, name: b.name, elo: !!b.elo })));
+}
+
+function modelsForPk() {
+  return data.models.map((m) => ({
+    ...m,
+    scores: { ...m.scores, comp: comp.models[m.name].comp },
+    compCov: comp.models[m.name].cov,
+    comp3: comp.models[m.name].comp3,
+  }));
+}
 
 function pkData(lang) {
   const en = lang === 'en';
@@ -39,8 +55,9 @@ function pkData(lang) {
   return {
     en,
     fixedModel: null,
-    metrics: data.benchmarks,
-    models: data.models,
+    metrics: metricsFor(lang),
+    composite: { common: comp.common, max: comp.max },
+    models: modelsForPk(),
     tiers,
     vramTier: f.vramTier,
     quantFamily: f.quantFamily,
@@ -75,7 +92,10 @@ function build(lang, template, outFile) {
   let html = read(template);
   const pk = JSON.stringify(pkData(lang)).replace(/</g, '\\u003c');
   if (!html.includes('<!--PK_DATA-->')) throw new Error('template missing <!--PK_DATA-->: ' + template);
+  if (!html.includes('<!--PK_METRICS-->')) throw new Error('template missing <!--PK_METRICS-->: ' + template);
   html = html.replace('<!--PK_DATA-->', `<script id="pkData" type="application/json">${pk}</script>`);
+  const btns = metricsFor(lang).map((m, i) => `<button aria-pressed="${i === 0 ? 'true' : 'false'}" class="pk-metric" data-key="${m.key}">${m.name}</button>`).join('');
+  html = html.replace('<!--PK_METRICS-->', btns);
   html = addVersions(html);
   fs.mkdirSync(path.dirname(path.join(ROOT, outFile)), { recursive: true });
   fs.writeFileSync(path.join(ROOT, outFile), html);

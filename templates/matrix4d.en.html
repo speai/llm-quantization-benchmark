@@ -7,17 +7,17 @@
 <script defer src="/brand.js"></script>
 
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Quant Selection Matrix 4D: VRAM × quant tier → estimated score | Specul</title>
-<meta content="Filter 54 quantisation tiers of 4 locally deployable models by VRAM tier, quant family, bit width and publisher; the scatter plot and table show each tier’s estimated score on 12 benchmarks (official score × fidelity)." name="description"/>
+<title>Quant Selection Matrix 4D: 7 models · 81 tiers · official × fidelity = estimated | Specul</title>
+<meta content="7 locally deployable open models (Qwen4-35B-A3B, Qwen3.8-Flash-Next, Qwen3.8-27B, Inkling2 Mini, Muse Glimmer 1.5-30B, Mistral 5 Nano 95B, Mistral 5 Flash 422B) and 81 quantisation tiers; the default view is a 12-benchmark normalised composite, filterable by VRAM tier, quant family, bit width and publisher." name="description"/>
 <link href="https://quant.specul.com/en/" rel="canonical"/>
 <meta content="website" property="og:type"/>
 <meta content="Quant Selection Matrix 4D · Specul" property="og:site_name"/>
 <meta content="https://quant.specul.com/en/" property="og:url"/>
-<meta content="Quant Selection Matrix 4D: VRAM × quant tier → estimated score | Specul" property="og:title"/>
-<meta content="Filter 54 quantisation tiers of 4 locally deployable models by VRAM tier, quant family, bit width and publisher; the scatter plot and table show each tier’s estimated score on 12 benchmarks (official score × fidelity)." property="og:description"/>
+<meta content="Quant Selection Matrix 4D: 7 models · 81 tiers · official × fidelity = estimated | Specul" property="og:title"/>
+<meta content="7 locally deployable open models, 81 quant tiers; default 12-benchmark normalised composite, filterable by VRAM tier, quant family, bit width and publisher." property="og:description"/>
 <meta content="https://quant.specul.com/assets/overview-en.png" property="og:image"/>
-<meta content="1320" property="og:image:width"/>
-<meta content="720" property="og:image:height"/>
+<meta content="1560" property="og:image:width"/>
+<meta content="1240" property="og:image:height"/>
 <meta content="en_US" property="og:locale"/>
 <meta content="zh_CN" property="og:locale:alternate"/>
 <meta content="#16121f" name="theme-color"/>
@@ -25,7 +25,7 @@
 <link href="/assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
 <link href="/brand.css" rel="stylesheet"/>
 <link href="/site.css" rel="stylesheet"/>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"Quant Selection Matrix 4D: VRAM × quant tier → estimated score | Specul","description":"Filter 54 quantisation tiers of 4 locally deployable models by VRAM tier, quant family, bit width and publisher; the scatter plot and table show each tier’s estimated score on 12 benchmarks (official score × fidelity).","url":"https://quant.specul.com/en/","inLanguage":"en","license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"WebSite","name":"Specul Quant","url":"https://quant.specul.com/"},"sameAs":["https://github.com/speai/quant"],"creator":{"@type":"Organization","name":"Specul","url":"https://specul.com/"},"dateModified":"2026-12-21"}</script><meta content="4D benchmark matrix: score, size, fidelity and VRAM" name="twitter:title"/><meta content="Compare estimated benchmark scores, model size and quantisation fidelity across model tiers in a filterable 4D scatter matrix." name="twitter:description"/><link rel="stylesheet" href="/brand-compat.css"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"Quant Selection Matrix 4D: 7 models · 81 tiers · official × fidelity = estimated | Specul","description":"7 locally deployable open models, 81 quantisation tiers; default 12-benchmark normalised composite, filterable by VRAM tier, quant family, bit width and publisher.","url":"https://quant.specul.com/en/","inLanguage":"en","license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"WebSite","name":"Specul Quant","url":"https://quant.specul.com/"},"sameAs":["https://github.com/speai/llm-quant-benchmark-matrix"],"creator":{"@type":"Organization","name":"Specul","url":"https://specul.com/"},"dateModified":"2026-12-21"}</script><meta content="4D benchmark matrix: score, size, fidelity and VRAM" name="twitter:title"/><meta content="Compare estimated benchmark scores, model size and quantisation fidelity across model tiers in a filterable 4D scatter matrix." name="twitter:description"/><link rel="stylesheet" href="/brand-compat.css"/>
 <link href="/assets/matrix4d.css" rel="stylesheet"/>
 <link rel="alternate" hreflang="zh-CN" href="https://quant.specul.com/"/><link rel="alternate" hreflang="en" href="https://quant.specul.com/en/"/><link rel="alternate" hreflang="x-default" href="https://quant.specul.com/"/>
 </head>
@@ -92,11 +92,11 @@
 </div>
 </aside>
 <main class="bw-wrap" id="main">
-<div class="bw-crumb"><a href="https://models.specul.com/en/benchmark/">Benchmark column (Models)</a> · <a href="/en/">Quant Selection Matrix 4D</a> · <a href="https://github.com/speai/quant" rel="noopener" target="_blank">GitHub source</a></div>
-<section class="bw-hero"><h1>Quantization Selection Matrix 4D</h1><p>Click on your VRAM budget and quant file to see how much score each file can perform on the specified benchmark. Official score × Fidelity = estimated score.</p><span class="bw-badge">4D filtering × estimated scores · 2026-12-08 · public primary data</span><a class="bw-sib" href="https://models.specul.com/en/benchmark/">See Method Description →</a></section>
+<div class="bw-crumb"><a href="https://models.specul.com/en/benchmark/">Benchmark column (Models)</a> · <a href="/en/">Quant Selection Matrix 4D</a> · <a href="https://github.com/speai/llm-quant-benchmark-matrix" rel="noopener" target="_blank">GitHub source</a></div>
+<section class="bw-hero"><h1>Quantization Selection Matrix 4D</h1><p>Pick your VRAM budget and quant tier: see the 12-benchmark normalised composite first, or switch to any single benchmark. Official score × Fidelity = estimated score.</p><span class="bw-badge">7 models · 81 quant tiers · 4D filters × composite · updated 2026-12-21</span><a class="bw-sib" href="https://models.specul.com/en/benchmark/">See Method Description →</a></section>
 <section class="bw-card"><h2>Benchmark Tasks</h2>
-<p class="bw-sub">Click a baseline, and the scatter plot and details table will immediately switch to the estimated scores for that task.</p>
-<div class="pk-metrics" id="pkMetric"><button aria-pressed="true" class="pk-metric" data-key="tb">Terminal Bench 4.1</button><button aria-pressed="false" class="pk-metric" data-key="ds">DeepSWE v1.1</button><button aria-pressed="false" class="pk-metric" data-key="fc">FrontierCode 2.0</button><button aria-pressed="false" class="pk-metric" data-key="nl">NL2Repo</button><button aria-pressed="false" class="pk-metric" data-key="apex">APEX Agents 1.1</button><button aria-pressed="false" class="pk-metric" data-key="work">Work360</button><button aria-pressed="false" class="pk-metric" data-key="auto">AutomationBench-AA</button><button aria-pressed="false" class="pk-metric" data-key="health">HealthBench Pro</button><button aria-pressed="false" class="pk-metric" data-key="gpqa">GPQA</button><button aria-pressed="false" class="pk-metric" data-key="chart">Chartography</button><button aria-pressed="false" class="pk-metric" data-key="video">VideoIndex</button><button aria-pressed="false" class="pk-metric" data-key="brief">AA-Briefcase (Elo)</button></div>
+<p class="bw-sub">The default metric is the 12-benchmark normalised composite (models with partial coverage are marked †). Click any single benchmark to switch the scatter plot and table to its estimated score.</p>
+<div class="pk-metrics" id="pkMetric"><!--PK_METRICS--></div>
 </section>
 <section class="bw-card"><h2>Raster · volume × estimated score</h2><p class="bw-sub">X-axis = size GB (the further left, the less VRAM used) · Y-axis = estimated score (the higher, the better quality) · Vertical line = 24GB single-card budget; click to lock, hover for details.</p>
 <svg class="pk-plot" id="pkPlot" role="img" viewbox="0 0 980 520"></svg>
@@ -124,10 +124,11 @@
 <th>Quantization setting</th><th>Model</th><th>Organisation / panel</th><th class="num">Size (GB)</th><th class="num">Fidelity</th><th class="num">Estimated score</th><th class="num">Share of official</th><th>Source</th>
 </tr></thead><tbody id="pkRows"></tbody></table></div>
 <p class="bw-note"><b>Scope caveat</b>: Fidelity comes from each publisher's own panel, so protocols differ across models. Use it for direction only, never as an absolute score to cite; a share above 100% of official should be read as variance around parity, not as surpassing the original weights. Estimated scores are directional results stitched across protocols; official benchmarks and quantisation self-tests share no common task subset and are not citable measured scores.</p>
-<p class="bw-note">"Recommended tier" means the tier flagged as preferred within a model by the publisher or ledger (such as an ISTA recommendation, a 24GB first choice or a sweet spot), not an overall cross-model ranking. This site has not independently reproduced these scores; all are publisher self-tests or secondary processing of public data. Data checked: 2026-12-06.</p>
+<p class="bw-note">"Recommended tier" means the tier flagged as preferred within a model by the publisher or ledger (such as an ISTA recommendation, a 24GB first choice or a sweet spot), not an overall cross-model ranking. This site has not independently reproduced these scores; all are publisher self-tests or secondary processing of public data. Data checked: 2026-12-21.</p>
 </section>
 <section class="bw-card"><h2>How is it calculated</h2><div class="bw-formula">Estimated score (M, Q, T) = Official score (M, T) × Fidelity (Q) ÷ 100</div>
-<p class="bw-sub">The official score comes from Qwen's official four-model table under a shared protocol and original weights; fidelity comes from each publisher's measured retention for its own quantization tier (geometric mean per test within the panel). The two layers come from different evaluations, so the result is a directional estimate, not a measured score.</p></section>
+<p class="bw-sub"><b>Composite</b>: each benchmark is normalised so that the highest official score among all covered models = 100 (Elo is ratio-scaled for direction only), then averaged with equal weights over the items a model reports. The legacy four models cover 12/12; Muse covers 5/12 (TB 4.1 / DeepSWE / FrontierCode / AutomationBench / Briefcase); Nano and M5-Flash cover 3/12 (TB 4.1 / FrontierCode / AutomationBench). Models with partial coverage are marked † and should only be compared with models of the same coverage, not directly against 12/12 models; the common-3 (TB / FC / Auto) composite is comparable across all seven models.</p>
+<p class="bw-sub">Official scores come from each model's official original-weight tables (Qwen's four-model shared-protocol table; same-name items from official model cards or the AA shared-protocol table for Muse / Mistral 5). Fidelity comes from each publisher's own measured retention (per-test geometric mean within the panel; for the new models it is Top-1 agreement from Unsloth / Magnitude / Xylolabs, a different layer from downstream accuracy retention). The two layers come from different evaluations, so the result is a directional estimate, not a measured score.</p></section>
 </main>
 <nav aria-label="Quick navigation" class="nav-tabbar nav-tabbar-1row">
 <a href="https://specul.com/en/"><span aria-hidden="true" class="ti">◎</span>Home</a>
@@ -150,7 +151,7 @@
 <span aria-hidden="true" class="brand-dot"></span>
 <span class="foot-copy">Specul · specul.com</span>
 </span>
-<span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt">Content CC BY 4.0</a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt">Code MIT</a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speai/quant" rel="noopener" target="_blank">Source</a></span>
+<span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt">Content CC BY 4.0</a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt">Code MIT</a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speai/llm-quant-benchmark-matrix" rel="noopener" target="_blank">Source</a></span>
 </div>
 <nav aria-label="Footer site links" class="foot-sites">
 <a class="site-link" href="https://specul.com/en/">Home</a><span aria-hidden="true" class="sep site-sep">·</span>
