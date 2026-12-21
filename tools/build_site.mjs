@@ -47,7 +47,6 @@ function pkData(lang) {
     quantFamily: t.quantFamily,
     bits: en ? t.bitsEn : t.bits,
     protocol: en ? t.protocolEn : t.protocol,
-    fits24: t.fits24,
     source: en ? t.sourceEn : t.source,
     id: t.id,
   }));

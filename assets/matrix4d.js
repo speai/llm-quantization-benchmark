@@ -7,7 +7,7 @@ function sn(n){var m=DATA.models.filter(function(x){return x.name===n})[0];if(m&
 function mcolor(n){var m=DATA.models.filter(function(x){return x.name===n})[0];return m?m.color:'#888'}
 function mcomp(n){var m=DATA.models.filter(function(x){return x.name===n})[0];return m?{cov:m.compCov||0,full:(m.compCov||0)===DATA.metrics.filter(function(x){return !x.composite&&x.key!=='comp'}).length}:{cov:0,full:false}}
 function isPartial(n){return state.metric==='comp'&&!mcomp(n).full}
-var state={model:DATA.fixedModel||'ALL',vramTier:[],quantFamily:[],bits:[],provider:[],protocol:[],primaryOnly:false,only24:false,metric:DATA.metrics[0].key,lockedId:null,showLabels:false};
+var state={model:DATA.fixedModel||'ALL',vramTier:[],quantFamily:[],bits:[],provider:[],protocol:[],primaryOnly:false,metric:DATA.metrics[0].key,lockedId:null,showLabels:false};
 var byLayer={vramTier:DATA.vramTier,quantFamily:DATA.quantFamily,bits:DATA.bits,provider:DATA.provider,protocol:DATA.protocol};
 var LAYERS=[['vramTier','pkVram'],['quantFamily','pkQuant'],['bits','pkBits'],['provider','pkProvider'],['protocol','pkProtocol']];
 function scoped(){return DATA.tiers.filter(function(t){return state.model==='ALL'||t.model===state.model})}
@@ -20,7 +20,6 @@ function est(t){
 function match(t){
   if(state.model!=='ALL'&&t.model!==state.model)return false;
   for(var i=0;i<LAYERS.length;i++){var f=LAYERS[i][0];if(state[f].length&&state[f].indexOf(t[f])<0)return false}
-  if(state.only24&&!t.fits24)return false;
   if(state.primaryOnly&&!t.primary)return false;
   if(!est(t))return false;
   return true;
@@ -71,13 +70,11 @@ function drawChart(rows){
   [0,.25,.5,.75,1].forEach(function(f){var gx=PL+f*iw;s+='<line class="gv" x1="'+gx+'" x2="'+gx+'" y1="'+PT+'" y2="'+(PH-PB)+'"/><text class="tk" x="'+gx+'" y="'+(PH-PB+18)+'" text-anchor="middle">'+fx(xmin+f*(xmax-xmin))+'</text>'});
   s+='<text class="ax" x="'+PL+'" y="'+(PT-12)+'">'+esc(state.metric==='comp'&&T.compAxis?T.compAxis:(DATA.en?'Estimated score ↑':'估算分 ↑'))+'</text>';
   s+='<text class="ax" x="'+(PW-PR)+'" y="'+(PH-6)+'" text-anchor="end">'+esc(DATA.en?'Size GB →':'体积 GB →')+'</text>';
-  var sx=X(24);
-  if(sx>=PL&&sx<=PW-PR){s+='<line class="sweet" x1="'+sx+'" x2="'+sx+'" y1="'+PT+'" y2="'+(PH-PB)+'"/><text class="sweetlab" x="'+(sx+5)+'" y="'+(PT+13)+'">24GB</text>'}
   var sorted=pts.slice().sort(function(a,b){return a.t.gb-b.t.gb}),hi=-1e9,front=[];
   sorted.forEach(function(p){if(p.e.val>hi){front.push(p);hi=p.e.val}});
   var used=[],lock=state.lockedId;
   pts.forEach(function(p){
-    var t=p.t,cx=X(t.gb),cy=Y(p.e.val),isF=front.indexOf(p)>=0,sweet=(t.fits24&&t.fidelity>=98);
+    var t=p.t,cx=X(t.gb),cy=Y(p.e.val),isF=front.indexOf(p)>=0,sweet=(t.fidelity>=98);
     var rad=t.primary?8:(isF?7:6);
     if(lock===t.id||lock===(t.model+'|'+t.q)){s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(rad+6)+'" fill="none" stroke="'+p.c+'" stroke-width="2"/>'}
     if(sweet)s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(rad+3)+'" fill="none" stroke="var(--cat-teal-ink)" stroke-width="1.6" opacity=".75"/>';
@@ -138,10 +135,9 @@ var mbtns=document.querySelectorAll('#pkMetric .pk-metric');
 function syncMetric(){for(var i=0;i<mbtns.length;i++){mbtns[i].setAttribute('aria-pressed',mbtns[i].getAttribute('data-key')===state.metric?'true':'false')}}
 for(var mi=0;mi<mbtns.length;mi++){(function(b){b.onclick=function(){state.metric=b.getAttribute('data-key');state.lockedId=null;syncMetric();render()}})(mbtns[mi])}
 syncMetric();
-$('pkClear').onclick=function(){clearLayerSel();state.model=DATA.fixedModel||'ALL';state.primaryOnly=false;state.only24=false;state.lockedId=null;
-  $('pkPrimary').setAttribute('aria-pressed','false');$('pk24').setAttribute('aria-pressed','false');buildModelBtns();buildLayers();render()};
+$('pkClear').onclick=function(){clearLayerSel();state.model=DATA.fixedModel||'ALL';state.primaryOnly=false;state.lockedId=null;
+  $('pkPrimary').setAttribute('aria-pressed','false');buildModelBtns();buildLayers();render()};
 $('pkPrimary').onclick=function(){state.primaryOnly=!state.primaryOnly;this.setAttribute('aria-pressed',state.primaryOnly?'true':'false');render()};
-$('pk24').onclick=function(){state.only24=!state.only24;this.setAttribute('aria-pressed',state.only24?'true':'false');render()};
 $('pkReset').onclick=function(){state.lockedId=null;drawChart(chartRows)};
 $('pkLabels').onchange=function(ev){state.showLabels=ev.target.checked;drawChart(chartRows)};
 buildModelBtns();buildLayers();render();

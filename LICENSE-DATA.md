@@ -24,17 +24,17 @@
 
 引用任意数字时，请同时给出：
 
-1. 本仓库出处：`speai/llm-quant-benchmark-matrix`（<https://github.com/speai/llm-quant-benchmark-matrix>）
-2. **原始发布方** — 具体见 `data/matrix4d.json` 每个量化档的 `source` 字段（Unsloth、QUASAR-QAT、ISTA-DASLab、KarLexAI、LookAtMyQuant、Magnitude、Xylolabs、ggml-org 等），以及官方分来源（Qwen 官方模型卡、Meta / Mistral 官方模型卡、AA 评测表）
-3. 协议与采集日期 — 同一发布方、同一协议下的数字才可比；数据核验日见 `meta.dataChecked`（2026-12-21）
+1. 本仓库出处：`speai/llm-quantization-benchmark`（<https://github.com/speai/llm-quantization-benchmark>）
+2. **原始发布方** — 具体见 `data/matrix4d.json` 每个量化档的 `source` 字段（Unsloth、QUASAR-QAT、ISTA-DASLab、KarLexAI、LookAtMyQuant、Magnitude 等），以及官方分来源（Qwen 官方模型卡、Meta / Mistral 官方模型卡、AA 评测表）
+3. 协议与采集日期 — 同一发布方、同一协议下的数字才可比；数据核验日见 `data/matrix4d.json` 的 `dataChecked`（2026-12-21）
 
 示例：
 
-> 数据来源：speai/llm-quant-benchmark-matrix（<https://quant.specul.com/>），原始发布方 Unsloth Dynamic v3.1（<https://unsloth.ai/docs/models/qwen4>），采集于 2026-12-21。
+> 数据来源：speai/llm-quantization-benchmark（<https://quant.specul.com/>），原始发布方 Unsloth Dynamic v3.1（<https://unsloth.ai/docs/models/qwen4>），采集于 2026-12-21。
 
 ## 不在许可范围内
 
-- **原始模型权重**（Qwen4-35B-A3B、Qwen3.8-27B、Qwen3.8-Flash-Next、Inkling-2-Mini、Muse Glimmer 1.5-30B、Mistral 5 Nano 95B、Mistral 5 Flash 422B）— 版权归各自发布方，遵循其模型卡声明的 license。
+- **原始模型权重**（Qwen4-35B-A3B、Qwen3.8-27B、Qwen3.8-Flash-Next、Inkling-2-Mini、Muse Glimmer 1.5-30B、Mistral 5 Nano 95B）— 版权归各自发布方，遵循其模型卡声明的 license。
 - **Benchmark 题目与数据集**（Terminal Bench、DeepSWE、GPQA 等）— 版权归各自数据集作者。
 - 上述内容的商标、名称与标识。
 

@@ -1,14 +1,17 @@
 /**
- * compute.mjs — 综合分（Composite）统一计算，供 build_site / gen_overview / build_readme / check 共用。
+ * compute.mjs — 综合分（Composite）与统一对照档（Unified reference tier）统一计算，
+ * 供 build_site / gen_overview / build_readme / check 共用。
  *
  * 口径：
  *  1. 每项基准，以全部收录模型中该基准的最高官方分 = 100，做归一化（Elo 项按比例折算，仅方向参考）。
  *  2. 模型综合分 = 其已公布基准项的归一化分等权算术平均；coverage = 已公布项数（0–12）。
- *     - 旧 4 模型覆盖 12/12（全量综合，可互比、可横比）。
+ *     - 4 个模型覆盖 12/12（Qwen4 / Flash-Next / 27B / Inkling，可互比、可横比）。
  *     - Muse 覆盖 5/12（TB / DeepSWE / FrontierCode / AutomationBench / Briefcase）。
- *     - Nano、M5-Flash 覆盖 3/12（TB / FrontierCode / AutomationBench，AA 官方同协议表）。
- *  3. 共同 3 项综合分 comp3 = 仅用 tb / fc / auto 三项的归一化均值 —— 7 个模型全覆盖、同口径可比。
+ *     - Nano 覆盖 3/12（TB / FrontierCode / AutomationBench，AA 官方同协议表）。
+ *  3. 共同 3 项综合分 comp3 = 仅用 tb / fc / auto 三项的归一化均值 —— 6 个模型全覆盖、同口径可比。
  *  4. 估算综合分 = 综合分 × 保真度 ÷ 100（方向性估算）。
+ *  5. 统一对照档：6 个模型唯一共同拥有的同名 Unsloth GGUF 档 UD-Q2_K_XL（见 data.composite.unifiedRef），
+ *     综合总览首图、散点图标签与结论表都按这一档的保真度计算估算分。
  */
 export function officialOf(model, bench) {
   if (bench.elo) return model.elo && typeof model.elo[bench.key] === 'number' ? model.elo[bench.key] : null;
@@ -46,12 +49,14 @@ export function computeComposites(data) {
   return { max, common, models };
 }
 
-/** 24GB 内最高保真度档（同分取更小体积）；无 24GB 内档位时取最小体积的入门档（与总览图「最小档标杆」一致） */
-export function pickTier24(data, modelName) {
-  const all = data.tiers.filter((t) => t.model === modelName);
-  const fit = all.filter((t) => t.fits24);
-  let tier;
-  if (fit.length) tier = fit.slice().sort((a, b) => b.fidelity - a.fidelity || a.gb - b.gb)[0];
-  else tier = all.slice().sort((a, b) => a.gb - b.gb || b.fidelity - a.fidelity)[0];
-  return { tier, fits: fit.length > 0, fitCount: fit.length, total: all.length, minGb: Math.min(...all.map((t) => t.gb)), maxGb: Math.max(...all.map((t) => t.gb)) };
+/** 统一对照档：Unsloth UD-Q2_K_XL（6 模型唯一共同同名 Unsloth 档），返回该模型的 tier 对象 */
+export function unifiedRefTier(data, modelName) {
+  const ref = data.composite && data.composite.unifiedRef;
+  if (!ref || !ref.tiers) throw new Error('data.composite.unifiedRef missing');
+  const id = ref.tiers[modelName];
+  const tier = data.tiers.find((t) => t.id === id);
+  if (!tier) throw new Error(`unified reference tier not found for ${modelName}: ${id}`);
+  if (tier.model !== modelName) throw new Error(`unified reference tier ${id} belongs to ${tier.model}, not ${modelName}`);
+  if (tier.q !== ref.q) throw new Error(`unified reference tier ${id} quant is ${tier.q}, expected ${ref.q}`);
+  return tier;
 }
