@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+
+<html data-lang="en" lang="en">
+<head>
+<meta charset="utf-8">
+<script>(function(){var r=document.documentElement,c=/(^|\.)specul\.com$/.test(location.hostname)&&location.protocol==="https:",m=c?/(?:^|;\s*)specul-ui=(zh|en)\.(light|dark)(?:;|$)/.exec(document.cookie):null,g=function(k){try{return localStorage.getItem(k)}catch(_){return null}},p=location.pathname,e=/(?:^|\/)en(?:\/|$)/.test(p),h=p==="/"||p==="/index.html",q=function(k){var x=new RegExp("(?:^|[?&])"+k+"=([a-z]+)(?:&|$)").exec(location.search||"");return x?x[1]:null},l=m?m[1]:(g("specul-lang")||q("lang")),b=/^zh\b/i.test((navigator.languages||[navigator.language])[0]||"zh")?"zh":"en";l=e?"en":"zh";var t=m?m[2]:(g("specul-theme")||q("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));r.lang=l==="en"?"en":"zh-CN";r.dataset.lang=l;r.classList.add("js-on");if(t==="light")r.dataset.theme="light";else r.removeAttribute("data-theme");r.style.colorScheme=t;})();</script>
+<script defer src="/brand.js"></script>
+
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Quant Selection Matrix 4D: VRAM × quant tier → estimated score | Specul</title>
+<meta content="Filter 54 quantisation tiers of 4 locally deployable models by VRAM tier, quant family, bit width and publisher; the scatter plot and table show each tier’s estimated score on 12 benchmarks (official score × fidelity)." name="description"/>
+<link href="https://quant.specul.com/en/" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="Quant Selection Matrix 4D · Specul" property="og:site_name"/>
+<meta content="https://quant.specul.com/en/" property="og:url"/>
+<meta content="Quant Selection Matrix 4D: VRAM × quant tier → estimated score | Specul" property="og:title"/>
+<meta content="Filter 54 quantisation tiers of 4 locally deployable models by VRAM tier, quant family, bit width and publisher; the scatter plot and table show each tier’s estimated score on 12 benchmarks (official score × fidelity)." property="og:description"/>
+<meta content="https://quant.specul.com/assets/overview-en.png" property="og:image"/>
+<meta content="1320" property="og:image:width"/>
+<meta content="720" property="og:image:height"/>
+<meta content="en_US" property="og:locale"/>
+<meta content="zh_CN" property="og:locale:alternate"/>
+<meta content="#16121f" name="theme-color"/>
+<link href="/assets/brand/dandelion-favicon-site.png" rel="icon" type="image/png"/>
+<link href="/assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
+<link href="/brand.css" rel="stylesheet"/>
+<link href="/site.css" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"Quant Selection Matrix 4D: VRAM × quant tier → estimated score | Specul","description":"Filter 54 quantisation tiers of 4 locally deployable models by VRAM tier, quant family, bit width and publisher; the scatter plot and table show each tier’s estimated score on 12 benchmarks (official score × fidelity).","url":"https://quant.specul.com/en/","inLanguage":"en","license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"WebSite","name":"Specul Quant","url":"https://quant.specul.com/"},"sameAs":["https://github.com/speai/quant"],"creator":{"@type":"Organization","name":"Specul","url":"https://specul.com/"},"dateModified":"2026-12-21"}</script><meta content="4D benchmark matrix: score, size, fidelity and VRAM" name="twitter:title"/><meta content="Compare estimated benchmark scores, model size and quantisation fidelity across model tiers in a filterable 4D scatter matrix." name="twitter:description"/><link rel="stylesheet" href="/brand-compat.css"/>
+<link href="/assets/matrix4d.css" rel="stylesheet"/>
+<link rel="alternate" hreflang="zh-CN" href="https://quant.specul.com/"/><link rel="alternate" hreflang="en" href="https://quant.specul.com/en/"/><link rel="alternate" hreflang="x-default" href="https://quant.specul.com/"/>
+</head>
+<body class="brand-ambient has-tabbar">
+<a class="t-skip" href="#main">Skip to main content</a><header class="site-header">
+<div class="container site-bar">
+<a class="brand" href="https://specul.com/en/" title="Specul">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="brand-text">
+<span class="brand-name" data-en-name="Speculative Speculation" data-zh-name="投机取巧" id="markName">Speculative Speculation</span>
+<span class="brand-sub" id="markSub"></span>
+</span>
+</a>
+<nav aria-label="Site navigation" class="nav-links">
+<a href="https://specul.com/en/">Home</a>
+<a href="https://learn.specul.com/en/">Learn</a>
+<a href="https://tools.specul.com/en/">Tools</a>
+<a href="https://models.specul.com/en/">Models</a>
+<a href="https://demos.specul.com/en/">Playground</a>
+<a href="https://oss.specul.com/en/">OSS</a>
+<a href="https://hardware.specul.com/en/">Compute</a>
+<a href="https://papers.specul.com/en/">AI Papers</a>
+<a href="https://chain.specul.com/en/">Chain</a>
+<a href="https://nav.specul.com/en/">AI Directory</a>
+</nav>
+<!-- 2026-10-10：.nav-tools 从 nav 元素**内部**移到外面，与 .nav-links 平级。
+           放里面时窄屏下它会跟着链接一起换行：链接占满整行 → 按钮被挤到第三条
+           （实测顶栏 134px、按钮组孤零零一行）。移出来后它与品牌同行，
+           链接独占第二行居中 —— 这才是下面注释里方案 B 想要的样子。 -->
+<span class="nav-tools">
+<a aria-label="Search" class="icon-btn" href="https://specul.com/en/search.html" title="Search all sites"><span aria-hidden="true">⌕</span></a>
+<button aria-label="Toggle light/dark theme" class="icon-btn" id="themeBtn" title="Toggle light/dark theme" type="button">☾</button>
+<a aria-label="切换到中文" class="icon-btn" href="/" hreflang="zh-CN" id="langBtn" rel="alternate" title="切换到中文">中文</a>
+</span>
+<!-- B6（2026-10-09）：窄屏（≤900px）下 .nav-links 会隐藏，这个汉堡是替代入口。
+           行为在共享 brand.js 里（一处实现、十站共用），样式在共享 brand.css。
+           无脚本时 CSS 不会显示它，而是把 .nav-links 在窄屏放出来 —— 不会出现
+           「导航被藏进一个点了没反应的按钮」。 -->
+<button aria-controls="navDrawer" aria-expanded="false" aria-label="Open menu" class="nav-burger" type="button">
+<i></i><i></i><i></i>
+</button>
+</div>
+</header><div class="nav-scrim"></div><aside aria-hidden="true" aria-label="Site navigation" class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-h">
+<span class="brand-name">Speculative Speculation</span>
+<span class="brand-sub"></span>
+<button aria-label="Close" class="nav-dclose" type="button">×</button>
+</div>
+<nav class="nav-drawer-list">
+<a href="https://specul.com/en/"><span>Home</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://learn.specul.com/en/"><span>Learn</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://tools.specul.com/en/"><span>Tools</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://models.specul.com/en/"><span>Models</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://demos.specul.com/en/"><span>Playground</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://oss.specul.com/en/"><span>OSS</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" href="https://hardware.specul.com/en/"><span>Compute</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://papers.specul.com/en/"><span>AI Papers</span><span aria-hidden="true" class="ar">→</span></a>
+<a href="https://chain.specul.com/en/"><span>Chain</span><span aria-hidden="true" class="ar">→</span></a>
+<a class="nav-group-start" data-nav-group="external" href="https://nav.specul.com/en/"><span>AI Directory</span><span aria-hidden="true" class="ar">↗</span></a>
+</nav>
+<div class="nav-drawer-foot">
+<p>Content sites cover learn, use, choose and run; AI Directory is a catalogue of off-site AI sites.</p>
+<nav><a href="https://specul.com/en/legal.html">Legal terms</a></nav>
+</div>
+</aside>
+<main class="bw-wrap" id="main">
+<div class="bw-crumb"><a href="https://models.specul.com/en/benchmark/">Benchmark column (Models)</a> · <a href="/en/">Quant Selection Matrix 4D</a> · <a href="https://github.com/speai/quant" rel="noopener" target="_blank">GitHub source</a></div>
+<section class="bw-hero"><h1>Quantization Selection Matrix 4D</h1><p>Click on your VRAM budget and quant file to see how much score each file can perform on the specified benchmark. Official score × Fidelity = estimated score.</p><span class="bw-badge">4D filtering × estimated scores · 2026-12-08 · public primary data</span><a class="bw-sib" href="https://models.specul.com/en/benchmark/">See Method Description →</a></section>
+<section class="bw-card"><h2>Benchmark Tasks</h2>
+<p class="bw-sub">Click a baseline, and the scatter plot and details table will immediately switch to the estimated scores for that task.</p>
+<div class="pk-metrics" id="pkMetric"><button aria-pressed="true" class="pk-metric" data-key="tb">Terminal Bench 4.1</button><button aria-pressed="false" class="pk-metric" data-key="ds">DeepSWE v1.1</button><button aria-pressed="false" class="pk-metric" data-key="fc">FrontierCode 2.0</button><button aria-pressed="false" class="pk-metric" data-key="nl">NL2Repo</button><button aria-pressed="false" class="pk-metric" data-key="apex">APEX Agents 1.1</button><button aria-pressed="false" class="pk-metric" data-key="work">Work360</button><button aria-pressed="false" class="pk-metric" data-key="auto">AutomationBench-AA</button><button aria-pressed="false" class="pk-metric" data-key="health">HealthBench Pro</button><button aria-pressed="false" class="pk-metric" data-key="gpqa">GPQA</button><button aria-pressed="false" class="pk-metric" data-key="chart">Chartography</button><button aria-pressed="false" class="pk-metric" data-key="video">VideoIndex</button><button aria-pressed="false" class="pk-metric" data-key="brief">AA-Briefcase (Elo)</button></div>
+</section>
+<section class="bw-card"><h2>Raster · volume × estimated score</h2><p class="bw-sub">X-axis = size GB (the further left, the less VRAM used) · Y-axis = estimated score (the higher, the better quality) · Vertical line = 24GB single-card budget; click to lock, hover for details.</p>
+<svg class="pk-plot" id="pkPlot" role="img" viewbox="0 0 980 520"></svg>
+<div class="pk-legend" id="pkLegend"></div>
+<div class="pk-ctrl" style="margin-top:.6em"><button class="bw-btn" id="pkReset">Reset Selection</button><label style="font-size:.85em;color:var(--ink-dim)"><input id="pkLabels" type="checkbox"/> Show Tier Labels</label><span class="pk-stat" id="pkChartStat"></span></div>
+</section>
+<section class="bw-card"><h2>① Model — ⑤ Publisher / evaluation criteria</h2>
+<p class="bw-sub">Select the model → first, then use the following labels to narrow layer by layer (multiple within the same layer = "or", between different layers = "and") → Lock points on the scatter plot to the table.</p>
+<div class="pk-models" id="pkModels"></div>
+<div class="pk-layers">
+<div class="pk-layer"><h3>② VRAM Tier</h3><p>GGUF file size range and whether it fits within a 24GB single-card budget.</p><div class="pk-chips" id="pkVram"></div></div>
+<div class="pk-layer"><h3>③ Quantized family</h3><p>Quantization family; values across different publishers in the same tier cannot be directly compared</p><div class="pk-chips" id="pkQuant"></div></div>
+<div class="pk-layer"><h3>④ Bit Width ·</h3><p>Quantization bit width; the lower it is, the more space-saving, but the higher the risk of degradation</p><div class="pk-chips" id="pkBits"></div></div>
+<div class="pk-layer" style="grid-column:1/-1"><h3>⑤ Publisher / evaluation standards</h3><p>Publisher + tasks actually tested on this panel determine how fidelity is calculated</p><div class="pk-chips" id="pkProvider"></div><div class="pk-chips" id="pkProtocol" style="margin-top:.5em"></div></div>
+</div>
+<div class="pk-ctrl" style="margin-top:1em">
+<button class="bw-btn" id="pkClear">Clear Filters</button>
+<button class="bw-btn" id="pkPrimary">Only Show Recommended Main Tier</button>
+<button class="bw-btn" id="pk24">Only look at 24GB memory</button>
+<span class="pk-stat" id="pkStat"></span>
+</div>
+</section>
+<section class="bw-card"><h2>Filter Result Details</h2>
+<p class="bw-scrollhint">← Swipe left or right to view the full table →</p><div class="bw-tblwrap"><table class="bw-tbl"><thead><tr>
+<th>Quantization setting</th><th>Model</th><th>Organisation / panel</th><th class="num">Size (GB)</th><th class="num">Fidelity</th><th class="num">Estimated score</th><th class="num">Share of official</th><th>Source</th>
+</tr></thead><tbody id="pkRows"></tbody></table></div>
+<p class="bw-note"><b>Scope caveat</b>: Fidelity comes from each publisher's own panel, so protocols differ across models. Use it for direction only, never as an absolute score to cite; a share above 100% of official should be read as variance around parity, not as surpassing the original weights. Estimated scores are directional results stitched across protocols; official benchmarks and quantisation self-tests share no common task subset and are not citable measured scores.</p>
+<p class="bw-note">"Recommended tier" means the tier flagged as preferred within a model by the publisher or ledger (such as an ISTA recommendation, a 24GB first choice or a sweet spot), not an overall cross-model ranking. This site has not independently reproduced these scores; all are publisher self-tests or secondary processing of public data. Data checked: 2026-12-06.</p>
+</section>
+<section class="bw-card"><h2>How is it calculated</h2><div class="bw-formula">Estimated score (M, Q, T) = Official score (M, T) × Fidelity (Q) ÷ 100</div>
+<p class="bw-sub">The official score comes from Qwen's official four-model table under a shared protocol and original weights; fidelity comes from each publisher's measured retention for its own quantization tier (geometric mean per test within the panel). The two layers come from different evaluations, so the result is a directional estimate, not a measured score.</p></section>
+</main>
+<nav aria-label="Quick navigation" class="nav-tabbar nav-tabbar-1row">
+<a href="https://specul.com/en/"><span aria-hidden="true" class="ti">◎</span>Home</a>
+<a href="https://learn.specul.com/en/"><span aria-hidden="true" class="ti">▤</span>Learn</a>
+<a href="https://tools.specul.com/en/"><span aria-hidden="true" class="ti">◈</span>Tools</a>
+<a href="https://models.specul.com/en/"><span aria-hidden="true" class="ti">▦</span>Models</a>
+<a href="https://demos.specul.com/en/"><span aria-hidden="true" class="ti">▷</span>Demos</a>
+<a href="https://oss.specul.com/en/"><span aria-hidden="true" class="ti">▧</span>OSS</a>
+<a href="https://hardware.specul.com/en/"><span aria-hidden="true" class="ti">▣</span>Chips</a>
+<a href="https://papers.specul.com/en/"><span aria-hidden="true" class="ti">▥</span>Papers</a>
+<a href="https://chain.specul.com/en/"><span aria-hidden="true" class="ti">◇</span>Chain</a>
+<a data-nav-group="external" href="https://nav.specul.com/en/"><span aria-hidden="true" class="ti">↗</span>Nav</a>
+</nav>
+<div id="pkTip"></div>
+<!--PK_DATA-->
+<script src="/assets/matrix4d.js"></script><footer class="site-footer foot-single">
+<div class="container foot-line">
+<div class="foot-brand">
+<span class="foot-brand-main">
+<span aria-hidden="true" class="brand-dot"></span>
+<span class="foot-copy">Specul · specul.com</span>
+</span>
+<span class="foot-license"><a href="https://specul.com/LICENSE-CONTENT.txt">Content CC BY 4.0</a><span aria-hidden="true" class="sep">·</span><a href="https://specul.com/LICENSE.txt">Code MIT</a><span aria-hidden="true" class="sep">·</span><a class="foot-source" href="https://github.com/speai/quant" rel="noopener" target="_blank">Source</a></span>
+</div>
+<nav aria-label="Footer site links" class="foot-sites">
+<a class="site-link" href="https://specul.com/en/">Home</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://learn.specul.com/en/">Learn</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://tools.specul.com/en/">Tools</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://models.specul.com/en/">Models</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://demos.specul.com/en/">Demos</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://oss.specul.com/en/">OSS</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://hardware.specul.com/en/">Compute</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://papers.specul.com/en/">Papers</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://chain.specul.com/en/">Chain</a><span aria-hidden="true" class="sep site-sep">·</span>
+<a class="site-link" href="https://nav.specul.com/en/">Directory</a>
+</nav>
+<nav aria-label="Legal and corrections" class="foot-legal">
+<a href="https://specul.com/en/legal.html">Legal</a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/en/legal.html#s8">Privacy</a><span aria-hidden="true" class="sep">·</span>
+<a href="https://specul.com/en/correct.html">Corrections</a>
+</nav>
+</div>
+</footer>
+</body></html>
