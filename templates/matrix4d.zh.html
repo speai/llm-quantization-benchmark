@@ -93,16 +93,25 @@
 <main class="bw-wrap" id="main">
 <div class="bw-crumb"><a href="https://models.specul.com/benchmark/">上游：量化基准专栏</a> · <a href="/">量化选型矩阵 4D</a> · <a href="https://github.com/speai/llm-quantization-benchmark" rel="noopener" target="_blank">GitHub 源码</a></div>
 <section class="bw-hero"><h1>量化选型矩阵 4D</h1><p>按体积、量化族、位宽逐层筛选量化档，先看 12 项基准归一化后的综合分，也可切到任一单项基准。官方分 × 保真度 = 估算分。</p><span class="bw-badge">6 模型 · 78 个量化档 · 4D 筛选 × 综合分 · 2026-12-21 更新</span><a class="bw-sib" href="https://models.specul.com/benchmark/">看方法说明 →</a></section>
-<section class="bw-card"><h2>基准任务</h2>
-<p class="bw-sub">默认显示 12 项归一化综合分（覆盖不足 12 项的模型标 †）；点选任一单项基准，散点图与明细表立即切换为该任务上的估算分。</p>
-<div class="pk-metrics" id="pkMetric"><!--PK_METRICS--></div>
-</section>
-<section class="bw-card"><h2>点阵图 · 体积 × 估算分</h2><p class="bw-sub">横轴 = 体积 GB（越靠左越省显存） · 纵轴 = 估算分（越靠上质量越高） · 点选锁定、悬停看详情。</p>
+<section class="bw-card bw-chartcard" id="chart"><div class="pk-charthead"><h2>点阵图 · 体积 × 估算分</h2><span class="pk-chartdesc">横轴 = 体积 GB（越靠左越省显存） · 纵轴 = 估算分（越靠上质量越高） · 点选锁定、悬停看详情</span></div>
 <svg class="pk-plot" id="pkPlot" role="img" viewbox="0 0 980 520"></svg>
 <div class="pk-legend" id="pkLegend"></div>
 <div class="pk-ctrl" style="margin-top:.6em"><button class="bw-btn" id="pkReset">重置选中</button><label style="font-size:.85em;color:var(--ink-dim)"><input id="pkLabels" type="checkbox"/> 显示档位标签</label><span class="pk-stat" id="pkChartStat"></span></div>
+<div class="pk-method" id="method">
+<div class="pk-method-top"><span class="bw-formula">估算分(M, Q, T) = 官方分(M, T) × 保真度(Q) ÷ 100</span><span class="pk-method-tag">综合分 = 12 项基准归一化后等权平均</span></div>
+<p class="pk-method-p"><b>综合分</b>：每项基准以全部收录模型的最高官方分 = 100 归一化（Elo 项按比例折算，仅方向参考），对模型已公布项取等权算术平均；4 个模型覆盖 12/12，Muse 覆盖 5/12（TB 4.1 / DeepSWE / FrontierCode / AutomationBench / Briefcase），Nano 覆盖 3/12（TB 4.1 / FrontierCode / AutomationBench）。覆盖不足 12 项的模型标 †，只与同覆盖模型比较，不与 12/12 模型直接横比；共同 3 项（TB / FC / Auto）综合分可供 6 模型同口径比较。</p>
+<p class="pk-method-p"><b>统一对照档</b>：Unsloth UD-Q2_K_XL —— 6 个模型唯一共同拥有的同名 Unsloth GGUF 档（Qwen4-35B-A3B 16.2GB · Qwen3.8-Flash-Next 78.9GB · Qwen3.8-27B 9.8GB · Inkling2 Mini 9.14GB · Muse Glimmer 1.5-30B 12.44GB · Mistral 5 Nano 95B 38.33GB）；综合总览与估算综合分统一按该档保真度计算。</p>
+<details class="pk-details"><summary>展开完整方法、口径红线与来源说明</summary>
+<p class="pk-method-p">官方分来自各模型发布时的官方原权重表（Qwen 官方四模型同协议表；Muse / Mistral 5 取官方模型卡或 AA 同协议表中同名项）；保真度来自各发布方对自己量化档的实测保持率（面板内逐测试几何平均；Muse / Nano 及新补的 Flash-Next / Inkling Unsloth 档为 Top-1 一致率，与下游保持率不同层）。两层来自不同评测，结果是方向性估算，不是实测分。</p>
+<p class="pk-method-p"><b>口径红线</b>：保真度来自各发布方自己的面板，跨模型口径不同，只判方向、不引用绝对分；占官方 &gt;100% 按“追平基线”的方差读，不表示超越原权重。估算分是跨口径拼接的方向性结果，官方基准与量化自测无公共任务子集，不可当可引用的实测分。本站未独立复现这些分数，均为发布方自测或基于公开数据的二次加工；数据核验日：2026-12-21。</p>
+</details>
+</div>
 </section>
-<section class="bw-card"><h2>① 模型 — ⑤ 发布方 / 评测口径</h2>
+<section class="bw-card bw-compact bw-bench" id="benchmarks"><h2>基准任务 · 12 项归一化综合分</h2>
+<p class="bw-sub">默认显示 12 项归一化综合分（覆盖不足 12 项的模型标 †）；点选任一单项基准，点阵图与明细表立即切换为该任务上的估算分。</p>
+<div class="pk-metrics" id="pkMetric"><!--PK_METRICS--></div>
+</section>
+<section class="bw-card bw-compact" id="filters"><h2>① 模型 — ⑤ 发布方 / 评测口径</h2>
 <p class="bw-sub">先选模型 → 再用下面的标签逐层收窄（同一层内多选＝“或”，不同层之间＝“且”）→ 点散点图上的点锁定到表格。</p>
 <div class="pk-models" id="pkModels"></div>
 <div class="pk-layers">
@@ -124,10 +133,6 @@
 <p class="bw-note"><b>口径红线</b>：保真度来自各发布方自己的面板，跨模型口径不同，只判方向、不引用绝对分；占官方 &gt;100% 按“追平基线”的方差读，不表示超越原权重。估算分是跨口径拼接的方向性结果，官方基准与量化自测无公共任务子集，不可当可引用的实测分。</p>
 <p class="bw-note">“推荐主档”＝发布方/台账在同一模型内标注的优先档（如 ISTA 推荐、发布方推荐档、甜点），非跨模型总排名。 本站未独立复现这些分数，均为发布方自测或基于公开数据的二次加工。 数据核验日：2026-12-21。</p>
 </section>
-<section class="bw-card"><h2>它是怎么算的</h2><div class="bw-formula">估算分(M, Q, T) = 官方分(M, T) × 保真度(Q) ÷ 100</div>
-<p class="bw-sub"><b>综合分</b>：每项基准以全部收录模型的最高官方分 = 100 归一化（Elo 项按比例折算，仅方向参考），对模型已公布项取等权算术平均；4 个模型覆盖 12/12，Muse 覆盖 5/12（TB 4.1 / DeepSWE / FrontierCode / AutomationBench / Briefcase），Nano 覆盖 3/12（TB 4.1 / FrontierCode / AutomationBench）。覆盖不足 12 项的模型标 †，只与同覆盖模型比较，不与 12/12 模型直接横比；共同 3 项（TB / FC / Auto）综合分可供 6 模型同口径比较。</p>
-<p class="bw-sub">官方分来自各模型发布时的官方原权重表（Qwen 官方四模型同协议表；Muse / Mistral 5 取官方模型卡或 AA 同协议表中同名项）；保真度来自各发布方对自己量化档的实测保持率（面板内逐测试几何平均；Muse / Nano 及新补的 Flash-Next / Inkling Unsloth 档为 Top-1 一致率，与下游保持率不同层）。两层来自不同评测，结果是方向性估算，不是实测分。</p>
-<p class="bw-sub"><b>综合总览首图的统一对照档</b>：Unsloth UD-Q2_K_XL —— 6 个模型唯一共同拥有的同名 Unsloth GGUF 档（Qwen4 16.2GB · Flash-Next 78.9GB · 27B 9.8GB · Inkling 9.14GB · Muse 12.44GB · Nano 38.33GB）；总览柱高与估算综合分统一按该档保真度计算。</p></section>
 </main>
 <nav aria-label="快捷导航" class="nav-tabbar nav-tabbar-1row">
 <a href="https://specul.com/"><span aria-hidden="true" class="ti">◎</span><span data-zh="">首页</span><span data-en="">Home</span></a>

@@ -117,6 +117,11 @@ for (const [rel, lang, canonical] of [['index.html', 'zh', 'https://quant.specul
     }
   }
   ok(h.includes(`<link href="${canonical}" rel="canonical"/>`), rel + ': canonical wrong');
+  ok(h.indexOf('id="chart"') > -1 && h.indexOf('id="chart"') < h.indexOf('id="benchmarks"'), rel + ': chart must be placed before benchmark/options');
+  ok(h.indexOf('id="benchmarks"') < h.indexOf('id="filters"'), rel + ': benchmark/options must be below the chart');
+  ok(h.includes('class="pk-charthead"') && h.includes('class="pk-method"'), rel + ': chart header or method-intro block missing');
+  ok(h.includes('bw-compact bw-bench'), rel + ': compact benchmark section class missing');
+  ok(h.includes('class="bw-card bw-compact" id="filters"'), rel + ': compact filter section missing');
   ok(h.includes('hreflang="zh-CN"') && h.includes('hreflang="en"'), rel + ': hreflang missing');
   ok(h.includes('<script src="/assets/matrix4d.js'), rel + ': external matrix4d.js script missing');
   ok(h.includes('/assets/matrix4d.css'), rel + ': matrix4d.css link missing');
@@ -135,11 +140,16 @@ for (const [rel, lang, canonical] of [['index.html', 'zh', 'https://quant.specul
 {
   const js = read('assets/matrix4d.js');
   ok(!/only24|pk24|fits24|24GB/.test(js), 'matrix4d.js still has 24GB budget logic');
+  ok(!/m\.short/.test(js), 'matrix4d.js still renders short model names instead of full names');
 }
 
 // ---------- assets ----------
 const assets = ['brand.css', 'brand-compat.css', 'brand.js', 'site.css', 'assets/matrix4d.css', 'assets/matrix4d.js',
   'assets/brand/dandelion-favicon-site.png', 'assets/brand/dandelion-apple-touch-site.png', 'assets/brand/dandelion-mark-site.webp'];
+{
+  const css = read('assets/matrix4d.css');
+  for (const k of ['.pk-charthead', '.pk-method', '.pk-details', '.bw-compact', '.bw-bench', '.pk-metric']) ok(css.includes(k), 'matrix4d.css missing layout rule ' + k);
+}
 for (const a of assets) ok(exists(a), 'missing asset ' + a);
 const imgSpecs = [
   ['overview', 1560, 1240], ['overview-dark', 1560, 1240], ['overview-en', 1560, 1240], ['overview-en-dark', 1560, 1240],

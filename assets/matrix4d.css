@@ -1,11 +1,31 @@
 .bw-wrap{max-width:var(--container);margin:0 auto;padding:0 0 var(--section-pad)}
-.bw-hero{margin:0 0 1.5em}.bw-hero h1{font-size:var(--display-sub);margin:0 0 .28em;line-height:1.12}
+.bw-hero{margin:0 0 1em}.bw-hero h1{font-size:var(--display-sub);margin:0 0 .28em;line-height:1.12}
 .bw-hero p{color:var(--ink-dim);max-width:74ch;line-height:1.7;margin:0}
 .bw-badge{display:inline-block;margin:.8em 0 0;padding:.4em .8em;border:1px solid var(--cat-teal-ink);color:var(--cat-teal-ink);border-radius:999px;font-size:.84em}
 .bw-sib{display:inline-block;margin:.8em 0 0 .6em;padding:.4em .8em;border:1px solid var(--line);color:var(--ink);border-radius:999px;font-size:.84em;text-decoration:none}
 .bw-sib:hover{border-color:var(--brand)}
 .bw-card{background:var(--panel);border:1px solid var(--line);border-radius: var(--r);padding:1.15em 1.2em;margin:0 0 1.3em}
 .bw-card h2{font-size:1.4em;margin:0 0 .2em}.bw-card h3{font-size:1.08em;margin:1.2em 0 .35em}
+.bw-compact h2{font-size:1.06em;margin:0 0 .15em}
+.bw-compact .bw-sub{font-size:.86em;margin:0 0 .7em;line-height:1.6}
+.bw-bench{padding:.8em 1em;margin-bottom:1em}
+.bw-bench h2{font-size:1em}
+.bw-bench .bw-sub{font-size:.78em;margin:0 0 .5em;line-height:1.55}
+.bw-bench .pk-metrics{gap:.3em}
+.bw-chartcard{padding:1em 1.1em .9em}
+.pk-charthead{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25em .7em;margin:0 0 .5em}
+.pk-charthead h2{margin:0}
+.pk-chartdesc{font-size:.8em;color:var(--ink-dim);line-height:1.5}
+.pk-method{margin-top:.75em;padding-top:.65em;border-top:1px dashed var(--line);color:var(--ink-dim);font-size:.82em;line-height:1.62}
+.pk-method-top{display:flex;flex-wrap:wrap;align-items:center;gap:.45em .75em;margin-bottom:.45em}
+.pk-method .bw-formula{margin:0;padding:.38em .7em;font-size:.98em}
+.pk-method-tag{font-size:.92em;color:var(--ink)}
+.pk-method-p{margin:.35em 0 0;font-size:1em;line-height:1.62}
+.pk-method-p b{color:var(--ink)}
+.pk-details{margin-top:.5em}
+.pk-details summary{cursor:pointer;color:var(--brand);font-size:.95em;font-weight:600;width:fit-content}
+.pk-details summary:hover{text-decoration:underline}
+.pk-details[open] summary{margin-bottom:.15em}
 .bw-sub{color:var(--ink-dim);font-size:.93em;margin:0 0 1em;line-height:1.7}
 .bw-formula{display:inline-block;margin:.3em 0 .7em;padding:.7em 1em;border:1px solid var(--cat-teal-ink);border-radius:10px;font-size:1.05em;font-variant-numeric:tabular-nums}
 .bw-btn{border: 1px solid var(--line-mid);border-radius:999px;padding: 6px 12px;font:inherit;font-size: 14px;cursor:pointer;line-height:1.2}
@@ -28,8 +48,8 @@ select.bw-sel{background: var(--bg-inset);color:var(--ink);border: 1px solid var
 /* ---- matrix only ---- */
 .pk-ctrl{display:flex;flex-wrap:wrap;gap:.5em;align-items:center;margin:0 0 .7em}
 .pk-ctrl>span.pk-lab{font-size:.88em;color:var(--ink);font-weight:600;min-width:8.5em}
-.pk-models{display:flex;flex-wrap:wrap;gap:.5em;margin:0 0 .5em}
-.pk-mbtn{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:.4em .85em;font:inherit;font-size:.88em;cursor:pointer;display:flex;align-items:center;gap:.45em;line-height:1.2}
+.pk-models{display:flex;flex-wrap:wrap;gap:.4em;margin:0 0 .6em}
+.pk-mbtn{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:.35em .78em;font:inherit;font-size:.82em;cursor:pointer;display:inline-flex;align-items:center;gap:.4em;line-height:1.25;white-space:normal;text-align:left;max-width:100%}
 .pk-mbtn:hover{border-color:var(--brand)}.pk-mbtn[aria-pressed="true"]{border-color:var(--brand);background:color-mix(in srgb, var(--brand) 12%, transparent);font-weight:700}
 .pk-dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
 .pk-layers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8em}
@@ -62,7 +82,7 @@ select.bw-sel{background: var(--bg-inset);color:var(--ink);border: 1px solid var
 .pk-tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.05em .45em;font-size:.76em;margin:.1em .2em .1em 0;background:var(--plot-bg)}
 /* flat benchmark buttons */
 .pk-metrics{display:flex;flex-wrap:wrap;gap:.4em}
-.pk-metric{border:1px solid var(--line);background:var(--plot-bg);color:var(--ink);border-radius:999px;padding:.3em .7em;font:inherit;font-size:.84em;cursor:pointer;line-height:1.3;white-space:nowrap}
+.pk-metric{border:1px solid var(--line);background:var(--plot-bg);color:var(--ink);border-radius:999px;padding:.22em .6em;font:inherit;font-size:.76em;cursor:pointer;line-height:1.3;white-space:nowrap}
 .pk-metric:hover{border-color:var(--brand)}
 .pk-metric[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color: var(--bg);font-weight:700}
 @media(max-width:760px){.pk-ctrl>span.pk-lab{min-width:auto;width:100%}}

@@ -3,7 +3,7 @@
 var DATA=JSON.parse(document.getElementById('pkData').textContent),T=DATA.T;
 var $=function(id){return document.getElementById(id)};
 function esc(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
-function sn(n){var m=DATA.models.filter(function(x){return x.name===n})[0];if(m&&m.short)return m.short;return n==='Qwen3.8-Flash-Next'?'Flash-Next':n==='Qwen3.8-27B'?'27B':n==='Qwen4-35B-A3B'?'Qwen4':n==='Inkling2 Mini'?'Inkling':n.split('-')[0]}
+function sn(n){var m=DATA.models.filter(function(x){return x.name===n})[0];return m&&m.name?m.name:n}
 function mcolor(n){var m=DATA.models.filter(function(x){return x.name===n})[0];return m?m.color:'#888'}
 function mcomp(n){var m=DATA.models.filter(function(x){return x.name===n})[0];return m?{cov:m.compCov||0,full:(m.compCov||0)===DATA.metrics.filter(function(x){return !x.composite&&x.key!=='comp'}).length}:{cov:0,full:false}}
 function isPartial(n){return state.metric==='comp'&&!mcomp(n).full}
