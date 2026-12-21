@@ -92,10 +92,15 @@
 </div>
 </aside>
 <main class="bw-wrap" id="main">
-<div class="bw-crumb"><a href="https://models.specul.com/en/benchmark/">Benchmark column (Models)</a> · <a href="/en/">Quant Selection Matrix 4D</a> · <a href="https://github.com/speai/llm-quantization-benchmark" rel="noopener" target="_blank">GitHub source</a></div>
-<section class="bw-hero"><h1>Quantization Selection Matrix 4D</h1><p>Filter quant tiers by size, quant family and bit width; see the 12-benchmark normalised composite first, or switch to any single benchmark. Official score × Fidelity = estimated score.</p><span class="bw-badge">6 models · 78 quant tiers · 4D filters × composite · updated 2026-12-21</span><a class="bw-sib" href="https://models.specul.com/en/benchmark/">See Method Description →</a></section>
-<section class="bw-card bw-chartcard" id="chart"><div class="pk-charthead"><h2>Raster · volume × estimated score</h2><span class="pk-chartdesc">X-axis = size GB (further left = less VRAM) · Y-axis = estimated score (higher = better quality) · click to lock, hover for details</span></div>
+<div class="bw-crumb"><a href="/en/benchmark/">Benchmark column</a> · <a href="/en/">Quant Selection Matrix 4D</a> · <a href="https://github.com/speai/llm-quantization-benchmark" rel="noopener" target="_blank">GitHub source</a></div>
+<section class="bw-hero"><h1>Quantization Selection Matrix 4D</h1><p>Filter quant tiers by size, quant family and bit width; see the 12-benchmark normalised composite first, or switch to any single benchmark. Official score × Fidelity = estimated score.</p><span class="bw-badge">6 models · 78 quant tiers · 4D filters × composite · updated 2026-12-21</span><a class="bw-sib" href="/en/benchmark/">Benchmark column · 12 standalone pages →</a></section>
+<section class="bw-card bw-chartcard" id="chart"><div class="pk-charthead"><h2>Raster · volume × estimated score</h2><span class="pk-chartdesc">X-axis = size GB (further left = less VRAM) · Y-axis = estimated score (higher = better quality) · pick a benchmark or model right below the chart, or click a dot to lock its details</span></div>
 <svg class="pk-plot" id="pkPlot" role="img" viewbox="0 0 980 520"></svg>
+<div class="pk-pick" id="pkPick" hidden></div>
+<div class="pk-pickbar">
+<div class="pk-dirrow"><span class="pk-dirlabel">Benchmark · 12 normalised</span><div class="pk-metrics" id="pkMetric"><!--PK_METRICS--></div></div>
+<div class="pk-dirrow"><span class="pk-dirlabel">Models · click to isolate</span><div class="pk-models" id="pkModels"></div></div>
+</div>
 <div class="pk-legend" id="pkLegend"></div>
 <div class="pk-ctrl" style="margin-top:.6em"><button class="bw-btn" id="pkReset">Reset Selection</button><label style="font-size:.85em;color:var(--ink-dim)"><input id="pkLabels" type="checkbox"/> Show Tier Labels</label><span class="pk-stat" id="pkChartStat"></span></div>
 <div class="pk-method" id="method">
@@ -108,13 +113,8 @@
 </details>
 </div>
 </section>
-<section class="bw-card bw-compact bw-bench" id="benchmarks"><h2>Benchmark Tasks · 12-benchmark normalised composite</h2>
-<p class="bw-sub">The default metric is the 12-benchmark normalised composite (models with partial coverage are marked †). Click any single benchmark to switch the scatter plot and table to its estimated score.</p>
-<div class="pk-metrics" id="pkMetric"><!--PK_METRICS--></div>
-</section>
-<section class="bw-card bw-compact" id="filters"><h2>① Model — ⑤ Publisher / evaluation criteria</h2>
-<p class="bw-sub">Select the model → first, then use the following labels to narrow layer by layer (multiple within the same layer = "or", between different layers = "and") → Lock points on the scatter plot to the table.</p>
-<div class="pk-models" id="pkModels"></div>
+<section class="bw-card bw-compact" id="filters"><h2>② Size Tier — ⑤ Publisher / evaluation criteria</h2>
+<p class="bw-sub">Use the benchmark and model buttons under the chart to switch the big chart first, then narrow layer by layer below (multiple within the same layer = "or", between different layers = "and") → click a dot to lock its row in the table.</p>
 <div class="pk-layers">
 <div class="pk-layer"><h3>② Size Tier</h3><p>GGUF file size range; further left saves more VRAM.</p><div class="pk-chips" id="pkVram"></div></div>
 <div class="pk-layer"><h3>③ Quantized family</h3><p>Quantization family; values across different publishers in the same tier cannot be directly compared</p><div class="pk-chips" id="pkQuant"></div></div>

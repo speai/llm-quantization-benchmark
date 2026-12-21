@@ -102,7 +102,7 @@ const nProto = facets.protocol.length;
 /* ---------------- README.zh.md ---------------- */
 const zh = `# LLM Quantization Benchmark · 官方分 × 保真度 = 估算分
 
-简体中文 · [English](README.md) · **在线直接用：<${SITE}>**（英文：<${SITE}en/>） · **GitHub：<${REPO_URL}>**
+简体中文 · [English](README.md) · **在线直接用：<${SITE}>**（英文：<${SITE}en/>） · **基准专栏：<${SITE}benchmark/>** · **GitHub：<${REPO_URL}>**
 
 \`GGUF\` \`quantization\` \`quantization-benchmark\` \`llm-quantization-benchmark\` \`llm-quant-benchmarks\` \`model-selection\` \`fidelity\` \`local-llm\` \`Qwen4\` \`Muse-Glimmer\` \`Mistral-5\` \`Inkling\`
 
@@ -231,7 +231,7 @@ node tools/build_readme.mjs   # data -> README.md / README.zh.md
 node tools/check.mjs          # 一致性与资源自检
 \`\`\`
 
-> 数据上游：\`models.specul.com/benchmark\` 量化基准专栏；前身仓库：[llm-quant-benchmarks](${PRED})（已停止更新，数据在本仓续更）。仓库：<https://github.com/${REPO_SHORT}>。
+> 量化基准专栏（已迁移至本站）：<${SITE}benchmark/>（含 12 项基准独立页、机构共同性 16×19 与来源台账）；前身仓库：[llm-quant-benchmarks](${PRED})（已停止更新，数据在本仓续更）。仓库：<https://github.com/${REPO_SHORT}>。
 
 ## 许可
 
@@ -243,7 +243,7 @@ node tools/check.mjs          # 一致性与资源自检
 /* ---------------- README.md (English) ---------------- */
 const en = `# LLM Quantization Benchmark · Official score × fidelity = estimated score
 
-English · [简体中文](README.zh.md) · **Live: <${SITE}en/>** (Chinese: <${SITE}>) · **GitHub: <${REPO_URL}>**
+English · [简体中文](README.zh.md) · **Live: <${SITE}en/>** (Chinese: <${SITE}>) · **Benchmark column: <${SITE}en/benchmark/>** · **GitHub: <${REPO_URL}>**
 
 \`GGUF\` \`quantization\` \`quantization-benchmark\` \`llm-quantization-benchmark\` \`llm-quant-benchmarks\` \`model-selection\` \`fidelity\` \`local-llm\` \`Qwen4\` \`Muse-Glimmer\` \`Mistral-5\` \`Inkling\`
 
@@ -372,7 +372,7 @@ node tools/build_readme.mjs   # data -> README.md / README.zh.md
 node tools/check.mjs          # data consistency and asset checks
 \`\`\`
 
-> Data upstream: the quantisation benchmark column at \`models.specul.com/benchmark\`; predecessor repo: [llm-quant-benchmarks](${PRED}) (frozen; data continues here). Repository: <https://github.com/${REPO_SHORT}>.
+> Benchmark column (migrated onto this site): <${SITE}en/benchmark/> (12 standalone benchmark pages, 16×19 institutional commonality and source ledger); predecessor repo: [llm-quant-benchmarks](${PRED}) (frozen; data continues here). Repository: <https://github.com/${REPO_SHORT}>.
 
 ## License
 

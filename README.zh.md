@@ -1,6 +1,6 @@
 # LLM Quantization Benchmark · 官方分 × 保真度 = 估算分
 
-简体中文 · [English](README.md) · **在线直接用：<https://quant.specul.com/>**（英文：<https://quant.specul.com/en/>） · **GitHub：<https://github.com/speai/llm-quantization-benchmark>**
+简体中文 · [English](README.md) · **在线直接用：<https://quant.specul.com/>**（英文：<https://quant.specul.com/en/>） · **基准专栏：<https://quant.specul.com/benchmark/>** · **GitHub：<https://github.com/speai/llm-quantization-benchmark>**
 
 `GGUF` `quantization` `quantization-benchmark` `llm-quantization-benchmark` `llm-quant-benchmarks` `model-selection` `fidelity` `local-llm` `Qwen4` `Muse-Glimmer` `Mistral-5` `Inkling`
 
@@ -162,7 +162,7 @@ node tools/build_readme.mjs   # data -> README.md / README.zh.md
 node tools/check.mjs          # 一致性与资源自检
 ```
 
-> 数据上游：`models.specul.com/benchmark` 量化基准专栏；前身仓库：[llm-quant-benchmarks](https://github.com/lifeidle/llm-quant-benchmarks)（已停止更新，数据在本仓续更）。仓库：<https://github.com/speai/llm-quantization-benchmark>。
+> 量化基准专栏（已迁移至本站）：<https://quant.specul.com/benchmark/>（含 12 项基准独立页、机构共同性 16×19 与来源台账）；前身仓库：[llm-quant-benchmarks](https://github.com/lifeidle/llm-quant-benchmarks)（已停止更新，数据在本仓续更）。仓库：<https://github.com/speai/llm-quantization-benchmark>。
 
 ## 许可
 

@@ -1,6 +1,6 @@
 # LLM Quantization Benchmark · Official score × fidelity = estimated score
 
-English · [简体中文](README.zh.md) · **Live: <https://quant.specul.com/en/>** (Chinese: <https://quant.specul.com/>) · **GitHub: <https://github.com/speai/llm-quantization-benchmark>**
+English · [简体中文](README.zh.md) · **Live: <https://quant.specul.com/en/>** (Chinese: <https://quant.specul.com/>) · **Benchmark column: <https://quant.specul.com/en/benchmark/>** · **GitHub: <https://github.com/speai/llm-quantization-benchmark>**
 
 `GGUF` `quantization` `quantization-benchmark` `llm-quantization-benchmark` `llm-quant-benchmarks` `model-selection` `fidelity` `local-llm` `Qwen4` `Muse-Glimmer` `Mistral-5` `Inkling`
 
@@ -162,7 +162,7 @@ node tools/build_readme.mjs   # data -> README.md / README.zh.md
 node tools/check.mjs          # data consistency and asset checks
 ```
 
-> Data upstream: the quantisation benchmark column at `models.specul.com/benchmark`; predecessor repo: [llm-quant-benchmarks](https://github.com/lifeidle/llm-quant-benchmarks) (frozen; data continues here). Repository: <https://github.com/speai/llm-quantization-benchmark>.
+> Benchmark column (migrated onto this site): <https://quant.specul.com/en/benchmark/> (12 standalone benchmark pages, 16×19 institutional commonality and source ledger); predecessor repo: [llm-quant-benchmarks](https://github.com/lifeidle/llm-quant-benchmarks) (frozen; data continues here). Repository: <https://github.com/speai/llm-quantization-benchmark>.
 
 ## License
 

@@ -91,10 +91,15 @@
 </div>
 </aside>
 <main class="bw-wrap" id="main">
-<div class="bw-crumb"><a href="https://models.specul.com/benchmark/">上游：量化基准专栏</a> · <a href="/">量化选型矩阵 4D</a> · <a href="https://github.com/speai/llm-quantization-benchmark" rel="noopener" target="_blank">GitHub 源码</a></div>
-<section class="bw-hero"><h1>量化选型矩阵 4D</h1><p>按体积、量化族、位宽逐层筛选量化档，先看 12 项基准归一化后的综合分，也可切到任一单项基准。官方分 × 保真度 = 估算分。</p><span class="bw-badge">6 模型 · 78 个量化档 · 4D 筛选 × 综合分 · 2026-12-21 更新</span><a class="bw-sib" href="https://models.specul.com/benchmark/">看方法说明 →</a></section>
-<section class="bw-card bw-chartcard" id="chart"><div class="pk-charthead"><h2>点阵图 · 体积 × 估算分</h2><span class="pk-chartdesc">横轴 = 体积 GB（越靠左越省显存） · 纵轴 = 估算分（越靠上质量越高） · 点选锁定、悬停看详情</span></div>
+<div class="bw-crumb"><a href="/benchmark/">量化基准专栏</a> · <a href="/">量化选型矩阵 4D</a> · <a href="https://github.com/speai/llm-quantization-benchmark" rel="noopener" target="_blank">GitHub 源码</a></div>
+<section class="bw-hero"><h1>量化选型矩阵 4D</h1><p>按体积、量化族、位宽逐层筛选量化档，先看 12 项基准归一化后的综合分，也可切到任一单项基准。官方分 × 保真度 = 估算分。</p><span class="bw-badge">6 模型 · 78 个量化档 · 4D 筛选 × 综合分 · 2026-12-21 更新</span><a class="bw-sib" href="/benchmark/">基准专栏 · 12 项独立页 →</a></section>
+<section class="bw-card bw-chartcard" id="chart"><div class="pk-charthead"><h2>点阵图 · 体积 × 估算分</h2><span class="pk-chartdesc">横轴 = 体积 GB（越靠左越省显存） · 纵轴 = 估算分（越靠上质量越高） · 图下直接点选基准任务或模型切换，点圆点锁定看详情</span></div>
 <svg class="pk-plot" id="pkPlot" role="img" viewbox="0 0 980 520"></svg>
+<div class="pk-pick" id="pkPick" hidden></div>
+<div class="pk-pickbar">
+<div class="pk-dirrow"><span class="pk-dirlabel">基准任务 · 12 项归一化</span><div class="pk-metrics" id="pkMetric"><!--PK_METRICS--></div></div>
+<div class="pk-dirrow"><span class="pk-dirlabel">模型 · 点击只看该模型</span><div class="pk-models" id="pkModels"></div></div>
+</div>
 <div class="pk-legend" id="pkLegend"></div>
 <div class="pk-ctrl" style="margin-top:.6em"><button class="bw-btn" id="pkReset">重置选中</button><label style="font-size:.85em;color:var(--ink-dim)"><input id="pkLabels" type="checkbox"/> 显示档位标签</label><span class="pk-stat" id="pkChartStat"></span></div>
 <div class="pk-method" id="method">
@@ -107,13 +112,8 @@
 </details>
 </div>
 </section>
-<section class="bw-card bw-compact bw-bench" id="benchmarks"><h2>基准任务 · 12 项归一化综合分</h2>
-<p class="bw-sub">默认显示 12 项归一化综合分（覆盖不足 12 项的模型标 †）；点选任一单项基准，点阵图与明细表立即切换为该任务上的估算分。</p>
-<div class="pk-metrics" id="pkMetric"><!--PK_METRICS--></div>
-</section>
-<section class="bw-card bw-compact" id="filters"><h2>① 模型 — ⑤ 发布方 / 评测口径</h2>
-<p class="bw-sub">先选模型 → 再用下面的标签逐层收窄（同一层内多选＝“或”，不同层之间＝“且”）→ 点散点图上的点锁定到表格。</p>
-<div class="pk-models" id="pkModels"></div>
+<section class="bw-card bw-compact" id="filters"><h2>② 显存档位 — ⑤ 发布方 / 评测口径</h2>
+<p class="bw-sub">先用图下的基准任务与模型按钮切换大图，再用下面的标签逐层收窄（同一层内多选＝“或”，不同层之间＝“且”）→ 点散点图上的点锁定到表格。</p>
 <div class="pk-layers">
 <div class="pk-layer"><h3>② 显存档位</h3><p>GGUF 体积所在区间，越左越省显存</p><div class="pk-chips" id="pkVram"></div></div>
 <div class="pk-layer"><h3>③ 量化族</h3><p>量化族；同一档位跨发布方数值不可横比</p><div class="pk-chips" id="pkQuant"></div></div>
