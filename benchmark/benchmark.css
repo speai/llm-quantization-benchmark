@@ -89,3 +89,29 @@ select.bw-sel{background: var(--bg-inset);color:var(--ink);border: 1px solid var
 .bw-metric h3 em.none{color:var(--ink-dim);background:transparent;border-color:var(--line)}
 .bw-tbl td.num,.bw-mat td{font-variant-numeric:tabular-nums}
 @media(max-width:640px){.bw-ctrl{gap:.35em}.bw-ctrl .bw-btn{font-size:12px;padding:.3em .55em}}
+/* Hub quick navigation + source ledger + metric page sources */
+.bw-hubnav{display:flex;flex-wrap:wrap;gap:.5em;margin:0 0 1.3em}
+.bw-hubnav .bw-btn{font-size:.86em;padding:.5em .9em;text-decoration:none;color:var(--ink);background:var(--panel)}
+.bw-hubnav .bw-btn-main{background:var(--brand);border-color:var(--brand);color:var(--bg);font-weight:600}
+.bw-navcard{padding:.8em 1.1em}
+.bw-navcard .bw-ctrl{margin:0}
+.bw-lsub{font-size:1.02em!important;margin:1.7em 0 .45em!important;padding-top:.2em;border-top:1px dashed var(--line)}
+.bw-ledstats{display:flex;flex-wrap:wrap;gap:.45em;margin:.2em 0 .85em}
+.bw-ledstats span{font-size:.8em;padding:.32em .7em;border:1px solid var(--line);border-radius:999px;color:var(--ink-dim);background:var(--plot-bg)}
+.bw-none{font-size:.9em;line-height:1.75;color:var(--ink-dim);margin:.2em 0 .4em}
+table.bw-ledger{min-width:1040px}
+table.bw-ledger td{white-space:normal}
+.bw-wrapcell{min-width:20em;white-space:normal!important;line-height:1.6}
+table.bw-ledger td.lab-tiny{max-width:26em;overflow:visible;text-overflow:clip;white-space:normal}
+.bw-vnotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8em;margin-top:.7em}
+@media(max-width:760px){.bw-vnotes{grid-template-columns:1fr}.bw-wrapcell{min-width:16em}}
+.bw-vnote{border:1px solid var(--line);border-radius:10px;padding:.8em .95em;background:var(--plot-bg)}
+.bw-vnote b{display:block;font-size:.92em;margin-bottom:.3em}
+.bw-vnote p{margin:0 0 .4em;font-size:.84em;line-height:1.65;color:var(--ink-dim)}
+.bw-vnote a{font-size:.8em}
+.bw-srcbox{margin:.9em 0 .2em;padding:.75em .9em;border:1px solid var(--line);border-left:3px solid var(--brand);border-radius:8px;background:var(--plot-bg)}
+.bw-srcbox>b{font-size:.9em}
+.bw-srcitems{display:flex;flex-wrap:wrap;gap:.35em 1.2em;margin:.4em 0 .1em;font-size:.86em}
+.bw-srcitem .lab-tiny{display:block;margin-top:.15em;font-size:.9em;color:var(--ink-dim)}
+.bw-srcbox .bw-note{margin-top:.6em}
+.bw-tbl td a{white-space:nowrap}

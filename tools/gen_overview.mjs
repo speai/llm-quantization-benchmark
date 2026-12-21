@@ -5,8 +5,8 @@
  *   A. 综合总览（分组柱状图） assets/overview*.{svg,png}         1560 × 1240
  *      每项基准以「全部收录模型的最高官方分 = 100」归一化；
  *      柱高 = 统一对照档 Unsloth UD-Q2_K_XL 的估算达成率 = 官方分 × 保真度 ÷ 100 ÷ 最高官方分 × 100；
- *      6 个模型用同一个量化名（Unsloth UD-Q2_K_XL，唯一共同同名 Unsloth GGUF 档）对比；缺项留空不补。
- *      底部三段：全 12 项综合平均达成率（4 个 12/12 模型）/ 扩展模型部分覆盖（Muse、Nano）/ 共同 3 项（6 模型同口径）。
+ *      ${data.models.length} 个模型用同一个量化名（Unsloth UD-Q2_K_XL，唯一共同同名 Unsloth GGUF 档）对比；缺项留空不补。
+ *      底部三段：全 12 项综合平均达成率（3 个 12/12 模型）/ 扩展模型部分覆盖（Muse、Nano）/ 共同 3 项（5 模型同口径）。
  *
  *   B. 综合分散点（体积 × 综合估算分） assets/overview-scatter*.{svg,png}   1320 × 720
  *
@@ -26,6 +26,7 @@ const SVG_ONLY = process.argv.includes('--svg-only');
 const CHECKED = data.dataChecked;
 const REPO = 'github.com/speai/llm-quantization-benchmark';
 const NBENCH = data.benchmarks.length;
+const NFULL = data.models.filter((m) => comp.models[m.name].full).length;
 const REFQ = data.composite.unifiedRef.q;
 
 const rep = {};
@@ -72,29 +73,29 @@ function commonAch(name) {
 
 const AT = {
   zh: {
-    title: '六模型 · 12 项基准综合选型总览',
-    sub1: `统一对照档 = Unsloth ${REFQ}（6 模型唯一共同同名 Unsloth GGUF 档）· 每项基准的官方最高分 = 100（按全部 ${data.models.length} 个收录模型归一化）· 柱高 = 官方分 × 保真度 ÷ 100 · ${data.counts.tiers} 档 / ${data.counts.models} 模型 / ${NBENCH} 项基准 · 数据核验 ${CHECKED}`,
-    sub2: `⚠ 估算只判方向：同一档位下保真度口径不同——Qwen4 为汇总准确率（下游保持率），27B 为 ISTA 同协议复测，Flash-Next / Inkling / Muse / Nano 为 Unsloth Top-1 一致率；跨模型不引用绝对分。缺项留空不补。`,
+    title: '五模型 · 12 项基准综合选型总览',
+    sub1: `统一对照档 = Unsloth ${REFQ}（${data.models.length} 模型唯一共同同名 Unsloth GGUF 档）· 每项基准的官方最高分 = 100（按全部 ${data.models.length} 个收录模型归一化）· 柱高 = 官方分 × 保真度 ÷ 100 · ${data.counts.tiers} 档 / ${data.counts.models} 模型 / ${NBENCH} 项基准 · 核验 ${CHECKED}`,
+    sub2: `⚠ 估算只判方向：Qwen4 为 4-Bench 准确率保持率；27B 为任务+PPL 几何平均；Flash-Next GSQ 为任务保持率、UD 档为 Top-1；Muse / Nano 为 Top-1 一致率；跨模型不引用绝对分。缺项留空不补。`,
     yax: '相对官方最高分 %',
-    secA: `综合平均达成率（全 ${NBENCH} 项 · 仅 ${NBENCH}/${NBENCH} 覆盖的 4 个模型，可互比横比）`,
+    secA: `综合平均达成率（全 ${NBENCH} 项 · 仅 ${NFULL} 个 ${NBENCH}/${NBENCH} 覆盖模型，可相互比较）`,
     secB: '扩展模型 · 部分覆盖（只按已公布项平均，不与上栏直接比较）',
-    secC: `共同 3 项（Terminal Bench 4.1 / FrontierCode 2.0 / AutomationBench-AA）平均达成率 · 6 模型同口径可比`,
+    secC: `共同 3 项（Terminal Bench 4.1 / FrontierCode 2.0 / AutomationBench-AA）平均达成率 · ${data.models.length} 模型同口径可比`,
     partialNote: '† 部分覆盖',
     repHead: `统一对照档（Unsloth ${REFQ}）：`,
-    footL: `${REPO} · 数据 data/matrix4d.json · 口径 每项最高官方分=100 归一化 → 等权平均 × ${REFQ} 保真度`,
+    footL: `${REPO} · 数据 data/matrix4d.json · 每项最高官方分=100 归一化 → 等权平均 × ${REFQ} 保真度 · 来源台账见站内 /benchmark/#ledger`,
     footR: `数据 CC BY 4.0 · ${CHECKED}`,
   },
   en: {
-    title: 'Six models · 12-benchmark composite selection overview',
-    sub1: `Unified reference tier = Unsloth ${REFQ} (the only same-name Unsloth GGUF tier shared by all six models) · each benchmark is normalised to its highest official score = 100 (max across all ${data.models.length} covered models) · bar = official × fidelity ÷ 100 · ${data.counts.tiers} tiers / ${data.counts.models} models / ${NBENCH} benchmarks · data checked ${CHECKED}`,
-    sub2: '⚠ Directional estimate only: at this same tier the fidelity layer differs — Qwen4 uses aggregate accuracy retention, 27B uses the ISTA same-protocol re-test, Flash-Next / Inkling / Muse / Nano use Unsloth Top-1 agreement. No absolute cross-model claims. Missing items are left blank, never zero-filled.',
+    title: 'Five models · 12-benchmark composite selection overview',
+    sub1: `Unified tier = Unsloth ${REFQ} (only same-name Unsloth GGUF tier shared by all ${data.models.length} models) · each benchmark max official = 100 across ${data.models.length} models · bar = official × fidelity ÷ 100 · ${data.counts.tiers} tiers / ${data.counts.models} models / ${NBENCH} benchmarks · checked ${CHECKED}`,
+    sub2: '⚠ Directional estimate only: Qwen4 uses 4-Bench accuracy retention; 27B uses task+PPL geometric mean; Flash-Next GSQ uses task retention and its UD tier uses Top-1; Muse / Nano use Top-1 agreement. No absolute cross-model claims. Missing items stay blank, never zero-filled.',
     yax: '% of top official score',
-    secA: `Composite mean achievement (all ${NBENCH} benchmarks · only the four models with ${NBENCH}/${NBENCH} coverage; mutually comparable)`,
+    secA: `Composite mean achievement (all ${NBENCH} benchmarks · only the ${NFULL} models with ${NBENCH}/${NBENCH} coverage; mutually comparable)`,
     secB: 'Extended models · partial coverage (mean over reported items only; not directly comparable with the section above)',
-    secC: `Common-3 mean achievement (Terminal Bench 4.1 / FrontierCode 2.0 / AutomationBench-AA) · comparable across all 6 models`,
+    secC: `Common-3 mean achievement (Terminal Bench 4.1 / FrontierCode 2.0 / AutomationBench-AA) · comparable across all ${data.models.length} models`,
     partialNote: '† partial coverage',
     repHead: `Unified reference tier (Unsloth ${REFQ}):`,
-    footL: `${REPO} · data data/matrix4d.json · method per-benchmark max official = 100 → equal-weight mean × ${REFQ} fidelity`,
+    footL: `${REPO} · data data/matrix4d.json · max official = 100 → equal-weight mean × ${REFQ} fidelity · source ledger at /benchmark/#ledger`,
     footR: `Data CC BY 4.0 · ${CHECKED}`,
   },
 };
@@ -185,7 +186,7 @@ function comprehensiveSvg(lang, themeName) {
   push(`<text x="${A_PL}" y="${y}" font-size="15.5" font-weight="700" fill="${c.ink}">${esc(t.secB)}</text>`);
   push(hbarRows(partialModels, A_PL, y + 32, 28, 150, 1150, 1));
 
-  // ---- Section C: common 3 items, all 6 models (two columns)
+  // ---- Section C: common 3 items, all models (two columns)
   const allCommon = data.models.map((m) => ({ name: m.name, label: sn(m.name), value: commonAch(m.name) })).sort((a, b) => b.value - a.value);
   y = 974;
   push(`<text x="${A_PL}" y="${y}" font-size="15.5" font-weight="700" fill="${c.ink}">${esc(t.secC)}</text>`);
@@ -225,7 +226,7 @@ const estComp = (tr) => comp.models[tr.model].compRaw * tr.fidelity / 100;
 
 const ST = {
   zh: {
-    title: '六模型 · 体积 × 综合估算分',
+    title: '五模型 · 体积 × 综合估算分',
     sub: `估算综合分 = 综合分（${NBENCH} 项归一化等权均值）× 保真度 ÷ 100 · ${data.counts.tiers} 个量化档 / ${data.counts.models} 模型 / ${NBENCH} 项基准 · 数据核验 ${CHECKED}`,
     note: '● 实心大点 = 推荐主档　◎ 绿圈 = 保真度 ≥ 98%　◌ 虚线圈 = 部分覆盖（Muse 5/12 · Nano 3/12）　标注 = 统一对照档 UD-Q2_K_XL',
     yax: '估算综合分 ↑',
@@ -236,13 +237,12 @@ const ST = {
       'Qwen4-35B-A3B': { dx: -12, dy: 40, anchor: 'end' },
       'Qwen3.8-Flash-Next': { dx: -12, dy: -14, anchor: 'end' },
       'Qwen3.8-27B': { dx: -12, dy: -10, anchor: 'end' },
-      'Inkling2 Mini': { dx: -12, dy: 26, anchor: 'end' },
       'Muse Glimmer 1.5-30B': { dx: -12, dy: -18, anchor: 'end' },
       'Mistral 5 Nano 95B': { dx: 12, dy: -34, anchor: 'start' },
     },
   },
   en: {
-    title: 'Six models · size × estimated composite',
+    title: 'Five models · size × estimated composite',
     sub: `Estimated composite = composite (${NBENCH}-benchmark normalised equal-weight mean) × fidelity ÷ 100 · ${data.counts.tiers} quant tiers / ${data.counts.models} models / ${NBENCH} benchmarks · data checked ${CHECKED}`,
     note: '● Large solid dot = recommended primary tier　◎ Green ring = fidelity ≥ 98%　◌ Dashed ring = partial coverage (Muse 5/12 · Nano 3/12)　Label = unified tier UD-Q2_K_XL',
     yax: 'Estimated composite ↑',
@@ -253,7 +253,6 @@ const ST = {
       'Qwen4-35B-A3B': { dx: -12, dy: 40, anchor: 'end' },
       'Qwen3.8-Flash-Next': { dx: -12, dy: -14, anchor: 'end' },
       'Qwen3.8-27B': { dx: -12, dy: -10, anchor: 'end' },
-      'Inkling2 Mini': { dx: -12, dy: 26, anchor: 'end' },
       'Muse Glimmer 1.5-30B': { dx: -12, dy: -18, anchor: 'end' },
       'Mistral 5 Nano 95B': { dx: 12, dy: -34, anchor: 'start' },
     },

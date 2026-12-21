@@ -19,9 +19,13 @@ const REPO = 'https://github.com/speai/llm-quantization-benchmark';
 const data = JSON.parse(read('data/matrix4d.json'));
 ok(data.repo === REPO, 'data.repo does not point to the renamed repository');
 ok(data.counts.tiers === data.tiers.length, 'counts.tiers mismatch');
-ok(data.tiers.length === 78, `expected 78 tiers, got ${data.tiers.length}`);
-ok(data.models.length === 6, `expected 6 models, got ${data.models.length}`);
+ok(data.tiers.length === 64, `expected 64 tiers, got ${data.tiers.length}`);
+ok(data.models.length === 5, `expected 5 models, got ${data.models.length}`);
 ok(data.benchmarks.length === 12, 'expected 12 benchmarks');
+ok(!data.models.some((m) => /Inkling/i.test(m.name)), 'Inkling2 Mini must be removed from models');
+ok(!data.tiers.some((t) => /Inkling/i.test(t.model)), 'Inkling2 Mini tiers must be removed');
+ok(!JSON.stringify(data.composite.unifiedRef.tiers).includes('Inkling'), 'Inkling2 Mini must be removed from unifiedRef');
+ok(data.sourceVerified === data.dataChecked && data.dataChecked === '2026-12-21', 'source verification date missing/mismatch');
 ok(data.predecessor === 'https://github.com/lifeidle/llm-quant-benchmarks', 'predecessor note missing');
 ok(!data.models.some((m) => /Mistral 5 Flash|M5-Flash|422B/.test(m.name)), 'Mistral 5 Flash 422B must be removed');
 ok(!data.tiers.some((t) => /Mistral 5 Flash|M5-Flash|422B/.test(t.model)), 'M5-Flash tiers must be removed');
@@ -29,6 +33,7 @@ ok(data.composite && data.composite.key === 'comp' && Array.isArray(data.composi
 const ref = data.composite.unifiedRef;
 ok(ref && ref.q === 'UD-Q2_K_XL' && ref.provider === 'Unsloth Dynamic v3.1' && ref.tiers, 'composite.unifiedRef missing or wrong');
 ok(ref && data.models.every((m) => ref.tiers[m.name]), 'unifiedRef missing a model mapping');
+ok(ref && Object.keys(ref.tiers).length === data.models.length, 'unifiedRef has extra or missing model keys');
 
 const comp = computeComposites(data);
 for (const b of data.benchmarks) ok(comp.max[b.key] > 0, 'no official score for benchmark ' + b.key);
@@ -46,6 +51,45 @@ for (const m of data.models) {
   ok(rt && rt.q === 'UD-Q2_K_XL' && rt.provider.startsWith('Unsloth Dynamic v3.1'), `bad unified reference tier for ${m.name}`);
 }
 
+// ---------- provenance / source ledger data ----------
+for (const m of data.models) {
+  for (const k of ['org', 'license', 'officialSource', 'officialPrimary']) ok(typeof m[k] === 'string' && m[k].length > 0, `model ${m.name} missing provenance field ${k}`);
+  ok(/^https?:\/\//.test(m.officialSource || '') && /^https?:\/\//.test(m.officialPrimary || ''), `model ${m.name} official source must be a URL`);
+  for (const lang of ['zh', 'en']) {
+    ok(m.officialLabel && m.officialLabel[lang], `model ${m.name} missing officialLabel.${lang}`);
+    ok(m.officialNote && m.officialNote[lang], `model ${m.name} missing officialNote.${lang}`);
+  }
+}
+for (const b of data.benchmarks) {
+  for (const lang of ['zh', 'en']) {
+    ok(b.desc && b.desc[lang], `benchmark ${b.key} missing desc.${lang}`);
+    ok(b.protocol && b.protocol[lang], `benchmark ${b.key} missing protocol.${lang}`);
+    ok(b.sourceNote && b.sourceNote[lang], `benchmark ${b.key} missing sourceNote.${lang}`);
+  }
+  ok(/^https?:\/\//.test(b.sourceUrl || ''), `benchmark ${b.key} sourceUrl must be a URL`);
+  ok(Array.isArray(b.sources) && b.sources.length > 0, `benchmark ${b.key} missing sources[]`);
+  for (const s of b.sources || []) {
+    ok(/^https?:\/\//.test(s.url || ''), `benchmark ${b.key} source url invalid`);
+    for (const lang of ['zh', 'en']) ok(s.label && s.label[lang], `benchmark ${b.key} source label missing ${lang}`);
+    ok(Array.isArray(s.models) && s.models.length > 0, `benchmark ${b.key} source missing models[]`);
+    for (const mn of s.models || []) ok(data.models.some((x) => x.name === mn), `benchmark ${b.key} source references unknown model ${mn}`);
+  }
+}
+for (const pid of Object.keys(data.panelMeta || {})) {
+  const p = data.panelMeta[pid];
+  for (const lang of ['zh', 'en']) for (const k of ['label', 'fidelityClass', 'note']) ok(p[k] && p[k][lang], `panelMeta ${pid} missing ${k}.${lang}`);
+}
+ok(data.verification && data.verification.date === data.dataChecked, 'verification.date mismatch');
+ok(data.verification && data.verification.summary && data.verification.summary.zh && data.verification.summary.en, 'verification.summary missing');
+ok(Array.isArray(data.verification && data.verification.discrepancies) && data.verification.discrepancies.length >= 4, 'verification.discrepancies too few');
+for (const d of (data.verification && data.verification.discrepancies) || []) {
+  for (const lang of ['zh', 'en']) {
+    ok(d.title && d.title[lang], `discrepancy ${d.id} missing title.${lang}`);
+    ok(d.body && d.body[lang], `discrepancy ${d.id} missing body.${lang}`);
+  }
+  if (d.url) ok(/^https?:\/\//.test(d.url), `discrepancy ${d.id} url invalid`);
+}
+
 const ids = new Set();
 const facetSets = {
   vramTier: new Set(data.facets.vramTier), quantFamily: new Set(data.facets.quantFamily),
@@ -59,6 +103,8 @@ for (const t of data.tiers) {
   for (const k of ['model', 'q', 'gb', 'fidelity', 'provider', 'providerEn', 'panel', 'vramTier', 'quantFamily', 'bits', 'bitsEn', 'protocol', 'protocolEn', 'source', 'sourceEn']) {
     ok(t[k] !== undefined && t[k] !== null && t[k] !== '', `tier ${t.id} missing ${k}`);
   }
+  ok(/^https?:\/\//.test(t.source || '') && /^https?:\/\//.test(t.sourceEn || ''), `tier ${t.id} source must be an http(s) URL`);
+  ok(data.panelMeta && data.panelMeta[t.panel], `tier ${t.id} panel ${t.panel} missing in panelMeta`);
   ok(!('fits24' in t), `tier ${t.id} still has fits24`);
   const m = data.models.find((x) => x.name === t.model);
   ok(!!m, `tier ${t.id} unknown model ${t.model}`);
@@ -92,10 +138,14 @@ for (const [rel, lang, canonical] of [['index.html', 'zh', 'https://quant.specul
   ok(!h.includes('speai/quant'), rel + ': old repo link still present');
   ok(!h.includes('llm-quant-benchmark-matrix'), rel + ': old matrix repo name still present');
   ok(!h.includes('Mistral 5 Flash') && !h.includes('422B') && !h.includes('M5-Flash'), rel + ': removed M5-Flash still mentioned');
+  ok(!/Inkling/i.test(h), rel + ': removed Inkling2 Mini still mentioned');
   ok(!h.includes('pk24') && !h.includes('fits24') && !h.includes('only24'), rel + ': 24GB budget controls/fields still present');
   ok(!/24GB\s*(单卡|预算|内|预算内|single-card|budget|memory)/i.test(h), rel + ': 24GB budget wording still present');
-  ok(h.includes('78 个量化档') || h.includes('78 quant tiers'), rel + ': 78 tier count missing');
-  ok(h.includes('6 模型') || h.includes('6 models'), rel + ': 6 model count missing');
+  ok(h.includes('64 个量化档') || h.includes('64 quant tiers'), rel + ': 64 tier count missing');
+  ok(h.includes('5 模型') || h.includes('5 models'), rel + ': 5 model count missing');
+  ok(!h.includes('78 个量化档') && !h.includes('78 quant tiers') && !h.includes('6 模型') && !h.includes('6 models'), rel + ': stale 6-model / 78-tier copy present');
+  ok(h.includes('/benchmark/#ledger') || h.includes('/en/benchmark/#ledger'), rel + ': source ledger anchor missing');
+  ok(h.includes('来源台账') || h.includes('Source ledger'), rel + ': source ledger wording missing');
   ok(h.includes('UD-Q2_K_XL'), rel + ': unified reference tier not mentioned');
   const m = h.match(/<script id="pkData" type="application\/json">([\s\S]*?)<\/script>/);
   ok(!!m, rel + ': pkData missing');
@@ -108,7 +158,8 @@ for (const [rel, lang, canonical] of [['index.html', 'zh', 'https://quant.specul
     ok(Array.isArray(pk.metrics) && pk.metrics[0].key === 'comp' && pk.metrics[0].composite === true, rel + ': composite metric must be first');
     ok(pk.metrics.length === data.benchmarks.length + 1, rel + ': metrics count wrong');
     ok(pk.tiers.every((t) => !('fits24' in t)), rel + ': pkData tiers still carry fits24');
-    ok(!pk.models.some((pm) => /422B|M5-Flash|Mistral 5 Flash/.test(pm.name)), rel + ': pkData still has M5-Flash');
+    ok(!pk.models.some((pm) => /422B|M5-Flash|Mistral 5 Flash|Inkling/i.test(pm.name)), rel + ': pkData still has removed models');
+    ok(pk.tiers.every((t) => /^https?:\/\//.test(t.source || '')), rel + ': pkData tiers missing source URLs');
     for (const pm of pk.models) {
       ok(typeof pm.scores.comp === 'number', rel + ': pk model missing composite ' + pm.name);
       ok(pm.scores.comp === comp.models[pm.name].comp, rel + ': pk composite mismatch ' + pm.name);
@@ -164,8 +215,9 @@ for (const [n, w0, h0] of imgSpecs) {
   ok(exists(`assets/${n}.png`), 'missing assets/' + n + '.png');
   if (exists(`assets/${n}.svg`)) {
     const svg = read(`assets/${n}.svg`);
-    ok(!/24GB|422B|M5-Flash|Seven|七模型/.test(svg), `assets/${n}.svg still contains old copy`);
+    ok(!/24GB|422B|M5-Flash|Seven|七模型|Inkling|六模型|Six models|6 模型|6 models|78 档|78 tiers|四模型|four models/.test(svg), `assets/${n}.svg still contains old copy`);
     ok(svg.includes('UD-Q2_K_XL'), `assets/${n}.svg missing unified tier label`);
+    ok(svg.includes('5 个模型') || svg.includes('5 models') || svg.includes('五模型') || svg.includes('Five models'), `assets/${n}.svg missing 5-model label`);
   }
   if (exists(`assets/${n}.png`)) {
     const buf = fs.readFileSync(path.join(ROOT, `assets/${n}.png`));
@@ -180,7 +232,13 @@ for (const rd of ['README.md', 'README.zh.md']) {
   const t = read(rd);
   for (const mm of t.matchAll(/(?:srcset|src)="((?:assets|data)\/[^"]+)"/g)) ok(exists(mm[1]), rd + ': missing referenced image ' + mm[1]);
   ok(t.includes('https://quant.specul.com/'), rd + ': live URL missing');
-  ok(t.includes('78'), rd + ': tier count missing');
+  ok(t.includes('64'), rd + ': tier count missing');
+  ok(t.includes('5 模型') || t.includes('5 models'), rd + ': 5-model count missing');
+  ok(!/Inkling/i.test(t), rd + ': removed Inkling2 Mini still mentioned');
+  ok(!/78 档|78 tiers|78 个量化档|6 模型|6 models|六模型|Six models|四模型|four models/.test(t), rd + ': stale 6-model / 78-tier copy present');
+  ok(t.includes('来源台账') || t.includes('Source ledger'), rd + ': source ledger section missing');
+  ok(t.includes('数据来源与核验') || t.includes('Data sources and verification'), rd + ': verification section missing');
+  ok(t.includes('https://unsloth.ai/docs/models/qwen4') && t.includes('https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF'), rd + ': source ledger links missing');
   ok(t.includes('llm-quantization-benchmark'), rd + ': repo URL missing');
   ok(!t.includes('llm-quant-benchmark-matrix'), rd + ': old repo name still present');
   ok(t.includes('overview-scatter'), rd + ': scatter overview missing');
@@ -214,7 +272,14 @@ ok(read('README.md').includes(String(comp.models['Muse Glimmer 1.5-30B'].comp)),
       ok(hub.includes('id="idxGrid"') && hub.includes('id="idxVram"') && hub.includes('id="idxMatrix"'), prefix + 'index hub interactive blocks missing');
       ok(hub.includes('核心方法') || hub.includes('Core method'), prefix + 'index hub method missing');
       ok(hub.includes('机构共同性 — 16 × 19') || hub.includes('Institutional Commonality — 16 × 19'), prefix + 'index hub commonality table missing');
-      ok(hub.includes('来源台账与缺口') || hub.includes('Source ledger and gaps'), prefix + 'index hub source ledger missing');
+      ok(hub.includes('id="ledger"') && (hub.includes('来源台账 · 数据核验') || hub.includes('Source ledger · data verification')), prefix + 'index hub source ledger missing');
+      ok(hub.includes('bw-ledger') && hub.includes('bw-hubnav'), prefix + 'index hub source-ledger / hub-nav styles missing');
+      ok(!/Inkling/i.test(hub), prefix + 'index hub still mentions Inkling2 Mini');
+      ok(!/6 模型|6 models|78 档|78 tiers|78 个量化档/.test(hub), prefix + 'index hub has stale 6-model / 78-tier count');
+      ok(hub.includes('64 个量化档') || hub.includes('64 tiers') || hub.includes('64 quant'), prefix + 'index hub missing 64-tier count');
+      ok(hub.includes('5 个模型') || hub.includes('5 models'), prefix + 'index hub missing 5-model count');
+      ok(hub.includes('https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF') && hub.includes('https://unsloth.ai/docs/models/muse-glimmer'), prefix + 'index hub ledger source links missing');
+      ok(hub.includes('Meta 的 Muse Glimmer') || hub.includes('Meta\'s Muse Glimmer') || hub.includes('Qwen official table vs Meta'), prefix + 'index hub discrepancy record missing');
       for (const m of metricsForCheck) ok(hub.includes(`href="./${m.slug}.html"`), prefix + `index hub missing link ${m.slug}`);
       ok(hub.includes('id="bwData"') && hub.includes('/benchmark/benchmark.js?v='), prefix + 'index hub missing bwData/script');
       ok(hub.includes(`https://quant.specul.com/${prefix}index.html`) || hub.includes(`https://quant.specul.com/${prefix}`), prefix + 'index canonical wrong');
@@ -238,6 +303,10 @@ ok(read('README.md').includes(String(comp.models['Muse Glimmer 1.5-30B'].comp)),
       ok(h.includes('id="mtChart"') && h.includes('id="mtModels"') && h.includes('id="mtPanels"') && h.includes('id="mtVram"') && h.includes('id="mtRows"'), rel + ': interactive chart/table blocks missing');
       ok(h.includes('估算质量分') || h.includes('estimated quality score'), rel + ': metric heading missing');
       ok(h.includes('2026-12-21'), rel + ': data check date missing');
+      ok(h.includes('bw-srcbox') && h.includes('./index.html#ledger'), rel + ': page source box / ledger link missing');
+      ok(h.includes('bw-navcard') && (h.includes('来源</th>') || h.includes('Source</th>')), rel + ': benchmark nav / source column missing');
+      ok(!/Inkling/i.test(h), rel + ': removed Inkling2 Mini still mentioned');
+      ok(!/6 模型|6 models|78 档|78 tiers|78 个量化档/.test(h), rel + ': stale 6-model / 78-tier copy present');
       ok(h.includes('id="bwData"') && h.includes('/benchmark/benchmark.js?v='), rel + ': bwData/script missing');
       ok(!h.includes('models.specul.com/benchmark'), rel + ': old host link still present');
       const zhRel = rel.replace(/^en\//, '');
@@ -250,6 +319,9 @@ ok(read('README.md').includes(String(comp.models['Muse Glimmer 1.5-30B'].comp)),
         ok(d.current === SLUGS[b.key] && d.en === en, rel + ': data.current/en wrong');
         ok(d.tiers.length === data.tiers.length && d.models.length === data.models.length, rel + ': data counts wrong');
         ok(d.models.every((m) => data.models.some((x) => x.name === m.name)), rel + ': model names do not match full names in data');
+        ok(!d.models.some((m) => /Inkling/i.test(m.name)), rel + ': bwData still has Inkling2 Mini');
+        ok(d.tiers.every((t) => /^https?:\/\//.test(t.source || '')), rel + ': bwData tiers missing source URLs');
+        ok(d.tiers.every((t) => t.sourceEn == null || /^https?:\/\//.test(t.sourceEn)), rel + ': bwData tiers bad sourceEn URL');
         // covered models note must reflect actual official scores
         const covered = data.models.filter((m) => b.elo ? (m.elo && m.elo.brief != null) : m.scores && m.scores[b.key] != null);
         ok(covered.length >= 3, rel + ': too few covered models');
@@ -257,7 +329,7 @@ ok(read('README.md').includes(String(comp.models['Muse Glimmer 1.5-30B'].comp)),
     }
   }
   const sm = read('sitemap.xml');
-  ok((sm.match(/<url>/g) || []).length === 28, 'sitemap should contain 28 urls (14 zh + 14 en)');
+  ok((sm.match(/<url>/g) || []).length === 28, 'sitemap should contain 28 urls (2 home + 2 hubs + 24 standalone benchmark pages)');
   for (const b of data.benchmarks) ok(sm.includes(`/benchmark/${SLUGS[b.key]}.html`) && sm.includes(`/en/benchmark/${SLUGS[b.key]}.html`), 'sitemap missing ' + b.key);
   ok(sm.includes('https://quant.specul.com/benchmark/') && sm.includes('https://quant.specul.com/en/benchmark/'), 'sitemap missing benchmark hubs');
 }
@@ -266,6 +338,19 @@ ok(exists('.nojekyll'), 'missing .nojekyll');
 ok(exists('sitemap.xml') && read('sitemap.xml').includes('https://quant.specul.com/en/'), 'sitemap wrong');
 ok(exists('LICENSE') && exists('LICENSE-DATA.md'), 'missing license files');
 ok(read('LICENSE-DATA.md').includes('llm-quantization-benchmark'), 'LICENSE-DATA repo name not updated');
+// every generated page's JSON-LD must parse
+{
+  const htmlFiles = ['index.html', 'en/index.html',
+    ...fs.readdirSync(path.join(ROOT, 'benchmark')).filter((f) => f.endsWith('.html')).map((f) => 'benchmark/' + f),
+    ...fs.readdirSync(path.join(ROOT, 'en/benchmark')).filter((f) => f.endsWith('.html')).map((f) => 'en/benchmark/' + f)];
+  for (const rel of htmlFiles) {
+    const h = read(rel);
+    for (const mm of h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+      try { const j = JSON.parse(mm[1]); ok(j['@context'] === 'https://schema.org', rel + ': JSON-LD context wrong'); }
+      catch (e) { ok(false, rel + ': invalid JSON-LD: ' + e.message); }
+    }
+  }
+}
 
 if (problems.length) {
   console.error('CHECK FAILED (' + problems.length + '):');

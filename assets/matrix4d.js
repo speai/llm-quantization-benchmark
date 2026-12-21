@@ -107,7 +107,8 @@ function updatePick(){
   if(!t){box.hidden=true;box.innerHTML='';return}
   var e=est(t),rel=e?(e.val/e.base*100):0,nb=DATA.metrics.filter(function(x){return !x.composite&&x.key!=='comp'}).length;
   box.hidden=false;
-  box.innerHTML='<span class="pk-dot" style="background:'+mcolor(t.model)+'"></span><div class="pk-pick-main"><b>'+esc(sn(t.model))+' · '+esc(t.q)+'</b><span>'+esc(T.colGB)+' <b>'+t.gb+'GB</b> · '+esc(T.colFid)+' <b>'+t.fidelity.toFixed(2)+'%</b> · '+esc(T.colEst)+' <b>'+(e?e.val.toFixed(1):'—')+'</b> · '+esc(T.colRel)+' <b>'+rel.toFixed(1)+'%</b>'+(state.metric==='comp'?' · '+esc(T.compCov)+' <b>'+mcomp(t.model).cov+'/'+nb+'</b>':'')+'</span><span class="pk-pick-meta">'+esc(t.provider)+' · '+esc(t.protocol)+'</span></div><button class="pk-pick-x" id="pkPickClose" type="button" aria-label="关闭">×</button>';
+  var srcLink=/^https?:\/\//.test(t.source||'')?' · <a href="'+esc(t.source)+'" target="_blank" rel="noopener">'+(DATA.en?'Source ↗':'来源 ↗')+'</a>':'';
+  box.innerHTML='<span class="pk-dot" style="background:'+mcolor(t.model)+'"></span><div class="pk-pick-main"><b>'+esc(sn(t.model))+' · '+esc(t.q)+'</b><span>'+esc(T.colGB)+' <b>'+t.gb+'GB</b> · '+esc(T.colFid)+' <b>'+t.fidelity.toFixed(2)+'%</b> · '+esc(T.colEst)+' <b>'+(e?e.val.toFixed(1):'—')+'</b> · '+esc(T.colRel)+' <b>'+rel.toFixed(1)+'%</b>'+(state.metric==='comp'?' · '+esc(T.compCov)+' <b>'+mcomp(t.model).cov+'/'+nb+'</b>':'')+'</span><span class="pk-pick-meta">'+esc(t.provider)+' · '+esc(t.protocol)+srcLink+'</span></div><button class="pk-pick-x" id="pkPickClose" type="button" aria-label="关闭">×</button>';
   var close=$('pkPickClose');if(close)close.onclick=function(){state.lockedId=null;render()};
 }
 function showTip(t,ev){
@@ -142,7 +143,7 @@ function render(){
   $('pkRows').innerHTML=rows.map(function(t,i){
     var e=est(t),id=t.id||t.model+'|'+t.q,rel=(e.val/e.base*100);
     var pm=t.primary?'<span class="pk-tag">'+esc(T.primary)+'</span>':'';
-    var src=/^https?:\/\//.test(t.source||'')?'<a href="'+esc(t.source)+'" target="_blank" rel="noopener">'+esc(t.panel)+'</a>':esc(t.source||t.panel);
+    var src=/^https?:\/\//.test(t.source||'')?'<a href="'+esc(t.source)+'" target="_blank" rel="noopener">'+(DATA.en?'Source ↗':'来源 ↗')+'</a>':esc(t.source||t.panel);
     return '<tr data-id="'+esc(id)+'"'+(state.lockedId===id?' style="background:color-mix(in srgb,var(--brand) 14%,transparent)"':'')+'>'+
       '<td>'+pm+esc(t.q)+'</td><td>'+esc(sn(t.model))+(isPartial(t.model)?'†':'')+'</td><td>'+esc(t.provider)+'<div style="font-size:.85em;color:var(--ink-dim)">'+esc(t.protocol)+'</div></td>'+
       '<td class="num">'+t.gb+'</td><td class="num">'+t.fidelity.toFixed(2)+'%</td><td class="num"><b>'+e.val.toFixed(1)+'</b></td><td class="num">'+rel.toFixed(1)+'%</td><td>'+src+'</td></tr>';

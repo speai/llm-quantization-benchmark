@@ -15,70 +15,502 @@
     "data": "CC BY 4.0"
   },
   "counts": {
-    "tiers": 78,
-    "models": 6,
+    "tiers": 64,
+    "models": 5,
     "benchmarks": 12
   },
   "benchmarks": [
     {
       "key": "tb",
       "name": "Terminal Bench 4.1",
-      "elo": false
+      "elo": false,
+      "desc": {
+        "zh": "在终端环境中完成多步骤 agentic 工程任务，按任务完成情况评分。",
+        "en": "Multi-step agentic engineering tasks executed in a terminal, graded on task completion."
+      },
+      "protocol": {
+        "zh": "agentic 终端任务分数（越高越好）",
+        "en": "Agentic terminal-task score (higher is better)"
+      },
+      "sourceUrl": "https://unsloth.ai/docs/models/qwen4",
+      "sourceLabel": {
+        "zh": "Qwen 官方原权重表（Unsloth 转载）",
+        "en": "Qwen official original-weight table (via Unsloth)"
+      },
+      "sources": [
+        {
+          "label": {
+            "zh": "Qwen 官方原权重表（Unsloth 转载）",
+            "en": "Qwen official original-weight table (via Unsloth)"
+          },
+          "url": "https://unsloth.ai/docs/models/qwen4",
+          "models": [
+            "Qwen4-35B-A3B",
+            "Qwen3.8-Flash-Next",
+            "Qwen3.8-27B"
+          ]
+        },
+        {
+          "label": {
+            "zh": "Mistral AI 官方模型卡",
+            "en": "Mistral AI official model card"
+          },
+          "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+          "models": [
+            "Mistral 5 Nano 95B"
+          ]
+        }
+      ],
+      "sourceNote": {
+        "zh": "数值为发布方原权重（BF16 等）官方表同名项；空白 = 官方未公布，不补零、不拿别家口径凑数。",
+        "en": "Values are same-name items from publishers' original-weight official tables; blank = not published, never zero-filled or substituted."
+      }
     },
     {
       "key": "ds",
       "name": "DeepSWE v1.1",
-      "elo": false
+      "elo": false,
+      "desc": {
+        "zh": "软件工程修复与实现类任务，衡量真实代码仓库中的端到端解决能力。",
+        "en": "End-to-end software engineering fixes and implementations in real repositories."
+      },
+      "protocol": {
+        "zh": "软件工程任务分数（越高越好）",
+        "en": "Software-engineering task score (higher is better)"
+      },
+      "sourceUrl": "https://unsloth.ai/docs/models/qwen4",
+      "sourceLabel": {
+        "zh": "Qwen 官方原权重表（Unsloth 转载）",
+        "en": "Qwen official original-weight table (via Unsloth)"
+      },
+      "sources": [
+        {
+          "label": {
+            "zh": "Qwen 官方原权重表（Unsloth 转载）",
+            "en": "Qwen official original-weight table (via Unsloth)"
+          },
+          "url": "https://unsloth.ai/docs/models/qwen4",
+          "models": [
+            "Qwen4-35B-A3B",
+            "Qwen3.8-Flash-Next",
+            "Qwen3.8-27B"
+          ]
+        },
+        {
+          "label": {
+            "zh": "Meta 官方基准表（Unsloth 转载）",
+            "en": "Meta official benchmark table (via Unsloth)"
+          },
+          "url": "https://unsloth.ai/docs/models/muse-glimmer",
+          "models": [
+            "Muse Glimmer 1.5-30B"
+          ]
+        }
+      ],
+      "sourceNote": {
+        "zh": "数值为发布方原权重（BF16 等）官方表同名项；空白 = 官方未公布，不补零、不拿别家口径凑数。",
+        "en": "Values are same-name items from publishers' original-weight official tables; blank = not published, never zero-filled or substituted."
+      }
     },
     {
       "key": "fc",
       "name": "FrontierCode 2.0",
-      "elo": false
+      "elo": false,
+      "desc": {
+        "zh": "前沿代码生成任务，考察复杂约束下的代码正确性。",
+        "en": "Frontier code-generation tasks testing correctness under complex constraints."
+      },
+      "protocol": {
+        "zh": "代码生成任务分数（越高越好）",
+        "en": "Code-generation task score (higher is better)"
+      },
+      "sourceUrl": "https://unsloth.ai/docs/models/qwen4",
+      "sourceLabel": {
+        "zh": "Qwen 官方原权重表（Unsloth 转载）",
+        "en": "Qwen official original-weight table (via Unsloth)"
+      },
+      "sources": [
+        {
+          "label": {
+            "zh": "Qwen 官方原权重表（Unsloth 转载）",
+            "en": "Qwen official original-weight table (via Unsloth)"
+          },
+          "url": "https://unsloth.ai/docs/models/qwen4",
+          "models": [
+            "Qwen4-35B-A3B",
+            "Qwen3.8-Flash-Next",
+            "Qwen3.8-27B"
+          ]
+        },
+        {
+          "label": {
+            "zh": "Mistral AI 官方模型卡",
+            "en": "Mistral AI official model card"
+          },
+          "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+          "models": [
+            "Mistral 5 Nano 95B"
+          ]
+        }
+      ],
+      "sourceNote": {
+        "zh": "数值为发布方原权重（BF16 等）官方表同名项；空白 = 官方未公布，不补零、不拿别家口径凑数。",
+        "en": "Values are same-name items from publishers' original-weight official tables; blank = not published, never zero-filled or substituted."
+      }
     },
     {
       "key": "nl",
       "name": "NL2Repo",
-      "elo": false
+      "elo": false,
+      "desc": {
+        "zh": "从自然语言需求生成或修改仓库级代码。",
+        "en": "Turning natural-language requirements into repository-level code changes."
+      },
+      "protocol": {
+        "zh": "仓库级代码生成分数（越高越好）",
+        "en": "Repo-level code-generation score (higher is better)"
+      },
+      "sourceUrl": "https://unsloth.ai/docs/models/qwen4",
+      "sourceLabel": {
+        "zh": "Qwen 官方原权重表（Unsloth 转载）",
+        "en": "Qwen official original-weight table (via Unsloth)"
+      },
+      "sources": [
+        {
+          "label": {
+            "zh": "Qwen 官方原权重表（Unsloth 转载）",
+            "en": "Qwen official original-weight table (via Unsloth)"
+          },
+          "url": "https://unsloth.ai/docs/models/qwen4",
+          "models": [
+            "Qwen4-35B-A3B",
+            "Qwen3.8-Flash-Next",
+            "Qwen3.8-27B"
+          ]
+        }
+      ],
+      "sourceNote": {
+        "zh": "数值为发布方原权重（BF16 等）官方表同名项；空白 = 官方未公布，不补零、不拿别家口径凑数。",
+        "en": "Values are same-name items from publishers' original-weight official tables; blank = not published, never zero-filled or substituted."
+      }
     },
     {
       "key": "apex",
       "name": "APEX Agents 1.1",
-      "elo": false
+      "elo": false,
+      "desc": {
+        "zh": "多类 agentic 任务的综合基准，官方直接发布综合分。",
+        "en": "Agentic composite benchmark covering multiple task families."
+      },
+      "protocol": {
+        "zh": "agentic 综合分（越高越好）",
+        "en": "Agentic composite score (higher is better)"
+      },
+      "sourceUrl": "https://unsloth.ai/docs/models/qwen4",
+      "sourceLabel": {
+        "zh": "Qwen 官方原权重表（Unsloth 转载）",
+        "en": "Qwen official original-weight table (via Unsloth)"
+      },
+      "sources": [
+        {
+          "label": {
+            "zh": "Qwen 官方原权重表（Unsloth 转载）",
+            "en": "Qwen official original-weight table (via Unsloth)"
+          },
+          "url": "https://unsloth.ai/docs/models/qwen4",
+          "models": [
+            "Qwen4-35B-A3B",
+            "Qwen3.8-Flash-Next",
+            "Qwen3.8-27B"
+          ]
+        }
+      ],
+      "sourceNote": {
+        "zh": "数值为发布方原权重（BF16 等）官方表同名项；空白 = 官方未公布，不补零、不拿别家口径凑数。",
+        "en": "Values are same-name items from publishers' original-weight official tables; blank = not published, never zero-filled or substituted."
+      }
     },
     {
       "key": "work",
       "name": "Work360",
-      "elo": false
+      "elo": false,
+      "desc": {
+        "zh": "贴近真实工作流的多步骤任务评测。",
+        "en": "Multi-step tasks grounded in realistic workflows."
+      },
+      "protocol": {
+        "zh": "工作流任务分数（越高越好）",
+        "en": "Workflow-task score (higher is better)"
+      },
+      "sourceUrl": "https://unsloth.ai/docs/models/qwen4",
+      "sourceLabel": {
+        "zh": "Qwen 官方原权重表（Unsloth 转载）",
+        "en": "Qwen official original-weight table (via Unsloth)"
+      },
+      "sources": [
+        {
+          "label": {
+            "zh": "Qwen 官方原权重表（Unsloth 转载）",
+            "en": "Qwen official original-weight table (via Unsloth)"
+          },
+          "url": "https://unsloth.ai/docs/models/qwen4",
+          "models": [
+            "Qwen4-35B-A3B",
+            "Qwen3.8-Flash-Next",
+            "Qwen3.8-27B"
+          ]
+        }
+      ],
+      "sourceNote": {
+        "zh": "数值为发布方原权重（BF16 等）官方表同名项；空白 = 官方未公布，不补零、不拿别家口径凑数。",
+        "en": "Values are same-name items from publishers' original-weight official tables; blank = not published, never zero-filled or substituted."
+      }
     },
     {
       "key": "auto",
       "name": "AutomationBench-AA",
-      "elo": false
+      "elo": false,
+      "desc": {
+        "zh": "Artificial Analysis 的自动化与业务流程任务评测，按任务成功率计分。",
+        "en": "Artificial Analysis automation and business-workflow tasks, scored by task success rate."
+      },
+      "protocol": {
+        "zh": "自动化任务成功率（越高越好）",
+        "en": "Automation task success rate (higher is better)"
+      },
+      "sourceUrl": "https://unsloth.ai/docs/models/qwen4",
+      "sourceLabel": {
+        "zh": "Qwen 官方原权重表（Unsloth 转载）",
+        "en": "Qwen official original-weight table (via Unsloth)"
+      },
+      "sources": [
+        {
+          "label": {
+            "zh": "Qwen 官方原权重表（Unsloth 转载）",
+            "en": "Qwen official original-weight table (via Unsloth)"
+          },
+          "url": "https://unsloth.ai/docs/models/qwen4",
+          "models": [
+            "Qwen4-35B-A3B",
+            "Qwen3.8-Flash-Next",
+            "Qwen3.8-27B"
+          ]
+        },
+        {
+          "label": {
+            "zh": "Meta 官方基准表（Unsloth 转载）",
+            "en": "Meta official benchmark table (via Unsloth)"
+          },
+          "url": "https://unsloth.ai/docs/models/muse-glimmer",
+          "models": [
+            "Muse Glimmer 1.5-30B"
+          ]
+        },
+        {
+          "label": {
+            "zh": "Mistral AI 官方模型卡",
+            "en": "Mistral AI official model card"
+          },
+          "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+          "models": [
+            "Mistral 5 Nano 95B"
+          ]
+        }
+      ],
+      "sourceNote": {
+        "zh": "数值为发布方原权重（BF16 等）官方表同名项；空白 = 官方未公布，不补零、不拿别家口径凑数。",
+        "en": "Values are same-name items from publishers' original-weight official tables; blank = not published, never zero-filled or substituted."
+      }
     },
     {
       "key": "health",
       "name": "HealthBench Pro",
-      "elo": false
+      "elo": false,
+      "desc": {
+        "zh": "专业医学问答与临床推理评测。",
+        "en": "Professional medical QA and clinical reasoning."
+      },
+      "protocol": {
+        "zh": "医学问答分数（越高越好）",
+        "en": "Medical QA score (higher is better)"
+      },
+      "sourceUrl": "https://unsloth.ai/docs/models/qwen4",
+      "sourceLabel": {
+        "zh": "Qwen 官方原权重表（Unsloth 转载）",
+        "en": "Qwen official original-weight table (via Unsloth)"
+      },
+      "sources": [
+        {
+          "label": {
+            "zh": "Qwen 官方原权重表（Unsloth 转载）",
+            "en": "Qwen official original-weight table (via Unsloth)"
+          },
+          "url": "https://unsloth.ai/docs/models/qwen4",
+          "models": [
+            "Qwen4-35B-A3B",
+            "Qwen3.8-Flash-Next",
+            "Qwen3.8-27B"
+          ]
+        }
+      ],
+      "sourceNote": {
+        "zh": "数值为发布方原权重（BF16 等）官方表同名项；空白 = 官方未公布，不补零、不拿别家口径凑数。",
+        "en": "Values are same-name items from publishers' original-weight official tables; blank = not published, never zero-filled or substituted."
+      }
     },
     {
       "key": "gpqa",
       "name": "GPQA",
-      "elo": false
+      "elo": false,
+      "desc": {
+        "zh": "研究生水平的科学问答（物理、化学、生物等），由领域专家出题。",
+        "en": "Graduate-level science QA (physics, chemistry, biology, etc.) written by domain experts."
+      },
+      "protocol": {
+        "zh": "科学问答准确率（越高越好）",
+        "en": "Science QA accuracy (higher is better)"
+      },
+      "sourceUrl": "https://unsloth.ai/docs/models/qwen4",
+      "sourceLabel": {
+        "zh": "Qwen 官方原权重表（Unsloth 转载）",
+        "en": "Qwen official original-weight table (via Unsloth)"
+      },
+      "sources": [
+        {
+          "label": {
+            "zh": "Qwen 官方原权重表（Unsloth 转载）",
+            "en": "Qwen official original-weight table (via Unsloth)"
+          },
+          "url": "https://unsloth.ai/docs/models/qwen4",
+          "models": [
+            "Qwen4-35B-A3B",
+            "Qwen3.8-Flash-Next",
+            "Qwen3.8-27B"
+          ]
+        }
+      ],
+      "sourceNote": {
+        "zh": "数值为发布方原权重（BF16 等）官方表同名项；空白 = 官方未公布，不补零、不拿别家口径凑数。",
+        "en": "Values are same-name items from publishers' original-weight official tables; blank = not published, never zero-filled or substituted."
+      }
     },
     {
       "key": "chart",
       "name": "Chartography",
-      "elo": false
+      "elo": false,
+      "desc": {
+        "zh": "图表理解与视觉数据读取评测。",
+        "en": "Chart understanding and visual data reading."
+      },
+      "protocol": {
+        "zh": "图表理解分数（越高越好）",
+        "en": "Chart-understanding score (higher is better)"
+      },
+      "sourceUrl": "https://unsloth.ai/docs/models/qwen4",
+      "sourceLabel": {
+        "zh": "Qwen 官方原权重表（Unsloth 转载）",
+        "en": "Qwen official original-weight table (via Unsloth)"
+      },
+      "sources": [
+        {
+          "label": {
+            "zh": "Qwen 官方原权重表（Unsloth 转载）",
+            "en": "Qwen official original-weight table (via Unsloth)"
+          },
+          "url": "https://unsloth.ai/docs/models/qwen4",
+          "models": [
+            "Qwen4-35B-A3B",
+            "Qwen3.8-Flash-Next",
+            "Qwen3.8-27B"
+          ]
+        }
+      ],
+      "sourceNote": {
+        "zh": "数值为发布方原权重（BF16 等）官方表同名项；空白 = 官方未公布，不补零、不拿别家口径凑数。",
+        "en": "Values are same-name items from publishers' original-weight official tables; blank = not published, never zero-filled or substituted."
+      }
     },
     {
       "key": "video",
       "name": "VideoIndex",
-      "elo": false
+      "elo": false,
+      "desc": {
+        "zh": "视频内容理解与检索评测。",
+        "en": "Video content understanding and retrieval."
+      },
+      "protocol": {
+        "zh": "视频理解分数（越高越好）",
+        "en": "Video-understanding score (higher is better)"
+      },
+      "sourceUrl": "https://unsloth.ai/docs/models/qwen4",
+      "sourceLabel": {
+        "zh": "Qwen 官方原权重表（Unsloth 转载）",
+        "en": "Qwen official original-weight table (via Unsloth)"
+      },
+      "sources": [
+        {
+          "label": {
+            "zh": "Qwen 官方原权重表（Unsloth 转载）",
+            "en": "Qwen official original-weight table (via Unsloth)"
+          },
+          "url": "https://unsloth.ai/docs/models/qwen4",
+          "models": [
+            "Qwen4-35B-A3B",
+            "Qwen3.8-Flash-Next",
+            "Qwen3.8-27B"
+          ]
+        }
+      ],
+      "sourceNote": {
+        "zh": "数值为发布方原权重（BF16 等）官方表同名项；空白 = 官方未公布，不补零、不拿别家口径凑数。",
+        "en": "Values are same-name items from publishers' original-weight official tables; blank = not published, never zero-filled or substituted."
+      }
     },
     {
       "key": "brief",
       "name": "AA-Briefcase (Elo)",
-      "elo": true
+      "elo": true,
+      "desc": {
+        "zh": "Artificial Analysis 的多步骤专业办公任务评测，以 Elo 计分。",
+        "en": "Artificial Analysis multi-step professional work tasks, reported as Elo."
+      },
+      "protocol": {
+        "zh": "Elo 分（量纲不同，仅按比例折算作方向参考）",
+        "en": "Elo (different scale; ratio-scaled for direction only)"
+      },
+      "sourceUrl": "https://unsloth.ai/docs/models/qwen4",
+      "sourceLabel": {
+        "zh": "Qwen 官方原权重表（Unsloth 转载）",
+        "en": "Qwen official original-weight table (via Unsloth)"
+      },
+      "sources": [
+        {
+          "label": {
+            "zh": "Qwen 官方原权重表（Unsloth 转载）",
+            "en": "Qwen official original-weight table (via Unsloth)"
+          },
+          "url": "https://unsloth.ai/docs/models/qwen4",
+          "models": [
+            "Qwen4-35B-A3B",
+            "Qwen3.8-Flash-Next",
+            "Qwen3.8-27B"
+          ]
+        },
+        {
+          "label": {
+            "zh": "Meta 官方基准表（Unsloth 转载）",
+            "en": "Meta official benchmark table (via Unsloth)"
+          },
+          "url": "https://unsloth.ai/docs/models/muse-glimmer",
+          "models": [
+            "Muse Glimmer 1.5-30B"
+          ]
+        }
+      ],
+      "sourceNote": {
+        "zh": "数值为发布方原权重（BF16 等）官方表同名项；空白 = 官方未公布，不补零、不拿别家口径凑数。",
+        "en": "Values are same-name items from publishers' original-weight official tables; blank = not published, never zero-filled or substituted."
+      }
     }
   ],
   "models": [
@@ -101,7 +533,20 @@
       "elo": {
         "brief": 1486
       },
-      "short": "Qwen4"
+      "short": "Qwen4",
+      "org": "Qwen (Alibaba)",
+      "release": "2026-12-04",
+      "license": "Apache 2.0",
+      "officialSource": "https://unsloth.ai/docs/models/qwen4",
+      "officialPrimary": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF#benchmark-results",
+      "officialLabel": {
+        "zh": "Qwen 官方原权重基准表（Unsloth 转载）",
+        "en": "Qwen official original-weight table (reproduced by Unsloth)"
+      },
+      "officialNote": {
+        "zh": "12 项逐项对照 2026-12-21；与 Meta 对照表存在 2 项版本差异（DeepSWE / AA-Briefcase），本矩阵以 Qwen 原表为准。",
+        "en": "All 12 values checked 2026-12-21; Meta's comparison table differs on two items (DeepSWE / AA-Briefcase), so Qwen's own table is authoritative here."
+      }
     },
     {
       "name": "Qwen3.8-Flash-Next",
@@ -122,7 +567,20 @@
       "elo": {
         "brief": 1567
       },
-      "short": "Flash-Next"
+      "short": "Flash-Next",
+      "org": "Qwen (Alibaba)",
+      "release": "",
+      "license": "Apache 2.0",
+      "officialSource": "https://unsloth.ai/docs/models/qwen4",
+      "officialPrimary": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF#benchmark-results",
+      "officialLabel": {
+        "zh": "Qwen 官方原权重基准表（Unsloth 转载）",
+        "en": "Qwen official original-weight table (reproduced by Unsloth)"
+      },
+      "officialNote": {
+        "zh": "12 项逐项对照 2026-12-21；与 Qwen4 / 27B 同一张同协议表。",
+        "en": "All 12 values checked 2026-12-21 on the same shared-protocol table as Qwen4 / 27B."
+      }
     },
     {
       "name": "Qwen3.8-27B",
@@ -143,28 +601,20 @@
       "elo": {
         "brief": 1391
       },
-      "short": "27B"
-    },
-    {
-      "name": "Inkling2 Mini",
-      "color": "#2f9e44",
-      "scores": {
-        "tb": 5.6,
-        "ds": 48.2,
-        "fc": 15.1,
-        "nl": 41.8,
-        "apex": 50.9,
-        "work": 30.4,
-        "auto": 41.8,
-        "health": 45.7,
-        "gpqa": 86.9,
-        "chart": 22.1,
-        "video": 44
+      "short": "27B",
+      "org": "Qwen (Alibaba)",
+      "release": "",
+      "license": "Apache 2.0",
+      "officialSource": "https://unsloth.ai/docs/models/qwen4",
+      "officialPrimary": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF#benchmark-results",
+      "officialLabel": {
+        "zh": "Qwen 官方原权重基准表（Unsloth 转载）",
+        "en": "Qwen official original-weight table (reproduced by Unsloth)"
       },
-      "elo": {
-        "brief": 1263
-      },
-      "short": "Inkling"
+      "officialNote": {
+        "zh": "12 项逐项对照 2026-12-21；DeepSWE 取 Qwen 原表 42.2（Meta 对照表为 49.1，属不同版本口径）。",
+        "en": "All 12 values checked 2026-12-21; DeepSWE uses Qwen's 42.2 (Meta's table lists 49.1 under different settings)."
+      }
     },
     {
       "name": "Muse Glimmer 1.5-30B",
@@ -186,6 +636,18 @@
       },
       "elo": {
         "brief": 1547
+      },
+      "org": "Meta",
+      "release": "2026-12-18",
+      "officialSource": "https://unsloth.ai/docs/models/muse-glimmer",
+      "officialPrimary": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+      "officialLabel": {
+        "zh": "Meta 官方基准表（Unsloth 转载）",
+        "en": "Meta official benchmark table (reproduced by Unsloth)"
+      },
+      "officialNote": {
+        "zh": "5 项同名项已对照 2026-12-21；AA-Briefcase 为 Meta 同表 Elo；其余 7 项官方未公布，不补零。",
+        "en": "5 same-name items checked 2026-12-21; AA-Briefcase Elo is from the same Meta table; 7 unreported items are left blank."
       }
     },
     {
@@ -195,7 +657,7 @@
       "released": "2026-12-17",
       "params": "95.2B 总参 / 6.7B 激活 MoE · 1M 上下文",
       "paramsEn": "95.2B total / 6.7B active MoE · 1M ctx",
-      "license": "Mistral 5 Ecosystem Open-Weight License (preview)",
+      "license": "Open weights (preview)",
       "fidelityBasis": "top1",
       "fidelityNote": "Unsloth UD 6 档 Top-1（vs lossless UD-Q8_K_XL）+ Magnitude 3 档 Top-1（vs 原生 MXFP4）；两个参考基线不同，只判方向",
       "fidelityNoteEn": "Unsloth UD 6-tier Top-1 (vs lossless UD-Q8_K_XL) + Magnitude 3-tier Top-1 (vs native MXFP4); two different references — direction only",
@@ -204,6 +666,18 @@
         "tb": 32.8,
         "fc": 28.2,
         "auto": 70.2
+      },
+      "org": "Mistral AI × NVIDIA",
+      "release": "2026-12-17",
+      "officialSource": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "officialPrimary": "https://unsloth.ai/docs/models/mistral-5-nemochonk",
+      "officialLabel": {
+        "zh": "Mistral AI 官方模型卡（Hugging Face）",
+        "en": "Mistral AI official model card (Hugging Face)"
+      },
+      "officialNote": {
+        "zh": "3 项主表 AA 同协议项已核对 2026-12-21；模型卡上的 AA-Briefcase 54.6 是 0–100 指数而非 Elo（且与 Elo 量纲不同），故不纳入。",
+        "en": "3 AA shared-protocol items from the main table checked 2026-12-21; the card's AA-Briefcase 54.6 is a 0–100 index, not Elo, so it is excluded."
       }
     }
   ],
@@ -835,8 +1309,8 @@
       "protocolEn": "AIME25 / GPQA-D / LCB v6 / zero-shot / PPL",
       "note": "ISTA 用同协议复测的 UD 档，相对 BF16；官方逐档表为图片，此为第三方复测",
       "noteEn": "UD tiers re-tested by ISTA on the same protocol, relative to BF16; the official per-tier table is an image, so this is a third-party re-test",
-      "source": "Unsloth Dynamic v3.1（ISTA 同协议复测）",
-      "sourceEn": "Unsloth Dynamic v3.1 (ISTA same-protocol re-test)"
+      "source": "https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
+      "sourceEn": "https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF"
     },
     {
       "id": "T31",
@@ -856,8 +1330,8 @@
       "protocolEn": "AIME25 / GPQA-D / LCB v6 / zero-shot / PPL",
       "note": "ISTA 用同协议复测的 UD 档，相对 BF16；官方逐档表为图片，此为第三方复测",
       "noteEn": "UD tiers re-tested by ISTA on the same protocol, relative to BF16; the official per-tier table is an image, so this is a third-party re-test",
-      "source": "Unsloth Dynamic v3.1（ISTA 同协议复测）",
-      "sourceEn": "Unsloth Dynamic v3.1 (ISTA same-protocol re-test)"
+      "source": "https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
+      "sourceEn": "https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF"
     },
     {
       "id": "T32",
@@ -877,8 +1351,8 @@
       "protocolEn": "AIME25 / GPQA-D / LCB v6 / zero-shot / PPL",
       "note": "ISTA 用同协议复测的 UD 档，相对 BF16；官方逐档表为图片，此为第三方复测",
       "noteEn": "UD tiers re-tested by ISTA on the same protocol, relative to BF16; the official per-tier table is an image, so this is a third-party re-test",
-      "source": "Unsloth Dynamic v3.1（ISTA 同协议复测）",
-      "sourceEn": "Unsloth Dynamic v3.1 (ISTA same-protocol re-test)"
+      "source": "https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
+      "sourceEn": "https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF"
     },
     {
       "id": "T33",
@@ -1070,279 +1544,6 @@
       "sourceEn": "https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF"
     },
     {
-      "id": "T48",
-      "model": "Inkling2 Mini",
-      "q": "LAMQ 3.9GB",
-      "gb": 3.85,
-      "fidelity": 77.97,
-      "provider": "LookAtMyQuant（个人仓库）",
-      "providerEn": "LookAtMyQuant (personal repo)",
-      "panel": "ink-lamq",
-      "primary": true,
-      "vramTier": "≤8GB",
-      "quantFamily": "LAMQ",
-      "bits": "自定义",
-      "bitsEn": "Custom",
-      "protocol": "GSM8K / HumanEval",
-      "protocolEn": "GSM8K / HumanEval",
-      "note": "GSM8K(200)/HumanEval(164)，官方 unmodified 列，相对自有 BF16 教师（94.0/89.6）",
-      "noteEn": "GSM8K(200)/HumanEval(164), official unmodified column, relative to its own BF16 teacher (94.0/89.6)",
-      "source": "https://huggingface.co/shinmegamiboson/Inkling-2-Mini-LookAtMyQuant-5.4GB",
-      "sourceEn": "https://huggingface.co/shinmegamiboson/Inkling-2-Mini-LookAtMyQuant-5.4GB"
-    },
-    {
-      "id": "T49",
-      "model": "Inkling2 Mini",
-      "q": "LAMQ 4.7GB",
-      "gb": 4.72,
-      "fidelity": 84.91,
-      "provider": "LookAtMyQuant（个人仓库）",
-      "providerEn": "LookAtMyQuant (personal repo)",
-      "panel": "ink-lamq",
-      "primary": true,
-      "vramTier": "≤8GB",
-      "quantFamily": "LAMQ",
-      "bits": "自定义",
-      "bitsEn": "Custom",
-      "protocol": "GSM8K / HumanEval",
-      "protocolEn": "GSM8K / HumanEval",
-      "note": "GSM8K(200)/HumanEval(164)，官方 unmodified 列，相对自有 BF16 教师（94.0/89.6）",
-      "noteEn": "GSM8K(200)/HumanEval(164), official unmodified column, relative to its own BF16 teacher (94.0/89.6)",
-      "source": "https://huggingface.co/shinmegamiboson/Inkling-2-Mini-LookAtMyQuant-5.4GB",
-      "sourceEn": "https://huggingface.co/shinmegamiboson/Inkling-2-Mini-LookAtMyQuant-5.4GB"
-    },
-    {
-      "id": "T50",
-      "model": "Inkling2 Mini",
-      "q": "LAMQ 5.4GB",
-      "gb": 5.38,
-      "fidelity": 91.84,
-      "provider": "LookAtMyQuant（个人仓库）",
-      "providerEn": "LookAtMyQuant (personal repo)",
-      "panel": "ink-lamq",
-      "primary": true,
-      "vramTier": "≤8GB",
-      "quantFamily": "LAMQ",
-      "bits": "自定义",
-      "bitsEn": "Custom",
-      "protocol": "GSM8K / HumanEval",
-      "protocolEn": "GSM8K / HumanEval",
-      "note": "GSM8K(200)/HumanEval(164)，官方 unmodified 列，相对自有 BF16 教师（94.0/89.6）",
-      "noteEn": "GSM8K(200)/HumanEval(164), official unmodified column, relative to its own BF16 teacher (94.0/89.6)",
-      "source": "https://huggingface.co/shinmegamiboson/Inkling-2-Mini-LookAtMyQuant-5.4GB",
-      "sourceEn": "https://huggingface.co/shinmegamiboson/Inkling-2-Mini-LookAtMyQuant-5.4GB"
-    },
-    {
-      "id": "T51",
-      "model": "Inkling2 Mini",
-      "q": "LAMQ 8.9GB",
-      "gb": 8.85,
-      "fidelity": 97.8,
-      "provider": "LookAtMyQuant（个人仓库）",
-      "providerEn": "LookAtMyQuant (personal repo)",
-      "panel": "ink-lamq",
-      "primary": true,
-      "vramTier": "8–12GB",
-      "quantFamily": "LAMQ",
-      "bits": "自定义",
-      "bitsEn": "Custom",
-      "protocol": "GSM8K / HumanEval",
-      "protocolEn": "GSM8K / HumanEval",
-      "note": "GSM8K(200)/HumanEval(164)，官方 unmodified 列，相对自有 BF16 教师（94.0/89.6）",
-      "noteEn": "GSM8K(200)/HumanEval(164), official unmodified column, relative to its own BF16 teacher (94.0/89.6)",
-      "source": "https://huggingface.co/shinmegamiboson/Inkling-2-Mini-LookAtMyQuant-5.4GB",
-      "sourceEn": "https://huggingface.co/shinmegamiboson/Inkling-2-Mini-LookAtMyQuant-5.4GB"
-    },
-    {
-      "id": "T52",
-      "model": "Inkling2 Mini",
-      "q": "LAMQ 11.2GB",
-      "gb": 11.16,
-      "fidelity": 99.86,
-      "provider": "LookAtMyQuant（个人仓库）",
-      "providerEn": "LookAtMyQuant (personal repo)",
-      "panel": "ink-lamq",
-      "primary": true,
-      "vramTier": "8–12GB",
-      "quantFamily": "LAMQ",
-      "bits": "自定义",
-      "bitsEn": "Custom",
-      "protocol": "GSM8K / HumanEval",
-      "protocolEn": "GSM8K / HumanEval",
-      "note": "GSM8K(200)/HumanEval(164)，官方 unmodified 列，相对自有 BF16 教师（94.0/89.6）",
-      "noteEn": "GSM8K(200)/HumanEval(164), official unmodified column, relative to its own BF16 teacher (94.0/89.6)",
-      "source": "https://huggingface.co/shinmegamiboson/Inkling-2-Mini-LookAtMyQuant-5.4GB",
-      "sourceEn": "https://huggingface.co/shinmegamiboson/Inkling-2-Mini-LookAtMyQuant-5.4GB"
-    },
-    {
-      "id": "T53",
-      "model": "Inkling2 Mini",
-      "q": "LAMQ 12.8GB",
-      "gb": 12.74,
-      "fidelity": 100.99,
-      "provider": "LookAtMyQuant（个人仓库）",
-      "providerEn": "LookAtMyQuant (personal repo)",
-      "panel": "ink-lamq",
-      "primary": true,
-      "vramTier": "12–16GB",
-      "quantFamily": "LAMQ",
-      "bits": "自定义",
-      "bitsEn": "Custom",
-      "protocol": "GSM8K / HumanEval",
-      "protocolEn": "GSM8K / HumanEval",
-      "note": "GSM8K(200)/HumanEval(164)，官方 unmodified 列，相对自有 BF16 教师（94.0/89.6）",
-      "noteEn": "GSM8K(200)/HumanEval(164), official unmodified column, relative to its own BF16 teacher (94.0/89.6)",
-      "source": "https://huggingface.co/shinmegamiboson/Inkling-2-Mini-LookAtMyQuant-5.4GB",
-      "sourceEn": "https://huggingface.co/shinmegamiboson/Inkling-2-Mini-LookAtMyQuant-5.4GB"
-    },
-    {
-      "id": "T54",
-      "model": "Inkling2 Mini",
-      "q": "IQ3_XXS",
-      "gb": 11.66,
-      "fidelity": 99.13,
-      "provider": "QUASAR-QAT",
-      "providerEn": "QUASAR-QAT",
-      "panel": "ink-quasar",
-      "primary": false,
-      "vramTier": "8–12GB",
-      "quantFamily": "IQ",
-      "bits": "3-bit",
-      "bitsEn": "3-bit",
-      "protocol": "GSM8K / MMLU-Pro / IFEval / HumanEval+ / MBPP+ / GPQA-D",
-      "protocolEn": "GSM8K / MMLU-Pro / IFEval / HumanEval+ / MBPP+ / GPQA-D",
-      "note": "6 项基准，相对自身 Q8_0 档（非 BF16），故保持率口径略宽松",
-      "noteEn": "Six benchmarks, relative to its own Q8_0 tier (not BF16), so retention is measured on a slightly looser basis",
-      "source": "https://huggingface.co/QUASAR-QAT/Inkling-2-Mini-GGUF",
-      "sourceEn": "https://huggingface.co/QUASAR-QAT/Inkling-2-Mini-GGUF"
-    },
-    {
-      "id": "T55",
-      "model": "Inkling2 Mini",
-      "q": "Q3_K_M",
-      "gb": 13.63,
-      "fidelity": 99.51,
-      "provider": "QUASAR-QAT",
-      "providerEn": "QUASAR-QAT",
-      "panel": "ink-quasar",
-      "primary": false,
-      "vramTier": "12–16GB",
-      "quantFamily": "Q3_K",
-      "bits": "3-bit",
-      "bitsEn": "3-bit",
-      "protocol": "GSM8K / MMLU-Pro / IFEval / HumanEval+ / MBPP+ / GPQA-D",
-      "protocolEn": "GSM8K / MMLU-Pro / IFEval / HumanEval+ / MBPP+ / GPQA-D",
-      "note": "6 项基准，相对自身 Q8_0 档（非 BF16），故保持率口径略宽松",
-      "noteEn": "Six benchmarks, relative to its own Q8_0 tier (not BF16), so retention is measured on a slightly looser basis",
-      "source": "https://huggingface.co/QUASAR-QAT/Inkling-2-Mini-GGUF",
-      "sourceEn": "https://huggingface.co/QUASAR-QAT/Inkling-2-Mini-GGUF"
-    },
-    {
-      "id": "T56",
-      "model": "Inkling2 Mini",
-      "q": "IQ4_XS",
-      "gb": 15.68,
-      "fidelity": 99.55,
-      "provider": "QUASAR-QAT",
-      "providerEn": "QUASAR-QAT",
-      "panel": "ink-quasar",
-      "primary": false,
-      "vramTier": "12–16GB",
-      "quantFamily": "IQ",
-      "bits": "4-bit",
-      "bitsEn": "4-bit",
-      "protocol": "GSM8K / MMLU-Pro / IFEval / HumanEval+ / MBPP+ / GPQA-D",
-      "protocolEn": "GSM8K / MMLU-Pro / IFEval / HumanEval+ / MBPP+ / GPQA-D",
-      "note": "6 项基准，相对自身 Q8_0 档（非 BF16），故保持率口径略宽松",
-      "noteEn": "Six benchmarks, relative to its own Q8_0 tier (not BF16), so retention is measured on a slightly looser basis",
-      "source": "https://huggingface.co/QUASAR-QAT/Inkling-2-Mini-GGUF",
-      "sourceEn": "https://huggingface.co/QUASAR-QAT/Inkling-2-Mini-GGUF"
-    },
-    {
-      "id": "T57",
-      "model": "Inkling2 Mini",
-      "q": "Q4_K_M",
-      "gb": 16.61,
-      "fidelity": 99.66,
-      "provider": "QUASAR-QAT",
-      "providerEn": "QUASAR-QAT",
-      "panel": "ink-quasar",
-      "primary": false,
-      "vramTier": "16–24GB",
-      "quantFamily": "Q4_K",
-      "bits": "4-bit",
-      "bitsEn": "4-bit",
-      "protocol": "GSM8K / MMLU-Pro / IFEval / HumanEval+ / MBPP+ / GPQA-D",
-      "protocolEn": "GSM8K / MMLU-Pro / IFEval / HumanEval+ / MBPP+ / GPQA-D",
-      "note": "6 项基准，相对自身 Q8_0 档（非 BF16），故保持率口径略宽松",
-      "noteEn": "Six benchmarks, relative to its own Q8_0 tier (not BF16), so retention is measured on a slightly looser basis",
-      "source": "https://huggingface.co/QUASAR-QAT/Inkling-2-Mini-GGUF",
-      "sourceEn": "https://huggingface.co/QUASAR-QAT/Inkling-2-Mini-GGUF"
-    },
-    {
-      "id": "T58",
-      "model": "Inkling2 Mini",
-      "q": "Q4_K_XL",
-      "gb": 17.63,
-      "fidelity": 99.64,
-      "provider": "QUASAR-QAT",
-      "providerEn": "QUASAR-QAT",
-      "panel": "ink-quasar",
-      "primary": false,
-      "vramTier": "16–24GB",
-      "quantFamily": "Q4_K",
-      "bits": "4-bit",
-      "bitsEn": "4-bit",
-      "protocol": "GSM8K / MMLU-Pro / IFEval / HumanEval+ / MBPP+ / GPQA-D",
-      "protocolEn": "GSM8K / MMLU-Pro / IFEval / HumanEval+ / MBPP+ / GPQA-D",
-      "note": "6 项基准，相对自身 Q8_0 档（非 BF16），故保持率口径略宽松",
-      "noteEn": "Six benchmarks, relative to its own Q8_0 tier (not BF16), so retention is measured on a slightly looser basis",
-      "source": "https://huggingface.co/QUASAR-QAT/Inkling-2-Mini-GGUF",
-      "sourceEn": "https://huggingface.co/QUASAR-QAT/Inkling-2-Mini-GGUF"
-    },
-    {
-      "id": "T59",
-      "model": "Inkling2 Mini",
-      "q": "Q5_K_M",
-      "gb": 19.37,
-      "fidelity": 99.24,
-      "provider": "QUASAR-QAT",
-      "providerEn": "QUASAR-QAT",
-      "panel": "ink-quasar",
-      "primary": false,
-      "vramTier": "16–24GB",
-      "quantFamily": "Q5_K",
-      "bits": "5-bit",
-      "bitsEn": "5-bit",
-      "protocol": "GSM8K / MMLU-Pro / IFEval / HumanEval+ / MBPP+ / GPQA-D",
-      "protocolEn": "GSM8K / MMLU-Pro / IFEval / HumanEval+ / MBPP+ / GPQA-D",
-      "note": "6 项基准，相对自身 Q8_0 档（非 BF16），故保持率口径略宽松",
-      "noteEn": "Six benchmarks, relative to its own Q8_0 tier (not BF16), so retention is measured on a slightly looser basis",
-      "source": "https://huggingface.co/QUASAR-QAT/Inkling-2-Mini-GGUF",
-      "sourceEn": "https://huggingface.co/QUASAR-QAT/Inkling-2-Mini-GGUF"
-    },
-    {
-      "id": "T60",
-      "model": "Inkling2 Mini",
-      "q": "Q6_K",
-      "gb": 21.83,
-      "fidelity": 99.52,
-      "provider": "QUASAR-QAT",
-      "providerEn": "QUASAR-QAT",
-      "panel": "ink-quasar",
-      "primary": false,
-      "vramTier": "16–24GB",
-      "quantFamily": "Q6_K",
-      "bits": "6-bit",
-      "bitsEn": "6-bit",
-      "protocol": "GSM8K / MMLU-Pro / IFEval / HumanEval+ / MBPP+ / GPQA-D",
-      "protocolEn": "GSM8K / MMLU-Pro / IFEval / HumanEval+ / MBPP+ / GPQA-D",
-      "note": "6 项基准，相对自身 Q8_0 档（非 BF16），故保持率口径略宽松",
-      "noteEn": "Six benchmarks, relative to its own Q8_0 tier (not BF16), so retention is measured on a slightly looser basis",
-      "source": "https://huggingface.co/QUASAR-QAT/Inkling-2-Mini-GGUF",
-      "sourceEn": "https://huggingface.co/QUASAR-QAT/Inkling-2-Mini-GGUF"
-    },
-    {
       "id": "T61",
       "model": "Muse Glimmer 1.5-30B",
       "q": "UD-IQ2_XXS",
@@ -1358,7 +1559,7 @@
       "bitsEn": "2-bit",
       "protocol": "10 域 / 695K tokens Top-1（vs BF16 GGUF）",
       "protocolEn": "10-domain / 695K-token Top-1 (vs BF16 GGUF)",
-      "note": "Top-1 token 级一致率，参考 BF16 GGUF；与旧四模型的下游准确率保持率不同层，只判方向",
+      "note": "Top-1 token 级一致率，参考 BF16 GGUF；与 Qwen4 等模型的下游准确率保持率不同层，只判方向",
       "noteEn": "Token-level Top-1 agreement vs BF16 GGUF; a different layer from the legacy four models’ downstream accuracy retention — direction only",
       "source": "https://unsloth.ai/docs/models/muse-glimmer",
       "sourceEn": "https://unsloth.ai/docs/models/muse-glimmer"
@@ -1379,7 +1580,7 @@
       "bitsEn": "2-bit",
       "protocol": "10 域 / 695K tokens Top-1（vs BF16 GGUF）",
       "protocolEn": "10-domain / 695K-token Top-1 (vs BF16 GGUF)",
-      "note": "Top-1 token 级一致率，参考 BF16 GGUF；与旧四模型的下游准确率保持率不同层，只判方向",
+      "note": "Top-1 token 级一致率，参考 BF16 GGUF；与 Qwen4 等模型的下游准确率保持率不同层，只判方向",
       "noteEn": "Token-level Top-1 agreement vs BF16 GGUF; a different layer from the legacy four models’ downstream accuracy retention — direction only",
       "source": "https://unsloth.ai/docs/models/muse-glimmer",
       "sourceEn": "https://unsloth.ai/docs/models/muse-glimmer"
@@ -1400,7 +1601,7 @@
       "bitsEn": "2-bit",
       "protocol": "10 域 / 695K tokens Top-1（vs BF16 GGUF）",
       "protocolEn": "10-domain / 695K-token Top-1 (vs BF16 GGUF)",
-      "note": "Top-1 token 级一致率，参考 BF16 GGUF；与旧四模型的下游准确率保持率不同层，只判方向",
+      "note": "Top-1 token 级一致率，参考 BF16 GGUF；与 Qwen4 等模型的下游准确率保持率不同层，只判方向",
       "noteEn": "Token-level Top-1 agreement vs BF16 GGUF; a different layer from the legacy four models’ downstream accuracy retention — direction only",
       "source": "https://unsloth.ai/docs/models/muse-glimmer",
       "sourceEn": "https://unsloth.ai/docs/models/muse-glimmer"
@@ -1421,7 +1622,7 @@
       "bitsEn": "2-bit",
       "protocol": "10 域 / 695K tokens Top-1（vs BF16 GGUF）",
       "protocolEn": "10-domain / 695K-token Top-1 (vs BF16 GGUF)",
-      "note": "Top-1 token 级一致率，参考 BF16 GGUF；与旧四模型的下游准确率保持率不同层，只判方向",
+      "note": "Top-1 token 级一致率，参考 BF16 GGUF；与 Qwen4 等模型的下游准确率保持率不同层，只判方向",
       "noteEn": "Token-level Top-1 agreement vs BF16 GGUF; a different layer from the legacy four models’ downstream accuracy retention — direction only",
       "source": "https://unsloth.ai/docs/models/muse-glimmer",
       "sourceEn": "https://unsloth.ai/docs/models/muse-glimmer"
@@ -1442,7 +1643,7 @@
       "bitsEn": "3-bit",
       "protocol": "10 域 / 695K tokens Top-1（vs BF16 GGUF）",
       "protocolEn": "10-domain / 695K-token Top-1 (vs BF16 GGUF)",
-      "note": "Top-1 token 级一致率，参考 BF16 GGUF；与旧四模型的下游准确率保持率不同层，只判方向",
+      "note": "Top-1 token 级一致率，参考 BF16 GGUF；与 Qwen4 等模型的下游准确率保持率不同层，只判方向",
       "noteEn": "Token-level Top-1 agreement vs BF16 GGUF; a different layer from the legacy four models’ downstream accuracy retention — direction only",
       "source": "https://unsloth.ai/docs/models/muse-glimmer",
       "sourceEn": "https://unsloth.ai/docs/models/muse-glimmer"
@@ -1463,7 +1664,7 @@
       "bitsEn": "3-bit",
       "protocol": "10 域 / 695K tokens Top-1（vs BF16 GGUF）",
       "protocolEn": "10-domain / 695K-token Top-1 (vs BF16 GGUF)",
-      "note": "Top-1 token 级一致率，参考 BF16 GGUF；与旧四模型的下游准确率保持率不同层，只判方向",
+      "note": "Top-1 token 级一致率，参考 BF16 GGUF；与 Qwen4 等模型的下游准确率保持率不同层，只判方向",
       "noteEn": "Token-level Top-1 agreement vs BF16 GGUF; a different layer from the legacy four models’ downstream accuracy retention — direction only",
       "source": "https://unsloth.ai/docs/models/muse-glimmer",
       "sourceEn": "https://unsloth.ai/docs/models/muse-glimmer"
@@ -1484,7 +1685,7 @@
       "bitsEn": "3-bit",
       "protocol": "10 域 / 695K tokens Top-1（vs BF16 GGUF）",
       "protocolEn": "10-domain / 695K-token Top-1 (vs BF16 GGUF)",
-      "note": "Top-1 token 级一致率，参考 BF16 GGUF；与旧四模型的下游准确率保持率不同层，只判方向",
+      "note": "Top-1 token 级一致率，参考 BF16 GGUF；与 Qwen4 等模型的下游准确率保持率不同层，只判方向",
       "noteEn": "Token-level Top-1 agreement vs BF16 GGUF; a different layer from the legacy four models’ downstream accuracy retention — direction only",
       "source": "https://unsloth.ai/docs/models/muse-glimmer",
       "sourceEn": "https://unsloth.ai/docs/models/muse-glimmer"
@@ -1505,7 +1706,7 @@
       "bitsEn": "4-bit",
       "protocol": "10 域 / 695K tokens Top-1（vs BF16 GGUF）",
       "protocolEn": "10-domain / 695K-token Top-1 (vs BF16 GGUF)",
-      "note": "Top-1 token 级一致率，参考 BF16 GGUF；与旧四模型的下游准确率保持率不同层，只判方向",
+      "note": "Top-1 token 级一致率，参考 BF16 GGUF；与 Qwen4 等模型的下游准确率保持率不同层，只判方向",
       "noteEn": "Token-level Top-1 agreement vs BF16 GGUF; a different layer from the legacy four models’ downstream accuracy retention — direction only",
       "source": "https://unsloth.ai/docs/models/muse-glimmer",
       "sourceEn": "https://unsloth.ai/docs/models/muse-glimmer"
@@ -1526,7 +1727,7 @@
       "bitsEn": "5-bit",
       "protocol": "10 域 / 695K tokens Top-1（vs BF16 GGUF）",
       "protocolEn": "10-domain / 695K-token Top-1 (vs BF16 GGUF)",
-      "note": "Top-1 token 级一致率，参考 BF16 GGUF；与旧四模型的下游准确率保持率不同层，只判方向",
+      "note": "Top-1 token 级一致率，参考 BF16 GGUF；与 Qwen4 等模型的下游准确率保持率不同层，只判方向",
       "noteEn": "Token-level Top-1 agreement vs BF16 GGUF; a different layer from the legacy four models’ downstream accuracy retention — direction only",
       "source": "https://unsloth.ai/docs/models/muse-glimmer",
       "sourceEn": "https://unsloth.ai/docs/models/muse-glimmer"
@@ -1547,7 +1748,7 @@
       "bitsEn": "5-bit",
       "protocol": "10 域 / 695K tokens Top-1（vs BF16 GGUF）",
       "protocolEn": "10-domain / 695K-token Top-1 (vs BF16 GGUF)",
-      "note": "Top-1 token 级一致率，参考 BF16 GGUF；与旧四模型的下游准确率保持率不同层，只判方向",
+      "note": "Top-1 token 级一致率，参考 BF16 GGUF；与 Qwen4 等模型的下游准确率保持率不同层，只判方向",
       "noteEn": "Token-level Top-1 agreement vs BF16 GGUF; a different layer from the legacy four models’ downstream accuracy retention — direction only",
       "source": "https://unsloth.ai/docs/models/muse-glimmer",
       "sourceEn": "https://unsloth.ai/docs/models/muse-glimmer"
@@ -1568,7 +1769,7 @@
       "bitsEn": "5-bit",
       "protocol": "10 域 / 695K tokens Top-1（vs BF16 GGUF）",
       "protocolEn": "10-domain / 695K-token Top-1 (vs BF16 GGUF)",
-      "note": "Top-1 token 级一致率，参考 BF16 GGUF；与旧四模型的下游准确率保持率不同层，只判方向",
+      "note": "Top-1 token 级一致率，参考 BF16 GGUF；与 Qwen4 等模型的下游准确率保持率不同层，只判方向",
       "noteEn": "Token-level Top-1 agreement vs BF16 GGUF; a different layer from the legacy four models’ downstream accuracy retention — direction only",
       "source": "https://unsloth.ai/docs/models/muse-glimmer",
       "sourceEn": "https://unsloth.ai/docs/models/muse-glimmer"
@@ -1589,7 +1790,7 @@
       "bitsEn": "6-bit",
       "protocol": "10 域 / 695K tokens Top-1（vs BF16 GGUF）",
       "protocolEn": "10-domain / 695K-token Top-1 (vs BF16 GGUF)",
-      "note": "Top-1 token 级一致率，参考 BF16 GGUF；与旧四模型的下游准确率保持率不同层，只判方向",
+      "note": "Top-1 token 级一致率，参考 BF16 GGUF；与 Qwen4 等模型的下游准确率保持率不同层，只判方向",
       "noteEn": "Token-level Top-1 agreement vs BF16 GGUF; a different layer from the legacy four models’ downstream accuracy retention — direction only",
       "source": "https://unsloth.ai/docs/models/muse-glimmer",
       "sourceEn": "https://unsloth.ai/docs/models/muse-glimmer"
@@ -1610,7 +1811,7 @@
       "bitsEn": "8-bit",
       "protocol": "10 域 / 695K tokens Top-1（vs BF16 GGUF）",
       "protocolEn": "10-domain / 695K-token Top-1 (vs BF16 GGUF)",
-      "note": "Top-1 token 级一致率，参考 BF16 GGUF；与旧四模型的下游准确率保持率不同层，只判方向",
+      "note": "Top-1 token 级一致率，参考 BF16 GGUF；与 Qwen4 等模型的下游准确率保持率不同层，只判方向",
       "noteEn": "Token-level Top-1 agreement vs BF16 GGUF; a different layer from the legacy four models’ downstream accuracy retention — direction only",
       "source": "https://unsloth.ai/docs/models/muse-glimmer",
       "sourceEn": "https://unsloth.ai/docs/models/muse-glimmer"
@@ -1824,27 +2025,6 @@
       "noteEn": "Unsloth official per-tier Top-1 agreement (82.715%) vs near-lossless Q8_0 (188.2GB); token-level metric, a different layer from downstream accuracy retention — direction only",
       "source": "https://unsloth.ai/docs/models/qwen3.8-next",
       "sourceEn": "https://unsloth.ai/docs/models/qwen3.8-next"
-    },
-    {
-      "id": "T89",
-      "model": "Inkling2 Mini",
-      "q": "UD-Q2_K_XL",
-      "gb": 9.14,
-      "fidelity": 91.6,
-      "provider": "Unsloth Dynamic v3.1",
-      "providerEn": "Unsloth Dynamic v3.1",
-      "panel": "unsloth-ink",
-      "primary": false,
-      "vramTier": "8–12GB",
-      "quantFamily": "UD-Q",
-      "bits": "2-bit",
-      "bitsEn": "2-bit",
-      "protocol": "Top-1（vs UD-Q8_K_XL 参考）",
-      "protocolEn": "Top-1 (vs UD-Q8_K_XL reference)",
-      "note": "Unsloth 官方逐档表 Top-1 一致率，参考为自家 UD-Q8_K_XL（视作满分）；token 级指标，与下游准确率保持率不同层，只判方向",
-      "noteEn": "Unsloth official per-tier Top-1 agreement vs its own UD-Q8_K_XL (treated as full reference); token-level metric, a different layer from downstream accuracy retention — direction only",
-      "source": "https://unsloth.ai/docs/models/inkling-2-mini",
-      "sourceEn": "https://unsloth.ai/docs/models/inkling-2-mini"
     }
   ],
   "facets": {
@@ -1858,17 +2038,12 @@
       "≥66GB"
     ],
     "quantFamily": [
-      "UD-Q",
       "UD-IQ",
+      "UD-Q",
       "GSQ-RCO",
       "KLX",
-      "LAMQ",
-      "IQ",
-      "Q3_K",
-      "Q4_K",
-      "Q5_K",
-      "Q6_K",
       "Q8_0",
+      "IQ",
       "MXFP4"
     ],
     "bits": [
@@ -1878,8 +2053,7 @@
       "4-bit",
       "5-bit",
       "6-bit",
-      "8-bit",
-      "自定义"
+      "8-bit"
     ],
     "bitsEn": [
       "1-bit",
@@ -1888,54 +2062,43 @@
       "4-bit",
       "5-bit",
       "6-bit",
-      "8-bit",
-      "Custom"
+      "8-bit"
     ],
     "provider": [
-      "ISTA-DASLab GSQ-RCO",
-      "KarLexAI KLX（个人仓库）",
-      "LookAtMyQuant（个人仓库）",
-      "QUASAR-QAT",
       "Unsloth Dynamic v3.1",
+      "ISTA-DASLab GSQ-RCO",
       "Unsloth Dynamic v3.1（ISTA 同协议复测）",
+      "KarLexAI KLX（个人仓库）",
       "Magnitude GGUF"
     ],
     "providerEn": [
-      "ISTA-DASLab GSQ-RCO",
-      "KarLexAI KLX (personal repo)",
-      "LookAtMyQuant (personal repo)",
-      "QUASAR-QAT",
       "Unsloth Dynamic v3.1",
+      "ISTA-DASLab GSQ-RCO",
       "Unsloth Dynamic v3.1 (ISTA same-protocol re-test)",
+      "KarLexAI KLX (personal repo)",
       "Magnitude GGUF"
     ],
     "protocol": [
       "4-Bench / BFCL / 视觉 / Top-1",
-      "AIME / IFEval / MATH-500",
       "AIME25 / GPQA-D / LCB v6 / 3-task均值",
-      "AIME25 / GPQA-D / LCB v6 / 3-task均值 / 零样本",
       "AIME25 / GPQA-D / LCB v6 / 零样本 / PPL",
-      "GSM8K / HumanEval",
-      "GSM8K / MMLU-Pro / IFEval / HumanEval+ / MBPP+ / GPQA-D",
+      "AIME / IFEval / MATH-500",
+      "AIME25 / GPQA-D / LCB v6 / 3-task均值 / 零样本",
       "10 域 / 695K tokens Top-1（vs BF16 GGUF）",
       "Top-1（vs lossless UD-Q8_K_XL）",
       "34 prompts Top-1（vs 原生 MXFP4）",
-      "Top-1（vs Q8_0 参考）",
-      "Top-1（vs UD-Q8_K_XL 参考）"
+      "Top-1（vs Q8_0 参考）"
     ],
     "protocolEn": [
       "4-Bench / BFCL / Vision / Top-1",
-      "AIME / IFEval / MATH-500",
       "AIME25 / GPQA-D / LCB v6 / 3-task mean",
-      "AIME25 / GPQA-D / LCB v6 / 3-task mean / zero-shot",
       "AIME25 / GPQA-D / LCB v6 / zero-shot / PPL",
-      "GSM8K / HumanEval",
-      "GSM8K / MMLU-Pro / IFEval / HumanEval+ / MBPP+ / GPQA-D",
+      "AIME / IFEval / MATH-500",
+      "AIME25 / GPQA-D / LCB v6 / 3-task mean / zero-shot",
       "10-domain / 695K-token Top-1 (vs BF16 GGUF)",
       "Top-1 (vs lossless UD-Q8_K_XL)",
       "34-prompt Top-1 (vs native MXFP4)",
-      "Top-1 (vs Q8_0 reference)",
-      "Top-1 (vs UD-Q8_K_XL reference)"
+      "Top-1 (vs Q8_0 reference)"
     ]
   },
   "labels": {
@@ -2014,17 +2177,215 @@
         "en": "Unified reference tier · Unsloth UD-Q2_K_XL"
       },
       "note": {
-        "zh": "6 个模型唯一共同拥有的同名 Unsloth GGUF 档位；综合总览首图与结论表的柱高、估算综合分统一按此档计算。",
-        "en": "The only same-name Unsloth GGUF tier shared by all six models; the lead composite overview chart and takeaways table compute every model at this tier."
+        "zh": "5 个模型唯一共同拥有的同名 Unsloth GGUF 档位；综合总览首图与结论表的柱高、估算综合分统一按此档计算。",
+        "en": "The only same-name Unsloth GGUF tier shared by all five models; the lead composite overview chart and takeaways table compute every model at this tier."
       },
       "tiers": {
         "Qwen4-35B-A3B": "T07",
         "Qwen3.8-Flash-Next": "T88",
         "Qwen3.8-27B": "T31",
-        "Inkling2 Mini": "T89",
         "Muse Glimmer 1.5-30B": "T64",
         "Mistral 5 Nano 95B": "T75"
       }
     }
+  },
+  "panelMeta": {
+    "qwen4-ud": {
+      "label": {
+        "zh": "Unsloth Dynamic v3.1 · Qwen4 全档",
+        "en": "Unsloth Dynamic v3.1 · Qwen4"
+      },
+      "fidelityClass": {
+        "zh": "下游准确率保持率",
+        "en": "Downstream accuracy retention"
+      },
+      "note": {
+        "zh": "4-Bench 300 题汇总准确率（GSM8K / MATH-500 / CRUXEval-O / MMLU-Pro，thinking on）相对 BF16 基线；该面板 Top-1 与视觉为 token/视觉指标，未混入。",
+        "en": "4-Bench aggregate accuracy (GSM8K / MATH-500 / CRUXEval-O / MMLU-Pro, thinking on) relative to BF16; panel Top-1 and vision metrics are excluded."
+      }
+    },
+    "qwen4-gsq": {
+      "label": {
+        "zh": "ISTA-DASLab GSQ-RCO · Qwen4",
+        "en": "ISTA-DASLab GSQ-RCO · Qwen4"
+      },
+      "fidelityClass": {
+        "zh": "下游任务保持率",
+        "en": "Downstream task retention"
+      },
+      "note": {
+        "zh": "AIME25 / GPQA-Diamond / LiveCodeBench v6 三项相对 BF16 的保持率；体积为 GPU 权重，n-gram 表另驻留系统内存。",
+        "en": "Retention on AIME25 / GPQA-Diamond / LiveCodeBench v6 vs BF16; size is GPU weights only (n-gram table stays in system RAM)."
+      }
+    },
+    "q27-gsq": {
+      "label": {
+        "zh": "ISTA-DASLab GSQ-RCO · Qwen3.8-27B",
+        "en": "ISTA-DASLab GSQ-RCO · Qwen3.8-27B"
+      },
+      "fidelityClass": {
+        "zh": "任务 + PPL 保持率（几何平均）",
+        "en": "Task + PPL retention (geometric mean)"
+      },
+      "note": {
+        "zh": "AIME25 / GPQA-D / LCB v6 三项任务 + WikiText-2 / C4 / FineWeb-Edu 三项 PPL，共 6 项相对 BF16 比值的几何平均；逐档已按卡片原表复核。",
+        "en": "Geometric mean of six ratios vs BF16: AIME25 / GPQA-D / LCB v6 plus WikiText-2 / C4 / FineWeb-Edu PPL; verified row-by-row against the card table."
+      }
+    },
+    "q27-gsq-ud": {
+      "label": {
+        "zh": "Unsloth Dynamic v3.1 · 27B（ISTA 同协议复测）",
+        "en": "Unsloth Dynamic v3.1 · 27B (ISTA same-protocol re-test)"
+      },
+      "fidelityClass": {
+        "zh": "同协议复测（6 项几何平均）",
+        "en": "Same-protocol re-test (6-way geometric mean)"
+      },
+      "note": {
+        "zh": "ISTA 在同协议下复测的 3 个 UD 档；Unsloth 官方逐档表为图片，故取 ISTA 卡片原表计算。",
+        "en": "Three UD tiers re-tested by ISTA under the same protocol; used because Unsloth's own per-tier table is an image."
+      }
+    },
+    "q27-klx": {
+      "label": {
+        "zh": "KarLexAI KLX · Qwen3.8-27B（个人仓库）",
+        "en": "KarLexAI KLX · Qwen3.8-27B (personal repo)"
+      },
+      "fidelityClass": {
+        "zh": "下游任务保持率（小样本）",
+        "en": "Downstream task retention (small sample)"
+      },
+      "note": {
+        "zh": "AIME / IFEval / MATH-500 三项相对 BF16；个人仓库样本较窄，标为非主档，仅作参照。",
+        "en": "AIME / IFEval / MATH-500 retention vs BF16; narrow personal-repo sample, non-primary reference only."
+      }
+    },
+    "flash-gsq": {
+      "label": {
+        "zh": "ISTA-DASLab GSQ-RCO · Flash-Next",
+        "en": "ISTA-DASLab GSQ-RCO · Flash-Next"
+      },
+      "fidelityClass": {
+        "zh": "下游任务保持率",
+        "en": "Downstream task retention"
+      },
+      "note": {
+        "zh": "AIME25 / GPQA-D / LCB v6 及任务均分相对 BF16；已对照 ISTA 卡片原表。",
+        "en": "AIME25 / GPQA-D / LCB v6 task mean retention vs BF16; checked against the ISTA card."
+      }
+    },
+    "unsloth-flash": {
+      "label": {
+        "zh": "Unsloth Dynamic v3.1 · Flash-Next UD-Q2_K_XL",
+        "en": "Unsloth Dynamic v3.1 · Flash-Next UD-Q2_K_XL"
+      },
+      "fidelityClass": {
+        "zh": "Top-1 token 一致率（单档）",
+        "en": "Top-1 token agreement (single tier)"
+      },
+      "note": {
+        "zh": "Unsloth 官方逐档表 UD-Q2_K_XL：Top-1 一致率 82.715% vs Q8_0 参考（188.2GB）；token 级指标，与下游准确率保持率不同层。",
+        "en": "Unsloth table for UD-Q2_K_XL: Top-1 agreement 82.715% vs Q8_0 reference (188.2GB); token-level metric, a different layer from downstream retention."
+      }
+    },
+    "unsloth-muse": {
+      "label": {
+        "zh": "Unsloth Dynamic v3.1 · Muse Glimmer 1.5",
+        "en": "Unsloth Dynamic v3.1 · Muse Glimmer 1.5"
+      },
+      "fidelityClass": {
+        "zh": "Top-1 token 一致率",
+        "en": "Top-1 token agreement"
+      },
+      "note": {
+        "zh": "10 个任务域约 695K tokens，相对 BF16 GGUF；13 档已逐行对照 Unsloth 表。",
+        "en": "10 task areas, ~695K tokens, vs BF16 GGUF; all 13 rows checked against the Unsloth table."
+      }
+    },
+    "unsloth-nano": {
+      "label": {
+        "zh": "Unsloth Dynamic v3.1 · Mistral 5 Nano",
+        "en": "Unsloth Dynamic v3.1 · Mistral 5 Nano"
+      },
+      "fidelityClass": {
+        "zh": "Top-1 token 一致率",
+        "en": "Top-1 token agreement"
+      },
+      "note": {
+        "zh": "10 个任务域，相对 lossless UD-Q8_K_XL；6 档已逐行对照 Unsloth 表。",
+        "en": "10 task areas vs lossless UD-Q8_K_XL; all 6 rows checked against the Unsloth table."
+      }
+    },
+    "magnitude-nano": {
+      "label": {
+        "zh": "Magnitude GGUF · Mistral 5 Nano",
+        "en": "Magnitude GGUF · Mistral 5 Nano"
+      },
+      "fidelityClass": {
+        "zh": "Top-1 token 一致率（参考原生 MXFP4）",
+        "en": "Top-1 token agreement (vs native MXFP4)"
+      },
+      "note": {
+        "zh": "34 prompts / 24,325 token 位置，参考为原生 MXFP4（非 BF16），并与 Forward KL 一同公布；跨参考基线不可直接比绝对值。",
+        "en": "34 prompts / 24,325 token positions vs native MXFP4 (not BF16), published with Forward KL; reference differs, so absolute values are not directly comparable."
+      }
+    }
+  },
+  "sourceVerified": "2026-12-21",
+  "verification": {
+    "date": "2026-12-21",
+    "summary": {
+      "zh": "官方原分共 44 个数值（5 模型 × 12 项中已公布项），逐项对照发布方页面；保真度 64 档来自 10 个发布方面板，主面板逐行复核；全部来源链接均在 2026-12-21 实际打开核对。核验只保证转录与口径标注一致，不代表本站独立复现。",
+      "en": "44 official-score values (published cells across 5 models × 12 benchmarks) were checked against publisher pages; 64 fidelity tiers come from 10 publisher panels, with primary panels verified row-by-row; every source link was opened and checked on 2026-12-21. Verification means accurate transcription and labeling, not independent reproduction."
+    },
+    "discrepancies": [
+      {
+        "id": "meta-vs-qwen",
+        "title": {
+          "zh": "Qwen 官方表 vs Meta 对照表",
+          "en": "Qwen official table vs Meta comparison table"
+        },
+        "body": {
+          "zh": "Meta 的 Muse Glimmer 对照表列出 Qwen4 DeepSWE 63.0（Qwen 原表 61.8）、27B DeepSWE 49.1（原表 42.2）、Qwen4 AA-Briefcase 1485（原表 1486）。本矩阵对 Qwen 系模型统一采用 Qwen 官方同协议表，并在 Muse 行保留 Meta 自己的分数。",
+          "en": "Meta's Muse Glimmer comparison lists Qwen4 DeepSWE 63.0 (Qwen table: 61.8), 27B DeepSWE 49.1 (42.2), and Qwen4 AA-Briefcase 1485 (1486). This matrix uses Qwen's own shared-protocol table for Qwen models and keeps Meta's own scores for Muse."
+        },
+        "url": "https://unsloth.ai/docs/models/muse-glimmer"
+      },
+      {
+        "id": "nano-briefcase",
+        "title": {
+          "zh": "Mistral 5 Nano 的 AA-Briefcase 口径不同",
+          "en": "Mistral 5 Nano AA-Briefcase uses a different scale"
+        },
+        "body": {
+          "zh": "Mistral AI 官方模型卡给出 AA-Briefcase 54.6，但该列是 0–100 指数刻度，不是本矩阵使用的 Elo；因此 Nano 的 AA-Briefcase 留空，不参与估算。同时模型卡另有“Coding Agent Index Terminal Bench 25.8”，与主表 32.8 口径不同，本矩阵取主表 32.8。",
+          "en": "Mistral's official card lists AA-Briefcase 54.6 on a 0–100 index scale, not the Elo scale used here, so Nano is left blank for AA-Briefcase. Its separate Coding Agent Index Terminal Bench of 25.8 is a different protocol; we use 32.8 from the main table."
+        },
+        "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
+      },
+      {
+        "id": "q27-ud-retest",
+        "title": {
+          "zh": "27B 的 Unsloth UD 档为 ISTA 同协议复测",
+          "en": "27B Unsloth UD tiers use ISTA same-protocol re-test"
+        },
+        "body": {
+          "zh": "Unsloth 官方 27B 逐档表为图片，不能稳定转录；本矩阵的 3 个 UD 档（T30–T32）取 ISTA-DASLab GSQ-RCO 卡片同场同协议复测值，按 6 项相对 BF16 比值几何平均。",
+          "en": "Unsloth's official 27B per-tier table is an image and cannot be transcribed reliably; the three UD tiers (T30–T32) use ISTA-DASLab's same-run, same-protocol re-test, computed as the geometric mean of six ratios vs BF16."
+        },
+        "url": "https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF"
+      },
+      {
+        "id": "partial-coverage",
+        "title": {
+          "zh": "部分覆盖不补零",
+          "en": "Partial coverage is never zero-filled"
+        },
+        "body": {
+          "zh": "Muse 官方只公布 5 项同名分，Nano 只公布 3 项 AA 同协议分；其余 7 / 9 项保持空白，综合分只对已公布项平均并标覆盖 5/12、3/12，不与 12/12 模型直接横比。",
+          "en": "Muse publishes 5 same-name scores and Nano 3 AA shared-protocol scores; the remaining 7 / 9 cells stay blank. Composite averages only reported items and marks 5/12 or 3/12 coverage, never compared head-to-head with 12/12 models."
+        }
+      }
+    ]
   }
 }

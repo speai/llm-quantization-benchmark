@@ -121,7 +121,8 @@ function initMetric(){
       .map(function(q){var e=estimate(metric,q);return e?{q:q,e:e}:null}).filter(Boolean)
       .sort(function(a,b){return b.e.val-a.e.val});
     $('mtRows').innerHTML=arr.map(function(o,i){
-      return '<tr'+(i===0?' class="best"':'')+'><td>'+esc(o.q.q)+'</td><td>'+esc(o.q.model)+'</td><td>'+esc(o.q.provider)+'</td><td class="num">'+o.q.gb+'</td><td class="num">'+Number(o.q.fidelity).toFixed(2)+'%</td><td class="num">'+o.e.val.toFixed(1)+'</td><td class="num">'+(o.e.val/o.e.base*100).toFixed(1)+'%</td></tr>';
+      var src=o.q.source?'<a href="'+esc(o.q.source)+'" target="_blank" rel="noopener">'+(DATA.en?'Source ↗':'来源 ↗')+'</a>':'—';
+      return '<tr'+(i===0?' class="best"':'')+'><td>'+esc(o.q.q)+'</td><td>'+esc(o.q.model)+'</td><td>'+esc(o.q.provider)+'</td><td class="num">'+o.q.gb+'</td><td class="num">'+Number(o.q.fidelity).toFixed(2)+'%</td><td class="num">'+o.e.val.toFixed(1)+'</td><td class="num">'+(o.e.val/o.e.base*100).toFixed(1)+'%</td><td>'+src+'</td></tr>';
     }).join('');
     var lg=$('mtLegend');lg.textContent='';
     DATA.models.forEach(function(m){

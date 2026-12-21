@@ -1,16 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 720" width="1320" height="720" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" role="img" aria-label="Six models · size × estimated composite">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 720" width="1320" height="720" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" role="img" aria-label="Five models · size × estimated composite">
 <rect width="1320" height="720" fill="#ffffff"/>
-<text x="40" y="42" font-size="24" font-weight="700" fill="#1f2328">Six models · size × estimated composite</text>
-<text x="40" y="66" font-size="13" fill="#57606a">Estimated composite = composite (12-benchmark normalised equal-weight mean) × fidelity ÷ 100 · 78 quant tiers / 6 models / 12 benchmarks · data checked 2026-12-21</text>
+<text x="40" y="42" font-size="24" font-weight="700" fill="#1f2328">Five models · size × estimated composite</text>
+<text x="40" y="66" font-size="13" fill="#57606a">Estimated composite = composite (12-benchmark normalised equal-weight mean) × fidelity ÷ 100 · 64 quant tiers / 5 models / 12 benchmarks · data checked 2026-12-21</text>
 <text x="40" y="90" font-size="11.8" fill="#7d8590">● Large solid dot = recommended primary tier　◎ Green ring = fidelity ≥ 98%　◌ Dashed ring = partial coverage (Muse 5/12 · Nano 3/12)　Label = unified tier UD-Q2_K_XL</text>
-<circle cx="854.0" cy="32" r="4.5" fill="#e8590c"/>
-<text x="863.0" y="36" font-size="12.5" font-weight="600" fill="#57606a">Qwen4</text>
-<circle cx="924.0" cy="32" r="4.5" fill="#7048e8"/>
-<text x="933.0" y="36" font-size="12.5" font-weight="600" fill="#57606a">Flash-Next</text>
-<circle cx="1029.0" cy="32" r="4.5" fill="#1c7ed6"/>
-<text x="1038.0" y="36" font-size="12.5" font-weight="600" fill="#57606a">27B</text>
-<circle cx="1085.0" cy="32" r="4.5" fill="#2f9e44"/>
-<text x="1094.0" y="36" font-size="12.5" font-weight="600" fill="#57606a">Inkling</text>
+<circle cx="938.0" cy="32" r="4.5" fill="#e8590c"/>
+<text x="947.0" y="36" font-size="12.5" font-weight="600" fill="#57606a">Qwen4</text>
+<circle cx="1008.0" cy="32" r="4.5" fill="#7048e8"/>
+<text x="1017.0" y="36" font-size="12.5" font-weight="600" fill="#57606a">Flash-Next</text>
+<circle cx="1113.0" cy="32" r="4.5" fill="#1c7ed6"/>
+<text x="1122.0" y="36" font-size="12.5" font-weight="600" fill="#57606a">27B</text>
 <circle cx="1169.0" cy="32" r="4.5" fill="#0ca678"/>
 <text x="1178.0" y="36" font-size="12.5" font-weight="600" fill="#57606a">Muse†</text>
 <circle cx="1239.0" cy="32" r="4.5" fill="#e03131"/>
@@ -58,20 +56,6 @@
 <circle cx="484.4" cy="265.3" r="4.2" fill="#1c7ed6" stroke="#ffffff" stroke-width="1.5" opacity="0.82"/>
 <circle cx="580.9" cy="264.2" r="7.4" fill="none" stroke="#0a8f6c" stroke-width="1.5" opacity=".85"/>
 <circle cx="580.9" cy="264.2" r="4.2" fill="#1c7ed6" stroke="#ffffff" stroke-width="1.5" opacity="0.82"/>
-<circle cx="507.9" cy="276.9" r="7.4" fill="none" stroke="#0a8f6c" stroke-width="1.5" opacity=".85"/>
-<circle cx="507.9" cy="276.9" r="4.2" fill="#2f9e44" stroke="#ffffff" stroke-width="1.5" opacity="0.82"/>
-<circle cx="564.7" cy="275.5" r="7.4" fill="none" stroke="#0a8f6c" stroke-width="1.5" opacity=".85"/>
-<circle cx="564.7" cy="275.5" r="4.2" fill="#2f9e44" stroke="#ffffff" stroke-width="1.5" opacity="0.82"/>
-<circle cx="615.7" cy="275.4" r="7.4" fill="none" stroke="#0a8f6c" stroke-width="1.5" opacity=".85"/>
-<circle cx="615.7" cy="275.4" r="4.2" fill="#2f9e44" stroke="#ffffff" stroke-width="1.5" opacity="0.82"/>
-<circle cx="636.7" cy="275.0" r="7.4" fill="none" stroke="#0a8f6c" stroke-width="1.5" opacity=".85"/>
-<circle cx="636.7" cy="275.0" r="4.2" fill="#2f9e44" stroke="#ffffff" stroke-width="1.5" opacity="0.82"/>
-<circle cx="658.4" cy="275.1" r="7.4" fill="none" stroke="#0a8f6c" stroke-width="1.5" opacity=".85"/>
-<circle cx="658.4" cy="275.1" r="4.2" fill="#2f9e44" stroke="#ffffff" stroke-width="1.5" opacity="0.82"/>
-<circle cx="692.6" cy="276.5" r="7.4" fill="none" stroke="#0a8f6c" stroke-width="1.5" opacity=".85"/>
-<circle cx="692.6" cy="276.5" r="4.2" fill="#2f9e44" stroke="#ffffff" stroke-width="1.5" opacity="0.82"/>
-<circle cx="736.2" cy="275.5" r="7.4" fill="none" stroke="#0a8f6c" stroke-width="1.5" opacity=".85"/>
-<circle cx="736.2" cy="275.5" r="4.2" fill="#2f9e44" stroke="#ffffff" stroke-width="1.5" opacity="0.82"/>
 <circle cx="478.0" cy="202.2" r="8.5" fill="none" stroke="#0ca678" stroke-width="1.2" stroke-dasharray="2.4 2.2" opacity=".9"/>
 <circle cx="478.0" cy="202.2" r="4.2" fill="#0ca678" stroke="#ffffff" stroke-width="1.5" opacity="0.82"/>
 <circle cx="503.2" cy="194.7" r="8.5" fill="none" stroke="#0ca678" stroke-width="1.2" stroke-dasharray="2.4 2.2" opacity=".9"/>
@@ -113,7 +97,6 @@
 <circle cx="1094.9" cy="142.1" r="7.4" fill="none" stroke="#0a8f6c" stroke-width="1.5" opacity=".85"/>
 <circle cx="1094.9" cy="142.1" r="4.2" fill="#e03131" stroke="#ffffff" stroke-width="1.5" opacity="0.82"/>
 <circle cx="1203.8" cy="262.0" r="4.2" fill="#7048e8" stroke="#ffffff" stroke-width="1.5" opacity="0.82"/>
-<circle cx="419.3" cy="304.2" r="4.2" fill="#2f9e44" stroke="#ffffff" stroke-width="1.5" opacity="0.82"/>
 <circle cx="444.7" cy="214.2" r="5.2" fill="#e8590c" stroke="#ffffff" stroke-width="1.5" opacity="1"/>
 <circle cx="444.7" cy="214.2" r="1.8" fill="#ffffff"/>
 <circle cx="480.1" cy="196.3" r="8.4" fill="none" stroke="#0a8f6c" stroke-width="1.5" opacity=".85"/>
@@ -212,20 +195,6 @@
 <circle cx="1224.8" cy="183.2" r="8.4" fill="none" stroke="#0a8f6c" stroke-width="1.5" opacity=".85"/>
 <circle cx="1224.8" cy="183.2" r="5.2" fill="#7048e8" stroke="#ffffff" stroke-width="1.5" opacity="1"/>
 <circle cx="1224.8" cy="183.2" r="1.8" fill="#ffffff"/>
-<circle cx="104.7" cy="353.6" r="5.2" fill="#2f9e44" stroke="#ffffff" stroke-width="1.5" opacity="1"/>
-<circle cx="104.7" cy="353.6" r="1.8" fill="#ffffff"/>
-<circle cx="178.8" cy="328.4" r="5.2" fill="#2f9e44" stroke="#ffffff" stroke-width="1.5" opacity="1"/>
-<circle cx="178.8" cy="328.4" r="1.8" fill="#ffffff"/>
-<circle cx="226.5" cy="303.3" r="5.2" fill="#2f9e44" stroke="#ffffff" stroke-width="1.5" opacity="1"/>
-<circle cx="226.5" cy="303.3" r="1.8" fill="#ffffff"/>
-<circle cx="407.6" cy="281.7" r="5.2" fill="#2f9e44" stroke="#ffffff" stroke-width="1.5" opacity="1"/>
-<circle cx="407.6" cy="281.7" r="1.8" fill="#ffffff"/>
-<circle cx="492.0" cy="274.3" r="8.4" fill="none" stroke="#0a8f6c" stroke-width="1.5" opacity=".85"/>
-<circle cx="492.0" cy="274.3" r="5.2" fill="#2f9e44" stroke="#ffffff" stroke-width="1.5" opacity="1"/>
-<circle cx="492.0" cy="274.3" r="1.8" fill="#ffffff"/>
-<circle cx="540.2" cy="270.2" r="8.4" fill="none" stroke="#0a8f6c" stroke-width="1.5" opacity=".85"/>
-<circle cx="540.2" cy="270.2" r="5.2" fill="#2f9e44" stroke="#ffffff" stroke-width="1.5" opacity="1"/>
-<circle cx="540.2" cy="270.2" r="1.8" fill="#ffffff"/>
 <circle cx="615.7" cy="173.0" r="9.5" fill="none" stroke="#0ca678" stroke-width="1.2" stroke-dasharray="2.4 2.2" opacity=".9"/>
 <circle cx="615.7" cy="173.0" r="5.2" fill="#0ca678" stroke="#ffffff" stroke-width="1.5" opacity="1"/>
 <circle cx="615.7" cy="173.0" r="1.8" fill="#ffffff"/>
@@ -242,7 +211,6 @@
 <text x="615.6" y="229.7" text-anchor="end" font-size="12.5" font-weight="600" fill="#1f2328" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">Qwen4 · UD-Q2_K_XL · 16.2GB → 88.6</text>
 <text x="1191.8" y="248.0" text-anchor="end" font-size="12.5" font-weight="600" fill="#1f2328" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">Flash-Next · UD-Q2_K_XL · 78.9GB → 74.2</text>
 <text x="432.7" y="270.5" text-anchor="end" font-size="12.5" font-weight="600" fill="#1f2328" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">27B · UD-Q2_K_XL · 9.8GB → 70.5</text>
-<text x="407.3" y="330.2" text-anchor="end" font-size="12.5" font-weight="600" fill="#1f2328" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">Inkling · UD-Q2_K_XL · 9.14GB → 65.8</text>
 <text x="519.5" y="172.4" text-anchor="end" font-size="12.5" font-weight="600" fill="#1f2328" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">Muse · UD-Q2_K_XL · 12.44GB → 88.4</text>
 <text x="953.0" y="151.2" text-anchor="start" font-size="12.5" font-weight="600" fill="#1f2328" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">Nano · UD-Q2_K_XL · 38.33GB → 89.4</text>
 <line x1="40" y1="690" x2="1280" y2="690" stroke="#e6e8eb" stroke-width="1"/>

@@ -5,7 +5,7 @@
  * 口径：
  *  1. 每项基准，以全部收录模型中该基准的最高官方分 = 100，做归一化（Elo 项按比例折算，仅方向参考）。
  *  2. 模型综合分 = 其已公布基准项的归一化分等权算术平均；coverage = 已公布项数（0–12）。
- *     - 4 个模型覆盖 12/12（Qwen4 / Flash-Next / 27B / Inkling，可互比、可横比）。
+ *     - 3 个模型覆盖 12/12（Qwen4 / Flash-Next / 27B，可互比、可横比）。
  *     - Muse 覆盖 5/12（TB / DeepSWE / FrontierCode / AutomationBench / Briefcase）。
  *     - Nano 覆盖 3/12（TB / FrontierCode / AutomationBench，AA 官方同协议表）。
  *  3. 共同 3 项综合分 comp3 = 仅用 tb / fc / auto 三项的归一化均值 —— 6 个模型全覆盖、同口径可比。
@@ -49,7 +49,7 @@ export function computeComposites(data) {
   return { max, common, models };
 }
 
-/** 统一对照档：Unsloth UD-Q2_K_XL（6 模型唯一共同同名 Unsloth 档），返回该模型的 tier 对象 */
+/** 统一对照档：Unsloth UD-Q2_K_XL（5 模型唯一共同同名 Unsloth 档），返回该模型的 tier 对象 */
 export function unifiedRefTier(data, modelName) {
   const ref = data.composite && data.composite.unifiedRef;
   if (!ref || !ref.tiers) throw new Error('data.composite.unifiedRef missing');
