@@ -1,0 +1,201 @@
+#!/usr/bin/env node
+/**
+ * build_readme.mjs — 图优先的 GitHub 仓库首页 README：
+ *   ../README.md（英文，仓库根）与 README.zh.md（中文，docs/）
+ *
+ * 说明、公式、来源台账、逐档明细全部链接到在线站点；README 只保留：
+ * 2 张主图 + 12 项基准小图（每张点进独立页）+ 少量入口链接。
+ * 用法：node tools/build_readme.mjs
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { computeComposites } from './compute.mjs';
+
+const SITE_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const REPO_ROOT = path.resolve(SITE_ROOT, '..');
+const data = JSON.parse(fs.readFileSync(path.join(SITE_ROOT, 'data/matrix4d.json'), 'utf8'));
+const NB = data.benchmarks.length;
+const NM = data.models.length;
+const NT = data.tiers.length;
+const CHECKED = data.dataChecked;
+const REFQ = data.composite.unifiedRef.q;
+const PRED = 'https://github.com/lifeidle/llm-quant-benchmarks';
+const SLUG = { tb: 'terminal-bench', ds: 'deepswe', fc: 'frontiercode', nl: 'nl2repo', apex: 'apex-agents', work: 'work360', auto: 'automationbench', health: 'healthbench', gpqa: 'gpqa', chart: 'chartography', video: 'videoindex', brief: 'aa-briefcase' };
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const ZH = 'https://quant.specul.com/';
+const EN = 'https://quant.specul.com/en/';
+
+const meta = {
+  en: {
+    out: path.join(REPO_ROOT, 'README.md'),
+    img: 'docs/assets',
+    site: EN,
+    licenseData: 'docs/LICENSE-DATA.md',
+    licenseCode: 'docs/LICENSE',
+    dataFile: 'docs/data/matrix4d.json',
+    toolsDir: 'docs/tools/',
+    page: (slug) => `${EN}benchmark/${slug}.html`,
+    title: 'LLM Quantization Benchmark',
+    subtitle: `Official original-weight score × quantization fidelity = estimated score · ${NM} models / ${NT} tiers / ${NB} benchmarks`,
+    badges: [
+      ['Live site', 'quant.specul.com', '4c6ef5', EN],
+      ['Benchmark column', `${NB} pages`, '0ca678', `${EN}benchmark/`],
+      ['Source ledger', `checked ${CHECKED}`, 'e8590c', `${EN}benchmark/#ledger`],
+      ['Models', String(NM), '1c7ed6', '#lead-chart'],
+      ['Quant tiers', String(NT), '7048e8', '#size-composite'],
+      ['Data', 'CC BY 4.0', '868e96', 'docs/LICENSE-DATA.md'],
+    ],
+    topLinks: `English · [简体中文](docs/README.zh.md) · [Live site](${EN}) · [Chinese site](${ZH}) · [Benchmark column](${EN}benchmark/) · [Source ledger](${EN}benchmark/#ledger) · [GitHub](https://github.com/speai/llm-quantization-benchmark)`,
+    tags: '`GGUF` `quantization` `quantization-benchmark` `llm-quantization-benchmark` `llm-quant-benchmarks` `model-selection` `fidelity` `local-llm` `Qwen4` `Muse-Glimmer` `Mistral-5`',
+    leadId: 'lead-chart',
+    leadH: `Lead chart · ${NM} models × ${NB} benchmarks`,
+    leadAlt: `${NM}-model ${NB}-benchmark composite selection overview at unified tier Unsloth ${REFQ}`,
+    leadCap: `Click the chart to open the interactive site · [Open the ${NB} benchmark pages](${EN}benchmark/) · [Source ledger](${EN}benchmark/#ledger)`,
+    scatterId: 'size-composite',
+    scatterH: 'Size × estimated composite',
+    scatterAlt: `${NT} quantization tiers across ${NM} models: size GB (log) × estimated composite score`,
+    scatterCap: 'Click the chart to open the live matrix and lock any tier.',
+    smallH: `${NB} benchmarks · small charts`,
+    smallLead: `Each small chart uses the unified tier **Unsloth \`${REFQ}\`**: bar = estimated score ÷ the benchmark's top official score (= 100). Click any chart to open its standalone page for parameters, all ${NT} tier rows and official sources. Missing official scores stay blank, never zero-filled.`,
+    exploreH: 'Explore',
+    explore: `- **[Interactive matrix](${EN})** — switch benchmark / model, apply 4D filters and lock any tier.\n- **[Benchmark column](${EN}benchmark/)** — ${NB} standalone pages, VRAM matrix, commonality and the [source ledger](${EN}benchmark/#ledger).\n- **[Data sources & verification](${EN}benchmark/#ledger)** — every official score and fidelity panel traced to its publisher URL; verification date ${CHECKED}; 4 documented discrepancies.\n- **[Raw dataset](docs/data/matrix4d.json)** · [Build scripts](docs/tools/) · [Data license](docs/LICENSE-DATA.md) · [Code license](docs/LICENSE).`,
+    methodH: 'Read the chart correctly',
+    method: `- **Estimated score(M, Q, T) = official score(M, T) × fidelity(Q) ÷ 100.**\n- **Composite** = equal-weight mean of ${NB} benchmarks normalised to the top official score = 100; partial-coverage models are marked † and never zero-filled.\n- **Directional only:** panels differ across publishers (accuracy retention, task+PPL, Top-1), so compare direction — not citable measured scores. [Read the full method and the 4 discrepancy notes](${EN}benchmark/#ledger).`,
+    modelsH: 'Models & updates',
+    modelsLine: data.models.map((m) => m.name).join(' · '),
+    update: `Data checked **${CHECKED}** · This repo continues [lifeidle/llm-quant-benchmarks](${PRED}) (same author); since ${CHECKED}, model, benchmark, tier and source-ledger updates land here.`,
+  },
+  zh: {
+    out: path.join(SITE_ROOT, 'README.zh.md'),
+    img: 'assets',
+    site: ZH,
+    licenseData: 'LICENSE-DATA.md',
+    licenseCode: 'LICENSE',
+    dataFile: 'data/matrix4d.json',
+    toolsDir: 'tools/',
+    page: (slug) => `${ZH}benchmark/${slug}.html`,
+    title: 'LLM Quantization Benchmark',
+    subtitle: `官方原权重分 × 量化保真度 = 估算分 · ${NM} 模型 / ${NT} 个量化档 / ${NB} 项基准`,
+    badges: [
+      ['Live site', 'quant.specul.com', '4c6ef5', ZH],
+      ['Benchmark pages', `${NB} pages`, '0ca678', `${ZH}benchmark/`],
+      ['Source ledger', `checked ${CHECKED}`, 'e8590c', `${ZH}benchmark/#ledger`],
+      ['Models', String(NM), '1c7ed6', '#lead-chart'],
+      ['Quant tiers', String(NT), '7048e8', '#size-composite'],
+      ['Data', 'CC BY 4.0', '868e96', 'LICENSE-DATA.md'],
+    ],
+    topLinks: `[English](../README.md) · 简体中文 · [在线站](${ZH}) · [英文站](${EN}) · [基准专栏](${ZH}benchmark/) · [来源台账](${ZH}benchmark/#ledger) · [GitHub](https://github.com/speai/llm-quantization-benchmark)`,
+    tags: '`GGUF` `量化` `量化基准` `llm-quantization-benchmark` `llm-quant-benchmarks` `本地部署` `模型选型` `保真度` `Qwen4` `Muse-Glimmer` `Mistral-5`',
+    leadId: 'lead-chart',
+    leadH: `首图 · ${NM} 模型 × ${NB} 项基准综合总览`,
+    leadAlt: `${NM} 模型 ${NB} 项基准综合选型总览，统一档 Unsloth ${REFQ}`,
+    leadCap: `点图进入在线交互版 · [打开 ${NB} 项基准独立页](${ZH}benchmark/) · [来源台账](${ZH}benchmark/#ledger)`,
+    scatterId: 'size-composite',
+    scatterH: '体积 × 综合估算分',
+    scatterAlt: `${NM} 个模型 ${NT} 个量化档：体积 GB（对数轴）× 综合估算分`,
+    scatterCap: '点图进入在线矩阵，点任意圆点锁定该档位明细。',
+    smallH: `${NB} 项基准 · 小图一览`,
+    smallLead: `每张小图统一用 **Unsloth \`${REFQ}\`** 档：柱长 = 估算分 ÷ 该基准最高官方分（= 100）。点任意小图进入对应基准独立页，查看参数细节、全部 ${NT} 档明细与官方来源。官方未公布的项留空，不补零。`,
+    exploreH: '入口',
+    explore: `- **[在线交互首页](${ZH})** — 切换基准任务 / 模型，4D 筛选并锁定任意量化档。\n- **[基准专栏](${ZH}benchmark/)** — ${NB} 项独立页、显存矩阵、机构共同性与[来源台账](${ZH}benchmark/#ledger)。\n- **[数据来源与核验](${ZH}benchmark/#ledger)** — 每个官方分与保真度面板逐条对应发布方 URL；核验日 ${CHECKED}；含 4 条差异记录。\n- **[原始数据](data/matrix4d.json)** · [构建脚本](tools/) · [数据许可](LICENSE-DATA.md) · [代码许可](LICENSE)。`,
+    methodH: '读图口径',
+    method: `- **估算分(M, Q, T) = 官方分(M, T) × 保真度(Q) ÷ 100。**\n- **综合分** = ${NB} 项基准各自以最高官方分 = 100 归一化后的等权平均；部分覆盖模型标 †，缺项不补零。\n- **只判方向**：各发布方面板不同（准确率保持率 / 任务+PPL / Top-1），不引用绝对分。 [查看完整方法与 4 条差异记录](${ZH}benchmark/#ledger)。`,
+    modelsH: '模型与更新',
+    modelsLine: data.models.map((m) => m.name).join(' · '),
+    update: `数据核验 **${CHECKED}** · 本仓接续 [lifeidle/llm-quant-benchmarks](${PRED})（同一作者）；自 ${CHECKED} 起，模型、基准、量化档与来源台账均在本仓更新。`,
+  },
+};
+
+function picture(m, lang, slug, alt) {
+  const dark = `${m.img}/bench/${lang}-dark/${slug}.png`;
+  const light = `${m.img}/bench/${lang}-light/${slug}.png`;
+  return `<picture><source media="(prefers-color-scheme: dark)" srcset="${dark}"><source media="(prefers-color-scheme: light)" srcset="${light}"><img src="${light}" alt="${esc(alt)}" width="100%"></picture>`;
+}
+
+function thumbTable(m, lang) {
+  const cells = data.benchmarks.map((b) => {
+    const slug = SLUG[b.key];
+    const alt = lang === 'zh'
+      ? `${b.name} — ${NM} 模型在统一档 Unsloth ${REFQ} 的估算分与达成率`
+      : `${b.name} — ${NM}-model estimated score and achievement at unified tier Unsloth ${REFQ}`;
+    return `<td align="center" width="50%">\n<a href="${m.page(slug)}">${picture(m, lang, slug, alt)}</a>\n</td>`;
+  });
+  let rows = '';
+  for (let i = 0; i < cells.length; i += 2) rows += `<tr>\n${cells[i]}\n${cells[i + 1] || '<td></td>'}\n</tr>\n`;
+  return `<table>\n${rows}</table>`;
+}
+
+function build(m, lang) {
+  const ovD = `${m.img}/overview${lang === 'en' ? '-en' : ''}-dark.png`;
+  const ovL = `${m.img}/overview${lang === 'en' ? '-en' : ''}.png`;
+  const scD = `${m.img}/overview-scatter${lang === 'en' ? '-en' : ''}-dark.png`;
+  const scL = `${m.img}/overview-scatter${lang === 'en' ? '-en' : ''}.png`;
+  const badgeStr = m.badges.map(([label, msg, color, link]) => {
+    const l = encodeURIComponent(label).replace(/%20/g, '%20');
+    const v = encodeURIComponent(msg).replace(/%20/g, '%20');
+    return `[![${label}](https://img.shields.io/badge/${l}-${v}-${color}?style=flat-square)](${link})`;
+  }).join(' ');
+
+  return `<div align="center">
+
+# ${m.title}
+
+**${m.subtitle}**
+
+${badgeStr}
+
+${m.topLinks}
+
+</div>
+
+${m.tags}
+
+---
+
+<a id="${m.leadId}"></a>
+## ${m.leadH}
+
+<p align="center">
+<a href="${m.site}"><picture><source media="(prefers-color-scheme: dark)" srcset="${ovD}"><source media="(prefers-color-scheme: light)" srcset="${ovL}"><img src="${ovL}" alt="${esc(m.leadAlt)}" width="100%"></picture></a>
+</p>
+
+${m.leadCap}
+
+<a id="${m.scatterId}"></a>
+## ${m.scatterH}
+
+<p align="center">
+<a href="${m.site}"><picture><source media="(prefers-color-scheme: dark)" srcset="${scD}"><source media="(prefers-color-scheme: light)" srcset="${scL}"><img src="${scL}" alt="${esc(m.scatterAlt)}" width="100%"></picture></a>
+</p>
+
+${m.scatterCap}
+
+## ${m.smallH}
+
+${m.smallLead}
+
+${thumbTable(m, lang)}
+
+## ${m.exploreH}
+
+${m.explore}
+
+## ${m.methodH}
+
+${m.method}
+
+## ${m.modelsH}
+
+${m.modelsLine}
+
+${m.update}
+`;
+}
+
+const en = build(meta.en, 'en');
+const zh = build(meta.zh, 'zh');
+fs.writeFileSync(meta.en.out, en);
+fs.writeFileSync(meta.zh.out, zh);
+console.log('wrote', path.relative(REPO_ROOT, meta.en.out), (en.length / 1024).toFixed(1) + ' KB');
+console.log('wrote', path.relative(REPO_ROOT, meta.zh.out), (zh.length / 1024).toFixed(1) + ' KB');
