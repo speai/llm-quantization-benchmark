@@ -7,17 +7,17 @@
 
 ## 1. 核查范围与结论摘要
 
-核查对象为 `docs/` 下站点展示的全部内容：24 项基准定义与说明、5 个模型 × 24 项中的全部官方分数值、64 个量化档的保真度数值与体积、模型名称/商标、图表、页面文字、脚本与样式。
+核查对象为 `docs/` 下站点展示的全部内容：24 项基准定义与说明、5 个模型 × 24 项中的全部官方分数值、67 个量化档的保真度数值与体积、模型名称/商标、图表、页面文字、脚本与样式。
 
 | 项目 | 核查后状态 |
 |---|---|
 | 官方分数值 | **86 个**，全部可逐项追溯到 **3 份官方模型卡**（Qwen / Meta / Mistral），均在开放或公开模型许可下发布 |
-| 量化档 | **64 档 / 10 个面板**，其中 23 档来自 Apache-2.0 / Mistral 5 许可的 HF 仓库，41 档为 Unsloth 文档事实数值（低风险待确认） |
+| 量化档 | **67 档 / 10 个面板**，其中 23 档来自 Apache-2.0 / Mistral 5 许可的 HF 仓库，44 档为 Unsloth 文档事实数值（无明确内容许可，亦无禁止条款；按事实数据引用处理，非阻塞） |
 | 基准名称 | 24 项，仅使用名称与一句事实性说明并链接原发布方，不复制题目/选项/评分脚本 |
 | 图像与素材 | 全部为本地生成 SVG/PNG 或自有品牌资产，无外部字体、CDN、外链图片、模型厂商 Logo |
 | 已清除受限来源 | Artificial Analysis 评测页 / 镜像（HyperAI、BenchLeader）的 **9 个数值**及全部相关来源链接 |
 | 许可文件 | 已拆分原创内容 CC BY 4.0 与第三方内容排除范围，修正 Qwen3.8-Flash-Next / Mistral 5 Nano 许可字段与 CSS 覆盖范围 |
-| 剩余风险 | 1 项低风险待确认（Unsloth 文档站 41 档保真度数值无明确内容许可）；商标均为名义使用；不承诺零风险 |
+| 剩余风险 | 无待确认阻塞项（Unsloth 文档 44 档按事实数据引用处理，无需单独申请授权；仅明确许可且禁止使用时才移除）；商标均为名义使用；不承诺零风险 |
 
 ## 2. 发现的问题与已完成的整改
 
@@ -50,11 +50,11 @@
 - 其余：Qwen4-35B-A3B、Qwen3.8-27B、Muse Glimmer 1.5-30B 确认为 Apache-2.0。
 - Mistral 5 Nano 原 `source` 字段指向 `unsloth/Mistral-5-Nano-95B-A7B-Preview-GGUF`（API 返回 401），已删除该无效字段，统一使用 Mistral 官方模型卡。
 
-### 2.4 Unsloth 文档站保真度 —— 低风险待确认（剩余主要事项）
+### 2.4 Unsloth 文档站保真度 —— 按事实数据引用处理（非阻塞）
 
-- 64 个量化档中 **41 档**（Qwen4 21、Muse 13、Nano 6、Flash-Next 1）的保真度百分比取自 `unsloth.ai/docs/models/*`。截至 2026-12-22 未检索到该文档站明确的内容许可或可引用 ToS；Unsloth 代码包（Apache-2.0 / AGPL-3.0）与 HF GGUF 仓库许可（Apache-2.0 / Qwen Community License 1.0）不自动覆盖文档站文本。
-- **处理**：仅提取单个百分比事实数值（非整表版式、非图片、非文案），独立制图与重算，署名并链接原站，在页面、README、`LICENSE-DATA.md`、`rights-ledger.json` 中单列；按《著作权法》第五条，单纯事实数据本身不受著作权保护，且本站未与 Unsloth 建立受其网站条款约束的账户关系，此路径属事实数据引用而非书面许可。
-- **建议后续**：向 Unsloth 发函确认或取得书面许可；若对方提出异议，立即删除/替换这 41 档，并改用 ISTA-DASLab / KarLexAI / Magnitude 等已许可面板重新选统一对照档。风险等级：**低**。
+- 67 个量化档中 **44 档**（Qwen4 21、Muse 13、Nano 6、Flash-Next 4）的保真度百分比取自 `unsloth.ai/docs/models/*`。截至 2026-12-22 未检索到该文档站明确的内容许可或可引用 ToS，亦未检索到明确禁止本站引用的条款；Unsloth 代码包（Apache-2.0 / AGPL-3.0）与 HF GGUF 仓库许可（Apache-2.0 / Qwen Community License 1.0）不自动覆盖文档站文本。
+- **处理**：仅提取公开的单个事实数值（非整表版式、非图片、非文案），独立制图与重算，署名并链接原站，在页面、README、`LICENSE-DATA.md`、`rights-ledger.json` 中单列。按《著作权法》第五条，单纯事实数据本身不受著作权保护，且本站未与 Unsloth 建立受其网站条款约束的账户关系，此路径属事实数据引用。
+- **口径**：按站长确认口径，无明确许可不视为使用障碍、无需另行申请授权；只有存在明确许可且禁止本站使用的来源才移除。风险登记 R2 状态改为 `accepted-factual-citation`（非阻塞）；如出现明确禁止条款或权利方提出异议，核实后删除 / 替换对应档位并同步重算综合分与统一对照档。
 
 ### 2.5 许可范围表述 —— 已修正
 
@@ -66,7 +66,18 @@
 
 - 上轮曾把 MMMU-Pro 的 Nano 78.4 标注为来自 Mistral 官方模型卡；复查官方卡并无 MMMU-Pro 行。该数值仅来自二手中转，已随 2.1 移除。
 - `Mistral 5 Nano` 官方卡中的 AA-Briefcase 54.6 为 0–100 指数而非 Elo，继续留空不混用。
-- `Qwen3.8-27B` 的 3 个 Unsloth UD 档沿用 ISTA-DASLab 同协议复测值，已在差异记录中保留说明。
+- `Qwen3.8-27B` 的 3 个 Unsloth UD 档沿用 ISTA-DASLab 同协议复测值，已改为按 3 项任务均分相对 BF16 91.87 的保持率计算，并在差异记录中说明。
+
+### 2.7 数据准确性复核与修正（2026-12-22）
+
+- **86 个官方分数值**逐项复对三份官方模型卡，数值与覆盖（24/24、21/24、18/24、14/24、9/24）无变化；Qwen4 UD（21 档）、Muse（13 档）、Nano（6 档）、Magnitude（3 档）逐项核对源表一致，无需改动。
+- **Qwen4 GSQ（T22–T25）**：改用 ISTA README 官方 Recovery 列 95.3 / 96.0 / 100.2 / 98.4（原为自算 3 项均值 96.78 / 97.73 / 99.6 / 99.27）。
+- **27B GSQ（T26–T29）与 UD 复测（T30–T32）**：改用 3 项任务（AIME25 / GPQA-D / LCB v6）均分相对 BF16 91.87 的保持率：93.64 / 97.47 / 99.22 / 99.81 与 85.24 / 97.66 / 98.17（原为自建 6 项几何平均）。
+- **KarLex KLX（T33–T37）**：改用 3 项均分 ÷ BF16 96.2：66.56 / 93.42 / 97.26 / 99.62 / 99.90（原为比值几何平均 64.49 起）。
+- **Flash GSQ（T44–T47）**：改用任务均分 ÷ BF16 93.12：95.65 / 95.75 / 99.41 / 100.15；不混入 zero-shot recovery。
+- **Flash-Next Unsloth 面板（T88–T91）**：原 T88 `UD-Q2_K_XL` 的 82.72 取自 token 级 Top-1（82.715% vs Q8_0），与同面板 GSQ 4 档的下游保持率（95–100）不同层，造成图上“假断崖”。现改为 Unsloth 官方对比图 Average recovery over 12 benchmarks 的 4 个 UD 档：`UD-IQ1_S` 97.9%（66.38GB）、`UD-IQ1_M` 97.4%（68.01GB）、`UD-IQ2_XS` 99.4%（75.83GB）、`UD-IQ3_XXS` 99.9%（83.63GB）；体积取自 Hugging Face 仓库含 n-gram 分片的完整下载体积。全站档数由 64 改为 **67**（Unsloth 由 41 改为 **44**）。
+- **统一对照档**：五个模型统一取 Unsloth 2-bit 动态档；Qwen4 / 27B / Muse / Nano 仍取 `UD-Q2_K_XL`，Flash-Next 改取 `UD-IQ2_XS`（99.4%，因 Unsloth 未公布 `UD-Q2_K_XL` 的 12 项平均恢复率）。
+- **来源文案**：总览 SVG 脚注残留的“Artificial Analysis 同协议评测页 / shared-protocol Artificial Analysis evaluations”已删除，改为实际来源（官方模型卡 + ISTA / Unsloth / KarLexAI / Magnitude）。
 
 ## 3. 权利状态总表
 
@@ -75,10 +86,10 @@
 | Qwen 官方模型卡数值 | 36 个值（Qwen4 / Flash-Next / 27B × 12 项） | Qwen Team / Alibaba Group | Apache-2.0（Flash-Next 自身仓库为 Qwen Community License 1.0） | 开放许可；单个事实数值引用，保留署名 |
 | Meta 官方模型卡数值 | 29 个值（Muse 14 + Qwen 对照 15） | Meta Platforms, Inc. | Apache-2.0 | 开放许可；对照表内方向比较 |
 | Mistral 官方模型卡数值 | 21 个值（Nano 9 + Qwen 对照 12） | Mistral AI | Mistral 5 Ecosystem Open-Weight License | 修改版 MIT 风格开放权重许可；单个事实数值引用 |
-| ISTA-DASLab 保真度 | 15 档 | ISTA-DASLab | Apache-2.0 | 引用数值与几何平均口径 |
+| ISTA-DASLab 保真度 | 15 档 | ISTA-DASLab | Apache-2.0 | 引用官方 Recovery / 任务均分保持率口径 |
 | KarLexAI 保真度 | 5 档 | KarLexAI | Apache-2.0 | 引用数值，注明小样本局限 |
 | Magnitude 保真度 | 3 档 | Magnitude | Mistral 5 Ecosystem Open-Weight License | 引用 Top-1 数值，注明基线不同 |
-| Unsloth 文档保真度 | 41 档 | Unsloth AI | 无明确内容许可（待确认） | 单个事实数值引用 + 独立制图 + 署名链接；低风险 |
+| Unsloth 文档保真度 | 44 档 | Unsloth AI | 无明确内容许可（事实引用，非阻塞） | 单个事实数值引用 + 独立制图 + 署名链接；无需单独授权 |
 | 本站原创整理/算法/图表/文字 | 全站 | specul.com / speai | CC BY 4.0 | 原创内容 |
 | 本站代码/模板/样式 | 全站 | specul.com / speai | MIT | 原创代码 |
 | 模型名称、基准名称、商标 | 全站文字 | 各权利人 | 不适用再许可；名义使用 | 事实识别与对比，无 Logo、无背书暗示 |

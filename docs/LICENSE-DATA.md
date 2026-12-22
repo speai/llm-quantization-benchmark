@@ -20,7 +20,7 @@
 以下内容**不因本仓库的 CC BY 4.0 声明而被再许可**，权利仍归各自权利方；复用者必须同时遵守原权利方的许可与条款：
 
 - **第三方官方基准分数值**：取自 Qwen / Meta / Mistral 官方模型卡的事实数值（86 个值）。来源与许可见下表及 `data/rights-ledger.json`。
-- **第三方量化保真度测量值**：取自 Unsloth 文档、ISTA-DASLab、KarLexAI、Magnitude 等发布方的实测值（64 个量化档）。其中 41 档来自 Unsloth 文档站的单个百分比事实数值，未获得明确书面再许可，详见 `COMPLIANCE.md` 风险 R2。
+- **第三方量化保真度测量值**：取自 Unsloth 文档、ISTA-DASLab、KarLexAI、Magnitude 等发布方的实测值（67 个量化档）。其中 44 档来自 Unsloth 文档站的单个百分比事实数值，未检索到明确内容许可或禁止性条款；按事实数据引用处理，无明确许可不视为障碍、无需另行申请授权，详见 `COMPLIANCE.md` 风险 R2。
 - **模型权重**：Qwen4-35B-A3B、Qwen3.8-27B、Qwen3.8-Flash-Next、Muse Glimmer 1.5-30B、Mistral 5 Nano 95B 的权重与模型卡内容，归各发布方，遵循其自身许可。
 - **基准名称、题目与评测定义**：Terminal Bench、DeepSWE、FrontierCode、GPQA、HLE、OSWorld、VideoMME、MMMU-Pro 等归各自作者或发布机构；本站只引用名称与一句事实性说明，不复制题目、选项或评分脚本。
 - **商标与标识**：Qwen、Meta、Muse Glimmer、Mistral、NemoChonk、Unsloth、ISTA-DASLab、KarLexAI、Magnitude 等名称与标识归各自权利人；本站仅作事实识别与对比中的名义使用，不暗示合作或背书，且全站不使用模型厂商 Logo。
@@ -35,13 +35,13 @@
 
 说明：`Qwen3.8-Flash-Next` 自身仓库许可为 [Qwen Community License 1.0](https://huggingface.co/Qwen/Qwen3.8-Flash-Next/blob/main/LICENSE)（不是 Apache-2.0）；`Qwen3.8-27B` 自身仓库为 Apache-2.0。本站仅引用单个事实数值与基准名称，不复制模型卡全文或图片。
 
-## 4. 量化保真度来源与许可（64 档 / 10 个面板）
+## 4. 量化保真度来源与许可（67 档 / 10 个面板）
 
 | 来源 | 档数 | 许可 / 条款状态 | 使用边界 |
 |---|---|---|---|
-| [Unsloth 文档站](https://unsloth.ai/docs/models/qwen4)（另有 qwen3.8-next / muse-glimmer / mistral-5-nemochonk） | 41 | 截至 2026-12-22 未检索到明确内容许可或可引用 ToS | 仅提取单个百分比事实数值并独立制图、署名与链接；低风险待确认，权利方异议即删除或替换（风险 R2） |
-| [ISTA-DASLab GSQ-RCO 仓库](https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF)（3 个） | 15 | Apache-2.0 | 引用 README 数值及几何平均口径，保留署名 |
-| [KarLexAI Qwen3.8-27B GGUF](https://huggingface.co/KarLexAI/Qwen3.8-27B-GGUF) | 5 | Apache-2.0 | 非主档参照，注明小样本局限 |
+| [Unsloth 文档站](https://unsloth.ai/docs/models/qwen4)（另有 qwen3.8-next / muse-glimmer / mistral-5-nemochonk） | 44 | 截至 2026-12-22 未检索到明确内容许可或可引用 ToS，亦无明确禁止条款 | 仅提取公开的单个事实数值并独立重算制图、署名与链接；按事实数据引用处理，无需单独申请授权（风险 R2 非阻塞）；出现明确禁止条款或异议时核实后删除或替换 |
+| [ISTA-DASLab GSQ-RCO 仓库](https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF)（3 个） | 15 | Apache-2.0 | 引用 README 官方 Recovery 与任务均分保持率口径，保留署名 |
+| [KarLexAI Qwen3.8-27B GGUF](https://huggingface.co/KarLexAI/Qwen3.8-27B-GGUF) | 5 | Apache-2.0 | 引用三项均分保持率，注明小样本局限 |
 | [magnitudedev NemoChonk Nano GGUF](https://huggingface.co/magnitudedev/NemoChonk-Nano-95B-A7B-Preview-GGUF) | 3 | Mistral 5 Ecosystem Open-Weight License | 引用 Top-1 保真度并注明参考基线不同 |
 
 ## 5. 已移除的受限来源

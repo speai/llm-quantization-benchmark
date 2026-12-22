@@ -14,8 +14,9 @@
  *     覆盖（2026-12-22 清理后）：Qwen4 24/24、Qwen3.8-27B 21/24、Qwen3.8-Flash-Next 18/24、Muse 14/24、Nano 9/24（共 86 个官方分数值）。
  *  4. 共同 3 项综合分 comp3 = 仅用 tb / fc / auto 三项的归一化均值 —— 5 个模型全覆盖、同口径可比。
  *  5. 估算综合分 = 综合分 × 保真度 ÷ 100（方向性估算）。
- *  6. 统一对照档：5 个模型唯一共同拥有的同名 Unsloth GGUF 档 UD-Q2_K_XL（见 data.composite.unifiedRef），
- *     综合总览首图、散点图标签与结论表都按这一档的保真度计算估算分。
+ *  6. 统一对照档：5 个模型统一取 Unsloth 2-bit 动态档（见 data.composite.unifiedRef）：
+ *     Qwen4 / 27B / Muse / Nano 为 UD-Q2_K_XL；Flash-Next 因 Unsloth 仅对 UD-IQ2_XS 公布下游 12 项平均恢复率，
+ *     改取同为 2-bit 的 UD-IQ2_XS（99.4%）。综合总览首图、散点图标签与结论表都按对应档位保真度计算估算分。
  */
 export function officialOf(model, bench) {
   if (bench.elo) return model.elo && typeof model.elo[bench.key] === 'number' ? model.elo[bench.key] : null;
@@ -92,7 +93,7 @@ export function computeComposites(data) {
   return { max, common, models, topics };
 }
 
-/** 统一对照档：Unsloth UD-Q2_K_XL（5 模型唯一共同同名 Unsloth 档），返回该模型的 tier 对象 */
+/** 统一对照档：Unsloth 2-bit 动态档（默认 UD-Q2_K_XL；qByModel 可指定同名 2-bit 档，如 Flash-Next 的 UD-IQ2_XS） */
 export function unifiedRefTier(data, modelName) {
   const ref = data.composite && data.composite.unifiedRef;
   if (!ref || !ref.tiers) throw new Error('data.composite.unifiedRef missing');
@@ -100,6 +101,7 @@ export function unifiedRefTier(data, modelName) {
   const tier = data.tiers.find((t) => t.id === id);
   if (!tier) throw new Error(`unified reference tier not found for ${modelName}: ${id}`);
   if (tier.model !== modelName) throw new Error(`unified reference tier ${id} belongs to ${tier.model}, not ${modelName}`);
-  if (tier.q !== ref.q) throw new Error(`unified reference tier ${id} quant is ${tier.q}, expected ${ref.q}`);
+  const expectedQ = (ref.qByModel && ref.qByModel[modelName]) || ref.q;
+  if (tier.q !== expectedQ) throw new Error(`unified reference tier ${id} quant is ${tier.q}, expected ${expectedQ}`);
   return tier;
 }

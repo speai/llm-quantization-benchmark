@@ -15,7 +15,7 @@
     "data": "CC BY 4.0"
   },
   "counts": {
-    "tiers": 64,
+    "tiers": 67,
     "models": 5,
     "benchmarks": 24,
     "officialScores": 86,
@@ -1719,7 +1719,7 @@
       "model": "Qwen4-35B-A3B",
       "q": "GSQ-RCO IQ2_S",
       "gb": 11.88,
-      "fidelity": 96.78,
+      "fidelity": 95.3,
       "provider": "ISTA-DASLab GSQ-RCO",
       "providerEn": "ISTA-DASLab GSQ-RCO",
       "panel": "qwen4-gsq",
@@ -1728,10 +1728,10 @@
       "quantFamily": "GSQ-RCO",
       "bits": "2-bit",
       "bitsEn": "2-bit",
-      "protocol": "AIME25 / GPQA-D / LCB v6 / 3-task均值",
-      "protocolEn": "AIME25 / GPQA-D / LCB v6 / 3-task mean",
-      "note": "AIME25 / GPQA-D / LCB v6 / 三项任务均值，相对 BF16；体积为 On GPU 权重，n-gram 表 40.96GB 常驻系统内存，不是下载体积",
-      "noteEn": "Mean of AIME25 / GPQA-D / LCB v6 across three tasks, relative to BF16; size is On GPU weights; the 40.96GB n-gram table stays in system RAM and is not part of the download",
+      "protocol": "5 项任务均值 / 官方 Recovery",
+      "protocolEn": "5-task mean / official Recovery",
+      "note": "AIME25 / GPQA-D / LCB v6 / Terminal Bench 2.1 / DeepSWE 1.1 五项任务均分相对 BF16 的官方 Recovery 列；体积为 On GPU 权重，n-gram 表 40.96GB 常驻系统内存，不是下载体积",
+      "noteEn": "Official Recovery column: mean of 5 tasks (AIME25 / GPQA-D / LCB v6 / Terminal Bench 2.1 / DeepSWE 1.1) relative to BF16; size is on-GPU weights, the 40.96GB n-gram table stays in system RAM and is not download size",
       "source": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
       "sourceEn": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF"
     },
@@ -1740,7 +1740,7 @@
       "model": "Qwen4-35B-A3B",
       "q": "GSQ-RCO Q2_K_XL",
       "gb": 12.96,
-      "fidelity": 97.73,
+      "fidelity": 96.0,
       "provider": "ISTA-DASLab GSQ-RCO",
       "providerEn": "ISTA-DASLab GSQ-RCO",
       "panel": "qwen4-gsq",
@@ -1749,10 +1749,10 @@
       "quantFamily": "GSQ-RCO",
       "bits": "2-bit",
       "bitsEn": "2-bit",
-      "protocol": "AIME25 / GPQA-D / LCB v6 / 3-task均值",
-      "protocolEn": "AIME25 / GPQA-D / LCB v6 / 3-task mean",
-      "note": "AIME25 / GPQA-D / LCB v6 / 三项任务均值，相对 BF16；体积为 On GPU 权重，n-gram 表 40.96GB 常驻系统内存，不是下载体积",
-      "noteEn": "Mean of AIME25 / GPQA-D / LCB v6 across three tasks, relative to BF16; size is On GPU weights; the 40.96GB n-gram table stays in system RAM and is not part of the download",
+      "protocol": "5 项任务均值 / 官方 Recovery",
+      "protocolEn": "5-task mean / official Recovery",
+      "note": "AIME25 / GPQA-D / LCB v6 / Terminal Bench 2.1 / DeepSWE 1.1 五项任务均分相对 BF16 的官方 Recovery 列；体积为 On GPU 权重，n-gram 表 40.96GB 常驻系统内存，不是下载体积",
+      "noteEn": "Official Recovery column: mean of 5 tasks (AIME25 / GPQA-D / LCB v6 / Terminal Bench 2.1 / DeepSWE 1.1) relative to BF16; size is on-GPU weights, the 40.96GB n-gram table stays in system RAM and is not download size",
       "source": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
       "sourceEn": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF"
     },
@@ -1761,7 +1761,7 @@
       "model": "Qwen4-35B-A3B",
       "q": "GSQ-RCO IQ3_XXS",
       "gb": 14.03,
-      "fidelity": 99.6,
+      "fidelity": 100.2,
       "provider": "ISTA-DASLab GSQ-RCO",
       "providerEn": "ISTA-DASLab GSQ-RCO",
       "panel": "qwen4-gsq",
@@ -1770,10 +1770,10 @@
       "quantFamily": "GSQ-RCO",
       "bits": "3-bit",
       "bitsEn": "3-bit",
-      "protocol": "AIME25 / GPQA-D / LCB v6 / 3-task均值",
-      "protocolEn": "AIME25 / GPQA-D / LCB v6 / 3-task mean",
-      "note": "AIME25 / GPQA-D / LCB v6 / 三项任务均值，相对 BF16；体积为 On GPU 权重，n-gram 表 40.96GB 常驻系统内存，不是下载体积",
-      "noteEn": "Mean of AIME25 / GPQA-D / LCB v6 across three tasks, relative to BF16; size is On GPU weights; the 40.96GB n-gram table stays in system RAM and is not part of the download",
+      "protocol": "5 项任务均值 / 官方 Recovery",
+      "protocolEn": "5-task mean / official Recovery",
+      "note": "AIME25 / GPQA-D / LCB v6 / Terminal Bench 2.1 / DeepSWE 1.1 五项任务均分相对 BF16 的官方 Recovery 列；体积为 On GPU 权重，n-gram 表 40.96GB 常驻系统内存，不是下载体积",
+      "noteEn": "Official Recovery column: mean of 5 tasks (AIME25 / GPQA-D / LCB v6 / Terminal Bench 2.1 / DeepSWE 1.1) relative to BF16; size is on-GPU weights, the 40.96GB n-gram table stays in system RAM and is not download size",
       "source": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
       "sourceEn": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF"
     },
@@ -1782,7 +1782,7 @@
       "model": "Qwen4-35B-A3B",
       "q": "GSQ-RCO IQ3_S",
       "gb": 15.11,
-      "fidelity": 99.27,
+      "fidelity": 98.4,
       "provider": "ISTA-DASLab GSQ-RCO",
       "providerEn": "ISTA-DASLab GSQ-RCO",
       "panel": "qwen4-gsq",
@@ -1791,10 +1791,10 @@
       "quantFamily": "GSQ-RCO",
       "bits": "3-bit",
       "bitsEn": "3-bit",
-      "protocol": "AIME25 / GPQA-D / LCB v6 / 3-task均值",
-      "protocolEn": "AIME25 / GPQA-D / LCB v6 / 3-task mean",
-      "note": "AIME25 / GPQA-D / LCB v6 / 三项任务均值，相对 BF16；体积为 On GPU 权重，n-gram 表 40.96GB 常驻系统内存，不是下载体积",
-      "noteEn": "Mean of AIME25 / GPQA-D / LCB v6 across three tasks, relative to BF16; size is On GPU weights; the 40.96GB n-gram table stays in system RAM and is not part of the download",
+      "protocol": "5 项任务均值 / 官方 Recovery",
+      "protocolEn": "5-task mean / official Recovery",
+      "note": "AIME25 / GPQA-D / LCB v6 / Terminal Bench 2.1 / DeepSWE 1.1 五项任务均分相对 BF16 的官方 Recovery 列；体积为 On GPU 权重，n-gram 表 40.96GB 常驻系统内存，不是下载体积",
+      "noteEn": "Official Recovery column: mean of 5 tasks (AIME25 / GPQA-D / LCB v6 / Terminal Bench 2.1 / DeepSWE 1.1) relative to BF16; size is on-GPU weights, the 40.96GB n-gram table stays in system RAM and is not download size",
       "source": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
       "sourceEn": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF"
     },
@@ -1803,7 +1803,7 @@
       "model": "Qwen3.8-27B",
       "q": "GSQ IQ2_XS",
       "gb": 8.4,
-      "fidelity": 91.42,
+      "fidelity": 93.64,
       "provider": "ISTA-DASLab GSQ-RCO",
       "providerEn": "ISTA-DASLab GSQ-RCO",
       "panel": "q27-gsq",
@@ -1812,10 +1812,10 @@
       "quantFamily": "GSQ-RCO",
       "bits": "2-bit",
       "bitsEn": "2-bit",
-      "protocol": "AIME25 / GPQA-D / LCB v6 / 零样本 / PPL",
-      "protocolEn": "AIME25 / GPQA-D / LCB v6 / zero-shot / PPL",
-      "note": "AIME25/GPQA-D/LCB v6 + Wikitext2/C4/FineWeb PPL，相对 BF16；同场含 UD 复测",
-      "noteEn": "AIME25/GPQA-D/LCB v6 plus Wikitext2/C4/FineWeb PPL, relative to BF16; same run includes a UD re-test",
+      "protocol": "AIME25 / GPQA-D / LCB v6 / 3-task均值",
+      "protocolEn": "AIME25 / GPQA-D / LCB v6 / 3-task mean",
+      "note": "AIME25 / GPQA-D / LCB v6 三项任务均分相对 BF16（基准 91.87）的保持率；同页 zero-shot recovery 为另一指标，未混用",
+      "noteEn": "Retention of the 3-task mean (AIME25 / GPQA-D / LCB v6) vs BF16 baseline 91.87; the zero-shot recovery column on the same page is a different metric and is not mixed in",
       "source": "https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
       "sourceEn": "https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF"
     },
@@ -1824,7 +1824,7 @@
       "model": "Qwen3.8-27B",
       "q": "GSQ IQ2_S",
       "gb": 9.3,
-      "fidelity": 95.35,
+      "fidelity": 97.47,
       "provider": "ISTA-DASLab GSQ-RCO",
       "providerEn": "ISTA-DASLab GSQ-RCO",
       "panel": "q27-gsq",
@@ -1833,10 +1833,10 @@
       "quantFamily": "GSQ-RCO",
       "bits": "2-bit",
       "bitsEn": "2-bit",
-      "protocol": "AIME25 / GPQA-D / LCB v6 / 零样本 / PPL",
-      "protocolEn": "AIME25 / GPQA-D / LCB v6 / zero-shot / PPL",
-      "note": "AIME25/GPQA-D/LCB v6 + Wikitext2/C4/FineWeb PPL，相对 BF16；同场含 UD 复测",
-      "noteEn": "AIME25/GPQA-D/LCB v6 plus Wikitext2/C4/FineWeb PPL, relative to BF16; same run includes a UD re-test",
+      "protocol": "AIME25 / GPQA-D / LCB v6 / 3-task均值",
+      "protocolEn": "AIME25 / GPQA-D / LCB v6 / 3-task mean",
+      "note": "AIME25 / GPQA-D / LCB v6 三项任务均分相对 BF16（基准 91.87）的保持率；同页 zero-shot recovery 为另一指标，未混用",
+      "noteEn": "Retention of the 3-task mean (AIME25 / GPQA-D / LCB v6) vs BF16 baseline 91.87; the zero-shot recovery column on the same page is a different metric and is not mixed in",
       "source": "https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
       "sourceEn": "https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF"
     },
@@ -1845,7 +1845,7 @@
       "model": "Qwen3.8-27B",
       "q": "GSQ IQ3_XXS",
       "gb": 10.1,
-      "fidelity": 97.41,
+      "fidelity": 99.22,
       "provider": "ISTA-DASLab GSQ-RCO",
       "providerEn": "ISTA-DASLab GSQ-RCO",
       "panel": "q27-gsq",
@@ -1854,10 +1854,10 @@
       "quantFamily": "GSQ-RCO",
       "bits": "3-bit",
       "bitsEn": "3-bit",
-      "protocol": "AIME25 / GPQA-D / LCB v6 / 零样本 / PPL",
-      "protocolEn": "AIME25 / GPQA-D / LCB v6 / zero-shot / PPL",
-      "note": "AIME25/GPQA-D/LCB v6 + Wikitext2/C4/FineWeb PPL，相对 BF16；同场含 UD 复测",
-      "noteEn": "AIME25/GPQA-D/LCB v6 plus Wikitext2/C4/FineWeb PPL, relative to BF16; same run includes a UD re-test",
+      "protocol": "AIME25 / GPQA-D / LCB v6 / 3-task均值",
+      "protocolEn": "AIME25 / GPQA-D / LCB v6 / 3-task mean",
+      "note": "AIME25 / GPQA-D / LCB v6 三项任务均分相对 BF16（基准 91.87）的保持率；同页 zero-shot recovery 为另一指标，未混用",
+      "noteEn": "Retention of the 3-task mean (AIME25 / GPQA-D / LCB v6) vs BF16 baseline 91.87; the zero-shot recovery column on the same page is a different metric and is not mixed in",
       "source": "https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
       "sourceEn": "https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF"
     },
@@ -1866,7 +1866,7 @@
       "model": "Qwen3.8-27B",
       "q": "GSQ IQ3_S",
       "gb": 11.8,
-      "fidelity": 99.01,
+      "fidelity": 99.81,
       "provider": "ISTA-DASLab GSQ-RCO",
       "providerEn": "ISTA-DASLab GSQ-RCO",
       "panel": "q27-gsq",
@@ -1875,10 +1875,10 @@
       "quantFamily": "GSQ-RCO",
       "bits": "3-bit",
       "bitsEn": "3-bit",
-      "protocol": "AIME25 / GPQA-D / LCB v6 / 零样本 / PPL",
-      "protocolEn": "AIME25 / GPQA-D / LCB v6 / zero-shot / PPL",
-      "note": "AIME25/GPQA-D/LCB v6 + Wikitext2/C4/FineWeb PPL，相对 BF16；同场含 UD 复测",
-      "noteEn": "AIME25/GPQA-D/LCB v6 plus Wikitext2/C4/FineWeb PPL, relative to BF16; same run includes a UD re-test",
+      "protocol": "AIME25 / GPQA-D / LCB v6 / 3-task均值",
+      "protocolEn": "AIME25 / GPQA-D / LCB v6 / 3-task mean",
+      "note": "AIME25 / GPQA-D / LCB v6 三项任务均分相对 BF16（基准 91.87）的保持率；同页 zero-shot recovery 为另一指标，未混用",
+      "noteEn": "Retention of the 3-task mean (AIME25 / GPQA-D / LCB v6) vs BF16 baseline 91.87; the zero-shot recovery column on the same page is a different metric and is not mixed in",
       "source": "https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
       "sourceEn": "https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF"
     },
@@ -1887,7 +1887,7 @@
       "model": "Qwen3.8-27B",
       "q": "UD-IQ2_S",
       "gb": 8.4,
-      "fidelity": 87.08,
+      "fidelity": 85.24,
       "provider": "Unsloth Dynamic v3.1（ISTA 同协议复测）",
       "providerEn": "Unsloth Dynamic v3.1 (ISTA same-protocol re-test)",
       "panel": "q27-gsq-ud",
@@ -1896,10 +1896,10 @@
       "quantFamily": "UD-IQ",
       "bits": "2-bit",
       "bitsEn": "2-bit",
-      "protocol": "AIME25 / GPQA-D / LCB v6 / 零样本 / PPL",
-      "protocolEn": "AIME25 / GPQA-D / LCB v6 / zero-shot / PPL",
-      "note": "ISTA 用同协议复测的 UD 档，相对 BF16；官方逐档表为图片，此为第三方复测",
-      "noteEn": "UD tiers re-tested by ISTA on the same protocol, relative to BF16; the official per-tier table is an image, so this is a third-party re-test",
+      "protocol": "AIME25 / GPQA-D / LCB v6 / 3-task均值",
+      "protocolEn": "AIME25 / GPQA-D / LCB v6 / 3-task mean",
+      "note": "ISTA 对 Unsloth 档的同协议复测：AIME25 / GPQA-D / LCB v6 三项任务均分相对 BF16（基准 91.87）的保持率；同页 zero-shot recovery 未混用",
+      "noteEn": "ISTA same-protocol re-test of Unsloth tiers: retention of the 3-task mean (AIME25 / GPQA-D / LCB v6) vs BF16 baseline 91.87; zero-shot recovery not mixed in",
       "source": "https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
       "sourceEn": "https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF"
     },
@@ -1908,7 +1908,7 @@
       "model": "Qwen3.8-27B",
       "q": "UD-Q2_K_XL",
       "gb": 9.8,
-      "fidelity": 95.52,
+      "fidelity": 97.66,
       "provider": "Unsloth Dynamic v3.1（ISTA 同协议复测）",
       "providerEn": "Unsloth Dynamic v3.1 (ISTA same-protocol re-test)",
       "panel": "q27-gsq-ud",
@@ -1917,10 +1917,10 @@
       "quantFamily": "UD-Q",
       "bits": "2-bit",
       "bitsEn": "2-bit",
-      "protocol": "AIME25 / GPQA-D / LCB v6 / 零样本 / PPL",
-      "protocolEn": "AIME25 / GPQA-D / LCB v6 / zero-shot / PPL",
-      "note": "ISTA 用同协议复测的 UD 档，相对 BF16；官方逐档表为图片，此为第三方复测",
-      "noteEn": "UD tiers re-tested by ISTA on the same protocol, relative to BF16; the official per-tier table is an image, so this is a third-party re-test",
+      "protocol": "AIME25 / GPQA-D / LCB v6 / 3-task均值",
+      "protocolEn": "AIME25 / GPQA-D / LCB v6 / 3-task mean",
+      "note": "ISTA 对 Unsloth 档的同协议复测：AIME25 / GPQA-D / LCB v6 三项任务均分相对 BF16（基准 91.87）的保持率；同页 zero-shot recovery 未混用",
+      "noteEn": "ISTA same-protocol re-test of Unsloth tiers: retention of the 3-task mean (AIME25 / GPQA-D / LCB v6) vs BF16 baseline 91.87; zero-shot recovery not mixed in",
       "source": "https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
       "sourceEn": "https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF"
     },
@@ -1929,7 +1929,7 @@
       "model": "Qwen3.8-27B",
       "q": "UD-IQ3_S",
       "gb": 12,
-      "fidelity": 98.03,
+      "fidelity": 98.17,
       "provider": "Unsloth Dynamic v3.1（ISTA 同协议复测）",
       "providerEn": "Unsloth Dynamic v3.1 (ISTA same-protocol re-test)",
       "panel": "q27-gsq-ud",
@@ -1938,10 +1938,10 @@
       "quantFamily": "UD-IQ",
       "bits": "3-bit",
       "bitsEn": "3-bit",
-      "protocol": "AIME25 / GPQA-D / LCB v6 / 零样本 / PPL",
-      "protocolEn": "AIME25 / GPQA-D / LCB v6 / zero-shot / PPL",
-      "note": "ISTA 用同协议复测的 UD 档，相对 BF16；官方逐档表为图片，此为第三方复测",
-      "noteEn": "UD tiers re-tested by ISTA on the same protocol, relative to BF16; the official per-tier table is an image, so this is a third-party re-test",
+      "protocol": "AIME25 / GPQA-D / LCB v6 / 3-task均值",
+      "protocolEn": "AIME25 / GPQA-D / LCB v6 / 3-task mean",
+      "note": "ISTA 对 Unsloth 档的同协议复测：AIME25 / GPQA-D / LCB v6 三项任务均分相对 BF16（基准 91.87）的保持率；同页 zero-shot recovery 未混用",
+      "noteEn": "ISTA same-protocol re-test of Unsloth tiers: retention of the 3-task mean (AIME25 / GPQA-D / LCB v6) vs BF16 baseline 91.87; zero-shot recovery not mixed in",
       "source": "https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
       "sourceEn": "https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF"
     },
@@ -1950,7 +1950,7 @@
       "model": "Qwen3.8-27B",
       "q": "KLX IQ1_S",
       "gb": 6.19,
-      "fidelity": 64.49,
+      "fidelity": 66.56,
       "provider": "KarLexAI KLX（个人仓库）",
       "providerEn": "KarLexAI KLX (personal repo)",
       "panel": "q27-klx",
@@ -1959,10 +1959,10 @@
       "quantFamily": "KLX",
       "bits": "1-bit",
       "bitsEn": "1-bit",
-      "protocol": "AIME / IFEval / MATH-500",
-      "protocolEn": "AIME / IFEval / MATH-500",
-      "note": "AIME / IFEval / MATH 三项，相对 BF16；个人仓库，样本窄",
-      "noteEn": "AIME / IFEval / MATH, relative to BF16; personal repo with a narrow sample",
+      "protocol": "AIME / IFEval / MATH-500 / 3-task均值",
+      "protocolEn": "AIME / IFEval / MATH-500 / 3-task mean",
+      "note": "AIME / IFEval / MATH-500 三项任务均分 ÷ BF16 三项均分 96.2；个人仓库，样本窄，仅作参照",
+      "noteEn": "3-task mean (AIME / IFEval / MATH-500) divided by the BF16 3-task mean 96.2; personal repo, narrow sample, reference only",
       "source": "https://huggingface.co/KarLexAI/Qwen3.8-27B-GGUF",
       "sourceEn": "https://huggingface.co/KarLexAI/Qwen3.8-27B-GGUF"
     },
@@ -1971,7 +1971,7 @@
       "model": "Qwen3.8-27B",
       "q": "KLX IQ2_XXS",
       "gb": 7.21,
-      "fidelity": 93.2,
+      "fidelity": 93.42,
       "provider": "KarLexAI KLX（个人仓库）",
       "providerEn": "KarLexAI KLX (personal repo)",
       "panel": "q27-klx",
@@ -1980,10 +1980,10 @@
       "quantFamily": "KLX",
       "bits": "2-bit",
       "bitsEn": "2-bit",
-      "protocol": "AIME / IFEval / MATH-500",
-      "protocolEn": "AIME / IFEval / MATH-500",
-      "note": "AIME / IFEval / MATH 三项，相对 BF16；个人仓库，样本窄",
-      "noteEn": "AIME / IFEval / MATH, relative to BF16; personal repo with a narrow sample",
+      "protocol": "AIME / IFEval / MATH-500 / 3-task均值",
+      "protocolEn": "AIME / IFEval / MATH-500 / 3-task mean",
+      "note": "AIME / IFEval / MATH-500 三项任务均分 ÷ BF16 三项均分 96.2；个人仓库，样本窄，仅作参照",
+      "noteEn": "3-task mean (AIME / IFEval / MATH-500) divided by the BF16 3-task mean 96.2; personal repo, narrow sample, reference only",
       "source": "https://huggingface.co/KarLexAI/Qwen3.8-27B-GGUF",
       "sourceEn": "https://huggingface.co/KarLexAI/Qwen3.8-27B-GGUF"
     },
@@ -1992,7 +1992,7 @@
       "model": "Qwen3.8-27B",
       "q": "KLX IQ2_XS",
       "gb": 8,
-      "fidelity": 97.23,
+      "fidelity": 97.26,
       "provider": "KarLexAI KLX（个人仓库）",
       "providerEn": "KarLexAI KLX (personal repo)",
       "panel": "q27-klx",
@@ -2001,10 +2001,10 @@
       "quantFamily": "KLX",
       "bits": "2-bit",
       "bitsEn": "2-bit",
-      "protocol": "AIME / IFEval / MATH-500",
-      "protocolEn": "AIME / IFEval / MATH-500",
-      "note": "AIME / IFEval / MATH 三项，相对 BF16；个人仓库，样本窄",
-      "noteEn": "AIME / IFEval / MATH, relative to BF16; personal repo with a narrow sample",
+      "protocol": "AIME / IFEval / MATH-500 / 3-task均值",
+      "protocolEn": "AIME / IFEval / MATH-500 / 3-task mean",
+      "note": "AIME / IFEval / MATH-500 三项任务均分 ÷ BF16 三项均分 96.2；个人仓库，样本窄，仅作参照",
+      "noteEn": "3-task mean (AIME / IFEval / MATH-500) divided by the BF16 3-task mean 96.2; personal repo, narrow sample, reference only",
       "source": "https://huggingface.co/KarLexAI/Qwen3.8-27B-GGUF",
       "sourceEn": "https://huggingface.co/KarLexAI/Qwen3.8-27B-GGUF"
     },
@@ -2022,10 +2022,10 @@
       "quantFamily": "KLX",
       "bits": "3-bit",
       "bitsEn": "3-bit",
-      "protocol": "AIME / IFEval / MATH-500",
-      "protocolEn": "AIME / IFEval / MATH-500",
-      "note": "AIME / IFEval / MATH 三项，相对 BF16；个人仓库，样本窄",
-      "noteEn": "AIME / IFEval / MATH, relative to BF16; personal repo with a narrow sample",
+      "protocol": "AIME / IFEval / MATH-500 / 3-task均值",
+      "protocolEn": "AIME / IFEval / MATH-500 / 3-task mean",
+      "note": "AIME / IFEval / MATH-500 三项任务均分 ÷ BF16 三项均分 96.2；个人仓库，样本窄，仅作参照",
+      "noteEn": "3-task mean (AIME / IFEval / MATH-500) divided by the BF16 3-task mean 96.2; personal repo, narrow sample, reference only",
       "source": "https://huggingface.co/KarLexAI/Qwen3.8-27B-GGUF",
       "sourceEn": "https://huggingface.co/KarLexAI/Qwen3.8-27B-GGUF"
     },
@@ -2034,7 +2034,7 @@
       "model": "Qwen3.8-27B",
       "q": "KLX IQ4_XS",
       "gb": 14.25,
-      "fidelity": 99.91,
+      "fidelity": 99.9,
       "provider": "KarLexAI KLX（个人仓库）",
       "providerEn": "KarLexAI KLX (personal repo)",
       "panel": "q27-klx",
@@ -2043,10 +2043,10 @@
       "quantFamily": "KLX",
       "bits": "4-bit",
       "bitsEn": "4-bit",
-      "protocol": "AIME / IFEval / MATH-500",
-      "protocolEn": "AIME / IFEval / MATH-500",
-      "note": "AIME / IFEval / MATH 三项，相对 BF16；个人仓库，样本窄",
-      "noteEn": "AIME / IFEval / MATH, relative to BF16; personal repo with a narrow sample",
+      "protocol": "AIME / IFEval / MATH-500 / 3-task均值",
+      "protocolEn": "AIME / IFEval / MATH-500 / 3-task mean",
+      "note": "AIME / IFEval / MATH-500 三项任务均分 ÷ BF16 三项均分 96.2；个人仓库，样本窄，仅作参照",
+      "noteEn": "3-task mean (AIME / IFEval / MATH-500) divided by the BF16 3-task mean 96.2; personal repo, narrow sample, reference only",
       "source": "https://huggingface.co/KarLexAI/Qwen3.8-27B-GGUF",
       "sourceEn": "https://huggingface.co/KarLexAI/Qwen3.8-27B-GGUF"
     },
@@ -2055,7 +2055,7 @@
       "model": "Qwen3.8-Flash-Next",
       "q": "GSQ Q2_0",
       "gb": 66.4,
-      "fidelity": 95.58,
+      "fidelity": 95.65,
       "provider": "ISTA-DASLab GSQ-RCO",
       "providerEn": "ISTA-DASLab GSQ-RCO",
       "panel": "flash-gsq",
@@ -2064,10 +2064,10 @@
       "quantFamily": "GSQ-RCO",
       "bits": "2-bit",
       "bitsEn": "2-bit",
-      "protocol": "AIME25 / GPQA-D / LCB v6 / 3-task均值 / 零样本",
-      "protocolEn": "AIME25 / GPQA-D / LCB v6 / 3-task mean / zero-shot",
-      "note": "AIME25/GPQA-D/LCB v6 + 任务均分，相对 BF16",
-      "noteEn": "AIME25/GPQA-D/LCB v6 plus task mean, relative to BF16",
+      "protocol": "AIME25 / GPQA-D / LCB v6 / 3-task均值",
+      "protocolEn": "AIME25 / GPQA-D / LCB v6 / 3-task mean",
+      "note": "AIME25 / GPQA-D / LCB v6 三项任务均分 ÷ BF16 93.12 的保持率；同页 zero-shot recovery 未混用；与 Unsloth 12 项平均恢复率同为下游任务保持率层，任务集不同",
+      "noteEn": "Retention of the 3-task mean (AIME25 / GPQA-D / LCB v6) vs BF16 baseline 93.12; zero-shot recovery not mixed in; downstream retention layer like Unsloth's 12-benchmark avg recovery, but task sets differ",
       "source": "https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
       "sourceEn": "https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF"
     },
@@ -2076,7 +2076,7 @@
       "model": "Qwen3.8-Flash-Next",
       "q": "GSQ IQ2_XS",
       "gb": 68,
-      "fidelity": 95.72,
+      "fidelity": 95.75,
       "provider": "ISTA-DASLab GSQ-RCO",
       "providerEn": "ISTA-DASLab GSQ-RCO",
       "panel": "flash-gsq",
@@ -2085,10 +2085,10 @@
       "quantFamily": "GSQ-RCO",
       "bits": "2-bit",
       "bitsEn": "2-bit",
-      "protocol": "AIME25 / GPQA-D / LCB v6 / 3-task均值 / 零样本",
-      "protocolEn": "AIME25 / GPQA-D / LCB v6 / 3-task mean / zero-shot",
-      "note": "AIME25/GPQA-D/LCB v6 + 任务均分，相对 BF16",
-      "noteEn": "AIME25/GPQA-D/LCB v6 plus task mean, relative to BF16",
+      "protocol": "AIME25 / GPQA-D / LCB v6 / 3-task均值",
+      "protocolEn": "AIME25 / GPQA-D / LCB v6 / 3-task mean",
+      "note": "AIME25 / GPQA-D / LCB v6 三项任务均分 ÷ BF16 93.12 的保持率；同页 zero-shot recovery 未混用；与 Unsloth 12 项平均恢复率同为下游任务保持率层，任务集不同",
+      "noteEn": "Retention of the 3-task mean (AIME25 / GPQA-D / LCB v6) vs BF16 baseline 93.12; zero-shot recovery not mixed in; downstream retention layer like Unsloth's 12-benchmark avg recovery, but task sets differ",
       "source": "https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
       "sourceEn": "https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF"
     },
@@ -2097,7 +2097,7 @@
       "model": "Qwen3.8-Flash-Next",
       "q": "GSQ IQ3_XXS",
       "gb": 75.8,
-      "fidelity": 99.39,
+      "fidelity": 99.41,
       "provider": "ISTA-DASLab GSQ-RCO",
       "providerEn": "ISTA-DASLab GSQ-RCO",
       "panel": "flash-gsq",
@@ -2106,10 +2106,10 @@
       "quantFamily": "GSQ-RCO",
       "bits": "3-bit",
       "bitsEn": "3-bit",
-      "protocol": "AIME25 / GPQA-D / LCB v6 / 3-task均值 / 零样本",
-      "protocolEn": "AIME25 / GPQA-D / LCB v6 / 3-task mean / zero-shot",
-      "note": "AIME25/GPQA-D/LCB v6 + 任务均分，相对 BF16",
-      "noteEn": "AIME25/GPQA-D/LCB v6 plus task mean, relative to BF16",
+      "protocol": "AIME25 / GPQA-D / LCB v6 / 3-task均值",
+      "protocolEn": "AIME25 / GPQA-D / LCB v6 / 3-task mean",
+      "note": "AIME25 / GPQA-D / LCB v6 三项任务均分 ÷ BF16 93.12 的保持率；同页 zero-shot recovery 未混用；与 Unsloth 12 项平均恢复率同为下游任务保持率层，任务集不同",
+      "noteEn": "Retention of the 3-task mean (AIME25 / GPQA-D / LCB v6) vs BF16 baseline 93.12; zero-shot recovery not mixed in; downstream retention layer like Unsloth's 12-benchmark avg recovery, but task sets differ",
       "source": "https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
       "sourceEn": "https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF"
     },
@@ -2127,10 +2127,10 @@
       "quantFamily": "GSQ-RCO",
       "bits": "3-bit",
       "bitsEn": "3-bit",
-      "protocol": "AIME25 / GPQA-D / LCB v6 / 3-task均值 / 零样本",
-      "protocolEn": "AIME25 / GPQA-D / LCB v6 / 3-task mean / zero-shot",
-      "note": "AIME25/GPQA-D/LCB v6 + 任务均分，相对 BF16",
-      "noteEn": "AIME25/GPQA-D/LCB v6 plus task mean, relative to BF16",
+      "protocol": "AIME25 / GPQA-D / LCB v6 / 3-task均值",
+      "protocolEn": "AIME25 / GPQA-D / LCB v6 / 3-task mean",
+      "note": "AIME25 / GPQA-D / LCB v6 三项任务均分 ÷ BF16 93.12 的保持率；同页 zero-shot recovery 未混用；与 Unsloth 12 项平均恢复率同为下游任务保持率层，任务集不同",
+      "noteEn": "Retention of the 3-task mean (AIME25 / GPQA-D / LCB v6) vs BF16 baseline 93.12; zero-shot recovery not mixed in; downstream retention layer like Unsloth's 12-benchmark avg recovery, but task sets differ",
       "source": "https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
       "sourceEn": "https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF"
     },
@@ -2599,21 +2599,84 @@
     {
       "id": "T88",
       "model": "Qwen3.8-Flash-Next",
-      "q": "UD-Q2_K_XL",
-      "gb": 78.9,
-      "fidelity": 82.72,
+      "q": "UD-IQ1_S",
+      "gb": 66.38,
+      "fidelity": 97.9,
       "provider": "Unsloth Dynamic v3.1",
       "providerEn": "Unsloth Dynamic v3.1",
       "panel": "unsloth-flash",
-      "primary": false,
+      "primary": true,
       "vramTier": "≥66GB",
-      "quantFamily": "UD-Q",
+      "quantFamily": "UD-IQ",
+      "bits": "1-bit",
+      "bitsEn": "1-bit",
+      "protocol": "12 项基准平均恢复率",
+      "protocolEn": "12-benchmark avg recovery",
+      "note": "Unsloth 官方对比图 Average recovery over 12 benchmarks：UD-IQ1_S 相对 BF16 的 12 项基准平均恢复率 97.9%；与同图 ISTA GSQ 点同口径；体积为 Hugging Face 仓库含 n-gram 分片的完整下载体积 66.38GB（十进制）；任务集与 ISTA 3 项均分不同，但同为下游准确率保持率层",
+      "noteEn": "Unsloth official comparison chart 'Average recovery over 12 benchmarks': UD-IQ1_S = 97.9% average recovery vs BF16; same chart/protocol as the ISTA GSQ points; size is full Hugging Face repo download including n-gram shard, 66.38 GB (decimal); task set differs from ISTA's 3-task mean but both are downstream accuracy retention",
+      "source": "https://unsloth.ai/docs/models/qwen3.8-next",
+      "sourceEn": "https://unsloth.ai/docs/models/qwen3.8-next"
+    },
+    {
+      "id": "T89",
+      "model": "Qwen3.8-Flash-Next",
+      "q": "UD-IQ1_M",
+      "gb": 68.01,
+      "fidelity": 97.4,
+      "provider": "Unsloth Dynamic v3.1",
+      "providerEn": "Unsloth Dynamic v3.1",
+      "panel": "unsloth-flash",
+      "primary": true,
+      "vramTier": "≥66GB",
+      "quantFamily": "UD-IQ",
+      "bits": "1-bit",
+      "bitsEn": "1-bit",
+      "protocol": "12 项基准平均恢复率",
+      "protocolEn": "12-benchmark avg recovery",
+      "note": "Unsloth 官方对比图 Average recovery over 12 benchmarks：UD-IQ1_M 相对 BF16 的 12 项基准平均恢复率 97.4%；与同图 ISTA GSQ 点同口径；体积为 Hugging Face 仓库含 n-gram 分片的完整下载体积 68.01GB（十进制）；任务集与 ISTA 3 项均分不同，但同为下游准确率保持率层",
+      "noteEn": "Unsloth official comparison chart 'Average recovery over 12 benchmarks': UD-IQ1_M = 97.4% average recovery vs BF16; same chart/protocol as the ISTA GSQ points; size is full Hugging Face repo download including n-gram shard, 68.01 GB (decimal); task set differs from ISTA's 3-task mean but both are downstream accuracy retention",
+      "source": "https://unsloth.ai/docs/models/qwen3.8-next",
+      "sourceEn": "https://unsloth.ai/docs/models/qwen3.8-next"
+    },
+    {
+      "id": "T90",
+      "model": "Qwen3.8-Flash-Next",
+      "q": "UD-IQ2_XS",
+      "gb": 75.83,
+      "fidelity": 99.4,
+      "provider": "Unsloth Dynamic v3.1",
+      "providerEn": "Unsloth Dynamic v3.1",
+      "panel": "unsloth-flash",
+      "primary": true,
+      "vramTier": "≥66GB",
+      "quantFamily": "UD-IQ",
       "bits": "2-bit",
       "bitsEn": "2-bit",
-      "protocol": "Top-1（vs Q8_0 参考）",
-      "protocolEn": "Top-1 (vs Q8_0 reference)",
-      "note": "Unsloth 官方逐档表 Top-1 一致率（82.715%），参考为近满血 Q8_0（188.2GB）；token 级指标，与下游准确率保持率不同层，只判方向",
-      "noteEn": "Unsloth official per-tier Top-1 agreement (82.715%) vs near-lossless Q8_0 (188.2GB); token-level metric, a different layer from downstream accuracy retention — direction only",
+      "protocol": "12 项基准平均恢复率",
+      "protocolEn": "12-benchmark avg recovery",
+      "note": "Unsloth 官方对比图 Average recovery over 12 benchmarks：UD-IQ2_XS 相对 BF16 的 12 项基准平均恢复率 99.4%；与同图 ISTA GSQ 点同口径；体积为 Hugging Face 仓库含 n-gram 分片的完整下载体积 75.83GB（十进制）；任务集与 ISTA 3 项均分不同，但同为下游准确率保持率层",
+      "noteEn": "Unsloth official comparison chart 'Average recovery over 12 benchmarks': UD-IQ2_XS = 99.4% average recovery vs BF16; same chart/protocol as the ISTA GSQ points; size is full Hugging Face repo download including n-gram shard, 75.83 GB (decimal); task set differs from ISTA's 3-task mean but both are downstream accuracy retention",
+      "source": "https://unsloth.ai/docs/models/qwen3.8-next",
+      "sourceEn": "https://unsloth.ai/docs/models/qwen3.8-next"
+    },
+    {
+      "id": "T91",
+      "model": "Qwen3.8-Flash-Next",
+      "q": "UD-IQ3_XXS",
+      "gb": 83.63,
+      "fidelity": 99.9,
+      "provider": "Unsloth Dynamic v3.1",
+      "providerEn": "Unsloth Dynamic v3.1",
+      "panel": "unsloth-flash",
+      "primary": true,
+      "vramTier": "≥66GB",
+      "quantFamily": "UD-IQ",
+      "bits": "3-bit",
+      "bitsEn": "3-bit",
+      "protocol": "12 项基准平均恢复率",
+      "protocolEn": "12-benchmark avg recovery",
+      "note": "Unsloth 官方对比图 Average recovery over 12 benchmarks：UD-IQ3_XXS 相对 BF16 的 12 项基准平均恢复率 99.9%；与同图 ISTA GSQ 点同口径；体积为 Hugging Face 仓库含 n-gram 分片的完整下载体积 83.63GB（十进制）；任务集与 ISTA 3 项均分不同，但同为下游准确率保持率层",
+      "noteEn": "Unsloth official comparison chart 'Average recovery over 12 benchmarks': UD-IQ3_XXS = 99.9% average recovery vs BF16; same chart/protocol as the ISTA GSQ points; size is full Hugging Face repo download including n-gram shard, 83.63 GB (decimal); task set differs from ISTA's 3-task mean but both are downstream accuracy retention",
       "source": "https://unsloth.ai/docs/models/qwen3.8-next",
       "sourceEn": "https://unsloth.ai/docs/models/qwen3.8-next"
     }
@@ -2671,25 +2734,23 @@
     ],
     "protocol": [
       "4-Bench / BFCL / 视觉 / Top-1",
+      "5 项任务均值 / 官方 Recovery",
       "AIME25 / GPQA-D / LCB v6 / 3-task均值",
-      "AIME25 / GPQA-D / LCB v6 / 零样本 / PPL",
-      "AIME / IFEval / MATH-500",
-      "AIME25 / GPQA-D / LCB v6 / 3-task均值 / 零样本",
+      "AIME / IFEval / MATH-500 / 3-task均值",
       "10 域 / 695K tokens Top-1（vs BF16 GGUF）",
       "Top-1（vs lossless UD-Q8_K_XL）",
       "34 prompts Top-1（vs 原生 MXFP4）",
-      "Top-1（vs Q8_0 参考）"
+      "12 项基准平均恢复率"
     ],
     "protocolEn": [
       "4-Bench / BFCL / Vision / Top-1",
+      "5-task mean / official Recovery",
       "AIME25 / GPQA-D / LCB v6 / 3-task mean",
-      "AIME25 / GPQA-D / LCB v6 / zero-shot / PPL",
-      "AIME / IFEval / MATH-500",
-      "AIME25 / GPQA-D / LCB v6 / 3-task mean / zero-shot",
+      "AIME / IFEval / MATH-500 / 3-task mean",
       "10-domain / 695K-token Top-1 (vs BF16 GGUF)",
       "Top-1 (vs lossless UD-Q8_K_XL)",
       "34-prompt Top-1 (vs native MXFP4)",
-      "Top-1 (vs Q8_0 reference)"
+      "12-benchmark avg recovery"
     ]
   },
   "labels": {
@@ -2772,19 +2833,22 @@
       "q": "UD-Q2_K_XL",
       "provider": "Unsloth Dynamic v3.1",
       "name": {
-        "zh": "统一对照档 · Unsloth UD-Q2_K_XL",
-        "en": "Unified reference tier · Unsloth UD-Q2_K_XL"
+        "zh": "统一对照档 · Unsloth UD-Q2_K_XL（Flash-Next 为 UD-IQ2_XS）",
+        "en": "Unified reference tier · Unsloth UD-Q2_K_XL (Flash-Next: UD-IQ2_XS)"
       },
       "note": {
-        "zh": "5 个模型唯一共同拥有的同名 Unsloth GGUF 档位；综合总览首图与结论表的柱高、估算综合分统一按此档计算。",
-        "en": "The only same-name Unsloth GGUF tier shared by all five models; the lead composite overview chart and takeaways table compute every model at this tier."
+        "zh": "5 个模型统一取 Unsloth 2-bit 动态档：Qwen4 / 27B / Muse / Nano 为同名 UD-Q2_K_XL；Flash-Next 因 Unsloth 仅对 UD-IQ2_XS 公布 12 项平均恢复率（UD-Q2_K_XL 仅有 token Top-1），改取同为 2-bit 的 UD-IQ2_XS（99.4%）。综合总览首图与结论表按各模型对应档位保真度计算估算分。",
+        "en": "All five models use a Unsloth 2-bit dynamic tier: Qwen4 / 27B / Muse / Nano use UD-Q2_K_XL; Flash-Next uses UD-IQ2_XS (99.4%) because Unsloth publishes the 12-benchmark avg recovery only for that tier (UD-Q2_K_XL has only token Top-1). The lead chart and takeaways use each model's mapped tier fidelity."
       },
       "tiers": {
         "Qwen4-35B-A3B": "T07",
-        "Qwen3.8-Flash-Next": "T88",
+        "Qwen3.8-Flash-Next": "T90",
         "Qwen3.8-27B": "T31",
         "Muse Glimmer 1.5-30B": "T64",
         "Mistral 5 Nano 95B": "T75"
+      },
+      "qByModel": {
+        "Qwen3.8-Flash-Next": "UD-IQ2_XS"
       }
     },
     "topics": [
@@ -2887,12 +2951,12 @@
         "en": "ISTA-DASLab GSQ-RCO · Qwen4"
       },
       "fidelityClass": {
-        "zh": "下游任务保持率",
-        "en": "Downstream task retention"
+        "zh": "下游任务保持率（官方 Recovery）",
+        "en": "Downstream task retention (official Recovery)"
       },
       "note": {
-        "zh": "AIME25 / GPQA-Diamond / LiveCodeBench v6 三项相对 BF16 的保持率；体积为 GPU 权重，n-gram 表另驻留系统内存。",
-        "en": "Retention on AIME25 / GPQA-Diamond / LiveCodeBench v6 vs BF16; size is GPU weights only (n-gram table stays in system RAM)."
+        "zh": "AIME25 / GPQA-D / LCB v6 / Terminal Bench 2.1 / DeepSWE 1.1 五项任务均分相对 BF16 的官方 Recovery 列；体积为 On GPU 权重，n-gram 表 40.96GB 另驻留系统内存。",
+        "en": "Official Recovery column: 5-task mean (AIME25 / GPQA-D / LCB v6 / Terminal Bench 2.1 / DeepSWE 1.1) relative to BF16; size is on-GPU weights, the 40.96GB n-gram table stays in system RAM."
       }
     },
     "q27-gsq": {
@@ -2901,12 +2965,12 @@
         "en": "ISTA-DASLab GSQ-RCO · Qwen3.8-27B"
       },
       "fidelityClass": {
-        "zh": "任务 + PPL 保持率（几何平均）",
-        "en": "Task + PPL retention (geometric mean)"
+        "zh": "下游任务保持率（3 项均分）",
+        "en": "Downstream task retention (3-task mean)"
       },
       "note": {
-        "zh": "AIME25 / GPQA-D / LCB v6 三项任务 + WikiText-2 / C4 / FineWeb-Edu 三项 PPL，共 6 项相对 BF16 比值的几何平均；逐档已按卡片原表复核。",
-        "en": "Geometric mean of six ratios vs BF16: AIME25 / GPQA-D / LCB v6 plus WikiText-2 / C4 / FineWeb-Edu PPL; verified row-by-row against the card table."
+        "zh": "AIME25 / GPQA-D / LCB v6 三项任务均分相对 BF16 基准 91.87 的保持率；不使用自建 6 项几何平均，也不混入同页 zero-shot recovery（另一指标）。",
+        "en": "Retention of the 3-task mean (AIME25 / GPQA-D / LCB v6) vs BF16 baseline 91.87; no self-built 6-way geometric mean, and zero-shot recovery on the same page (a different metric) is not mixed in."
       }
     },
     "q27-gsq-ud": {
@@ -2915,12 +2979,12 @@
         "en": "Unsloth Dynamic v3.1 · 27B (ISTA same-protocol re-test)"
       },
       "fidelityClass": {
-        "zh": "同协议复测（6 项几何平均）",
-        "en": "Same-protocol re-test (6-way geometric mean)"
+        "zh": "同协议复测（3 项均分保持率）",
+        "en": "Same-protocol re-test (3-task retention)"
       },
       "note": {
-        "zh": "ISTA 在同协议下复测的 3 个 UD 档；Unsloth 官方逐档表为图片，故取 ISTA 卡片原表计算。",
-        "en": "Three UD tiers re-tested by ISTA under the same protocol; used because Unsloth's own per-tier table is an image."
+        "zh": "ISTA 对 Unsloth 档的同协议复测：AIME25 / GPQA-D / LCB v6 三项任务均分相对 BF16 91.87 的保持率；与 GSQ 主档同口径。",
+        "en": "ISTA same-protocol re-test of Unsloth tiers: retention of the 3-task mean (AIME25 / GPQA-D / LCB v6) vs BF16 baseline 91.87; same method as the GSQ main panel."
       }
     },
     "q27-klx": {
@@ -2930,11 +2994,11 @@
       },
       "fidelityClass": {
         "zh": "下游任务保持率（小样本）",
-        "en": "Downstream task retention (small sample)"
+        "en": "Downstream task retention (narrow sample)"
       },
       "note": {
-        "zh": "AIME / IFEval / MATH-500 三项相对 BF16；个人仓库样本较窄，标为非主档，仅作参照。",
-        "en": "AIME / IFEval / MATH-500 retention vs BF16; narrow personal-repo sample, non-primary reference only."
+        "zh": "AIME / IFEval / MATH-500 三项均分 ÷ BF16 三项均分 96.2 的保持率；个人仓库样本较窄，标为非主档，仅作参照。",
+        "en": "3-task mean (AIME / IFEval / MATH-500) divided by BF16 3-task mean 96.2; narrow personal-repo sample, marked non-primary and reference only."
       }
     },
     "flash-gsq": {
@@ -2943,26 +3007,26 @@
         "en": "ISTA-DASLab GSQ-RCO · Flash-Next"
       },
       "fidelityClass": {
-        "zh": "下游任务保持率",
-        "en": "Downstream task retention"
+        "zh": "下游任务保持率（3 项均分）",
+        "en": "Downstream task retention (3-task mean)"
       },
       "note": {
-        "zh": "AIME25 / GPQA-D / LCB v6 及任务均分相对 BF16；已对照 ISTA 卡片原表。",
-        "en": "AIME25 / GPQA-D / LCB v6 task mean retention vs BF16; checked against the ISTA card."
+        "zh": "AIME25 / GPQA-D / LCB v6 三项任务均分 ÷ BF16 93.12 的保持率；与 Unsloth 12 项平均恢复率同为下游任务保持率层，任务集不同。",
+        "en": "Retention of the 3-task mean (AIME25 / GPQA-D / LCB v6) vs BF16 baseline 93.12; downstream retention layer like Unsloth's 12-benchmark avg recovery, but task sets differ."
       }
     },
     "unsloth-flash": {
       "label": {
-        "zh": "Unsloth Dynamic v3.1 · Flash-Next UD-Q2_K_XL",
-        "en": "Unsloth Dynamic v3.1 · Flash-Next UD-Q2_K_XL"
+        "zh": "Unsloth Dynamic v3.1 · Flash-Next（12 项平均恢复率）",
+        "en": "Unsloth Dynamic v3.1 · Flash-Next (12-benchmark avg recovery)"
       },
       "fidelityClass": {
-        "zh": "Top-1 token 一致率（单档）",
-        "en": "Top-1 token agreement (single tier)"
+        "zh": "下游任务保持率（12 项均值）",
+        "en": "Downstream task retention (12-bench mean)"
       },
       "note": {
-        "zh": "Unsloth 官方逐档表 UD-Q2_K_XL：Top-1 一致率 82.715% vs Q8_0 参考（188.2GB）；token 级指标，与下游准确率保持率不同层。",
-        "en": "Unsloth table for UD-Q2_K_XL: Top-1 agreement 82.715% vs Q8_0 reference (188.2GB); token-level metric, a different layer from downstream retention."
+        "zh": "Unsloth 官方对比图 Average recovery over 12 benchmarks 的 4 个 UD 档（UD-IQ1_S / IQ1_M / IQ2_XS / IQ3_XXS），相对 BF16；与同图 ISTA GSQ 点同口径。体积为 Hugging Face 仓库含 n-gram 分片的完整下载体积。原 UD-Q2_K_XL 仅有 token Top-1（82.715%），与下游保持率不同层，已移出主对比；统一对照档改取 UD-IQ2_XS（99.4%）。",
+        "en": "Four UD tiers (UD-IQ1_S / IQ1_M / IQ2_XS / IQ3_XXS) from Unsloth's official 'Average recovery over 12 benchmarks' chart, relative to BF16 and on the same protocol as the ISTA GSQ points in that chart. Sizes are full Hugging Face repo downloads including n-gram shards. The former UD-Q2_K_XL had only token-level Top-1 (82.715%), a different layer, so it was removed from the main comparison; the unified reference for Flash-Next is UD-IQ2_XS (99.4%)."
       }
     },
     "unsloth-muse": {
@@ -3012,8 +3076,8 @@
   "verification": {
     "date": "2026-12-22",
     "summary": {
-      "zh": "官方原分共 86 个数值（5 模型 × 24 项中已公布项），全部取自三份官方模型卡：Qwen4-35B-A3B（Qwen 官方，Apache-2.0，含三款 Qwen 模型基准图）、Muse Glimmer 1.5（Meta 官方，Apache-2.0）、Mistral 5 Nano（Mistral AI 官方，Mistral 5 Ecosystem Open-Weight License）。原仅在 Artificial Analysis 评测页或镜像出现的 9 个数值已移除，不再直接转载 AA 页面数据；Qwen 三款与 Muse 的原始基准记录见各模型卡。保真度 64 档来自 10 个发布方面板，其中 41 档为 Unsloth 文档公开的单个数值（事实数据引用，未见明确内容许可，台账中单列为低风险待确认项），23 档来自 Apache-2.0 / Mistral 5 许可的 HF 仓库表。全部来源链接均于 2026-12-22 核对；核验只保证转录与口径标注一致，不代表本站独立复现。",
-      "en": "86 official-score values (published cells across 5 models × 24 benchmarks) are all taken from three official model cards: Qwen4-35B-A3B (Qwen, Apache-2.0, benchmark chart covering all three Qwen models), Muse Glimmer 1.5 (Meta, Apache-2.0) and Mistral 5 Nano (Mistral AI, Mistral 5 Ecosystem Open-Weight License). Nine values that appeared only on Artificial Analysis evaluation pages or mirrors were removed; no AA page data is redistributed directly. Original benchmark records for the three Qwen models and Muse are on their model cards. 64 fidelity tiers come from 10 publisher panels: 41 are individual values published in Unsloth docs (factual citation; no explicit content licence found, logged separately as a low-risk item to confirm), and 23 come from HF repositories under Apache-2.0 / Mistral 5 terms. All source links were checked on 2026-12-22; verification means accurate transcription and labelling, not independent reproduction."
+      "zh": "官方原分共 86 个数值（5 模型 × 24 项中已公布项），全部取自三份官方模型卡：Qwen4-35B-A3B（Qwen 官方，Apache-2.0，含三款 Qwen 模型基准图）、Muse Glimmer 1.5（Meta 官方，Apache-2.0）、Mistral 5 Nano（Mistral AI 官方，Mistral 5 Ecosystem Open-Weight License）。原仅在 Artificial Analysis 评测页或镜像出现的 9 个数值已移除，不再直接转载 AA 页面数据；Qwen 三款与 Muse 的原始基准记录见各模型卡。保真度 67 档来自 10 个发布方面板，其中 44 档为 Unsloth 文档公开的单个数值（事实数据引用，未检索到明确内容许可或禁止性条款；按无明确许可不视为障碍的口径处理，无需单独授权），23 档来自 Apache-2.0 / Mistral 5 许可的 HF 仓库表。本轮逐项复核源站后统一保真度口径：Qwen4 GSQ 改用官方 Recovery；27B GSQ/UD 与 KLX、Flash GSQ 改用任务均分相对 BF16 的保持率；Flash-Next 的 UD 面板改用 Unsloth 对比图 12 项基准平均恢复率 4 档（替换 token Top-1 的 UD-Q2_K_XL 单档）。全部来源链接均于 2026-12-22 核对；核验只保证转录与口径标注一致，不代表本站独立复现。",
+      "en": "86 official-score values (published cells across 5 models × 24 benchmarks) are all taken from three official model cards: Qwen4-35B-A3B (Qwen, Apache-2.0, benchmark chart covering all three Qwen models), Muse Glimmer 1.5 (Meta, Apache-2.0) and Mistral 5 Nano (Mistral AI, Mistral 5 Ecosystem Open-Weight License). Nine values that appeared only on Artificial Analysis evaluation pages or mirrors were removed; no AA page data is redistributed directly. Original benchmark records for the three Qwen models and Muse are on their model cards. 67 fidelity tiers come from 10 publisher panels: 44 are individual values published in Unsloth docs (factual citation; no explicit content licence or prohibition found; treated as not a blocker—no separate permission sought) and 23 come from HF repositories under Apache-2.0 / Mistral 5 terms. After rechecking every source on 2026-12-22, fidelity methods were aligned: Qwen4 GSQ uses the official Recovery column; 27B GSQ/UD and KLX, plus Flash GSQ, use task-mean retention vs BF16; Flash-Next UD now uses four tiers of Unsloth's 12-benchmark average recovery (replacing the single token-level Top-1 UD-Q2_K_XL tier). Verification means accurate transcription and labelling, not independent reproduction."
     },
     "discrepancies": [
       {
@@ -3059,8 +3123,8 @@
           "en": "27B Unsloth UD tiers use ISTA same-protocol re-test"
         },
         "body": {
-          "zh": "Unsloth 官方 27B 逐档表为图片，不能稳定转录；本矩阵的 3 个 UD 档（T30–T32）取 ISTA-DASLab GSQ-RCO 卡片同场同协议复测值，按 6 项相对 BF16 比值几何平均。",
-          "en": "Unsloth’s official 27B per-tier table is an image and cannot be transcribed reliably; the three UD tiers (T30–T32) use ISTA-DASLab’s same-run, same-protocol re-test, computed as the geometric mean of six ratios vs BF16."
+          "zh": "Unsloth 官方 27B 逐档表为图片，不能稳定转录；本矩阵的 3 个 UD 档（T30–T32）取 ISTA-DASLab GSQ-RCO 卡片同场同协议复测值，按 AIME25 / GPQA-D / LCB v6 三项任务均分相对 BF16 91.87 的保持率计算（85.24 / 97.66 / 98.17），与 GSQ 主档同口径；同页 zero-shot recovery 为另一指标，不混用。",
+          "en": "Unsloth's official 27B per-tier table is an image and cannot be transcribed reliably; the 3 UD tiers (T30–T32) use ISTA-DASLab GSQ-RCO's same-protocol re-test and compute retention of the 3-task mean (AIME25 / GPQA-D / LCB v6) vs BF16 baseline 91.87 (85.24 / 97.66 / 98.17), matching the GSQ main panel method; the zero-shot recovery column on the same page is a different metric and is not mixed in."
         },
         "url": "https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF"
       },
@@ -3102,12 +3166,12 @@
       {
         "id": "unsloth-docs-status",
         "title": {
-          "zh": "Unsloth 文档保真度数值：事实数据引用与待确认项",
-          "en": "Unsloth-docs fidelity values: factual citation and item to confirm"
+          "zh": "Unsloth 文档保真度数值：事实数据引用（非阻塞）",
+          "en": "Unsloth-docs fidelity values: factual citation (not a blocker)"
         },
         "body": {
-          "zh": "64 个量化档中有 41 档的保真度数值来自 Unsloth 文档站（unsloth.ai/docs/models/*）。截至 2026-12-22 未检索到该文档站明确的文本/数据内容许可或可引用的 ToS；Unsloth 的代码包与 HF GGUF 仓库许可（Apache-2.0 / Qwen Community License 1.0）不自动覆盖文档站文本。本站仅提取单个百分比数值并独立制图，未复制原表版式或大段文字，已署名并链接原站；台账中列为低风险“事实数据引用、待确认”项，如权利方提出异议将删除或替换。",
-          "en": "41 of the 64 quant tiers use fidelity values from Unsloth’s documentation site (unsloth.ai/docs/models/*). As of 2026-12-22 no explicit text/data content licence or citable ToS was found for that docs site; Unsloth’s package and HF GGUF repository licences (Apache-2.0 / Qwen Community License 1.0) do not automatically cover docs-site text. This site extracts only individual percentage values and charts them independently, without copying the original table layout or prose, and attributes/links the source. It is logged as a low-risk “factual citation, to confirm” item; we will remove or replace it if the rights holder objects."
+          "zh": "67 个量化档中有 44 档的保真度数值来自 Unsloth 文档站（unsloth.ai/docs/models/*；Qwen4 21 档、Muse 13 档、Nano 6 档、Flash-Next 4 档）。截至 2026-12-22 未检索到该文档站明确的文本/数据内容许可或可引用 ToS，亦未检索到明确禁止本站引用的条款；Unsloth 的代码包与 HF GGUF 仓库许可不自动覆盖文档站文本。按站长确认口径，无明确许可不视为使用障碍、无需另行申请授权，只有存在明确许可且禁止使用的来源才移除。本站仅提取公开的单个事实数值并独立重算制图，未复制原表版式或大段文字，已署名并链接原站；如出现明确禁止条款或权利方提出异议，将核实后删除或替换对应档位。",
+          "en": "44 of the 67 quant tiers use fidelity values from Unsloth's documentation site (unsloth.ai/docs/models/*; Qwen4 21, Muse 13, Nano 6, Flash-Next 4). As of 2026-12-22, no explicit content licence or citable ToS was found there, nor any clause prohibiting this site's citation; Unsloth's code package and HF GGUF repository licences do not automatically cover the documentation site. Per the site owner's confirmed policy, absence of an explicit licence is not treated as a usage barrier and no separate permission is sought; only sources with an explicit licence that prohibits use are removed. This site extracts only individual public factual measurements, recomputes and redraws independently without copying the original table layout or prose, and attributes and links the source; if an explicit prohibition or rights-holder objection appears, the affected tiers will be removed or replaced after verification."
         },
         "url": "https://quant.specul.com/compliance/"
       },
@@ -3122,6 +3186,30 @@
           "en": "MMMU-Pro now keeps only the integer scores from Meta’s official model card comparison table: Muse 80 / Qwen3.8-27B 76 / Qwen4 76 (same 10-option protocol). One-decimal versions from third-party evaluation pages or mirrors are no longer used. Flash-Next / Nano are excluded and stay blank, never zero-filled."
         },
         "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B"
+      },
+      {
+        "id": "fidelity-formula-recheck",
+        "title": {
+          "zh": "保真度口径复核：改用源站发表的 Recovery / 任务均分保持率",
+          "en": "Fidelity recheck: source-published Recovery / task-mean retention used"
+        },
+        "body": {
+          "zh": "逐项对照源站后，将此前自行推导的多项几何平均统一替换为源站直接发表或按其任务均分定义的保持率：Qwen4 GSQ 由 3 项均值改为官方 5 项 Recovery（95.3 / 96.0 / 100.2 / 98.4）；27B GSQ/UD 由 6 项（3 任务 + 3 PPL）几何平均改为 3 项任务均分相对 BF16 91.87 的保持率（GSQ 93.64 / 97.47 / 99.22 / 99.82，UD 85.24 / 97.66 / 98.17）；KarLex KLX 由三项比值几何平均改为三项均分 ÷ BF16 96.2（66.56 / 93.42 / 97.26 / 99.62 / 99.90）；Flash GSQ 由自算几何平均改为任务均分 ÷ BF16 93.12（95.65 / 95.75 / 99.41 / 100.15）。Qwen4 UD（21 档）、Muse（13 档）、Nano（6 档）、Magnitude（3 档）逐项复核与源表一致，无需改动。",
+          "en": "After checking every source, self-derived multi-metric geometric means were replaced with source-published retention or retention defined by task means: Qwen4 GSQ now uses the official 5-task Recovery (95.3 / 96.0 / 100.2 / 98.4); 27B GSQ/UD now uses 3-task mean retention vs BF16 91.87 instead of a 6-way (3 tasks + 3 PPL) geometric mean (GSQ 93.64 / 97.47 / 99.22 / 99.82; UD 85.24 / 97.66 / 98.17); KarLex KLX now uses 3-task mean ÷ BF16 96.2 (66.56 / 93.42 / 97.26 / 99.62 / 99.90); Flash GSQ now uses task mean ÷ BF16 93.12 (95.65 / 95.75 / 99.41 / 100.15). Qwen4 UD (21), Muse (13), Nano (6) and Magnitude (3) were rechecked against source tables and remain unchanged."
+        },
+        "url": "https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF"
+      },
+      {
+        "id": "flash-ud-metric",
+        "title": {
+          "zh": "Flash-Next 的 Unsloth 档：token Top-1 与下游保持率分开，改用 12 项平均恢复率",
+          "en": "Flash-Next Unsloth tiers: token Top-1 separated from downstream retention; 12-benchmark avg recovery used"
+        },
+        "body": {
+          "zh": "此前 T88 UD-Q2_K_XL 的保真度 82.72 取自 Unsloth 逐档表的 token 级 Top-1 一致率（82.715% vs Q8_0 参考 188.2GB），而同面板 GSQ 四档为下游任务保持率（95–100），两层混用导致图上出现断崖式“假异常”。核对 Unsloth 官方对比图后，改用同图 Average recovery over 12 benchmarks 的 4 个 UD 档：UD-IQ1_S 97.9%（66.38GB）、UD-IQ1_M 97.4%（68.01GB）、UD-IQ2_XS 99.4%（75.83GB）、UD-IQ3_XXS 99.9%（83.63GB），体积按 Hugging Face 仓库含 n-gram 分片的完整下载体积（十进制 GB）。UD-Q2_K_XL 无同图恢复率，不再进入主对比；统一对照档中 Flash-Next 改取同为 2-bit 的 UD-IQ2_XS（99.4%），其余四模型仍取 UD-Q2_K_XL。",
+          "en": "The former T88 UD-Q2_K_XL fidelity 82.72 came from Unsloth's token-level Top-1 agreement (82.715% vs Q8_0 reference 188.2GB), while the four GSQ tiers in the same panel were downstream task retention (95–100); mixing two layers created the apparent cliff in the chart. After checking Unsloth's official comparison chart, the panel now uses four UD tiers from its 'Average recovery over 12 benchmarks' chart: UD-IQ1_S 97.9% (66.38GB), UD-IQ1_M 97.4% (68.01GB), UD-IQ2_XS 99.4% (75.83GB) and UD-IQ3_XXS 99.9% (83.63GB), with sizes taken from full Hugging Face repo downloads including n-gram shards (decimal GB). UD-Q2_K_XL has no recovery value in that chart and is no longer in the main comparison; the unified reference for Flash-Next is now the 2-bit UD-IQ2_XS (99.4%), while the other four models keep UD-Q2_K_XL."
+        },
+        "url": "https://unsloth.ai/docs/models/qwen3.8-next"
       }
     ]
   }

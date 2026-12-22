@@ -5,8 +5,8 @@
  *   A. 综合总览（4 类使用场景分组柱状图 + 场景分矩阵） assets/overview*.{svg,png}   1560 × 1240
  *      24 项基准按 4 类使用场景分组（代码 5 / Agent 8 / 知识多模态 6 / 科研推理 5）；
  *      每项基准以「全部收录模型的最高官方分 = 100」归一化；
- *      柱高 = 统一对照档 Unsloth UD-Q2_K_XL 的估算达成率 = 官方分 × 保真度 ÷ 100 ÷ 最高官方分 × 100；
- *      5 个模型用同一个量化名（Unsloth UD-Q2_K_XL，唯一共同同名 Unsloth GGUF 档）对比；缺项留空不补。
+ *      柱高 = 统一对照档（Unsloth 2-bit 动态档）的估算达成率 = 官方分 × 保真度 ÷ 100 ÷ 最高官方分 × 100；
+ *      5 个模型统一取 Unsloth 2-bit 档：Qwen4 / 27B / Muse / Nano 为 UD-Q2_K_XL，Flash-Next 为 UD-IQ2_XS；缺项留空不补。
  *      底部：场景综合平均达成率（4 场景等权）/ 四类场景分矩阵 / 共同 3 项（5 模型同口径）。
  *
  *   B. 综合分散点（体积 × 综合估算分） assets/overview-scatter*.{svg,png}   1320 × 720
@@ -33,6 +33,12 @@ const TOPICS = data.composite.topics || [];
 
 const rep = {};
 for (const m of data.models) rep[m.name] = unifiedRefTier(data, m.name);
+const REF_FLASH_Q = rep['Qwen3.8-Flash-Next'].q;
+const REF_EXCEPTION = REF_FLASH_Q !== REFQ;
+const REF_LABEL_ZH = REF_EXCEPTION ? `${REFQ}；Flash-Next 为 ${REF_FLASH_Q}` : REFQ;
+const REF_LABEL_EN = REF_EXCEPTION ? `${REFQ}; Flash-Next ${REF_FLASH_Q}` : REFQ;
+const REF_SHORT_ZH = REF_EXCEPTION ? `${REFQ} / Flash ${REF_FLASH_Q}` : REFQ;
+const REF_SHORT_EN = REF_SHORT_ZH;
 const mod = (name) => data.models.find((m) => m.name === name);
 const sn = (name) => (mod(name) || {}).short || name;
 const colorOf = (name) => (mod(name) || {}).color || '#888';
@@ -84,8 +90,8 @@ function commonAch(name) {
 const AT = {
   zh: {
     title: `五模型 · ${NBENCH} 项基准 · ${TOPICS.length} 类使用场景选型总览`,
-    sub1: `统一对照档 = Unsloth ${REFQ}（${data.models.length} 模型唯一共同同名 GGUF 档）· 每项基准按全部 ${data.models.length} 个收录模型最高官方分 = 100 归一化 · 柱高 = 官方分 × 保真度 ÷ 100 · ${data.counts.tiers} 档 / ${data.counts.models} 模型 / ${NBENCH} 项基准 · 核验 ${CHECKED}`,
-    sub2: `⚠ 估算只判方向：Qwen4 为 4-Bench 准确率保持率；27B 为任务+PPL 几何平均；Flash-Next 任务保持率/Top-1；Muse / Nano 为 Top-1 一致率；跨模型不引用绝对分，缺项留空不补。`,
+    sub1: `统一对照档 = Unsloth 2-bit 动态档（${REF_LABEL_ZH}）· 每项基准按全部 ${data.models.length} 个收录模型最高官方分 = 100 归一化 · 柱高 = 官方分 × 保真度 ÷ 100 · ${data.counts.tiers} 档 / ${data.counts.models} 模型 / ${NBENCH} 项基准 · 核验 ${CHECKED}`,
+    sub2: `⚠ 估算只判方向：Qwen4 为 4-Bench 汇总准确率 / 5 项 Recovery；27B 为 3 项任务均分保持率；Flash-Next 为下游任务保持率（3 项均值 / 12 项均值）；Muse / Nano 为 Top-1 一致率；跨模型不引用绝对分，缺项留空不补。`,
     sub3: `综合分 = ${TOPICS.length} 类使用场景等权（场景内已公布基准等权，空白不补零）；部分覆盖模型标 †，不与 ${NBENCH}/${NBENCH} 模型直接横比`,
     panelSuffix: ' · 相对最高官方分 %',
     secComp: `统一档估算综合分（4 类场景综合分 × 统一档保真度）`,
@@ -93,15 +99,15 @@ const AT = {
     matrixHead: ['模型', '综合分', '代码', 'Agent', '知识', '科研', '覆盖'],
     secC: `共同 3 项平均达成率（× 统一档保真度）· 5 模型同口径可比`,
     partialNote: '† 部分覆盖',
-    repHead: `统一对照档（Unsloth ${REFQ}）：`,
-    sourceLine: `来源：Qwen / Meta / Mistral 官方模型卡 + Artificial Analysis 同协议评测页；逐项来源与差异记录见站内 /benchmark/#ledger`,
+    repHead: `统一对照档（Unsloth ${REF_LABEL_ZH}）：`,
+    sourceLine: `来源：Qwen / Meta / Mistral 官方模型卡 + ISTA-DASLab / Unsloth 官方页与 HF 仓库卡 + KarLexAI / Magnitude HF 卡；逐项来源与差异记录见站内 /benchmark/#ledger`,
     footL: `${REPO} · 数据 data/matrix4d.json · 最高官方分 = 100 → 场景内等权 → ${TOPICS.length} 场景等权 → × 保真度`,
     footR: `数据 CC BY 4.0 · ${CHECKED}`,
   },
   en: {
     title: `Five models · ${NBENCH} benchmarks · ${TOPICS.length} use-case selection overview`,
-    sub1: `Unified tier = Unsloth ${REFQ} (only same-name GGUF tier shared by all ${data.models.length} models) · each benchmark normalised to 100 at the highest official score across ${data.models.length} models · bar = official × fidelity ÷ 100 · ${data.counts.tiers} tiers / ${data.counts.models} models / ${NBENCH} benchmarks · checked ${CHECKED}`,
-    sub2: `⚠ Directional only: Qwen4 uses 4-Bench accuracy retention; 27B task+PPL geometric mean; Flash-Next task retention/Top-1; Muse / Nano Top-1 agreement; no absolute cross-model claims, missing items stay blank.`,
+    sub1: `Unified tier = Unsloth 2-bit (${REFQ} / Flash-Next ${REF_FLASH_Q}) · normalised to top official score = 100 · bar = official × fidelity ÷ 100 · ${data.counts.tiers} tiers / ${data.counts.models} models / ${NBENCH} benchmarks · checked ${CHECKED}`,
+    sub2: `⚠ Directional only: Qwen4 4-Bench / 5-task Recovery; 27B 3-task mean; Flash-Next downstream retention (3-task / 12-bench); Muse / Nano Top-1; no absolute cross-model claims; blanks stay blank.`,
     sub3: `Composite = equal-weight mean of ${TOPICS.length} use-case scores (reported benchmarks equal-weight within each case; no zero-fill); † = partial coverage, not directly comparable with ${NBENCH}/${NBENCH} models`,
     panelSuffix: ' · % of top official score',
     secComp: `Unified-tier estimated composite (4-use-case composite × unified-tier fidelity)`,
@@ -109,8 +115,8 @@ const AT = {
     matrixHead: ['Model', 'Comp.', 'Code', 'Agent', 'Know.', 'Sci.', 'Coverage'],
     secC: `Common-3 mean achievement (× unified-tier fidelity) · comparable across all ${data.models.length} models`,
     partialNote: '† partial coverage',
-    repHead: `Unified reference tier (Unsloth ${REFQ}):`,
-    sourceLine: `Sources: Qwen / Meta / Mistral official model cards + shared-protocol Artificial Analysis evaluations; per-item ledger & discrepancies at /benchmark/#ledger`,
+    repHead: `Unified reference tier (Unsloth ${REF_LABEL_EN}):`,
+    sourceLine: `Sources: Qwen / Meta / Mistral official model cards + ISTA-DASLab / Unsloth pages & HF cards + KarLexAI / Magnitude HF cards; per-item ledger & discrepancies at /benchmark/#ledger`,
     footL: `${REPO} · data data/matrix4d.json · max official = 100 → within-case mean → ${TOPICS.length} cases equal-weight → × fidelity`,
     footR: `Data CC BY 4.0 · ${CHECKED}`,
   },
@@ -282,7 +288,7 @@ const ST = {
   zh: {
     title: '五模型 · 体积 × 综合估算分',
     sub: `估算综合分 = 综合分（${TOPICS.length} 类使用场景等权）× 保真度 ÷ 100 · ${data.counts.tiers} 个量化档 / ${data.counts.models} 模型 / ${NBENCH} 项基准 · 数据核验 ${CHECKED}`,
-    note: `● 实心大点 = 推荐主档　◎ 绿圈 = 保真度 ≥ 98%　◌ 虚线圈 = 部分覆盖（Flash-Next ${covOf('Qwen3.8-Flash-Next')}/${NBENCH} · Muse ${covOf('Muse Glimmer 1.5-30B')}/${NBENCH} · Nano ${covOf('Mistral 5 Nano 95B')}/${NBENCH}）　文字 = 统一对照档 Unsloth ${REFQ}：模型 · 体积GB → 估算综合分`,
+    note: `● 实心大点 = 推荐主档　◎ 绿圈 = 保真度 ≥ 98%　◌ 虚线圈 = 部分覆盖（Flash-Next ${covOf('Qwen3.8-Flash-Next')}/${NBENCH} · Muse ${covOf('Muse Glimmer 1.5-30B')}/${NBENCH} · Nano ${covOf('Mistral 5 Nano 95B')}/${NBENCH}）　文字 = 统一对照档 Unsloth ${REF_SHORT_ZH}：模型 · 体积GB → 估算综合分`,
     yax: '估算综合分 ↑',
     xax: '体积 GB（对数轴） →',
     footL: `${REPO} · 数据 data/matrix4d.json · 口径 综合分 × 保真度 ÷ 100`,
@@ -298,7 +304,7 @@ const ST = {
   en: {
     title: 'Five models · size × estimated composite',
     sub: `Estimated composite = composite (${TOPICS.length} use cases equal-weight) × fidelity ÷ 100 · ${data.counts.tiers} quant tiers / ${data.counts.models} models / ${NBENCH} benchmarks · data checked ${CHECKED}`,
-    note: `● Large solid dot = recommended primary tier　◎ Green ring = fidelity ≥ 98%　◌ Dashed ring = partial coverage (Flash-Next ${covOf('Qwen3.8-Flash-Next')}/${NBENCH} · Muse ${covOf('Muse Glimmer 1.5-30B')}/${NBENCH} · Nano ${covOf('Mistral 5 Nano 95B')}/${NBENCH})　Labels = unified tier Unsloth ${REFQ}: model · size GB → estimated composite`,
+    note: `● Primary 　◎ Fidelity ≥ 98% 　◌ Partial (Flash 18/24 · Muse 14/24 · Nano 9/24) 　Labels = unified Unsloth 2-bit (UD-Q2_K_XL / Flash UD-IQ2_XS): model · GB → est. composite`,
     yax: 'Estimated composite ↑',
     xax: 'Size GB (log scale) →',
     footL: `${REPO} · data data/matrix4d.json · method composite × fidelity ÷ 100`,
@@ -370,7 +376,7 @@ function scatterSvg(lang, themeName) {
     if (tr.primary) push(`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="1.8" fill="${c.bg}"/>`);
   }
 
-  // labels: unified reference tier per model (Unsloth UD-Q2_K_XL) — auto-placed to avoid all points & other labels
+  // labels: unified reference tier per model (Unsloth 2-bit dynamic: UD-Q2_K_XL / Flash-Next UD-IQ2_XS) — auto-placed to avoid all points & other labels
   const placedLabels = [];
   const wEst = (s) => s.length * 6.8 + 10;
   const hitsObstacle = (b) => {

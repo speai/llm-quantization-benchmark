@@ -13,7 +13,7 @@
     "officialScores": 86,
     "officialScoreSources": 3,
     "benchmarks": 24,
-    "tiers": 64,
+    "tiers": 67,
     "tierPanels": 10,
     "removedCells": 9,
     "removedSourceHosts": [
@@ -21,7 +21,7 @@
       "hyper.ai",
       "benchleader.com"
     ],
-    "residualRiskItems": 1
+    "residualRiskItems": 0
   },
   "officialScoreSources": [
     {
@@ -120,30 +120,30 @@
         "https://unsloth.ai/docs/models/muse-glimmer",
         "https://unsloth.ai/docs/models/mistral-5-nemochonk"
       ],
-      "tiers": 41,
+      "tiers": 44,
       "panels": [
         "qwen4-ud (21)",
         "unsloth-muse (13)",
         "unsloth-nano (6)",
-        "unsloth-flash (1)"
+        "unsloth-flash (4)"
       ],
       "licenseName": "未检索到明确的内容许可 / 可引用 ToS（截至 2026-12-22）",
       "licenseUrl": "",
       "licenseStatus": "no-explicit-content-licence-found",
       "copyright": "© Unsloth AI（文档与图表）；各模型名称归原厂",
       "dataUsed": {
-        "zh": "41 个量化档的保真度百分比数值（单个标量）与量化档名称、体积 GB；面板包括 Qwen4 21 档、Muse 13 档、Nano 6 档、Flash-Next 1 档（UD-Q2_K_XL）。",
-        "en": "Fidelity percentage values (single scalars), tier names and GB sizes for 41 quant tiers: Qwen4 21, Muse 13, Nano 6 and Flash-Next 1 (UD-Q2_K_XL)."
+        "zh": "44 个量化档的保真度百分比数值（单个标量）与量化档名称、体积 GB；面板包括 Qwen4 21 档、Muse 13 档、Nano 6 档、Flash-Next 4 档（UD-IQ1_S / IQ1_M / IQ2_XS / IQ3_XXS，12 项基准平均恢复率）。",
+        "en": "Fidelity percentage values (single scalars), tier names and GB sizes for 44 quant tiers: Qwen4 21, Muse 13, Nano 6 and Flash-Next 4 (UD-IQ1_S / IQ1_M / IQ2_XS / IQ3_XXS, 12-benchmark avg recovery)."
       },
       "usageBasis": {
-        "zh": "Unsloth 的开源代码包为 Apache-2.0 / AGPL-3.0 双许可，其 Hugging Face GGUF 仓库页为 Apache-2.0 或 Qwen Community License 1.0，但均未明确覆盖 unsloth.ai/docs 文档站文本。本站未与 Unsloth 建立受其 ToS 约束的账户关系，仅提取公开的单个事实测量值，独立重算与重绘图、未复制原表版式或大段文字，并注明来源链接。按《著作权法》第五条，单纯事实数据本身不受著作权保护；此路径属事实数据引用，非书面许可。",
-        "en": "Unsloth’s code package is dual-licensed Apache-2.0 / AGPL-3.0 and its Hugging Face GGUF repositories are Apache-2.0 or Qwen Community License 1.0, but neither explicitly covers unsloth.ai/docs website text. This site has no account relationship bound by Unsloth’s ToS; it extracts only individual public factual measurements, recomputes and redraws independently without copying the original table layout or prose, and links the source. Under Art. 5 of the PRC Copyright Law, pure factual data is not protected by copyright; this is a factual-citation route, not a written licence."
+        "zh": "Unsloth 的开源代码包为 Apache-2.0 / AGPL-3.0 双许可，其 Hugging Face GGUF 仓库页为 Apache-2.0 或 Qwen Community License 1.0，但均未明确覆盖 unsloth.ai/docs 文档站文本。截至 2026-12-22 未检索到明确内容许可，亦未检索到明确禁止本站引用的条款。按站长确认口径，无明确许可不视为使用障碍、无需另行申请授权；只有存在明确许可且禁止使用的来源才移除。本站仅提取公开的单个事实测量值，独立重算与重绘图、未复制原表版式或大段文字，并注明来源链接。",
+        "en": "Unsloth's code package is dual-licensed Apache-2.0 / AGPL-3.0 and its Hugging Face GGUF repositories are Apache-2.0 or Qwen Community License 1.0, but neither explicitly covers unsloth.ai/docs website text. As of 2026-12-22, no explicit content licence was found, nor any clause prohibiting this site's citation. Per the site owner's confirmed policy, absence of an explicit licence is not a usage barrier and no separate permission is sought; only sources with an explicit licence that prohibits use are removed. This site extracts only individual public factual measurements, recomputes and redraws independently without copying the original table layout or prose, and links the source."
       },
       "boundaries": {
-        "zh": "不复制 Unsloth 的表格版式、图片或文案，不使用其 Logo，不暗示 Unsloth 认可或合作。若 Unsloth 提出许可要求或异议，本站将优先寻求书面许可，或删除 / 替换这 41 档数据并同步调整综合分与统一对照档。",
-        "en": "No Unsloth table layout, images, prose or logo is copied, and no endorsement or partnership is implied. If Unsloth requests a licence or objects, we will first seek written permission or remove/replace these 41 tiers and update composites and the unified reference tier accordingly."
+        "zh": "不复制 Unsloth 的表格版式、图片或文案，不使用其 Logo，不暗示 Unsloth 认可或合作。该来源不作为待确认阻塞项；如出现明确禁止使用的许可条款或权利方提出异议，核实后删除 / 替换这 44 档并同步调整综合分与统一对照档。",
+        "en": "No Unsloth table layout, images, prose or logo is copied, and no endorsement or partnership is implied. This source is not treated as a pending blocker; if an explicit prohibiting licence term appears or the rights holder objects, the 44 tiers will be removed/replaced after verification and composites and the unified reference updated."
       },
-      "risk": "low-pending-confirmation",
+      "risk": "accepted-factual-citation",
       "checked": "2026-12-22"
     },
     {
@@ -170,8 +170,8 @@
       "licenseStatus": "cleared",
       "copyright": "© 2026 ISTA-DASLab（仓库内容）；模型名称归原厂",
       "dataUsed": {
-        "zh": "15 个量化档的保真度数值：仓库 README 原表数值，或按原表多项相对 BF16 比值取几何平均（27B 6 项、27B UD 复测 6 项）。",
-        "en": "Fidelity values for 15 quant tiers: values from the repository README tables, or geometric means of published ratios vs BF16 (six-way for 27B and 27B UD re-test)."
+        "zh": "15 个量化档的保真度数值：Qwen4 GSQ 取官方 Recovery 列；27B GSQ/UD 与 Flash GSQ 取发布方任务均分相对 BF16 的保持率；不再使用自建多指标几何平均。",
+        "en": "Fidelity values for 15 quant tiers: Qwen4 GSQ uses the official Recovery column; 27B GSQ/UD and Flash GSQ use publisher task-mean retention vs BF16; self-built multi-metric geometric means are no longer used."
       },
       "usageBasis": {
         "zh": "Hugging Face 仓库标注 Apache-2.0；Apache-2.0 允许复制、改编与再分发，须保留版权与许可声明。本站引用事实数值并注明来源和计算口径。",
@@ -203,8 +203,8 @@
       "licenseStatus": "cleared",
       "copyright": "© 2026 KarLexAI（仓库内容）；模型名称归原厂",
       "dataUsed": {
-        "zh": "5 个 KLX 量化档的保真度数值：AIME / IFEval / MATH-500 三项相对 BF16 保持率。",
-        "en": "Fidelity values for 5 KLX tiers: retention on AIME / IFEval / MATH-500 vs BF16."
+        "zh": "5 个 KLX 量化档的保真度数值：AIME / IFEval / MATH-500 三项均分 ÷ BF16 三项均分 96.2。",
+        "en": "Fidelity values for 5 KLX tiers: 3-task mean (AIME / IFEval / MATH-500) divided by the BF16 3-task mean 96.2."
       },
       "usageBasis": {
         "zh": "Hugging Face 仓库标注 Apache-2.0，允许复制、改编与再分发，须保留版权与许可声明；本站将其标为非主档参照并注明小样本局限。",
@@ -363,17 +363,17 @@
     {
       "id": "R2",
       "item": {
-        "zh": "Unsloth 文档站 41 档保真度数值无明确内容许可",
-        "en": "41 fidelity values from Unsloth docs lack an explicit content licence"
+        "zh": "Unsloth 文档站 44 档保真度数值无明确内容许可（按事实引用处理，非阻塞）",
+        "en": "44 fidelity values from Unsloth docs lack an explicit content licence (factual citation, not a blocker)"
       },
-      "status": "open-low",
+      "status": "accepted-factual-citation",
       "action": {
-        "zh": "已改为只提取单个事实数值并独立制图，署名与链接原站，在台账与合规页单列；建议向 Unsloth 发函确认或取得书面许可。",
-        "en": "Now extracts only individual factual values and charts them independently, with attribution and source links; listed separately in the ledger and compliance page. Recommend asking Unsloth to confirm or grant written permission."
+        "zh": "仅提取公开的单个事实数值并独立重算制图，署名并链接原站。按站长确认口径：无明确许可不视为使用障碍、无需另行申请授权；只有明确许可且禁止使用的来源才移除。",
+        "en": "Extracts only individual public factual values, recomputes and charts independently, with attribution and source links. Per the site owner's confirmed policy: absence of an explicit licence is not a usage barrier and no separate permission is sought; only sources with an explicit licence that prohibits use are removed."
       },
       "residual": {
-        "zh": "低风险待确认：若对方主张文档内容权利，可删除或替换这 41 档（并改用 ISTA/KarLex/Magnitude 等已许可面板或另选统一对照档）。",
-        "en": "Low risk pending confirmation: if Unsloth asserts rights in its docs, remove or replace these 41 tiers (using licensed ISTA/KarLex/Magnitude panels or another unified reference tier)."
+        "zh": "不作为待确认风险项。如出现明确禁止条款或权利方提出异议，核实后删除或替换这 44 档，并同步重算综合分与统一对照档。",
+        "en": "Not treated as a pending risk item. If an explicit prohibition or rights-holder objection appears, remove or replace the 44 tiers after verification and recalculate composites and the unified reference."
       }
     },
     {

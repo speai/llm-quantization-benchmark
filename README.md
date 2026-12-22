@@ -2,9 +2,9 @@
 
 # LLM Quantization Benchmark
 
-**Official original-weight score × quantization fidelity = estimated score · 5 models / 64 tiers / 24 benchmarks / 4 use cases**
+**Official original-weight score × quantization fidelity = estimated score · 5 models / 67 tiers / 24 benchmarks / 4 use cases**
 
-[![Live site](https://img.shields.io/badge/Live%20site-quant.specul.com-4c6ef5?style=flat-square)](https://quant.specul.com/en/) [![Benchmark column](https://img.shields.io/badge/Benchmark%20column-24%20pages-0ca678?style=flat-square)](https://quant.specul.com/en/benchmark/) [![Source ledger](https://img.shields.io/badge/Source%20ledger-checked%202026.12.22-e8590c?style=flat-square)](https://quant.specul.com/en/benchmark/#ledger) [![Models](https://img.shields.io/badge/Models-5-1c7ed6?style=flat-square)](#lead-chart) [![Quant tiers](https://img.shields.io/badge/Quant%20tiers-64-7048e8?style=flat-square)](#size-composite) [![Data](https://img.shields.io/badge/Data-Original%20CC%20BY%204.0-868e96?style=flat-square)](docs/LICENSE-DATA.md)
+[![Live site](https://img.shields.io/badge/Live%20site-quant.specul.com-4c6ef5?style=flat-square)](https://quant.specul.com/en/) [![Benchmark column](https://img.shields.io/badge/Benchmark%20column-24%20pages-0ca678?style=flat-square)](https://quant.specul.com/en/benchmark/) [![Source ledger](https://img.shields.io/badge/Source%20ledger-checked%202026.12.22-e8590c?style=flat-square)](https://quant.specul.com/en/benchmark/#ledger) [![Models](https://img.shields.io/badge/Models-5-1c7ed6?style=flat-square)](#lead-chart) [![Quant tiers](https://img.shields.io/badge/Quant%20tiers-67-7048e8?style=flat-square)](#size-composite) [![Data](https://img.shields.io/badge/Data-Original%20CC%20BY%204.0-868e96?style=flat-square)](docs/LICENSE-DATA.md)
 
 English · [简体中文](docs/README.zh.md) · [Live site](https://quant.specul.com/en/) · [Chinese site](https://quant.specul.com/) · [Benchmark column](https://quant.specul.com/en/benchmark/) · [Source ledger](https://quant.specul.com/en/benchmark/#ledger) · [Rights ledger](https://quant.specul.com/en/compliance/) · [GitHub](https://github.com/speai/llm-quantization-benchmark)
 
@@ -18,7 +18,7 @@ English · [简体中文](docs/README.zh.md) · [Live site](https://quant.specul
 ## Lead chart · 5 models × 24 benchmarks
 
 <p align="center">
-<a href="https://quant.specul.com/en/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/overview-en-dark.png"><source media="(prefers-color-scheme: light)" srcset="docs/assets/overview-en.png"><img src="docs/assets/overview-en.png" alt="5-model 24-benchmark composite selection overview at unified tier Unsloth UD-Q2_K_XL" width="100%"></picture></a>
+<a href="https://quant.specul.com/en/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/overview-en-dark.png"><source media="(prefers-color-scheme: light)" srcset="docs/assets/overview-en.png"><img src="docs/assets/overview-en.png" alt="5-model 24-benchmark composite selection overview at unified Unsloth 2-bit tiers (UD-Q2_K_XL; Flash-Next UD-IQ2_XS)" width="100%"></picture></a>
 </p>
 
 Click the chart to open the interactive site · [Open the 24 benchmark pages](https://quant.specul.com/en/benchmark/) · [Source ledger](https://quant.specul.com/en/benchmark/#ledger)
@@ -27,14 +27,14 @@ Click the chart to open the interactive site · [Open the 24 benchmark pages](ht
 ## Size × estimated composite
 
 <p align="center">
-<a href="https://quant.specul.com/en/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/overview-scatter-en-dark.png"><source media="(prefers-color-scheme: light)" srcset="docs/assets/overview-scatter-en.png"><img src="docs/assets/overview-scatter-en.png" alt="64 quantization tiers across 5 models: size GB (log) × estimated composite score" width="100%"></picture></a>
+<a href="https://quant.specul.com/en/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/overview-scatter-en-dark.png"><source media="(prefers-color-scheme: light)" srcset="docs/assets/overview-scatter-en.png"><img src="docs/assets/overview-scatter-en.png" alt="67 quantization tiers across 5 models: size GB (log) × estimated composite score" width="100%"></picture></a>
 </p>
 
 Click the chart to open the live matrix and lock any tier.
 
 ## 24 benchmarks · small charts
 
-Each small chart uses the unified tier **Unsloth `UD-Q2_K_XL`**: bar = estimated score ÷ the benchmark's top official score (= 100), grouped by the four use cases used in the composite. Click any chart to open its standalone page for parameters, all 64 tier rows and official sources. Missing official scores stay blank, never zero-filled.
+Each small chart uses the unified Unsloth 2-bit tier (**`UD-Q2_K_XL`**, Flash-Next **`UD-IQ2_XS`**): bar = estimated score ÷ the benchmark's top official score (= 100), grouped by the four use cases used in the composite. Click any chart to open its standalone page for parameters, all 67 tier rows and official sources. Missing official scores stay blank, never zero-filled.
 
 <table>
 <tr>
@@ -155,16 +155,16 @@ Each small chart uses the unified tier **Unsloth `UD-Q2_K_XL`**: bar = estimated
 
 - **[Interactive matrix](https://quant.specul.com/en/)** — switch benchmark / model, apply 4D filters and lock any tier.
 - **[Benchmark column](https://quant.specul.com/en/benchmark/)** — 24 standalone pages, VRAM matrix, commonality and the [source ledger](https://quant.specul.com/en/benchmark/#ledger).
-- **[Data sources & verification](https://quant.specul.com/en/benchmark/#ledger)** — every official score and fidelity panel traced to its publisher URL; verification date 2026-12-22; 9 documented discrepancies.
-- **[Rights ledger](https://quant.specul.com/en/compliance/)** — per-source licence, copyright, usage boundary and risk register (86 official values from 3 model cards; 9 third-party-only cells removed).
+- **[Data sources & verification](https://quant.specul.com/en/benchmark/#ledger)** — every official score and fidelity panel traced to its publisher URL; checked 2026-12-22; 11 discrepancy notes.
+- **[Rights ledger](https://quant.specul.com/en/compliance/)** — per-source licence, copyright, usage boundaries and risk register (86 official values from 3 model cards; 9 third-party-only cells removed).
 - **[Raw dataset](docs/data/matrix4d.json)** · [Rights JSON](docs/data/rights-ledger.json) · [Scripts](docs/tools/) · [Data licence](docs/LICENSE-DATA.md) · [Code](docs/LICENSE).
 
 ## Read the chart correctly
 
 - **Estimated score(M, Q, T) = official score(M, T) × fidelity(Q) ÷ 100.**
-- **Scores:** all 86 official values come from three official model cards — Qwen4-35B-A3B (Qwen, 36 values for all three Qwen models), Muse Glimmer 1.5 (Meta, 29 values) and Mistral 5 Nano 95B (Mistral AI, 21 values). Nine values found only on third-party pages/mirrors were removed for licence compliance; blanks are never zero-filled.
+- **Scores:** all 86 official values come from three official model cards — Qwen4-35B-A3B (Qwen, 36 values), Muse Glimmer 1.5 (Meta, 29 values) and Mistral 5 Nano 95B (Mistral AI, 21 values). Nine third-party-only values were removed; blanks are never zero-filled.
 - **Composite:** 24 benchmarks grouped into 4 use cases; each normalised to top official = 100, averaged within each use case, then equal-weight across 4 use cases. Coverage: Qwen4 24/24 · 27B 21/24 · Flash-Next 18/24 · Muse 14/24 · Nano 9/24 († = partial).
-- **Directional only:** panels differ across publishers (accuracy retention, task+PPL, Top-1), so never cite as measured scores. [Method, licences & 9 discrepancy notes](https://quant.specul.com/en/benchmark/#ledger) · [Rights](https://quant.specul.com/en/compliance/).
+- **Directional only:** panels differ across publishers (downstream accuracy retention vs Top-1 agreement), so never cite as measured scores. [Method, licences & 11 discrepancy notes](https://quant.specul.com/en/benchmark/#ledger) · [Rights](https://quant.specul.com/en/compliance/).
 
 ## Models & updates
 

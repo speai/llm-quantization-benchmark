@@ -2,9 +2,9 @@
 
 # LLM Quantization Benchmark
 
-**官方原权重分 × 量化保真度 = 估算分 · 5 模型 / 64 个量化档 / 24 项基准 / 4 类使用场景**
+**官方原权重分 × 量化保真度 = 估算分 · 5 模型 / 67 个量化档 / 24 项基准 / 4 类使用场景**
 
-[![Live site](https://img.shields.io/badge/Live%20site-quant.specul.com-4c6ef5?style=flat-square)](https://quant.specul.com/) [![Benchmark pages](https://img.shields.io/badge/Benchmark%20pages-24%20pages-0ca678?style=flat-square)](https://quant.specul.com/benchmark/) [![Source ledger](https://img.shields.io/badge/Source%20ledger-checked%202026.12.22-e8590c?style=flat-square)](https://quant.specul.com/benchmark/#ledger) [![Models](https://img.shields.io/badge/Models-5-1c7ed6?style=flat-square)](#lead-chart) [![Quant tiers](https://img.shields.io/badge/Quant%20tiers-64-7048e8?style=flat-square)](#size-composite) [![Data](https://img.shields.io/badge/Data-Original%20CC%20BY%204.0-868e96?style=flat-square)](LICENSE-DATA.md)
+[![Live site](https://img.shields.io/badge/Live%20site-quant.specul.com-4c6ef5?style=flat-square)](https://quant.specul.com/) [![Benchmark pages](https://img.shields.io/badge/Benchmark%20pages-24%20pages-0ca678?style=flat-square)](https://quant.specul.com/benchmark/) [![Source ledger](https://img.shields.io/badge/Source%20ledger-checked%202026.12.22-e8590c?style=flat-square)](https://quant.specul.com/benchmark/#ledger) [![Models](https://img.shields.io/badge/Models-5-1c7ed6?style=flat-square)](#lead-chart) [![Quant tiers](https://img.shields.io/badge/Quant%20tiers-67-7048e8?style=flat-square)](#size-composite) [![Data](https://img.shields.io/badge/Data-Original%20CC%20BY%204.0-868e96?style=flat-square)](LICENSE-DATA.md)
 
 [English](../README.md) · 简体中文 · [在线站](https://quant.specul.com/) · [英文站](https://quant.specul.com/en/) · [基准专栏](https://quant.specul.com/benchmark/) · [来源台账](https://quant.specul.com/benchmark/#ledger) · [版权台账](https://quant.specul.com/compliance/) · [GitHub](https://github.com/speai/llm-quantization-benchmark)
 
@@ -18,7 +18,7 @@
 ## 首图 · 5 模型 × 24 项基准综合总览
 
 <p align="center">
-<a href="https://quant.specul.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/overview-dark.png"><source media="(prefers-color-scheme: light)" srcset="assets/overview.png"><img src="assets/overview.png" alt="5 模型 24 项基准综合选型总览，统一档 Unsloth UD-Q2_K_XL" width="100%"></picture></a>
+<a href="https://quant.specul.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/overview-dark.png"><source media="(prefers-color-scheme: light)" srcset="assets/overview.png"><img src="assets/overview.png" alt="5 模型 24 项基准综合选型总览，统一 Unsloth 2-bit 动态档（UD-Q2_K_XL；Flash-Next 为 UD-IQ2_XS）" width="100%"></picture></a>
 </p>
 
 点图进入在线交互版 · [打开 24 项基准独立页](https://quant.specul.com/benchmark/) · [来源台账](https://quant.specul.com/benchmark/#ledger)
@@ -27,14 +27,14 @@
 ## 体积 × 综合估算分
 
 <p align="center">
-<a href="https://quant.specul.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/overview-scatter-dark.png"><source media="(prefers-color-scheme: light)" srcset="assets/overview-scatter.png"><img src="assets/overview-scatter.png" alt="5 个模型 64 个量化档：体积 GB（对数轴）× 综合估算分" width="100%"></picture></a>
+<a href="https://quant.specul.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/overview-scatter-dark.png"><source media="(prefers-color-scheme: light)" srcset="assets/overview-scatter.png"><img src="assets/overview-scatter.png" alt="5 个模型 67 个量化档：体积 GB（对数轴）× 综合估算分" width="100%"></picture></a>
 </p>
 
 点图进入在线矩阵，点任意圆点锁定该档位明细。
 
 ## 24 项基准 · 小图一览
 
-每张小图统一用 **Unsloth `UD-Q2_K_XL`** 档：柱长 = 估算分 ÷ 该基准最高官方分（= 100），按综合分使用的 4 类场景分组。点任意小图进入对应基准独立页，查看参数细节、全部 64 档明细与官方来源。官方未公布的项留空，不补零。
+每张小图统一用 Unsloth 2-bit 动态档（**`UD-Q2_K_XL`**；**Flash-Next 为 `UD-IQ2_XS`**）：柱长 = 估算分 ÷ 该基准最高官方分（= 100），按综合分使用的 4 类场景分组。点任意小图进入对应基准独立页，查看参数细节、全部 67 档明细与官方来源。官方未公布的项留空，不补零。
 
 <table>
 <tr>
@@ -155,7 +155,7 @@
 
 - **[在线交互首页](https://quant.specul.com/)** — 切换基准任务 / 模型，4D 筛选并锁定任意量化档。
 - **[基准专栏](https://quant.specul.com/benchmark/)** — 24 项独立页、显存矩阵、机构共同性与[来源台账](https://quant.specul.com/benchmark/#ledger)。
-- **[数据来源与核验](https://quant.specul.com/benchmark/#ledger)** — 每个官方分与保真度面板逐条对应发布方 URL；核验日 2026-12-22；含 9 条差异记录。
+- **[数据来源与核验](https://quant.specul.com/benchmark/#ledger)** — 每个官方分与保真度面板逐条对应发布方 URL；核验日 2026-12-22；含 11 条差异记录。
 - **[数据来源、许可与版权台账](https://quant.specul.com/compliance/)** — 逐来源许可、版权声明、使用边界与风险登记；官方分全部来自 Qwen / Meta / Mistral 官方模型卡（86 个值），已移除 9 个仅见第三方页面的数值。
 - **[原始数据](data/matrix4d.json)** · [版权台账 JSON](data/rights-ledger.json) · [构建脚本](tools/) · [数据许可](LICENSE-DATA.md) · [代码许可](LICENSE)。
 
@@ -164,7 +164,7 @@
 - **估算分(M, Q, T) = 官方分(M, T) × 保真度(Q) ÷ 100。**
 - **官方分来源**：全部 86 个值来自三份官方模型卡——Qwen4-35B-A3B 官方卡（Qwen 官方，三款 Qwen 模型共 36 个值）、Muse Glimmer 1.5 官方卡（Meta 官方，29 个值）、Mistral 5 Nano 95B 官方卡（Mistral AI 官方，21 个值）。原仅见第三方评测页/镜像的 9 个数值已移除以符合转载许可；空白不补零。
 - **场景综合分**：24 项基准按使用目的分为 4 类场景；每项以最高官方分 = 100 归一化，场景内对已公布项等权平均，综合分 = 4 个场景分等权平均。覆盖：Qwen4 24/24 · 27B 21/24 · Flash-Next 18/24 · Muse 14/24 · Nano 9/24；部分覆盖模型标 †。
-- **只判方向**：各发布方面板不同（准确率保持率 / 任务+PPL / Top-1），不引用绝对分。 [查看完整方法、许可与 9 条差异记录](https://quant.specul.com/benchmark/#ledger) · [版权台账](https://quant.specul.com/compliance/)。
+- **只判方向**：各发布方面板不同（下游任务保持率 / Top-1 一致率），不引用绝对分。 [查看完整方法、许可与 11 条差异记录](https://quant.specul.com/benchmark/#ledger) · [版权台账](https://quant.specul.com/compliance/)。
 
 ## 模型与更新
 

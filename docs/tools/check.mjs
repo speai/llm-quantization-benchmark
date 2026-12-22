@@ -28,7 +28,7 @@ const NB = 24;
 const data = JSON.parse(read('data/matrix4d.json'));
 ok(data.repo === REPO, 'data.repo does not point to the renamed repository');
 ok(data.counts.tiers === data.tiers.length, 'counts.tiers mismatch');
-ok(data.tiers.length === 64, `expected 64 tiers, got ${data.tiers.length}`);
+ok(data.tiers.length === 67, `expected 67 tiers, got ${data.tiers.length}`);
 ok(data.models.length === 5, `expected 5 models, got ${data.models.length}`);
 ok(data.counts.benchmarks === NB && data.benchmarks.length === NB, `expected ${NB} benchmarks, got ${data.benchmarks.length}`);
 ok(new Set(data.benchmarks.map((b) => b.key)).size === NB, 'benchmark keys must be unique');
@@ -43,8 +43,26 @@ ok(!data.tiers.some((t) => /Mistral 5 Flash|M5-Flash|422B/.test(t.model)), 'M5-F
 ok(data.composite && data.composite.key === 'comp' && Array.isArray(data.composite.common) && data.composite.common.length === 3, 'composite meta missing');
 const ref = data.composite.unifiedRef;
 ok(ref && ref.q === 'UD-Q2_K_XL' && ref.provider === 'Unsloth Dynamic v3.1' && ref.tiers, 'composite.unifiedRef missing or wrong');
+ok(ref && ref.qByModel && ref.qByModel['Qwen3.8-Flash-Next'] === 'UD-IQ2_XS', 'unifiedRef Flash-Next 2-bit exception missing');
 ok(ref && data.models.every((m) => ref.tiers[m.name]), 'unifiedRef missing a model mapping');
 ok(ref && Object.keys(ref.tiers).length === data.models.length, 'unifiedRef has extra or missing model keys');
+// 2026-12-22 accuracy recheck: corrected fidelity values + Flash-Next 4 downstream recovery tiers
+{
+  const byId = Object.fromEntries(data.tiers.map((t) => [t.id, t]));
+  const expectedFid = {
+    T22: 95.3, T23: 96.0, T24: 100.2, T25: 98.4,
+    T26: 93.64, T27: 97.47, T28: 99.22, T29: 99.81,
+    T30: 85.24, T31: 97.66, T32: 98.17,
+    T33: 66.56, T34: 93.42, T35: 97.26, T36: 99.62, T37: 99.9,
+    T44: 95.65, T45: 95.75, T46: 99.41, T47: 100.15,
+    T88: 97.9, T89: 97.4, T90: 99.4, T91: 99.9,
+  };
+  for (const [id, fid] of Object.entries(expectedFid)) ok(byId[id] && byId[id].fidelity === fid, `tier ${id} fidelity expected ${fid}, got ${byId[id] && byId[id].fidelity}`);
+  const fud = data.tiers.filter((t) => t.panel === 'unsloth-flash').map((t) => `${t.id}:${t.q}:${t.gb}`).join('|');
+  ok(fud === 'T88:UD-IQ1_S:66.38|T89:UD-IQ1_M:68.01|T90:UD-IQ2_XS:75.83|T91:UD-IQ3_XXS:83.63', 'Flash-Next Unsloth panel wrong: ' + fud);
+  ok(!data.tiers.some((t) => t.model === 'Qwen3.8-Flash-Next' && t.q === 'UD-Q2_K_XL' && t.fidelity < 90), 'old token-level Top-1 Flash tier still in main comparison');
+  ok(ref.tiers['Qwen3.8-Flash-Next'] === 'T90' && byId.T90.q === 'UD-IQ2_XS', 'Flash-Next unified reference tier must be UD-IQ2_XS');
+}
 
 // purpose mini-composites: partition all 24 benchmarks into 4 use-case groups (5 / 8 / 6 / 5)
 const TOPIC_SIZES = { code: 5, agent: 8, knowledge: 6, science: 5 };
@@ -170,9 +188,10 @@ for (const m of data.models) {
   ok(cm.topicsCovered === tRaw.length, `topicsCovered wrong for ${m.name}`);
   const wantComp3 = data.composite.common.reduce((a, k) => a + cm.norms[k], 0) / data.composite.common.length;
   ok(Math.abs(cm.comp3Raw - wantComp3) < 1e-9, `common-3 composite wrong for ${m.name}`);
-  // unified reference tier must be a valid Unsloth UD-Q2_K_XL tier of this model
+  // unified reference tier must be the mapped Unsloth 2-bit dynamic tier (UD-Q2_K_XL; Flash-Next UD-IQ2_XS)
   const rt = unifiedRefTier(data, m.name);
-  ok(rt && rt.q === 'UD-Q2_K_XL' && rt.provider.startsWith('Unsloth Dynamic v3.1'), `bad unified reference tier for ${m.name}`);
+  const wantQ = (ref.qByModel && ref.qByModel[m.name]) || ref.q;
+  ok(rt && rt.q === wantQ && rt.provider.startsWith('Unsloth Dynamic v3.1'), `bad unified reference tier for ${m.name}`);
 }
 
 // ---------- provenance / source ledger data ----------
@@ -275,7 +294,7 @@ for (const [rel, lang, canonical] of [['index.html', 'zh', 'https://quant.specul
   ok(!/Inkling/i.test(h), rel + ': removed Inkling2 Mini still mentioned');
   ok(!h.includes('pk24') && !h.includes('fits24') && !h.includes('only24'), rel + ': 24GB budget controls/fields still present');
   ok(!/24GB\s*(单卡|预算|内|预算内|single-card|budget|memory)/i.test(h), rel + ': 24GB budget wording still present');
-  ok(h.includes('64 个量化档') || h.includes('64 quant tiers'), rel + ': 64 tier count missing');
+  ok(h.includes('67 个量化档') || h.includes('67 quant tiers'), rel + ': 67 tier count missing');
   ok(h.includes('5 模型') || h.includes('5 models'), rel + ': 5 model count missing');
   ok(!h.includes('78 个量化档') && !h.includes('78 quant tiers') && !h.includes('6 模型') && !h.includes('6 models'), rel + ': stale 6-model / 78-tier copy present');
   ok(h.includes('/benchmark/#ledger') || h.includes('/en/benchmark/#ledger'), rel + ': source ledger anchor missing');
@@ -284,7 +303,7 @@ for (const [rel, lang, canonical] of [['index.html', 'zh', 'https://quant.specul
   ok(h.includes(`${NB} 项基准`) || h.includes(`${NB} benchmarks`), rel + `: ${NB}-benchmark copy missing`);
   for (const c of ['24/24', '21/24', '18/24', '14/24', '9/24']) ok(h.includes(c), rel + ': post-cleanup coverage copy missing ' + c);
   ok(h.includes('/compliance/') || h.includes('/en/compliance/'), rel + ': compliance ledger link missing');
-  ok(!/15\/15|8\/15|6\/15|15 项基准|15 benchmarks|15-benchmark|12 项基准/.test(h), rel + ': stale 15-benchmark copy present');
+  ok(!/15\/15|8\/15|6\/15|15 项基准|15 benchmarks|15-benchmark|12 项基准(?!平均恢复率)/.test(h), rel + ': stale 15-benchmark copy present');
   ok((h.match(/class="pk-minitopic"/g) || []).length === topicDefs.length, rel + ': mini cards not grouped into 4 use-case headings');
   const m = h.match(/<script id="pkData" type="application\/json">([\s\S]*?)<\/script>/);
   ok(!!m, rel + ': pkData missing');
@@ -332,7 +351,7 @@ for (const [rel, lang, canonical] of [['index.html', 'zh', 'https://quant.specul
   ok(!h.includes('class="bw-hero"'), rel + ': top hero block should be moved below the chart');
   ok(/<h1 class="u-sr-only">/.test(h), rel + ': accessible page title missing');
   ok(h.indexOf('class="pk-method"') > h.indexOf('id="about"'), rel + ': method explanation must be moved into the bottom about section');
-  ok(h.includes('<details class="bw-card bw-deep" id="filters">') && h.includes('id="filtersInner"'), rel + ': collapsible filter / 64-tier detail section missing');
+  ok(h.includes('<details class="bw-card bw-deep" id="filters">') && h.includes('id="filtersInner"'), rel + ': collapsible filter / 67-tier detail section missing');
   ok(h.includes('href="/benchmark/"') || h.includes('href="/en/benchmark/"'), rel + ': internal link to benchmark column missing');
   ok(!h.includes('models.specul.com/benchmark'), rel + ': old models benchmark URL should not remain on quant homepage');
   ok(h.includes('class="pk-minicard"') && h.includes('class="pk-miniplot"'), rel + ': benchmark mini cards missing');
@@ -376,7 +395,9 @@ for (const [n, w0, h0] of imgSpecs) {
   if (exists(`assets/${n}.svg`)) {
     const svg = read(`assets/${n}.svg`);
     ok(!/24GB|422B|M5-Flash|Seven|七模型|Inkling|六模型|Six models|6 模型|6 models|78 档|78 tiers|四模型|four models/.test(svg), `assets/${n}.svg still contains old copy`);
+    ok(!/Artificial Analysis/.test(svg), `assets/${n}.svg still cites Artificial Analysis as a source`);
     ok(svg.includes('UD-Q2_K_XL'), `assets/${n}.svg missing unified tier label`);
+    ok(svg.includes('UD-IQ2_XS'), `assets/${n}.svg missing Flash-Next UD-IQ2_XS unified tier label`);
     ok(svg.includes('5 个模型') || svg.includes('5 models') || svg.includes('五模型') || svg.includes('Five models'), `assets/${n}.svg missing 5-model label`);
   }
   if (exists(`assets/${n}.png`)) {
@@ -422,7 +443,7 @@ for (const rm of readmes) {
   ok(reqImages >= 6 + 2 * NB, rm.rel + `: expected 2 lead images + ${NB}×2 theme small images, got ${reqImages}`);
   ok(t.length < 16000, rm.rel + ': README should stay image-first / compact (<16 KB), got ' + t.length);
   ok(t.includes('https://quant.specul.com/'), rm.rel + ': live URL missing');
-  ok(t.includes('64') && t.includes(String(NB)) && (t.includes('5 模型') || t.includes('5 models')), rm.rel + ': counts missing');
+  ok(t.includes('67') && t.includes(String(NB)) && (t.includes('5 模型') || t.includes('5 models')), rm.rel + ': counts missing');
   ok(t.includes('5 模型') || t.includes('5 models'), rm.rel + ': 5-model count missing');
   for (const c of ['21/24', '18/24', '14/24', '9/24']) ok(t.includes(c), rm.rel + ': post-cleanup coverage copy missing ' + c);
   ok(t.includes(`${rm.site}compliance/`), rm.rel + ': compliance ledger link missing');
@@ -438,7 +459,7 @@ for (const rm of readmes) {
   ok(t.includes('https://github.com/lifeidle/llm-quant-benchmarks'), rm.rel + ': predecessor repo link missing');
   ok(!t.includes('llm-quant-benchmark-matrix') && !t.includes('speai/quant'), rm.rel + ': old repo name still present');
   ok(t.includes('overview') && t.includes('overview-scatter'), rm.rel + ': lead overview / scatter image missing');
-  ok(t.includes('UD-Q2_K_XL'), rm.rel + ': unified reference tier missing');
+  ok(t.includes('UD-Q2_K_XL') && t.includes('UD-IQ2_XS'), rm.rel + ': unified reference tier / Flash-Next exception missing');
   ok(!/24GB\s*(单卡|预算|内|首选|最优|single-card|budget)/i.test(t), rm.rel + ': 24GB budget wording still present');
   ok(!t.includes('Best tier within 24GB') && !t.includes('24GB 内首选') && !t.includes('M5-Flash†'), rm.rel + ': old M5-Flash / 24GB copy still present');
   // all benchmark small images + links to each standalone page
@@ -484,7 +505,7 @@ for (const rm of readmes) {
       ok(hub.includes('bw-ledger') && hub.includes('bw-hubnav'), prefix + 'index hub source-ledger / hub-nav styles missing');
       ok(!/Inkling/i.test(hub), prefix + 'index hub still mentions Inkling2 Mini');
       ok(!/6 模型|6 models|78 档|78 tiers|78 个量化档/.test(hub), prefix + 'index hub has stale 6-model / 78-tier count');
-      ok(hub.includes('64 个量化档') || hub.includes('64 tiers') || hub.includes('64 quant'), prefix + 'index hub missing 64-tier count');
+      ok(hub.includes('67 个量化档') || hub.includes('67 tiers') || hub.includes('67 quant'), prefix + 'index hub missing 67-tier count');
       ok(hub.includes('5 个模型') || hub.includes('5 models'), prefix + 'index hub missing 5-model count');
       ok(hub.includes('https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF') && hub.includes('https://unsloth.ai/docs/models/muse-glimmer'), prefix + 'index hub ledger source links missing');
       ok(hub.includes('Meta 的 Muse Glimmer') || hub.includes('Meta\'s Muse Glimmer') || hub.includes('Meta’s Muse Glimmer') || hub.includes('Qwen official chart vs Meta'), prefix + 'index hub discrepancy record missing');
@@ -549,10 +570,11 @@ for (const rm of readmes) {
   ok(ledger.checked === data.dataChecked, 'rights-ledger checked date mismatch');
   ok(ledger.officialScoreSources.length === 3, 'rights-ledger must list 3 official model card sources');
   ok(ledger.officialScoreSources.every((o) => ALLOWED_SOURCES.has(o.url) && o.licenseName && o.licenseUrl && o.copyright && o.usageBasis.zh && o.usageBasis.en && o.boundaries.zh && o.boundaries.en), 'official source ledger entries incomplete or cite non-official URL');
+  ok(ledger.summary.tiers === data.counts.tiers && ledger.summary.residualRiskItems === 0, 'rights-ledger summary tier count / pending blocker mismatch');
   ok(ledger.fidelitySources.reduce((n, o) => n + o.tiers, 0) === data.tiers.length, 'fidelity ledger tier count mismatch');
-  ok(ledger.fidelitySources.some((o) => o.id === 'unsloth-docs' && o.tiers === 41 && o.licenseStatus === 'no-explicit-content-licence-found'), 'Unsloth docs residual-risk entry missing');
+  ok(ledger.fidelitySources.some((o) => o.id === 'unsloth-docs' && o.tiers === 44 && o.licenseStatus === 'no-explicit-content-licence-found'), 'Unsloth docs factual-citation entry missing');
   ok(ledger.models.length === data.models.length, 'rights ledger model count mismatch');
-  ok(ledger.riskRegister.some((r) => r.id === 'R1' && r.status === 'resolved') && ledger.riskRegister.some((r) => r.id === 'R2' && r.status === 'open-low'), 'rights ledger risk register R1/R2 missing');
+  ok(ledger.riskRegister.some((r) => r.id === 'R1' && r.status === 'resolved') && ledger.riskRegister.some((r) => r.id === 'R2' && r.status === 'accepted-factual-citation'), 'rights ledger risk register R1/R2 status wrong');
   ok(!forbiddenHost.test(read('data/rights-ledger.json').match(/"url":\s*"[^"]+"/g).join(' ')), 'rights ledger URL fields still cite forbidden hosts');
   for (const [rel, lang] of [['compliance/index.html', 'zh'], ['en/compliance/index.html', 'en']]) {
     ok(exists(rel), 'missing ' + rel);
@@ -560,7 +582,7 @@ for (const rm of readmes) {
     const h = read(rel);
     ok(h.includes('数据来源、许可与版权台账') || h.includes('Data Sources, Licences & Copyright Ledger'), rel + ': heading missing');
     ok(h.includes('https://huggingface.co/Qwen/Qwen4-35B-A3B') && h.includes('https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B') && h.includes('https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview'), rel + ': official source links missing');
-    ok(h.includes('Unsloth') && h.includes('41'), rel + ': Unsloth residual-risk disclosure missing');
+    ok(h.includes('Unsloth') && h.includes('44') && (h.includes('0 项待确认阻塞') || h.includes('0 pending blockers')), rel + ': Unsloth non-blocking disclosure / zero pending blockers missing');
     ok(h.includes('CC BY 4.0') && h.includes('MIT'), rel + ': layered licence explanation missing');
     ok(!/href="https?:\/\/(?:www\.)?(?:artificialanalysis\.ai|hyper\.ai|benchleader\.com)/i.test(h), rel + ': compliance page links to forbidden hosts');
     ok(h.includes('id="bwData"') === false && h.includes('/benchmark/benchmark.css'), rel + ': compliance page should be static with benchmark css');

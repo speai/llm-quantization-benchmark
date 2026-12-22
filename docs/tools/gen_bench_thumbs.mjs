@@ -2,7 +2,7 @@
 /**
  * gen_bench_thumbs.mjs — 全部基准的静态小图（中英 × 明暗）
  *
- * 每张图统一用 Unsloth UD-Q2_K_XL 档的估算分：
+ * 每张图统一用 Unsloth 2-bit 动态档（Qwen4 / 27B / Muse / Nano 为 UD-Q2_K_XL，Flash-Next 为 UD-IQ2_XS）的估算分：
  *   柱长 = 估算分 ÷ 该基准最高官方分（=100）· 右侧标注 估算分 · 达成率%
  * 缺项留空不补零；输出 assets/bench/<lang>-<theme>/<slug>.{svg,png}。
  *
@@ -38,10 +38,12 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const fmt = (v, d = 1) => Number(v).toFixed(d);
 const rep = {};
 for (const m of data.models) rep[m.name] = unifiedRefTier(data, m.name);
+const REF_FLASH_Q = rep['Qwen3.8-Flash-Next'].q;
+const REF_LABEL = REF_FLASH_Q !== REFQ ? `${REFQ} / Flash: ${REF_FLASH_Q}` : REFQ;
 
 const T = {
   zh: {
-    sub: (n) => `柱长 = 估算分 ÷ 最高官方分（= 100）· 统一档 Unsloth ${REFQ} · 核验 ${CHECKED}`,
+    sub: (n) => `柱长 = 估算分 ÷ 最高官方分（= 100）· 统一档 Unsloth ${REF_LABEL} · 核验 ${CHECKED}`,
     cov: (n) => `${n}/5 模型覆盖`,
     yest: '估算分 · 达成率',
     missing: '未公布官方分',
@@ -49,7 +51,7 @@ const T = {
     footR: `数据 CC BY 4.0 · ${CHECKED}`,
   },
   en: {
-    sub: (n) => `Bar = est. score ÷ top official (= 100) · unified tier Unsloth ${REFQ} · checked ${CHECKED}`,
+    sub: (n) => `Bar = est. score ÷ top official (= 100) · unified tier Unsloth ${REF_LABEL} · checked ${CHECKED}`,
     cov: (n) => `${n}/5 models`,
     yest: 'Est. score · achievement',
     missing: 'No official score',
