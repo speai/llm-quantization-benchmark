@@ -5,11 +5,20 @@ var $=function(id){return document.getElementById(id)};
 function esc(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 function sn(n){var m=DATA.models.filter(function(x){return x.name===n})[0];return m&&m.name?m.name:n}
 function mcolor(n){var m=DATA.models.filter(function(x){return x.name===n})[0];return m?m.color:'#888'}
-function mcomp(n){var m=DATA.models.filter(function(x){return x.name===n})[0];return m?{cov:m.compCov||0,full:(m.compCov||0)===DATA.metrics.filter(function(x){return !x.composite&&x.key!=='comp'}).length}:{cov:0,full:false}}
-function isPartial(n){return state.metric==='comp'&&!mcomp(n).full}
+function mby(n){return DATA.models.filter(function(x){return x.name===n})[0]}
 function metricBy(key){return DATA.metrics.filter(function(x){return x.key===key})[0]}
-function hasScore(m,metric){if(!m||!metric)return false;if(metric.elo)return !!(m.elo&&m.elo.brief!=null);if(metric.composite)return m.scores&&m.scores.comp!=null;return !!(m.scores&&m.scores[metric.key]!=null)}
-function baseScore(m,metric){if(!m||!metric)return null;if(metric.elo)return (m.elo&&m.elo.brief!=null)?m.elo.brief:null;if(metric.composite)return (m.scores&&m.scores.comp!=null)?m.scores.comp:null;return (m.scores&&m.scores[metric.key]!=null)?m.scores[metric.key]:null}
+function hasScore(m,metric){if(!m||!metric)return false;if(metric.elo)return !!(m.elo&&m.elo.brief!=null);if(metric.composite)return m.scores&&m.scores[metric.key]!=null;return !!(m.scores&&m.scores[metric.key]!=null)}
+function baseScore(m,metric){if(!m||!metric)return null;if(metric.elo)return (m.elo&&m.elo.brief!=null)?m.elo.brief:null;if(metric.composite)return (m.scores&&m.scores[metric.key]!=null)?m.scores[metric.key]:null;return (m.scores&&m.scores[metric.key]!=null)?m.scores[metric.key]:null}
+function covOf(m,metric){
+  if(!m||!metric)return {cov:0,total:0,full:false};
+  if(metric.composite){
+    if(metric.key==='comp'){var c=m.compCov||0,total=metric.itemCount||DATA.metrics.filter(function(x){return !x.composite&&x.key!=='comp'}).length;return {cov:c,total:total,full:c===total}}
+    var tc=m.topicCov&&m.topicCov[metric.key];
+    return tc?{cov:tc.cov,total:tc.total,full:tc.full}:{cov:0,total:metric.itemCount||0,full:false};
+  }
+  return hasScore(m,metric)?{cov:1,total:1,full:true}:{cov:0,total:1,full:false};
+}
+function isPartial(n){var metric=metricBy(state.metric);if(!metric||!metric.composite)return false;var c=covOf(mby(n),metric);return c.cov>0&&c.cov<c.total}
 function miniPlot(metric){
   var pts=[];
   DATA.models.forEach(function(m){
@@ -105,6 +114,7 @@ function buildLayers(){
 var PW=980,PH=520,PL=64,PR=24,PT=30,PB=60,chartRows=[];
 function drawChart(rows){
   chartRows=rows;
+  var curMetric=metricBy(state.metric);
   var host=$('pkPlot');
   if(!rows.length){host.innerHTML='<svg class="pk-plot" viewBox="0 0 '+PW+' '+PH+'" role="img"><text x="'+(PW/2)+'" y="'+(PH/2)+'" text-anchor="middle" class="ax">'+esc(T.noFit)+'</text></svg>';$('pkChartStat').textContent='';updatePick();return}
   var pts=rows.map(function(t){var e=est(t);return {t:t,e:e,c:mcolor(t.model)}});
@@ -118,7 +128,7 @@ function drawChart(rows){
   var s='<svg class="pk-plot" viewBox="0 0 '+PW+' '+PH+'" role="img" aria-label="size vs estimated score">';
   for(var g=0;g<=4;g++){var gy=PT+g*ih/4;s+='<line class="gl" x1="'+PL+'" x2="'+(PW-PR)+'" y1="'+gy+'" y2="'+gy+'"/><text class="tk" x="'+(PL-8)+'" y="'+(gy+4)+'" text-anchor="end">'+fy(ymax-g*(ymax-ymin)/4)+'</text>'}
   [0,.25,.5,.75,1].forEach(function(f){var gx=PL+f*iw;s+='<line class="gv" x1="'+gx+'" x2="'+gx+'" y1="'+PT+'" y2="'+(PH-PB)+'"/><text class="tk" x="'+gx+'" y="'+(PH-PB+18)+'" text-anchor="middle">'+fx(xmin+f*(xmax-xmin))+'</text>'});
-  s+='<text class="ax" x="'+PL+'" y="'+(PT-12)+'">'+esc(state.metric==='comp'&&T.compAxis?T.compAxis:(DATA.en?'Estimated score ↑':'估算分 ↑'))+'</text>';
+  s+='<text class="ax" x="'+PL+'" y="'+(PT-12)+'">'+esc(curMetric&&curMetric.topic?T.topicAxis:(state.metric==='comp'&&T.compAxis?T.compAxis:(DATA.en?'Estimated score ↑':'估算分 ↑')))+'</text>';
   s+='<text class="ax" x="'+(PW-PR)+'" y="'+(PH-6)+'" text-anchor="end">'+esc(DATA.en?'Size GB →':'体积 GB →')+'</text>';
   var sorted=pts.slice().sort(function(a,b){return a.t.gb-b.t.gb}),hi=-1e9,front=[];
   sorted.forEach(function(p){if(p.e.val>hi){front.push(p);hi=p.e.val}});
@@ -142,27 +152,32 @@ function drawChart(rows){
   });
   s+='</svg>';host.innerHTML=s;
   $('pkChartStat').textContent=T.ptsIn+' '+rows.length+' '+T.points+(state.lockedId?' · '+T.locked+' '+state.lockedId:'');
-  var partials=[];pts.forEach(function(p){if(isPartial(p.t.model)&&partials.indexOf(sn(p.t.model)+' '+mcomp(p.t.model).cov+'/'+DATA.metrics.filter(function(x){return x.key!=='comp'}).length)<0)partials.push(sn(p.t.model)+' '+mcomp(p.t.model).cov+'/'+DATA.metrics.filter(function(x){return x.key!=='comp'}).length)});
+  var partials=[];pts.forEach(function(p){if(isPartial(p.t.model)){var c=covOf(mby(p.t.model),curMetric),lab=sn(p.t.model)+' '+c.cov+'/'+c.total;if(partials.indexOf(lab)<0)partials.push(lab)}});
+  var missing=[];if(curMetric&&curMetric.topic)DATA.models.forEach(function(m){if(covOf(m,curMetric).cov===0)missing.push(sn(m.name))});
   $('pkLegend').innerHTML='<span>● '+esc(T.solidMain)+'</span><span>◎ '+esc(T.sweetPt)+'</span>'+
-    (partials.length?'<span style="flex-basis:100%;color:var(--ink-dim)">'+esc(T.partialTip)+'（'+esc(partials.join(' · '))+'）</span>':'');
+    (partials.length?'<span style="flex-basis:100%;color:var(--ink-dim)">'+esc(curMetric&&curMetric.topic?T.partialTipTopic:T.partialTip)+(DATA.en?' (':'（')+esc(partials.join(' · '))+(DATA.en?')':'）')+'</span>':'')+
+    (missing.length?'<span style="flex-basis:100%;color:var(--ink-dim)">'+esc(T.topicMissing)+(DATA.en?': ':'：')+esc(missing.join(' · '))+'</span>':'');
   updatePick();
 }
 function updatePick(){
   var box=$('pkPick');if(!box)return;
   var id=state.lockedId,t=id?chartRows.filter(function(x){return (x.id||x.model+'|'+x.q)===id})[0]:null;
   if(!t){box.hidden=true;box.innerHTML='';return}
-  var e=est(t),rel=e?(e.val/e.base*100):0,nb=DATA.metrics.filter(function(x){return !x.composite&&x.key!=='comp'}).length;
+  var metric=metricBy(state.metric),e=est(t),rel=e?(e.val/e.base*100):0;
   box.hidden=false;
   var srcLink=/^https?:\/\//.test(t.source||'')?' · <a href="'+esc(t.source)+'" target="_blank" rel="noopener">'+(DATA.en?'Source ↗':'来源 ↗')+'</a>':'';
-  box.innerHTML='<span class="pk-dot" style="background:'+mcolor(t.model)+'"></span><div class="pk-pick-main"><b>'+esc(sn(t.model))+' · '+esc(t.q)+'</b><span>'+esc(T.colGB)+' <b>'+t.gb+'GB</b> · '+esc(T.colFid)+' <b>'+t.fidelity.toFixed(2)+'%</b> · '+esc(T.colEst)+' <b>'+(e?e.val.toFixed(1):'—')+'</b> · '+esc(T.colRel)+' <b>'+rel.toFixed(1)+'%</b>'+(state.metric==='comp'?' · '+esc(T.compCov)+' <b>'+mcomp(t.model).cov+'/'+nb+'</b>':'')+'</span><span class="pk-pick-meta">'+esc(t.provider)+' · '+esc(t.protocol)+srcLink+'</span></div><button class="pk-pick-x" id="pkPickClose" type="button" aria-label="关闭">×</button>';
+  var covTxt='';
+  if(metric&&metric.composite){var c=covOf(mby(t.model),metric);covTxt=' · '+esc(metric.topic?T.topicCov:T.compCov)+' <b>'+c.cov+'/'+c.total+'</b>';}
+  box.innerHTML='<span class="pk-dot" style="background:'+mcolor(t.model)+'"></span><div class="pk-pick-main"><b>'+esc(sn(t.model))+' · '+esc(t.q)+'</b><span>'+esc(T.colGB)+' <b>'+t.gb+'GB</b> · '+esc(T.colFid)+' <b>'+t.fidelity.toFixed(2)+'%</b> · '+esc(T.colEst)+' <b>'+(e?e.val.toFixed(1):'—')+'</b> · '+esc(T.colRel)+' <b>'+rel.toFixed(1)+'%</b>'+covTxt+'</span><span class="pk-pick-meta">'+esc(t.provider)+' · '+esc(t.protocol)+srcLink+'</span></div><button class="pk-pick-x" id="pkPickClose" type="button" aria-label="关闭">×</button>';
   var close=$('pkPickClose');if(close)close.onclick=function(){state.lockedId=null;render()};
 }
 function showTip(t,ev){
-  var e=est(t),tip=$('pkTip');
+  var e=est(t),metric=metricBy(state.metric),tip=$('pkTip'),covHtml='';
+  if(metric&&metric.composite){var c=covOf(mby(t.model),metric);covHtml='<div class="tr">'+esc(metric.topic?T.topicCov:T.compCov)+' <b>'+c.cov+'/'+c.total+'</b></div>';}
   tip.innerHTML='<div class="tt" style="color:'+mcolor(t.model)+'">'+esc(sn(t.model)+' · '+t.q)+'</div>'+
     '<div class="tr">'+esc(T.colGB)+' <b>'+t.gb+'GB</b> · '+esc(T.colFid)+' <b>'+t.fidelity.toFixed(2)+'%</b></div>'+
     '<div class="tr">'+esc(T.colEst)+' <b>'+(e?e.val.toFixed(1):'—')+'</b> · '+esc(T.colRel)+' <b>'+(e?(e.val/e.base*100).toFixed(1):'—')+'%</b></div>'+
-    (state.metric==='comp'?'<div class="tr">'+esc(T.compCov)+' <b>'+mcomp(t.model).cov+'/'+DATA.metrics.filter(function(x){return x.key!=='comp'}).length+'</b></div>':'')+
+    covHtml+
     '<div class="tr">'+esc(T.colBy)+'：'+esc(t.provider)+'</div>'+
     '<div class="tr">'+esc(t.protocol)+'</div>'+
     (t.primary?'<div class="tr"><b>'+esc(T.primary)+'</b></div>':'');
@@ -182,8 +197,20 @@ $('pkPlot').addEventListener('click',function(ev){
   if(next){var row=document.querySelector('#pkRows tr[data-id="'+CSS.escape(next)+'"]');if(row)row.scrollIntoView({block:'center',behavior:'smooth'})}
 });
 function render(){
-  var metric=metricBy(state.metric)||DATA.metrics[0],titleEl=$('pkChartTitle');
-  if(titleEl)titleEl.textContent=state.metric==='comp'?(DATA.en?'Composite · 12-benchmark normalised':'综合分 · 12 项归一化'):metric.name+(DATA.en?' · size × estimated score':' · 体积 × 估算分');
+  var metric=metricBy(state.metric)||DATA.metrics[0],titleEl=$('pkChartTitle'),descEl=$('pkChartDesc');
+  if(titleEl){
+    if(metric.key==='comp')titleEl.textContent=DATA.en?'Composite · 12-benchmark normalised':'综合分 · 12 项归一化';
+    else if(metric.topic)titleEl.textContent=metric.name+(DATA.en?' · '+metric.itemCount+'-benchmark mini-composite':' · '+metric.itemCount+' 项专题小综合');
+    else titleEl.textContent=metric.name+(DATA.en?' · size × estimated score':' · 体积 × 估算分');
+  }
+  if(descEl){
+    if(metric.topic){
+      var names=metric.items.map(function(k){var b=metricBy(k);return b?b.name:k}).join(' · ');
+      descEl.textContent=DATA.en?'Includes '+names+' · equal-weight mean, each normalised to 100':'含 '+names+' · 各项最高官方分=100 归一化等权平均';
+    }else{
+      descEl.textContent=DATA.en?'X = size GB · Y = estimated score · click a dot to lock details':'横轴 体积 GB · 纵轴 估算分 · 点圆点锁定明细';
+    }
+  }
   var rows=DATA.tiers.filter(match).sort(function(a,b){return (est(b).val-est(a).val)});
   $('pkStat').textContent=T.showing+' '+rows.length+' '+T.of+' '+scoped().length+' '+T.tiersTotal;
   drawChart(rows);

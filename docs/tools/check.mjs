@@ -37,6 +37,26 @@ ok(ref && ref.q === 'UD-Q2_K_XL' && ref.provider === 'Unsloth Dynamic v3.1' && r
 ok(ref && data.models.every((m) => ref.tiers[m.name]), 'unifiedRef missing a model mapping');
 ok(ref && Object.keys(ref.tiers).length === data.models.length, 'unifiedRef has extra or missing model keys');
 
+// purpose mini-composites: partition the 12 benchmarks into use-case groups
+const topicDefs = (data.composite && data.composite.topics) || [];
+const topicKeys = new Set();
+const topicItems = [];
+for (const t of topicDefs) {
+  ok(typeof t.key === 'string' && t.key.length > 0 && !topicKeys.has(t.key), 'topic key missing/duplicate: ' + t.key);
+  topicKeys.add(t.key);
+  for (const lang of ['zh', 'en']) {
+    ok(t.name && t.name[lang], `topic ${t.key} missing name.${lang}`);
+    ok(t.desc && t.desc[lang], `topic ${t.key} missing desc.${lang}`);
+  }
+  ok(Array.isArray(t.items) && t.items.length >= 2, `topic ${t.key} needs at least 2 benchmarks`);
+  for (const k of t.items || []) {
+    ok(data.benchmarks.some((b) => b.key === k), `topic ${t.key} references unknown benchmark ${k}`);
+    topicItems.push(k);
+  }
+}
+ok(topicDefs.length === 3, `expected 3 purpose mini-composites, got ${topicDefs.length}`);
+ok(topicItems.length === data.benchmarks.length && new Set(topicItems).size === data.benchmarks.length, 'purpose mini-composites must partition all 12 benchmarks (no overlap / no omission)');
+
 const comp = computeComposites(data);
 for (const b of data.benchmarks) ok(comp.max[b.key] > 0, 'no official score for benchmark ' + b.key);
 for (const m of data.models) {
@@ -47,6 +67,16 @@ for (const m of data.models) {
   for (const b of data.benchmarks) {
     const v = officialOf(m, b);
     ok(v == null || (typeof v === 'number' && Number.isFinite(v) && v > 0), `model ${m.name} bad score on ${b.key}`);
+  }
+  for (const t of topicDefs) {
+    const tm = comp.topics[t.key] && comp.topics[t.key].models[m.name];
+    ok(!!tm, `topic ${t.key} missing model ${m.name}`);
+    if (!tm) continue;
+    const expectedCov = t.items.filter((k) => cm.norms[k] != null).length;
+    ok(tm.cov === expectedCov && tm.itemCount === t.items.length, `topic ${t.key} coverage wrong for ${m.name}`);
+    ok(tm.full === (tm.cov === t.items.length), `topic ${t.key} full flag wrong for ${m.name}`);
+    if (expectedCov === 0) ok(tm.score === null, `topic ${t.key} should be null for ${m.name}`);
+    else ok(typeof tm.score === 'number' && tm.score > 0 && tm.score <= 100.01, `topic ${t.key} score out of range for ${m.name}: ${tm.score}`);
   }
   // unified reference tier must be a valid Unsloth UD-Q2_K_XL tier of this model
   const rt = unifiedRefTier(data, m.name);
@@ -161,7 +191,15 @@ for (const [rel, lang, canonical] of [['index.html', 'zh', 'https://quant.specul
     ok(pk.en === (lang === 'en'), rel + ': pkData.en flag wrong');
     ok(pk.T && pk.T.colEst, rel + ': pkData.T missing');
     ok(Array.isArray(pk.metrics) && pk.metrics[0].key === 'comp' && pk.metrics[0].composite === true, rel + ': composite metric must be first');
-    ok(pk.metrics.length === data.benchmarks.length + 1, rel + ': metrics count wrong');
+    ok(pk.metrics.length === data.benchmarks.length + 1 + topicDefs.length, rel + ': metrics count wrong');
+    ok(pk.metrics.filter((x) => x.topic).length === topicDefs.length, rel + ': topic metrics missing');
+    for (const t of topicDefs) {
+      const key = 'comp_' + t.key;
+      const tm = pk.metrics.find((x) => x.key === key);
+      ok(tm && tm.composite === true && tm.topic === true && tm.name === t.name[lang] && tm.itemCount === t.items.length, rel + ': topic metric wrong for ' + key);
+      ok(Array.isArray(tm && tm.items) && tm.items.join(',') === t.items.join(','), rel + ': topic items wrong for ' + key);
+      ok(h.includes(`data-key="${key}"`), rel + ': topic button missing for ' + key);
+    }
     ok(pk.tiers.every((t) => !('fits24' in t)), rel + ': pkData tiers still carry fits24');
     ok(!pk.models.some((pm) => /422B|M5-Flash|Mistral 5 Flash|Inkling/i.test(pm.name)), rel + ': pkData still has removed models');
     ok(pk.tiers.every((t) => /^https?:\/\//.test(t.source || '')), rel + ': pkData tiers missing source URLs');
@@ -170,13 +208,23 @@ for (const [rel, lang, canonical] of [['index.html', 'zh', 'https://quant.specul
       ok(pm.scores.comp === comp.models[pm.name].comp, rel + ': pk composite mismatch ' + pm.name);
       ok(pm.compCov === comp.models[pm.name].cov, rel + ': pk coverage mismatch ' + pm.name);
       ok(typeof pm.short === 'string' && pm.short.length > 0, rel + ': pk model missing short ' + pm.name);
+      for (const t of topicDefs) {
+        const key = 'comp_' + t.key;
+        const tm = comp.topics[t.key].models[pm.name];
+        const pc = pm.topicCov && pm.topicCov[key];
+        ok(!!pc && pc.cov === tm.cov && pc.total === t.items.length && pc.full === tm.full, rel + ': pk topic coverage mismatch ' + pm.name + ' / ' + key);
+        ok(pm.scores[key] === tm.score, rel + ': pk topic score mismatch ' + pm.name + ' / ' + key);
+      }
     }
   }
   ok(h.includes(`<link href="${canonical}" rel="canonical"/>`), rel + ': canonical wrong');
   ok(h.indexOf('id="chart"') > 0 && h.indexOf('id="chart"') < h.indexOf('id="benchmarks"') && h.indexOf('id="benchmarks"') < h.indexOf('id="filters"') && h.indexOf('id="filters"') < h.indexOf('id="about"'), rel + ': homepage order must be chart → 12 benchmark minis → collapsible deep-dive → about');
   ok(h.indexOf('id="pkMetric"') > h.indexOf('id="chart"') && h.indexOf('id="pkMetric"') < h.indexOf('id="pkPlot"'), rel + ': benchmark task picker must sit above the main chart');
   ok(h.indexOf('id="pkModels"') > h.indexOf('id="chart"') && h.indexOf('id="pkModels"') < h.indexOf('id="pkPlot"'), rel + ': model picker must sit above the main chart');
-  ok(h.includes('class="pk-chart-shell"') && h.includes('class="pk-taskcol"') && h.includes('class="pk-charthead"') && h.includes('id="pkChartTitle"') && h.includes('class="pk-pick" id="pkPick"') && h.includes('id="pkMiniGrid"'), rel + ': chart shell / task column / pick detail / mini grid missing');
+  ok(h.includes('class="pk-chart-shell"') && h.includes('class="pk-taskcol"') && h.includes('class="pk-charthead"') && h.includes('id="pkChartTitle"') && h.includes('id="pkChartDesc"') && h.includes('class="pk-pick" id="pkPick"') && h.includes('id="pkMiniGrid"'), rel + ': chart shell / task column / chart desc / pick detail / mini grid missing');
+  ok(h.includes('class="pk-mgroup-label"') && h.includes('class="pk-mgroup pk-mgroup-topics"') && h.includes('class="pk-mgroup pk-mgroup-bench"'), rel + ': purpose-topic / benchmark groups missing');
+  ok(h.includes('专题小综合') || h.includes('Purpose mini-composites'), rel + ': purpose mini-composite explanation missing');
+  for (const t of topicDefs) ok(h.includes(`>${t.name[lang].replace(/&/g, '&amp;')}</button>`), rel + ': topic button label missing ' + t.key);
   ok(!h.includes('class="bw-hero"'), rel + ': top hero block should be moved below the chart');
   ok(/<h1 class="u-sr-only">/.test(h), rel + ': accessible page title missing');
   ok(h.indexOf('class="pk-method"') > h.indexOf('id="about"'), rel + ': method explanation must be moved into the bottom about section');
@@ -211,7 +259,7 @@ const assets = ['brand.css', 'brand-compat.css', 'brand.js', 'site.css', 'assets
   'assets/brand/dandelion-favicon-site.png', 'assets/brand/dandelion-apple-touch-site.png', 'assets/brand/dandelion-mark-site.webp'];
 {
   const css = read('assets/matrix4d.css');
-  for (const k of ['.pk-charthead', '.pk-method', '.pk-details', '.bw-compact', '.bw-bench', '.pk-metric', '.pk-chart-shell', '.pk-taskcol', '.pk-minicard', '.pk-minigrid', '.bw-deep', '@media(min-width:1400px)', '@media(max-width:760px)']) ok(css.includes(k), 'matrix4d.css missing layout rule ' + k);
+  for (const k of ['.pk-charthead', '.pk-method', '.pk-details', '.bw-compact', '.bw-bench', '.pk-metric', '.pk-chart-shell', '.pk-taskcol', '.pk-mgroup-label', '.pk-mgroup-topics', '.pk-minicard', '.pk-minigrid', '.bw-deep', '@media(min-width:1400px)', '@media(max-width:760px)']) ok(css.includes(k), 'matrix4d.css missing layout rule ' + k);
 }
 for (const a of assets) ok(exists(a), 'missing asset ' + a);
 const imgSpecs = [

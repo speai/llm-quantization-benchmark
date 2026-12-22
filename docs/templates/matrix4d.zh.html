@@ -97,11 +97,11 @@
 <section class="bw-card bw-chartcard bw-charthero" id="chart">
 <div class="pk-chart-shell">
 <aside aria-label="基准任务" class="pk-taskcol">
-<div class="pk-taskhead"><span class="pk-dirlabel">基准任务 · 12 项归一化</span><span class="pk-taskhint">点一下，大图立即切换</span></div>
+<div class="pk-taskhead"><span class="pk-dirlabel">基准任务 · 综合 / 专题 / 单项</span><span class="pk-taskhint">点一下，大图立即切换</span></div>
 <div class="pk-metrics" id="pkMetric"><!--PK_METRICS--></div>
 </aside>
 <div class="pk-chartmain">
-<div class="pk-charthead"><h2 id="pkChartTitle">综合分 · 12 项归一化</h2><span class="pk-chartdesc">横轴 体积 GB · 纵轴 估算分 · 点圆点锁定明细</span></div>
+<div class="pk-charthead"><h2 id="pkChartTitle">综合分 · 12 项归一化</h2><span class="pk-chartdesc" id="pkChartDesc">横轴 体积 GB · 纵轴 估算分 · 点圆点锁定明细</span></div>
 <div class="pk-modelrow"><span class="pk-dirlabel">模型</span><div class="pk-models" id="pkModels"></div></div>
 <svg class="pk-plot" id="pkPlot" role="img" viewbox="0 0 980 520"></svg>
 <div class="pk-legend" id="pkLegend"></div>
@@ -145,12 +145,13 @@
 </details>
 <section class="bw-card bw-about" id="about">
 <h2>关于量化选型矩阵 4D</h2>
-<p class="bw-sub">按体积、量化族、位宽逐层筛选量化档，先看 12 项基准归一化后的综合分，也可切到任一单项基准。官方分 × 保真度 = 估算分。</p>
+<p class="bw-sub">按体积、量化族、位宽逐层筛选量化档，先看 12 项基准归一化后的综合分，也可点综合分下方的专题小综合按用途看，或切到任一单项基准。官方分 × 保真度 = 估算分。</p>
 <p class="bw-aboutmeta"><span class="bw-badge">5 模型 · 64 个量化档 · 4D 筛选 × 综合分 · 2026-12-21 核验</span><a class="bw-sib" href="/benchmark/">基准专栏 · 12 项独立页 →</a></p>
 <div class="pk-method" id="method">
 <div class="pk-method-top"><span class="bw-formula">估算分(M, Q, T) = 官方分(M, T) × 保真度(Q) ÷ 100</span><span class="pk-method-tag">综合分 = 12 项基准归一化后等权平均</span></div>
 <p class="pk-method-p"><b>综合分</b>：每项基准以全部收录模型的最高官方分 = 100 归一化（Elo 项按比例折算，仅方向参考），对模型已公布项取等权算术平均；3 个模型覆盖 12/12（Qwen4-35B-A3B / Qwen3.8-Flash-Next / Qwen3.8-27B），Muse 覆盖 5/12（TB 4.1 / DeepSWE / FrontierCode / AutomationBench / Briefcase），Nano 覆盖 3/12（TB 4.1 / FrontierCode / AutomationBench）。覆盖不足 12 项的模型标 †，只与同覆盖模型比较，不与 12/12 模型直接横比；共同 3 项（TB / FC / Auto）综合分可供 5 模型同口径比较。</p>
 <p class="pk-method-p"><b>统一对照档</b>：Unsloth UD-Q2_K_XL —— 5 个模型唯一共同拥有的同名 Unsloth GGUF 档（Qwen4-35B-A3B 16.2GB · Qwen3.8-Flash-Next 78.9GB · Qwen3.8-27B 9.8GB · Muse Glimmer 1.5-30B 12.44GB · Mistral 5 Nano 95B 38.33GB）；综合总览与估算综合分统一按该档保真度计算。</p>
+<p class="pk-method-p"><b>专题小综合（按用途）</b>：把 12 项基准按使用目的分成 3 组，每组只对组内基准按同一“最高官方分=100”归一化后等权平均，不改口径、不补零。<b>长程代码开发</b> = Terminal Bench 4.1 + DeepSWE v1.1 + FrontierCode 2.0 + NL2Repo；<b>Agent 与流程自动化</b> = APEX Agents 1.1 + Work360 + AutomationBench-AA + AA-Briefcase (Elo)；<b>专业知识与多模态</b> = HealthBench Pro + GPQA + Chartography + VideoIndex。估算专题分 = 专题分 × 保真度 ÷ 100；同综合分一样只是方向性估算，不是官方实测分；部分覆盖模型标 †，不与全覆盖模型直接横比。</p>
 <details class="pk-details"><summary>展开完整方法、口径红线与来源说明</summary>
 <p class="pk-method-p">官方分来自各模型发布时的官方原权重表（Qwen 官方三模型同协议表：Qwen4 / Flash-Next / 27B；Muse 取 Meta 官方表；Mistral 5 Nano 取 Mistral AI 官方模型卡主表）。保真度来自各发布方对自己量化档的实测保持率（面板内逐测试几何平均；Muse / Nano 及 Flash-Next 的 Unsloth 档为 Top-1 一致率，与下游保持率不同层）。两层来自不同评测，结果是方向性估算，不是实测分。</p>
 <p class="pk-method-p"><b>来源台账</b>：每条官方分与保真度均给出发布方来源、口径层级与核验记录，见 <a href="/benchmark/#ledger">基准专栏 · 来源台账</a>。</p>

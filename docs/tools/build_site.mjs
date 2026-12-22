@@ -20,9 +20,34 @@ const comp = computeComposites(data);
 const BENCH_SLUG = { tb: 'terminal-bench', ds: 'deepswe', fc: 'frontiercode', nl: 'nl2repo', apex: 'apex-agents', work: 'work360', auto: 'automationbench', health: 'healthbench', gpqa: 'gpqa', chart: 'chartography', video: 'videoindex', brief: 'aa-briefcase' };
 const escHtml = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
+function topicDefs() {
+  return (data.composite && data.composite.topics) || [];
+}
+
 function metricsFor(lang) {
-  const composite = { key: 'comp', name: data.labels[lang].metricComp, elo: false, composite: true };
-  return [composite].concat(data.benchmarks.map((b) => ({ key: b.key, name: b.name, elo: !!b.elo, slug: BENCH_SLUG[b.key] })));
+  const composite = { key: 'comp', name: data.labels[lang].metricComp, elo: false, composite: true, topic: false, itemCount: data.benchmarks.length };
+  const topics = topicDefs().map((t) => ({
+    key: 'comp_' + t.key,
+    name: t.name[lang],
+    elo: false,
+    composite: true,
+    topic: true,
+    items: t.items,
+    itemCount: t.items.length,
+    desc: t.desc[lang],
+  }));
+  return [composite].concat(topics, data.benchmarks.map((b) => ({ key: b.key, name: b.name, elo: !!b.elo, slug: BENCH_SLUG[b.key] })));
+}
+
+function metricButtons(lang) {
+  const en = lang === 'en';
+  const topics = topicDefs();
+  const main = `<button aria-pressed="true" class="pk-metric" data-key="comp">${escHtml(data.labels[lang].metricComp)}</button>`;
+  const topicLabel = `<span class="pk-mgroup-label">${en ? 'Purpose mini-composites' : '专题小综合 · 按用途'}</span>`;
+  const topicBtns = topics.map((t) => `<button aria-pressed="false" class="pk-metric" data-key="comp_${escHtml(t.key)}">${escHtml(t.name[lang])}</button>`).join('');
+  const benchLabel = `<span class="pk-mgroup-label">${en ? 'Individual benchmarks · 12' : '单项基准 · 12 项'}</span>`;
+  const benchBtns = data.benchmarks.map((b) => `<button aria-pressed="false" class="pk-metric" data-key="${escHtml(b.key)}">${escHtml(b.name)}</button>`).join('');
+  return main + topicLabel + `<div class="pk-mgroup pk-mgroup-topics">${topicBtns}</div>` + benchLabel + `<div class="pk-mgroup pk-mgroup-bench">${benchBtns}</div>`;
 }
 
 function miniCards(lang) {
@@ -39,12 +64,23 @@ function miniCards(lang) {
 }
 
 function modelsForPk() {
-  return data.models.map((m) => ({
-    ...m,
-    scores: { ...m.scores, comp: comp.models[m.name].comp },
-    compCov: comp.models[m.name].cov,
-    comp3: comp.models[m.name].comp3,
-  }));
+  const topics = topicDefs();
+  return data.models.map((m) => {
+    const topicScores = {}, topicCov = {};
+    for (const t of topics) {
+      const key = 'comp_' + t.key;
+      const r = comp.topics[t.key].models[m.name];
+      topicScores[key] = r.score;
+      topicCov[key] = { cov: r.cov, total: r.itemCount, full: r.full };
+    }
+    return {
+      ...m,
+      scores: { ...m.scores, ...topicScores, comp: comp.models[m.name].comp },
+      compCov: comp.models[m.name].cov,
+      comp3: comp.models[m.name].comp3,
+      topicCov,
+    };
+  });
 }
 
 function pkData(lang) {
@@ -109,8 +145,7 @@ function build(lang, template, outFile) {
   if (!html.includes('<!--PK_METRICS-->')) throw new Error('template missing <!--PK_METRICS-->: ' + template);
   if (!html.includes('<!--PK_MINI-->')) throw new Error('template missing <!--PK_MINI-->: ' + template);
   html = html.replace('<!--PK_DATA-->', `<script id="pkData" type="application/json">${pk}</script>`);
-  const btns = metricsFor(lang).map((m, i) => `<button aria-pressed="${i === 0 ? 'true' : 'false'}" class="pk-metric" data-key="${m.key}">${m.name}</button>`).join('');
-  html = html.replace('<!--PK_METRICS-->', btns);
+  html = html.replace('<!--PK_METRICS-->', metricButtons(lang));
   html = html.replace('<!--PK_MINI-->', miniCards(lang));
   html = addVersions(html);
   fs.mkdirSync(path.dirname(path.join(ROOT, outFile)), { recursive: true });

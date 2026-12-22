@@ -26,6 +26,18 @@ export function computeComposites(data) {
     max[b.key] = Math.max(...vals);
   }
   const common = (data.composite && data.composite.common) || ['tb', 'fc', 'auto'];
+  const topicDefs = (data.composite && data.composite.topics) || [];
+  const topics = {};
+  for (const t of topicDefs) {
+    if (!t.key || !t.name || !Array.isArray(t.items) || !t.items.length) throw new Error('bad composite topic definition: ' + (t.key || '?'));
+    const seen = new Set();
+    for (const k of t.items) {
+      if (!(k in max)) throw new Error(`topic ${t.key} references unknown benchmark: ${k}`);
+      if (seen.has(k)) throw new Error(`topic ${t.key} repeats benchmark: ${k}`);
+      seen.add(k);
+    }
+    topics[t.key] = { key: t.key, items: t.items, models: {} };
+  }
   const models = {};
   for (const m of data.models) {
     const norms = {};
@@ -45,8 +57,23 @@ export function computeComposites(data) {
       comp3Raw, comp3: +comp3Raw.toFixed(1),
       full: cov === data.benchmarks.length,
     };
+    for (const t of topicDefs) {
+      let ts = 0, tc = 0;
+      for (const k of t.items) {
+        if (norms[k] != null) { ts += norms[k]; tc++; }
+      }
+      const raw = tc ? ts / tc : null;
+      topics[t.key].models[m.name] = {
+        raw,
+        score: raw == null ? null : +raw.toFixed(1),
+        cov: tc,
+        itemCount: t.items.length,
+        full: tc === t.items.length,
+        missing: t.items.filter((k) => norms[k] == null),
+      };
+    }
   }
-  return { max, common, models };
+  return { max, common, models, topics };
 }
 
 /** 统一对照档：Unsloth UD-Q2_K_XL（5 模型唯一共同同名 Unsloth 档），返回该模型的 tier 对象 */
