@@ -61,7 +61,7 @@ function ext(url, label) {
 const TEXT = {
   zh: {
     hubTitle: `量化基准专栏 · ${NM} 模型 ${NT} 档 · 官方分 × 保真度 = 估算分`,
-    hubDesc: `量化基准专栏：官方跑分 × 量化保真度 = 估算质量分。${NM} 个本地可部署开放模型、${NT} 个量化档、${NB} 项基准独立页，含机构共同性 16×19 与逐项来源台账。`,
+    hubDesc: `量化基准专栏：官方跑分 × 量化保真度 = 估算质量分。${NM} 个本地可部署开放模型、${NT} 个量化档、${NB} 项基准独立页，逐项来源、许可与版权台账。`,
     hubH1: '量化基准专栏',
     hubP: '官方跑分 × 量化保真度 = 估算质量分。纵向比同一模型的不同档位，横向比不同模型、不同体积；每个分数都能追到发布方来源。',
     badge: `${NM} 模型 · ${NT} 个量化档 · ${NB} 项基准 · ${NP} 个来源面板 · ${DATE} 核验`,
@@ -76,7 +76,7 @@ const TEXT = {
     navMatrixShort: '打开矩阵 4D →',
     methodH: '核心方法',
     formula: '估算分(M, Q, T) = 官方分(M, T) × 保真度(Q) ÷ 100',
-    methodP: `官方分来自四类公开来源：① Qwen 系三款模型的原 12 项取 Qwen 官方同协议表；② Muse 原 5 项取 Meta 官方表、Mistral 5 Nano 主表取 Mistral AI 官方模型卡；③ GDP.pdf / Terminal-Bench-Science 0.1 / HLE-Diamond（AA v5.0.2）与 CritPt v2 (Hard Subset) / MMMU-Pro / AA-Omniscience Accuracy & Non-Hallucination / MLCR-AA（AA 同协议）为 AA 第三方评测，数值取自 AA 页面、Meta / Mistral 官方模型卡及 AA 数据镜像；④ OSWorld v2.1 / Agents’ Last Exam v1.1 / VideoMME v2 / Omnilingual GAIA (non-English) 取自 Meta 官方模型卡对照表（Meta 统一 xhigh 自跑，非 Qwen 官方自报）。保真度来自各发布方对自己量化档的实测保持率（面板内逐测试几何平均；Muse / Nano 及 Flash-Next 的 Unsloth 档为 Top-1 一致率，与下游保持率不同层）。两层来自不同评测，结果是方向性估算，不是实测分。`,
+    methodP: `官方分全部来自三份官方模型卡（共 ${TOTAL_OFFICIAL} 个数值）：Qwen4-35B-A3B 官方模型卡基准图给出三款 Qwen 模型的 12 项数值；Meta 官方模型卡给出 Muse 的 14 项对照表数值，并给出 Qwen4 / 27B 的 GDP.pdf、TBS 0.1、HLE-Diamond、MMMU-Pro、MLCR-AA、OSWorld v2.1、Agents’ Last Exam v1.1、VideoMME v2、Omnilingual GAIA（同表 xhigh 自跑）；Mistral AI 官方模型卡给出 Nano 的 9 项主表数值及同表 Qwen4 / Flash-Next 的 GDP.pdf、TBS 0.1、HLE-Diamond、CritPt v2 Hard、AA-Omniscience 双项。原仅在第三方评测页/镜像出现的 9 个数值已移除以符合转载许可；空白不补零。保真度来自各发布方对自己量化档的实测保持率（面板内逐测试几何平均；Muse / Nano 及 Flash-Next 的 Unsloth 档为 Top-1 一致率，与下游保持率不同层）。两层来自不同评测，结果是方向性估算，不是实测分。`,
     methodNote: '估算分是跨口径拼接的方向性结果：官方基准是 agentic / 通用专项，量化保真度来自各家自测（AIME25 / GPQA-D / LCB / 4-Bench 等），两者没有公共任务子集。唯一字面交集 GPQA 的题目子集也不同。只能判断“谁明显更好 / 是否接近”，不可当可引用的实测分。本站未独立复现这些分数，均为发布方自测或基于公开数据的二次加工。',
     gridH: `${NB} 项基准一览`,
     gridP: `点任一基准进入独立页：可选模型（${NM} 个模型全名）、选机构、选显存档位，也可一键全选。卡片里的小图和“最优”会随下方显存档位切换同步重算。`,
@@ -96,7 +96,7 @@ const TEXT = {
     noBanner: '本项估算分趋势（交互筛选：模型 / 机构 / 显存档位）',
     note: '估算分是跨口径拼接的方向性结果：官方基准是 agentic / 通用专项，量化保真度来自各家自测（AIME25 / GPQA-D / LCB / 4-Bench 等），两者没有公共任务子集。唯一字面交集 GPQA 的题目子集也不同。只能判断“谁明显更好 / 是否接近”，不可当可引用的实测分。 本站未独立复现这些分数，均为发布方自测或基于公开数据的二次加工。 数据核验日：' + DATE + '。',
     ledgerH: '来源台账 · 数据核验',
-    ledgerIntro: `所有官方分与保真度均逐项对照发布方页面；核验日 ${DATE}。本页只做转录与口径标注，不独立复现。`,
+    ledgerIntro: `所有官方分与保真度均逐项对照发布方页面；核验日 ${DATE}。本页只做转录与口径标注，不独立复现。逐来源的许可、版权声明与使用边界另见 <a href="/compliance/">数据来源与版权台账</a>。`,
     ledgerStats: [`${NM} 个模型`, `${NB} 项基准`, `${TOTAL_OFFICIAL} 个官方分数值`, `${NT} 个量化档`, `${NP} 个保真度面板`, `0 个补零`],
     ledgerA: '① 官方原权重分来源（按模型）',
     ledgerB: '② 量化保真度来源（按面板）',
@@ -112,7 +112,7 @@ const TEXT = {
   },
   en: {
     hubTitle: `Quantization Benchmark Column · ${NM} models, ${NT} tiers · Official × Fidelity = Estimated`,
-    hubDesc: `Quantization benchmark column: official score × quantization fidelity = estimated quality score. ${NM} open local models, ${NT} quant tiers, ${NB} standalone benchmark pages, 16×19 institutional commonality and a per-item source ledger.`,
+    hubDesc: `Quantization benchmark column: official score × quantization fidelity = estimated quality score. ${NM} open local models, ${NT} quant tiers and ${NB} standalone benchmark pages with a per-item source, licence and copyright ledger.`,
     hubH1: 'Quantization Benchmark Column',
     hubP: 'Official score × Quantization fidelity = Estimated quality score. Compare vertically across tiers of the same model, and horizontally across models and sizes — every number traces back to a publisher source.',
     badge: `${NM} models · ${NT} quant tiers · ${NB} benchmarks · ${NP} source panels · checked ${DATE}`,
@@ -127,7 +127,7 @@ const TEXT = {
     navMatrixShort: 'Open Matrix 4D →',
     methodH: 'Core method',
     formula: 'Estimated score (M, Q, T) = Official score (M, T) × Fidelity (Q) ÷ 100',
-    methodP: `Official scores come from four kinds of public sources: (1) the original 12 items for Qwen models come from Qwen's shared-protocol table; (2) Muse's original 5 from Meta's official table and Mistral 5 Nano's main table from Mistral AI's official model card; (3) GDP.pdf / Terminal-Bench-Science 0.1 / HLE-Diamond (AA v5.0.2) and CritPt v2 (Hard Subset) / MMMU-Pro / AA-Omniscience Accuracy & Non-Hallucination / MLCR-AA (shared-protocol AA) are third-party AA evaluations cited from AA pages, Meta / Mistral official model cards and AA data mirrors; (4) OSWorld v2.1 / Agents' Last Exam v1.1 / VideoMME v2 / Omnilingual GAIA (non-English) come from Meta's official model card comparison table (Meta self-run at xhigh, not Qwen's own reports). Fidelity comes from each publisher's measured retention for its own quantization tiers (per-test geometric mean within the panel; Muse / Nano and Flash-Next's Unsloth tier use Top-1 agreement, a different layer from downstream accuracy retention). The two layers come from different evaluations, so the result is a directional estimate, not a measured score.`,
+    methodP: `All official scores come from three official model cards (${TOTAL_OFFICIAL} values in total): Qwen's Qwen4-35B-A3B card chart gives the 12 shared-protocol items for all three Qwen models; Meta's official model card gives 14 comparison-table values for Muse plus Qwen4 / 27B values for GDP.pdf, TBS 0.1, HLE-Diamond, MMMU-Pro, MLCR-AA, OSWorld v2.1, Agents' Last Exam v1.1, VideoMME v2 and Omnilingual GAIA (uniform xhigh self-run in the same table); Mistral AI's official model card gives 9 main-table values for Nano plus shared-table values for Qwen4 / Flash-Next on GDP.pdf, TBS 0.1, HLE-Diamond, CritPt v2 Hard and both AA-Omniscience splits. Nine values that appeared only on third-party evaluation pages/mirrors were removed for licence compliance; blanks are never zero-filled. Fidelity comes from each publisher's measured retention for its own quant tiers (per-test geometric mean within the panel; Muse / Nano and Flash-Next's Unsloth tier use Top-1 agreement, a different layer from downstream accuracy retention). The two layers come from different evaluations, so the result is a directional estimate, not a measured score.`,
     methodNote: 'Estimated scores are directional results stitched across protocols: official benchmarks are agentic/general-task, while quantization fidelity comes from publisher self-tests (AIME25/GPQA-D/LCB/4-Bench, etc.), with no common task subsets. The only literal overlap is GPQA, but the question subsets also differ. Use this only to judge which is clearly better or close, never as a citable measured score. This site has not independently reproduced these scores; all are publisher self-tests or secondary processing of public data.',
     gridH: `Overview of ${NB} Benchmarks`,
     gridP: `Click any benchmark to open its standalone page: choose models (all ${NM} full names), choose organisation, choose VRAM cap, or select all in one click. Mini charts and “Best” badges follow the VRAM selector below.`,
@@ -147,7 +147,7 @@ const TEXT = {
     noBanner: 'Estimated score landscape (filter by model / org / VRAM cap)',
     note: 'Estimated scores are directional results stitched across protocols: official benchmarks are agentic/general tasks, quantization fidelity comes from publisher self-tests (AIME25/GPQA-D/LCB/4-Bench, etc.), with no common task subsets. The only literal overlap is GPQA, but the question subsets also differ. Use this only to judge which is clearly better or close, never as a citable measured score. This site has not independently reproduced these scores; all are publisher self-tests or secondary processing of public data. Data checked: ' + DATE + '.',
     ledgerH: 'Source ledger · data verification',
-    ledgerIntro: `Every official score and fidelity value was checked against publisher pages; verified ${DATE}. This page only transcribes and labels methods — it does not independently reproduce them.`,
+    ledgerIntro: `Every official score and fidelity value was checked against publisher pages; verified ${DATE}. This page only transcribes and labels methods — it does not independently reproduce them. Per-source licences, copyright notices and usage boundaries are in the <a href="/en/compliance/">Data Sources & Copyright Ledger</a>.`,
     ledgerStats: [`${NM} models`, `${NB} benchmarks`, `${TOTAL_OFFICIAL} official-score values`, `${NT} quant tiers`, `${NP} fidelity panels`, `0 zero-filled cells`],
     ledgerA: '① Official original-weight score sources (by model)',
     ledgerB: '② Quantization fidelity sources (by panel)',
@@ -353,7 +353,7 @@ ${crumb}
 }
 
 function sitemap() {
-  const pages = [{ loc: '/', en: '/en/' }, { loc: '/benchmark/', en: '/en/benchmark/' }].concat(metrics.map((m) => ({ loc: `/benchmark/${m.slug}.html`, en: `/en/benchmark/${m.slug}.html` })));
+  const pages = [{ loc: '/', en: '/en/' }, { loc: '/benchmark/', en: '/en/benchmark/' }, { loc: '/compliance/', en: '/en/compliance/' }].concat(metrics.map((m) => ({ loc: `/benchmark/${m.slug}.html`, en: `/en/benchmark/${m.slug}.html` })));
   const urls = [];
   for (const p of pages) {
     const zh = SITE + p.loc, en = SITE + p.en;
@@ -369,4 +369,4 @@ for (const lang of ['zh', 'en']) {
   for (const m of metrics) metricMain(lang, m);
 }
 sitemap();
-console.log(`benchmark pages built: 2 hubs + ${metrics.length * 2} standalone pages · css ${cssVer} · js ${jsVer} · sitemap ${4 + metrics.length * 2} urls`);
+console.log(`benchmark pages built: 2 hubs + ${metrics.length * 2} standalone pages · css ${cssVer} · js ${jsVer} · sitemap ${6 + metrics.length * 2} urls`);

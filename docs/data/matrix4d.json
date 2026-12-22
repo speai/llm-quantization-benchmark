@@ -17,7 +17,9 @@
   "counts": {
     "tiers": 64,
     "models": 5,
-    "benchmarks": 24
+    "benchmarks": 24,
+    "officialScores": 86,
+    "officialSourceCards": 3
   },
   "benchmarks": [
     {
@@ -32,18 +34,18 @@
         "zh": "agentic 终端任务分数（越高越好）",
         "en": "Agentic terminal-task score (higher is better)"
       },
-      "sourceUrl": "https://unsloth.ai/docs/models/qwen4",
+      "sourceUrl": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
       "sourceLabel": {
-        "zh": "Qwen 官方原权重表（Unsloth 转载）",
-        "en": "Qwen official original-weight table (via Unsloth)"
+        "zh": "Qwen 官方模型卡（Qwen4-35B-A3B 基准图，含三款 Qwen 模型）",
+        "en": "Qwen official model card (Qwen4-35B-A3B benchmark chart, all three Qwen models)"
       },
       "sources": [
         {
           "label": {
-            "zh": "Qwen 官方原权重表（Unsloth 转载）",
-            "en": "Qwen official original-weight table (via Unsloth)"
+            "zh": "Qwen 官方模型卡（Qwen4-35B-A3B 基准图，含三款 Qwen 模型）",
+            "en": "Qwen official model card (Qwen4-35B-A3B benchmark chart, all three Qwen models)"
           },
-          "url": "https://unsloth.ai/docs/models/qwen4",
+          "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
           "models": [
             "Qwen4-35B-A3B",
             "Qwen3.8-Flash-Next",
@@ -52,8 +54,18 @@
         },
         {
           "label": {
-            "zh": "Mistral AI 官方模型卡",
-            "en": "Mistral AI official model card"
+            "zh": "Meta 官方模型卡（Muse Glimmer 1.5）",
+            "en": "Meta official model card (Muse Glimmer 1.5)"
+          },
+          "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+          "models": [
+            "Muse Glimmer 1.5-30B"
+          ]
+        },
+        {
+          "label": {
+            "zh": "Mistral AI 官方模型卡（Mistral 5 Nano）",
+            "en": "Mistral AI official model card (Mistral 5 Nano)"
           },
           "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
           "models": [
@@ -62,8 +74,8 @@
         }
       ],
       "sourceNote": {
-        "zh": "数值为发布方原权重（BF16 等）官方表同名项；空白 = 官方未公布，不补零、不拿别家口径凑数。",
-        "en": "Values are same-name items from publishers' original-weight official tables; blank = not published, never zero-filled or substituted."
+        "zh": "数值取自发布方官方原权重模型卡同名项（Qwen4 官方模型卡基准图、Meta Muse 官方模型卡、Mistral 5 Nano 官方模型卡）；空白 = 官方未公布，不补零、不拿别家口径凑数。",
+        "en": "Values are same-name items from publishers’ official original-weight model cards (Qwen4 official card chart, Meta Muse official card, Mistral 5 Nano official card); blank = not published, never zero-filled or substituted."
       }
     },
     {
@@ -78,18 +90,18 @@
         "zh": "软件工程任务分数（越高越好）",
         "en": "Software-engineering task score (higher is better)"
       },
-      "sourceUrl": "https://unsloth.ai/docs/models/qwen4",
+      "sourceUrl": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
       "sourceLabel": {
-        "zh": "Qwen 官方原权重表（Unsloth 转载）",
-        "en": "Qwen official original-weight table (via Unsloth)"
+        "zh": "Qwen 官方模型卡（Qwen4-35B-A3B 基准图，含三款 Qwen 模型）",
+        "en": "Qwen official model card (Qwen4-35B-A3B benchmark chart, all three Qwen models)"
       },
       "sources": [
         {
           "label": {
-            "zh": "Qwen 官方原权重表（Unsloth 转载）",
-            "en": "Qwen official original-weight table (via Unsloth)"
+            "zh": "Qwen 官方模型卡（Qwen4-35B-A3B 基准图，含三款 Qwen 模型）",
+            "en": "Qwen official model card (Qwen4-35B-A3B benchmark chart, all three Qwen models)"
           },
-          "url": "https://unsloth.ai/docs/models/qwen4",
+          "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
           "models": [
             "Qwen4-35B-A3B",
             "Qwen3.8-Flash-Next",
@@ -98,18 +110,18 @@
         },
         {
           "label": {
-            "zh": "Meta 官方基准表（Unsloth 转载）",
-            "en": "Meta official benchmark table (via Unsloth)"
+            "zh": "Meta 官方模型卡（Muse Glimmer 1.5）",
+            "en": "Meta official model card (Muse Glimmer 1.5)"
           },
-          "url": "https://unsloth.ai/docs/models/muse-glimmer",
+          "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
           "models": [
             "Muse Glimmer 1.5-30B"
           ]
         }
       ],
       "sourceNote": {
-        "zh": "数值为发布方原权重（BF16 等）官方表同名项；空白 = 官方未公布，不补零、不拿别家口径凑数。",
-        "en": "Values are same-name items from publishers' original-weight official tables; blank = not published, never zero-filled or substituted."
+        "zh": "数值取自发布方官方原权重模型卡同名项（Qwen4 官方模型卡基准图、Meta Muse 官方模型卡、Mistral 5 Nano 官方模型卡）；空白 = 官方未公布，不补零、不拿别家口径凑数。",
+        "en": "Values are same-name items from publishers’ official original-weight model cards (Qwen4 official card chart, Meta Muse official card, Mistral 5 Nano official card); blank = not published, never zero-filled or substituted."
       }
     },
     {
@@ -124,18 +136,18 @@
         "zh": "代码生成任务分数（越高越好）",
         "en": "Code-generation task score (higher is better)"
       },
-      "sourceUrl": "https://unsloth.ai/docs/models/qwen4",
+      "sourceUrl": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
       "sourceLabel": {
-        "zh": "Qwen 官方原权重表（Unsloth 转载）",
-        "en": "Qwen official original-weight table (via Unsloth)"
+        "zh": "Qwen 官方模型卡（Qwen4-35B-A3B 基准图，含三款 Qwen 模型）",
+        "en": "Qwen official model card (Qwen4-35B-A3B benchmark chart, all three Qwen models)"
       },
       "sources": [
         {
           "label": {
-            "zh": "Qwen 官方原权重表（Unsloth 转载）",
-            "en": "Qwen official original-weight table (via Unsloth)"
+            "zh": "Qwen 官方模型卡（Qwen4-35B-A3B 基准图，含三款 Qwen 模型）",
+            "en": "Qwen official model card (Qwen4-35B-A3B benchmark chart, all three Qwen models)"
           },
-          "url": "https://unsloth.ai/docs/models/qwen4",
+          "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
           "models": [
             "Qwen4-35B-A3B",
             "Qwen3.8-Flash-Next",
@@ -144,8 +156,18 @@
         },
         {
           "label": {
-            "zh": "Mistral AI 官方模型卡",
-            "en": "Mistral AI official model card"
+            "zh": "Meta 官方模型卡（Muse Glimmer 1.5）",
+            "en": "Meta official model card (Muse Glimmer 1.5)"
+          },
+          "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+          "models": [
+            "Muse Glimmer 1.5-30B"
+          ]
+        },
+        {
+          "label": {
+            "zh": "Mistral AI 官方模型卡（Mistral 5 Nano）",
+            "en": "Mistral AI official model card (Mistral 5 Nano)"
           },
           "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
           "models": [
@@ -154,8 +176,8 @@
         }
       ],
       "sourceNote": {
-        "zh": "数值为发布方原权重（BF16 等）官方表同名项；空白 = 官方未公布，不补零、不拿别家口径凑数。",
-        "en": "Values are same-name items from publishers' original-weight official tables; blank = not published, never zero-filled or substituted."
+        "zh": "数值取自发布方官方原权重模型卡同名项（Qwen4 官方模型卡基准图、Meta Muse 官方模型卡、Mistral 5 Nano 官方模型卡）；空白 = 官方未公布，不补零、不拿别家口径凑数。",
+        "en": "Values are same-name items from publishers’ official original-weight model cards (Qwen4 official card chart, Meta Muse official card, Mistral 5 Nano official card); blank = not published, never zero-filled or substituted."
       }
     },
     {
@@ -170,18 +192,18 @@
         "zh": "仓库级代码生成分数（越高越好）",
         "en": "Repo-level code-generation score (higher is better)"
       },
-      "sourceUrl": "https://unsloth.ai/docs/models/qwen4",
+      "sourceUrl": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
       "sourceLabel": {
-        "zh": "Qwen 官方原权重表（Unsloth 转载）",
-        "en": "Qwen official original-weight table (via Unsloth)"
+        "zh": "Qwen 官方模型卡（Qwen4-35B-A3B 基准图，含三款 Qwen 模型）",
+        "en": "Qwen official model card (Qwen4-35B-A3B benchmark chart, all three Qwen models)"
       },
       "sources": [
         {
           "label": {
-            "zh": "Qwen 官方原权重表（Unsloth 转载）",
-            "en": "Qwen official original-weight table (via Unsloth)"
+            "zh": "Qwen 官方模型卡（Qwen4-35B-A3B 基准图，含三款 Qwen 模型）",
+            "en": "Qwen official model card (Qwen4-35B-A3B benchmark chart, all three Qwen models)"
           },
-          "url": "https://unsloth.ai/docs/models/qwen4",
+          "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
           "models": [
             "Qwen4-35B-A3B",
             "Qwen3.8-Flash-Next",
@@ -190,8 +212,8 @@
         }
       ],
       "sourceNote": {
-        "zh": "数值为发布方原权重（BF16 等）官方表同名项；空白 = 官方未公布，不补零、不拿别家口径凑数。",
-        "en": "Values are same-name items from publishers' original-weight official tables; blank = not published, never zero-filled or substituted."
+        "zh": "数值取自发布方官方原权重模型卡同名项（Qwen4 官方模型卡基准图、Meta Muse 官方模型卡、Mistral 5 Nano 官方模型卡）；空白 = 官方未公布，不补零、不拿别家口径凑数。",
+        "en": "Values are same-name items from publishers’ official original-weight model cards (Qwen4 official card chart, Meta Muse official card, Mistral 5 Nano official card); blank = not published, never zero-filled or substituted."
       }
     },
     {
@@ -206,18 +228,18 @@
         "zh": "agentic 综合分（越高越好）",
         "en": "Agentic composite score (higher is better)"
       },
-      "sourceUrl": "https://unsloth.ai/docs/models/qwen4",
+      "sourceUrl": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
       "sourceLabel": {
-        "zh": "Qwen 官方原权重表（Unsloth 转载）",
-        "en": "Qwen official original-weight table (via Unsloth)"
+        "zh": "Qwen 官方模型卡（Qwen4-35B-A3B 基准图，含三款 Qwen 模型）",
+        "en": "Qwen official model card (Qwen4-35B-A3B benchmark chart, all three Qwen models)"
       },
       "sources": [
         {
           "label": {
-            "zh": "Qwen 官方原权重表（Unsloth 转载）",
-            "en": "Qwen official original-weight table (via Unsloth)"
+            "zh": "Qwen 官方模型卡（Qwen4-35B-A3B 基准图，含三款 Qwen 模型）",
+            "en": "Qwen official model card (Qwen4-35B-A3B benchmark chart, all three Qwen models)"
           },
-          "url": "https://unsloth.ai/docs/models/qwen4",
+          "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
           "models": [
             "Qwen4-35B-A3B",
             "Qwen3.8-Flash-Next",
@@ -226,8 +248,8 @@
         }
       ],
       "sourceNote": {
-        "zh": "数值为发布方原权重（BF16 等）官方表同名项；空白 = 官方未公布，不补零、不拿别家口径凑数。",
-        "en": "Values are same-name items from publishers' original-weight official tables; blank = not published, never zero-filled or substituted."
+        "zh": "数值取自发布方官方原权重模型卡同名项（Qwen4 官方模型卡基准图、Meta Muse 官方模型卡、Mistral 5 Nano 官方模型卡）；空白 = 官方未公布，不补零、不拿别家口径凑数。",
+        "en": "Values are same-name items from publishers’ official original-weight model cards (Qwen4 official card chart, Meta Muse official card, Mistral 5 Nano official card); blank = not published, never zero-filled or substituted."
       }
     },
     {
@@ -242,18 +264,18 @@
         "zh": "工作流任务分数（越高越好）",
         "en": "Workflow-task score (higher is better)"
       },
-      "sourceUrl": "https://unsloth.ai/docs/models/qwen4",
+      "sourceUrl": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
       "sourceLabel": {
-        "zh": "Qwen 官方原权重表（Unsloth 转载）",
-        "en": "Qwen official original-weight table (via Unsloth)"
+        "zh": "Qwen 官方模型卡（Qwen4-35B-A3B 基准图，含三款 Qwen 模型）",
+        "en": "Qwen official model card (Qwen4-35B-A3B benchmark chart, all three Qwen models)"
       },
       "sources": [
         {
           "label": {
-            "zh": "Qwen 官方原权重表（Unsloth 转载）",
-            "en": "Qwen official original-weight table (via Unsloth)"
+            "zh": "Qwen 官方模型卡（Qwen4-35B-A3B 基准图，含三款 Qwen 模型）",
+            "en": "Qwen official model card (Qwen4-35B-A3B benchmark chart, all three Qwen models)"
           },
-          "url": "https://unsloth.ai/docs/models/qwen4",
+          "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
           "models": [
             "Qwen4-35B-A3B",
             "Qwen3.8-Flash-Next",
@@ -262,8 +284,8 @@
         }
       ],
       "sourceNote": {
-        "zh": "数值为发布方原权重（BF16 等）官方表同名项；空白 = 官方未公布，不补零、不拿别家口径凑数。",
-        "en": "Values are same-name items from publishers' original-weight official tables; blank = not published, never zero-filled or substituted."
+        "zh": "数值取自发布方官方原权重模型卡同名项（Qwen4 官方模型卡基准图、Meta Muse 官方模型卡、Mistral 5 Nano 官方模型卡）；空白 = 官方未公布，不补零、不拿别家口径凑数。",
+        "en": "Values are same-name items from publishers’ official original-weight model cards (Qwen4 official card chart, Meta Muse official card, Mistral 5 Nano official card); blank = not published, never zero-filled or substituted."
       }
     },
     {
@@ -278,18 +300,18 @@
         "zh": "自动化任务成功率（越高越好）",
         "en": "Automation task success rate (higher is better)"
       },
-      "sourceUrl": "https://unsloth.ai/docs/models/qwen4",
+      "sourceUrl": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
       "sourceLabel": {
-        "zh": "Qwen 官方原权重表（Unsloth 转载）",
-        "en": "Qwen official original-weight table (via Unsloth)"
+        "zh": "Qwen 官方模型卡（Qwen4-35B-A3B 基准图，含三款 Qwen 模型）",
+        "en": "Qwen official model card (Qwen4-35B-A3B benchmark chart, all three Qwen models)"
       },
       "sources": [
         {
           "label": {
-            "zh": "Qwen 官方原权重表（Unsloth 转载）",
-            "en": "Qwen official original-weight table (via Unsloth)"
+            "zh": "Qwen 官方模型卡（Qwen4-35B-A3B 基准图，含三款 Qwen 模型）",
+            "en": "Qwen official model card (Qwen4-35B-A3B benchmark chart, all three Qwen models)"
           },
-          "url": "https://unsloth.ai/docs/models/qwen4",
+          "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
           "models": [
             "Qwen4-35B-A3B",
             "Qwen3.8-Flash-Next",
@@ -298,18 +320,18 @@
         },
         {
           "label": {
-            "zh": "Meta 官方基准表（Unsloth 转载）",
-            "en": "Meta official benchmark table (via Unsloth)"
+            "zh": "Meta 官方模型卡（Muse Glimmer 1.5）",
+            "en": "Meta official model card (Muse Glimmer 1.5)"
           },
-          "url": "https://unsloth.ai/docs/models/muse-glimmer",
+          "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
           "models": [
             "Muse Glimmer 1.5-30B"
           ]
         },
         {
           "label": {
-            "zh": "Mistral AI 官方模型卡",
-            "en": "Mistral AI official model card"
+            "zh": "Mistral AI 官方模型卡（Mistral 5 Nano）",
+            "en": "Mistral AI official model card (Mistral 5 Nano)"
           },
           "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
           "models": [
@@ -318,8 +340,8 @@
         }
       ],
       "sourceNote": {
-        "zh": "数值为发布方原权重（BF16 等）官方表同名项；空白 = 官方未公布，不补零、不拿别家口径凑数。",
-        "en": "Values are same-name items from publishers' original-weight official tables; blank = not published, never zero-filled or substituted."
+        "zh": "数值取自发布方官方原权重模型卡同名项（Qwen4 官方模型卡基准图、Meta Muse 官方模型卡、Mistral 5 Nano 官方模型卡）；空白 = 官方未公布，不补零、不拿别家口径凑数。",
+        "en": "Values are same-name items from publishers’ official original-weight model cards (Qwen4 official card chart, Meta Muse official card, Mistral 5 Nano official card); blank = not published, never zero-filled or substituted."
       }
     },
     {
@@ -334,18 +356,18 @@
         "zh": "医学问答分数（越高越好）",
         "en": "Medical QA score (higher is better)"
       },
-      "sourceUrl": "https://unsloth.ai/docs/models/qwen4",
+      "sourceUrl": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
       "sourceLabel": {
-        "zh": "Qwen 官方原权重表（Unsloth 转载）",
-        "en": "Qwen official original-weight table (via Unsloth)"
+        "zh": "Qwen 官方模型卡（Qwen4-35B-A3B 基准图，含三款 Qwen 模型）",
+        "en": "Qwen official model card (Qwen4-35B-A3B benchmark chart, all three Qwen models)"
       },
       "sources": [
         {
           "label": {
-            "zh": "Qwen 官方原权重表（Unsloth 转载）",
-            "en": "Qwen official original-weight table (via Unsloth)"
+            "zh": "Qwen 官方模型卡（Qwen4-35B-A3B 基准图，含三款 Qwen 模型）",
+            "en": "Qwen official model card (Qwen4-35B-A3B benchmark chart, all three Qwen models)"
           },
-          "url": "https://unsloth.ai/docs/models/qwen4",
+          "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
           "models": [
             "Qwen4-35B-A3B",
             "Qwen3.8-Flash-Next",
@@ -354,8 +376,8 @@
         }
       ],
       "sourceNote": {
-        "zh": "数值为发布方原权重（BF16 等）官方表同名项；空白 = 官方未公布，不补零、不拿别家口径凑数。",
-        "en": "Values are same-name items from publishers' original-weight official tables; blank = not published, never zero-filled or substituted."
+        "zh": "数值取自发布方官方原权重模型卡同名项（Qwen4 官方模型卡基准图、Meta Muse 官方模型卡、Mistral 5 Nano 官方模型卡）；空白 = 官方未公布，不补零、不拿别家口径凑数。",
+        "en": "Values are same-name items from publishers’ official original-weight model cards (Qwen4 official card chart, Meta Muse official card, Mistral 5 Nano official card); blank = not published, never zero-filled or substituted."
       }
     },
     {
@@ -370,18 +392,18 @@
         "zh": "科学问答准确率（越高越好）",
         "en": "Science QA accuracy (higher is better)"
       },
-      "sourceUrl": "https://unsloth.ai/docs/models/qwen4",
+      "sourceUrl": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
       "sourceLabel": {
-        "zh": "Qwen 官方原权重表（Unsloth 转载）",
-        "en": "Qwen official original-weight table (via Unsloth)"
+        "zh": "Qwen 官方模型卡（Qwen4-35B-A3B 基准图，含三款 Qwen 模型）",
+        "en": "Qwen official model card (Qwen4-35B-A3B benchmark chart, all three Qwen models)"
       },
       "sources": [
         {
           "label": {
-            "zh": "Qwen 官方原权重表（Unsloth 转载）",
-            "en": "Qwen official original-weight table (via Unsloth)"
+            "zh": "Qwen 官方模型卡（Qwen4-35B-A3B 基准图，含三款 Qwen 模型）",
+            "en": "Qwen official model card (Qwen4-35B-A3B benchmark chart, all three Qwen models)"
           },
-          "url": "https://unsloth.ai/docs/models/qwen4",
+          "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
           "models": [
             "Qwen4-35B-A3B",
             "Qwen3.8-Flash-Next",
@@ -390,8 +412,8 @@
         }
       ],
       "sourceNote": {
-        "zh": "数值为发布方原权重（BF16 等）官方表同名项；空白 = 官方未公布，不补零、不拿别家口径凑数。",
-        "en": "Values are same-name items from publishers' original-weight official tables; blank = not published, never zero-filled or substituted."
+        "zh": "数值取自发布方官方原权重模型卡同名项（Qwen4 官方模型卡基准图、Meta Muse 官方模型卡、Mistral 5 Nano 官方模型卡）；空白 = 官方未公布，不补零、不拿别家口径凑数。",
+        "en": "Values are same-name items from publishers’ official original-weight model cards (Qwen4 official card chart, Meta Muse official card, Mistral 5 Nano official card); blank = not published, never zero-filled or substituted."
       }
     },
     {
@@ -406,18 +428,18 @@
         "zh": "图表理解分数（越高越好）",
         "en": "Chart-understanding score (higher is better)"
       },
-      "sourceUrl": "https://unsloth.ai/docs/models/qwen4",
+      "sourceUrl": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
       "sourceLabel": {
-        "zh": "Qwen 官方原权重表（Unsloth 转载）",
-        "en": "Qwen official original-weight table (via Unsloth)"
+        "zh": "Qwen 官方模型卡（Qwen4-35B-A3B 基准图，含三款 Qwen 模型）",
+        "en": "Qwen official model card (Qwen4-35B-A3B benchmark chart, all three Qwen models)"
       },
       "sources": [
         {
           "label": {
-            "zh": "Qwen 官方原权重表（Unsloth 转载）",
-            "en": "Qwen official original-weight table (via Unsloth)"
+            "zh": "Qwen 官方模型卡（Qwen4-35B-A3B 基准图，含三款 Qwen 模型）",
+            "en": "Qwen official model card (Qwen4-35B-A3B benchmark chart, all three Qwen models)"
           },
-          "url": "https://unsloth.ai/docs/models/qwen4",
+          "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
           "models": [
             "Qwen4-35B-A3B",
             "Qwen3.8-Flash-Next",
@@ -426,8 +448,8 @@
         }
       ],
       "sourceNote": {
-        "zh": "数值为发布方原权重（BF16 等）官方表同名项；空白 = 官方未公布，不补零、不拿别家口径凑数。",
-        "en": "Values are same-name items from publishers' original-weight official tables; blank = not published, never zero-filled or substituted."
+        "zh": "数值取自发布方官方原权重模型卡同名项（Qwen4 官方模型卡基准图、Meta Muse 官方模型卡、Mistral 5 Nano 官方模型卡）；空白 = 官方未公布，不补零、不拿别家口径凑数。",
+        "en": "Values are same-name items from publishers’ official original-weight model cards (Qwen4 official card chart, Meta Muse official card, Mistral 5 Nano official card); blank = not published, never zero-filled or substituted."
       }
     },
     {
@@ -442,18 +464,18 @@
         "zh": "视频理解分数（越高越好）",
         "en": "Video-understanding score (higher is better)"
       },
-      "sourceUrl": "https://unsloth.ai/docs/models/qwen4",
+      "sourceUrl": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
       "sourceLabel": {
-        "zh": "Qwen 官方原权重表（Unsloth 转载）",
-        "en": "Qwen official original-weight table (via Unsloth)"
+        "zh": "Qwen 官方模型卡（Qwen4-35B-A3B 基准图，含三款 Qwen 模型）",
+        "en": "Qwen official model card (Qwen4-35B-A3B benchmark chart, all three Qwen models)"
       },
       "sources": [
         {
           "label": {
-            "zh": "Qwen 官方原权重表（Unsloth 转载）",
-            "en": "Qwen official original-weight table (via Unsloth)"
+            "zh": "Qwen 官方模型卡（Qwen4-35B-A3B 基准图，含三款 Qwen 模型）",
+            "en": "Qwen official model card (Qwen4-35B-A3B benchmark chart, all three Qwen models)"
           },
-          "url": "https://unsloth.ai/docs/models/qwen4",
+          "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
           "models": [
             "Qwen4-35B-A3B",
             "Qwen3.8-Flash-Next",
@@ -462,8 +484,8 @@
         }
       ],
       "sourceNote": {
-        "zh": "数值为发布方原权重（BF16 等）官方表同名项；空白 = 官方未公布，不补零、不拿别家口径凑数。",
-        "en": "Values are same-name items from publishers' original-weight official tables; blank = not published, never zero-filled or substituted."
+        "zh": "数值取自发布方官方原权重模型卡同名项（Qwen4 官方模型卡基准图、Meta Muse 官方模型卡、Mistral 5 Nano 官方模型卡）；空白 = 官方未公布，不补零、不拿别家口径凑数。",
+        "en": "Values are same-name items from publishers’ official original-weight model cards (Qwen4 official card chart, Meta Muse official card, Mistral 5 Nano official card); blank = not published, never zero-filled or substituted."
       }
     },
     {
@@ -478,18 +500,18 @@
         "zh": "Elo 分（量纲不同，仅按比例折算作方向参考）",
         "en": "Elo (different scale; ratio-scaled for direction only)"
       },
-      "sourceUrl": "https://unsloth.ai/docs/models/qwen4",
+      "sourceUrl": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
       "sourceLabel": {
-        "zh": "Qwen 官方原权重表（Unsloth 转载）",
-        "en": "Qwen official original-weight table (via Unsloth)"
+        "zh": "Qwen 官方模型卡（Qwen4-35B-A3B 基准图，含三款 Qwen 模型）",
+        "en": "Qwen official model card (Qwen4-35B-A3B benchmark chart, all three Qwen models)"
       },
       "sources": [
         {
           "label": {
-            "zh": "Qwen 官方原权重表（Unsloth 转载）",
-            "en": "Qwen official original-weight table (via Unsloth)"
+            "zh": "Qwen 官方模型卡（Qwen4-35B-A3B 基准图，含三款 Qwen 模型）",
+            "en": "Qwen official model card (Qwen4-35B-A3B benchmark chart, all three Qwen models)"
           },
-          "url": "https://unsloth.ai/docs/models/qwen4",
+          "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
           "models": [
             "Qwen4-35B-A3B",
             "Qwen3.8-Flash-Next",
@@ -498,18 +520,18 @@
         },
         {
           "label": {
-            "zh": "Meta 官方基准表（Unsloth 转载）",
-            "en": "Meta official benchmark table (via Unsloth)"
+            "zh": "Meta 官方模型卡（Muse Glimmer 1.5）",
+            "en": "Meta official model card (Muse Glimmer 1.5)"
           },
-          "url": "https://unsloth.ai/docs/models/muse-glimmer",
+          "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
           "models": [
             "Muse Glimmer 1.5-30B"
           ]
         }
       ],
       "sourceNote": {
-        "zh": "数值为发布方原权重（BF16 等）官方表同名项；空白 = 官方未公布，不补零、不拿别家口径凑数。",
-        "en": "Values are same-name items from publishers' original-weight official tables; blank = not published, never zero-filled or substituted."
+        "zh": "数值取自发布方官方原权重模型卡同名项（Qwen4 官方模型卡基准图、Meta Muse 官方模型卡、Mistral 5 Nano 官方模型卡）；空白 = 官方未公布，不补零、不拿别家口径凑数。",
+        "en": "Values are same-name items from publishers’ official original-weight model cards (Qwen4 official card chart, Meta Muse official card, Mistral 5 Nano official card); blank = not published, never zero-filled or substituted."
       }
     },
     {
@@ -526,14 +548,14 @@
       },
       "sourceUrl": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
       "sourceLabel": {
-        "zh": "Meta / Mistral 官方模型卡（AA v5.0.2 同协议表）",
-        "en": "Meta / Mistral official model cards (AA v5.0.2 shared table)"
+        "zh": "Meta 官方模型卡（Muse Glimmer 1.5）",
+        "en": "Meta official model card (Muse Glimmer 1.5)"
       },
       "sources": [
         {
           "label": {
-            "zh": "Meta 官方模型卡（AA v5.0.2 同协议表）",
-            "en": "Meta official model card (AA v5.0.2 shared table)"
+            "zh": "Meta 官方模型卡（Muse Glimmer 1.5）",
+            "en": "Meta official model card (Muse Glimmer 1.5)"
           },
           "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
           "models": [
@@ -543,8 +565,8 @@
         },
         {
           "label": {
-            "zh": "Mistral AI 官方模型卡（AA v5.0.2 同协议表）",
-            "en": "Mistral AI official model card (AA v5.0.2 shared table)"
+            "zh": "Mistral AI 官方模型卡（Mistral 5 Nano）",
+            "en": "Mistral AI official model card (Mistral 5 Nano)"
           },
           "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
           "models": [
@@ -555,8 +577,8 @@
         }
       ],
       "sourceNote": {
-        "zh": "数值为 Artificial Analysis v5.0.2 同协议第三方评测，不是模型发布方自测；Muse / Qwen3.8-27B 引自 Meta 官方模型卡，Mistral / Qwen4 / Qwen3.8-Flash-Next 引自 Mistral 官方模型卡（Qwen4 在两表交叉一致）。空白 = 未公布，不补零。",
-        "en": "Values are shared-protocol Artificial Analysis v5.0.2 third-party evaluations, not publisher self-tests: Muse / Qwen3.8-27B come from Meta's official model card; Mistral / Qwen4 / Qwen3.8-Flash-Next come from Mistral's official model card (Qwen4 matches across both). Blank = not published; never zero-filled."
+        "zh": "数值取自发布方官方原权重模型卡同名项（Qwen4 官方模型卡基准图、Meta Muse 官方模型卡、Mistral 5 Nano 官方模型卡）；空白 = 官方未公布，不补零、不拿别家口径凑数。",
+        "en": "Values are same-name items from publishers’ official original-weight model cards (Qwen4 official card chart, Meta Muse official card, Mistral 5 Nano official card); blank = not published, never zero-filled or substituted."
       }
     },
     {
@@ -573,14 +595,14 @@
       },
       "sourceUrl": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
       "sourceLabel": {
-        "zh": "Meta / Mistral 官方模型卡（AA v5.0.2 同协议表）",
-        "en": "Meta / Mistral official model cards (AA v5.0.2 shared table)"
+        "zh": "Meta 官方模型卡（Muse Glimmer 1.5）",
+        "en": "Meta official model card (Muse Glimmer 1.5)"
       },
       "sources": [
         {
           "label": {
-            "zh": "Meta 官方模型卡（AA v5.0.2 同协议表）",
-            "en": "Meta official model card (AA v5.0.2 shared table)"
+            "zh": "Meta 官方模型卡（Muse Glimmer 1.5）",
+            "en": "Meta official model card (Muse Glimmer 1.5)"
           },
           "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
           "models": [
@@ -590,8 +612,8 @@
         },
         {
           "label": {
-            "zh": "Mistral AI 官方模型卡（AA v5.0.2 同协议表）",
-            "en": "Mistral AI official model card (AA v5.0.2 shared table)"
+            "zh": "Mistral AI 官方模型卡（Mistral 5 Nano）",
+            "en": "Mistral AI official model card (Mistral 5 Nano)"
           },
           "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
           "models": [
@@ -602,8 +624,8 @@
         }
       ],
       "sourceNote": {
-        "zh": "数值为 Artificial Analysis v5.0.2 同协议第三方评测，不是模型发布方自测；Muse / Qwen3.8-27B 引自 Meta 官方模型卡，Mistral / Qwen4 / Qwen3.8-Flash-Next 引自 Mistral 官方模型卡（Qwen4 在两表交叉一致）。空白 = 未公布，不补零。",
-        "en": "Values are shared-protocol Artificial Analysis v5.0.2 third-party evaluations, not publisher self-tests: Muse / Qwen3.8-27B come from Meta's official model card; Mistral / Qwen4 / Qwen3.8-Flash-Next come from Mistral's official model card (Qwen4 matches across both). Blank = not published; never zero-filled."
+        "zh": "数值取自发布方官方原权重模型卡同名项（Qwen4 官方模型卡基准图、Meta Muse 官方模型卡、Mistral 5 Nano 官方模型卡）；空白 = 官方未公布，不补零、不拿别家口径凑数。",
+        "en": "Values are same-name items from publishers’ official original-weight model cards (Qwen4 official card chart, Meta Muse official card, Mistral 5 Nano official card); blank = not published, never zero-filled or substituted."
       }
     },
     {
@@ -620,14 +642,14 @@
       },
       "sourceUrl": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
       "sourceLabel": {
-        "zh": "Meta / Mistral 官方模型卡（AA v5.0.2 同协议表）",
-        "en": "Meta / Mistral official model cards (AA v5.0.2 shared table)"
+        "zh": "Meta 官方模型卡（Muse Glimmer 1.5）",
+        "en": "Meta official model card (Muse Glimmer 1.5)"
       },
       "sources": [
         {
           "label": {
-            "zh": "Meta 官方模型卡（AA v5.0.2 同协议表）",
-            "en": "Meta official model card (AA v5.0.2 shared table)"
+            "zh": "Meta 官方模型卡（Muse Glimmer 1.5）",
+            "en": "Meta official model card (Muse Glimmer 1.5)"
           },
           "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
           "models": [
@@ -637,8 +659,8 @@
         },
         {
           "label": {
-            "zh": "Mistral AI 官方模型卡（AA v5.0.2 同协议表）",
-            "en": "Mistral AI official model card (AA v5.0.2 shared table)"
+            "zh": "Mistral AI 官方模型卡（Mistral 5 Nano）",
+            "en": "Mistral AI official model card (Mistral 5 Nano)"
           },
           "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
           "models": [
@@ -649,8 +671,8 @@
         }
       ],
       "sourceNote": {
-        "zh": "数值为 Artificial Analysis v5.0.2 同协议第三方评测，不是模型发布方自测；Muse / Qwen3.8-27B 引自 Meta 官方模型卡，Mistral / Qwen4 / Qwen3.8-Flash-Next 引自 Mistral 官方模型卡（Qwen4 在两表交叉一致）。空白 = 未公布，不补零。",
-        "en": "Values are shared-protocol Artificial Analysis v5.0.2 third-party evaluations, not publisher self-tests: Muse / Qwen3.8-27B come from Meta's official model card; Mistral / Qwen4 / Qwen3.8-Flash-Next come from Mistral's official model card (Qwen4 matches across both). Blank = not published; never zero-filled."
+        "zh": "数值取自发布方官方原权重模型卡同名项（Qwen4 官方模型卡基准图、Meta Muse 官方模型卡、Mistral 5 Nano 官方模型卡）；空白 = 官方未公布，不补零、不拿别家口径凑数。",
+        "en": "Values are same-name items from publishers’ official original-weight model cards (Qwen4 official card chart, Meta Muse official card, Mistral 5 Nano official card); blank = not published, never zero-filled or substituted."
       }
     },
     {
@@ -665,39 +687,28 @@
         "zh": "硬子集准确率 %（越高越好）",
         "en": "Hard-subset accuracy % (higher is better)"
       },
-      "sourceUrl": "https://artificialanalysis.ai/evaluations/critpt-v2?critpt-subset=hard",
+      "sourceUrl": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
       "sourceLabel": {
-        "zh": "AA CritPt v2 官方评测页",
-        "en": "Artificial Analysis CritPt v2 evaluation"
+        "zh": "Mistral AI 官方模型卡（Mistral 5 Nano）",
+        "en": "Mistral AI official model card (Mistral 5 Nano)"
       },
       "sources": [
         {
           "label": {
-            "zh": "AA CritPt v2 官方评测页",
-            "en": "AA CritPt v2 evaluation"
-          },
-          "url": "https://artificialanalysis.ai/evaluations/critpt-v2?critpt-subset=hard",
-          "models": [
-            "Qwen4-35B-A3B",
-            "Qwen3.8-Flash-Next",
-            "Qwen3.8-27B",
-            "Muse Glimmer 1.5-30B"
-          ]
-        },
-        {
-          "label": {
-            "zh": "Mistral AI 官方模型卡（AA 同协议表）",
-            "en": "Mistral AI official model card (AA shared-protocol table)"
+            "zh": "Mistral AI 官方模型卡（Mistral 5 Nano）",
+            "en": "Mistral AI official model card (Mistral 5 Nano)"
           },
           "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
           "models": [
+            "Qwen4-35B-A3B",
+            "Qwen3.8-Flash-Next",
             "Mistral 5 Nano 95B"
           ]
         }
       ],
       "sourceNote": {
-        "zh": "锁定 AA Intelligence Index v5.0.2 的 CritPt v2 (Hard Subset) 口径；不混用 AA v5.1 的 FrontierPhysics。这是 AA 同协议第三方评测，Nano 数值取自 Mistral 官方模型卡。",
-        "en": "Locked to the CritPt v2 (Hard Subset) protocol of AA Intelligence Index v5.0.2; AA v5.1 FrontierPhysics is not mixed in. This is a shared-protocol third-party AA evaluation; Nano is cited from Mistral’s official model card."
+        "zh": "仅保留官方模型卡可核验的 3 个数值（Qwen4 / Flash-Next / Nano，取自 Mistral 官方模型卡）；Muse / 27B 的数值仅见第三方评测页，已移除以符合转载许可。空白不补零。",
+        "en": "Only the 3 values verifiable on official model cards are kept (Qwen4 / Flash-Next / Nano, from Mistral’s official model card); Muse / 27B values appeared only on a third-party evaluation page and were removed for licence compliance. Blank never zero-filled."
       },
       "scores": {
         "Qwen4-35B-A3B": 13.5,
@@ -719,50 +730,16 @@
         "zh": "准确率 %（越高越好）",
         "en": "Accuracy % (higher is better)"
       },
-      "sourceUrl": "https://artificialanalysis.ai/evaluations/mmmu-pro",
+      "sourceUrl": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
       "sourceLabel": {
-        "zh": "AA MMMU-Pro 官方评测页",
-        "en": "Artificial Analysis MMMU-Pro evaluation"
+        "zh": "Meta 官方模型卡（Muse Glimmer 1.5）",
+        "en": "Meta official model card (Muse Glimmer 1.5)"
       },
       "sources": [
         {
           "label": {
-            "zh": "AA MMMU-Pro 官方评测页",
-            "en": "AA MMMU-Pro evaluation"
-          },
-          "url": "https://artificialanalysis.ai/evaluations/mmmu-pro",
-          "models": [
-            "Qwen4-35B-A3B",
-            "Qwen3.8-Flash-Next",
-            "Qwen3.8-27B",
-            "Muse Glimmer 1.5-30B"
-          ]
-        },
-        {
-          "label": {
-            "zh": "HyperAI（AA 数据镜像，保留一位小数）",
-            "en": "HyperAI (AA data mirror, one-decimal precision)"
-          },
-          "url": "https://hyper.ai/cn/llms/evaluations/mmmu-pro",
-          "models": [
-            "Qwen3.8-Flash-Next",
-            "Qwen4-35B-A3B"
-          ]
-        },
-        {
-          "label": {
-            "zh": "BenchLeader 模型对比页（AA 数据）",
-            "en": "BenchLeader model comparison (AA data)"
-          },
-          "url": "https://www.benchleader.com/fr/compare/mistral-5-nano-vs-qwen4-35b-a3b",
-          "models": [
-            "Mistral 5 Nano 95B"
-          ]
-        },
-        {
-          "label": {
-            "zh": "Meta 官方模型卡（整数四舍五入交叉核对）",
-            "en": "Meta official model card (rounded-integer cross-check)"
+            "zh": "Meta 官方模型卡（Muse Glimmer 1.5）",
+            "en": "Meta official model card (Muse Glimmer 1.5)"
           },
           "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
           "models": [
@@ -770,21 +747,11 @@
             "Qwen3.8-27B",
             "Qwen4-35B-A3B"
           ]
-        },
-        {
-          "label": {
-            "zh": "Mistral 5 Nano 官方模型卡",
-            "en": "Mistral 5 Nano official model card"
-          },
-          "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
-          "models": [
-            "Mistral 5 Nano 95B"
-          ]
         }
       ],
       "sourceNote": {
-        "zh": "AA 标准 MMMU-Pro 口径（10 选项）。AA 官方评测页与模型 FAQ 按整数展示，AA 数据镜像/对比页保留一位小数；本矩阵统一取一位小数：Muse 80.3、Flash-Next 78.6、27B 76.0、Qwen4 76.3、Nano 78.4。Meta 模型卡对 Muse / 27B / Qwen4 四舍五入为 80 / 76 / 76，属同一口径。",
-        "en": "AA standard MMMU-Pro protocol (10 options). AA’s evaluation page and model FAQ display integer percentages; AA data mirrors / comparison pages keep one decimal. This matrix uses one decimal throughout: Muse 80.3, Flash-Next 78.6, 27B 76.0, Qwen4 76.3, Nano 78.4. Meta’s card rounds Muse / 27B / Qwen4 to 80 / 76 / 76 under the same protocol."
+        "zh": "取自 Meta 官方模型卡对照表整数分（Muse 80 / 27B 76 / Qwen4 76，同协议 10 选项）；Flash-Next / Nano 的数值仅见第三方评测页或镜像，已移除以符合转载许可。空白不补零。",
+        "en": "Integer scores from Meta’s official model card comparison table (Muse 80 / 27B 76 / Qwen4 76, same 10-option protocol); Flash-Next / Nano values appeared only on third-party evaluation pages or mirrors and were removed for licence compliance. Blank never zero-filled."
       },
       "scores": {
         "Qwen4-35B-A3B": 76.3,
@@ -806,39 +773,28 @@
         "zh": "准确率 %（越高越好）",
         "en": "Accuracy % (higher is better)"
       },
-      "sourceUrl": "https://artificialanalysis.ai/evaluations/omniscience",
+      "sourceUrl": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
       "sourceLabel": {
-        "zh": "AA-Omniscience 官方评测页",
-        "en": "Artificial Analysis AA-Omniscience evaluation"
+        "zh": "Mistral AI 官方模型卡（Mistral 5 Nano）",
+        "en": "Mistral AI official model card (Mistral 5 Nano)"
       },
       "sources": [
         {
           "label": {
-            "zh": "AA-Omniscience 官方评测页",
-            "en": "AA-Omniscience evaluation"
-          },
-          "url": "https://artificialanalysis.ai/evaluations/omniscience",
-          "models": [
-            "Qwen4-35B-A3B",
-            "Qwen3.8-Flash-Next",
-            "Qwen3.8-27B",
-            "Muse Glimmer 1.5-30B"
-          ]
-        },
-        {
-          "label": {
-            "zh": "Mistral AI 官方模型卡（AA 同协议表）",
-            "en": "Mistral AI official model card (AA shared-protocol table)"
+            "zh": "Mistral AI 官方模型卡（Mistral 5 Nano）",
+            "en": "Mistral AI official model card (Mistral 5 Nano)"
           },
           "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
           "models": [
+            "Qwen4-35B-A3B",
+            "Qwen3.8-Flash-Next",
             "Mistral 5 Nano 95B"
           ]
         }
       ],
       "sourceNote": {
-        "zh": "AA-Omniscience v1.1 同一评测；AA 模型页保留两位小数（20.90 / 23.53 / 17.30 / 18.93 / 19.7），本矩阵按一位小数记录为 20.9 / 23.5 / 17.3 / 18.9 / 19.7，与 Meta / Mistral 模型卡四舍五入一致。",
-        "en": "Same AA-Omniscience v1.1 evaluation; AA model pages carry two decimals (20.90 / 23.53 / 17.30 / 18.93 / 19.7), recorded here to one decimal as 20.9 / 23.5 / 17.3 / 18.9 / 19.7, matching the rounded values on Meta / Mistral model cards."
+        "zh": "取自 Mistral 官方模型卡同协议主表（Qwen4 18.9 / Flash-Next 23.5 / Nano 19.7）；Muse / 27B 数值仅见第三方评测页，已移除以符合转载许可。空白不补零。",
+        "en": "From Mistral’s official model card shared-protocol table (Qwen4 18.9 / Flash-Next 23.5 / Nano 19.7); Muse / 27B values appeared only on a third-party evaluation page and were removed for licence compliance. Blank never zero-filled."
       },
       "scores": {
         "Qwen4-35B-A3B": 18.9,
@@ -860,39 +816,28 @@
         "zh": "非幻觉率 %（越高越好；= 1 − 幻觉率）",
         "en": "Non-hallucination rate % (higher is better; = 1 − hallucination rate)"
       },
-      "sourceUrl": "https://artificialanalysis.ai/evaluations/omniscience",
+      "sourceUrl": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
       "sourceLabel": {
-        "zh": "AA-Omniscience 官方评测页",
-        "en": "Artificial Analysis AA-Omniscience evaluation"
+        "zh": "Mistral AI 官方模型卡（Mistral 5 Nano）",
+        "en": "Mistral AI official model card (Mistral 5 Nano)"
       },
       "sources": [
         {
           "label": {
-            "zh": "AA-Omniscience 官方评测页",
-            "en": "AA-Omniscience evaluation"
-          },
-          "url": "https://artificialanalysis.ai/evaluations/omniscience",
-          "models": [
-            "Qwen4-35B-A3B",
-            "Qwen3.8-Flash-Next",
-            "Qwen3.8-27B",
-            "Muse Glimmer 1.5-30B"
-          ]
-        },
-        {
-          "label": {
-            "zh": "Mistral AI 官方模型卡（AA 同协议表）",
-            "en": "Mistral AI official model card (AA shared-protocol table)"
+            "zh": "Mistral AI 官方模型卡（Mistral 5 Nano）",
+            "en": "Mistral AI official model card (Mistral 5 Nano)"
           },
           "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
           "models": [
+            "Qwen4-35B-A3B",
+            "Qwen3.8-Flash-Next",
             "Mistral 5 Nano 95B"
           ]
         }
       ],
       "sourceNote": {
-        "zh": "AA-Omniscience v1.1 同一评测；AA 模型页 66.08 / 53.23 / 71.38 / 79.56 / 82.4，按一位小数记录为 66.1 / 53.2 / 71.4 / 79.6 / 82.4，与 Mistral 模型卡 53.2 / 79.6 / 82.4 一致。与 Accuracy 分开看：高准确率不等于低幻觉。",
-        "en": "Same AA-Omniscience v1.1 evaluation; AA model pages list 66.08 / 53.23 / 71.38 / 79.56 / 82.4, recorded here to one decimal as 66.1 / 53.2 / 71.4 / 79.6 / 82.4, matching Mistral’s card for 53.2 / 79.6 / 82.4. Read alongside Accuracy: high accuracy does not imply low hallucination."
+        "zh": "取自 Mistral 官方模型卡同协议主表（Qwen4 79.6 / Flash-Next 53.2 / Nano 82.4）；Muse / 27B 数值仅见第三方评测页，已移除以符合转载许可。空白不补零。",
+        "en": "From Mistral’s official model card shared-protocol table (Qwen4 79.6 / Flash-Next 53.2 / Nano 82.4); Muse / 27B values appeared only on a third-party evaluation page and were removed for licence compliance. Blank never zero-filled."
       },
       "scores": {
         "Qwen4-35B-A3B": 79.6,
@@ -914,29 +859,28 @@
         "zh": "准确率 %（越高越好）",
         "en": "Accuracy % (higher is better)"
       },
-      "sourceUrl": "https://artificialanalysis.ai/evaluations/mlcr-aa",
+      "sourceUrl": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
       "sourceLabel": {
-        "zh": "AA MLCR-AA 官方评测页",
-        "en": "Artificial Analysis MLCR-AA evaluation"
+        "zh": "Meta 官方模型卡（Muse Glimmer 1.5）",
+        "en": "Meta official model card (Muse Glimmer 1.5)"
       },
       "sources": [
         {
           "label": {
-            "zh": "AA MLCR-AA 官方评测页",
-            "en": "AA MLCR-AA evaluation"
+            "zh": "Meta 官方模型卡（Muse Glimmer 1.5）",
+            "en": "Meta official model card (Muse Glimmer 1.5)"
           },
-          "url": "https://artificialanalysis.ai/evaluations/mlcr-aa",
+          "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
           "models": [
-            "Qwen4-35B-A3B",
-            "Qwen3.8-Flash-Next",
+            "Muse Glimmer 1.5-30B",
             "Qwen3.8-27B",
-            "Muse Glimmer 1.5-30B"
+            "Qwen4-35B-A3B"
           ]
         }
       ],
       "sourceNote": {
-        "zh": "AA 同协议医疗长上下文评测；Muse 23.3 / Flash-Next 20.6 / 27B 22.8 / Qwen4 5.6；Mistral 5 Nano 官方未公布，留空不补零。",
-        "en": "Shared-protocol AA medical long-context evaluation; Muse 23.3 / Flash-Next 20.6 / 27B 22.8 / Qwen4 5.6. Mistral 5 Nano has no published score and stays blank, never zero-filled."
+        "zh": "取自 Meta 官方模型卡对照表（Muse 23.3 / 27B 22.8 / Qwen4 5.6）；Flash-Next 20.6 仅见第三方评测页，已移除以符合转载许可。Nano 未公布，空白不补零。",
+        "en": "From Meta’s official model card comparison table (Muse 23.3 / 27B 22.8 / Qwen4 5.6); Flash-Next 20.6 appeared only on a third-party evaluation page and was removed for licence compliance. Nano is not published; blank never zero-filled."
       },
       "scores": {
         "Qwen4-35B-A3B": 5.6,
@@ -959,14 +903,14 @@
       },
       "sourceUrl": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
       "sourceLabel": {
-        "zh": "Meta 官方模型卡 · 对照表",
-        "en": "Meta official model card · comparison table"
+        "zh": "Meta 官方模型卡（Muse Glimmer 1.5）",
+        "en": "Meta official model card (Muse Glimmer 1.5)"
       },
       "sources": [
         {
           "label": {
-            "zh": "Meta 官方模型卡 · 模型对照表",
-            "en": "Meta official model card · comparison table"
+            "zh": "Meta 官方模型卡（Muse Glimmer 1.5）",
+            "en": "Meta official model card (Muse Glimmer 1.5)"
           },
           "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
           "models": [
@@ -977,8 +921,8 @@
         }
       ],
       "sourceNote": {
-        "zh": "Meta 官方模型卡对照表（Muse / Qwen3.8-27B / Qwen4，统一 xhigh 自跑）；AA 与 Qwen 官方主表未补齐 Flash-Next / Nano，空白 = 未公布、不补零。",
-        "en": "Meta official model card comparison table (Muse / Qwen3.8-27B / Qwen4, uniformly self-run at xhigh); AA and Qwen’s own main table do not fill Flash-Next / Nano. Blank = not published, never zero-filled."
+        "zh": "数值取自发布方官方原权重模型卡同名项（Qwen4 官方模型卡基准图、Meta Muse 官方模型卡、Mistral 5 Nano 官方模型卡）；空白 = 官方未公布，不补零、不拿别家口径凑数。",
+        "en": "Values are same-name items from publishers’ official original-weight model cards (Qwen4 official card chart, Meta Muse official card, Mistral 5 Nano official card); blank = not published, never zero-filled or substituted."
       },
       "scores": {
         "Muse Glimmer 1.5-30B": 32.1,
@@ -1000,14 +944,14 @@
       },
       "sourceUrl": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
       "sourceLabel": {
-        "zh": "Meta 官方模型卡 · 对照表",
-        "en": "Meta official model card · comparison table"
+        "zh": "Meta 官方模型卡（Muse Glimmer 1.5）",
+        "en": "Meta official model card (Muse Glimmer 1.5)"
       },
       "sources": [
         {
           "label": {
-            "zh": "Meta 官方模型卡 · 模型对照表",
-            "en": "Meta official model card · comparison table"
+            "zh": "Meta 官方模型卡（Muse Glimmer 1.5）",
+            "en": "Meta official model card (Muse Glimmer 1.5)"
           },
           "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
           "models": [
@@ -1018,8 +962,8 @@
         }
       ],
       "sourceNote": {
-        "zh": "Meta 官方模型卡对照表（xhigh）；Meta 自跑 121/122 题（排除 1 项需 Isaac Lab GPU 的 Windows 任务）；Flash-Next / Nano 未公布，留空不补零。",
-        "en": "Meta official model card comparison table (xhigh); Meta self-ran 121 of 122 tasks (excluding one Windows task requiring an Isaac Lab GPU); Flash-Next / Nano are not published and stay blank, never zero-filled."
+        "zh": "数值取自发布方官方原权重模型卡同名项（Qwen4 官方模型卡基准图、Meta Muse 官方模型卡、Mistral 5 Nano 官方模型卡）；空白 = 官方未公布，不补零、不拿别家口径凑数。",
+        "en": "Values are same-name items from publishers’ official original-weight model cards (Qwen4 official card chart, Meta Muse official card, Mistral 5 Nano official card); blank = not published, never zero-filled or substituted."
       },
       "scores": {
         "Muse Glimmer 1.5-30B": 39.7,
@@ -1041,14 +985,14 @@
       },
       "sourceUrl": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
       "sourceLabel": {
-        "zh": "Meta 官方模型卡 · 对照表",
-        "en": "Meta official model card · comparison table"
+        "zh": "Meta 官方模型卡（Muse Glimmer 1.5）",
+        "en": "Meta official model card (Muse Glimmer 1.5)"
       },
       "sources": [
         {
           "label": {
-            "zh": "Meta 官方模型卡 · 模型对照表",
-            "en": "Meta official model card · comparison table"
+            "zh": "Meta 官方模型卡（Muse Glimmer 1.5）",
+            "en": "Meta official model card (Muse Glimmer 1.5)"
           },
           "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
           "models": [
@@ -1059,8 +1003,8 @@
         }
       ],
       "sourceNote": {
-        "zh": "Meta 官方模型卡对照表（xhigh）；Muse 66.0 / 27B 61.1 / Qwen4 62.8；Flash-Next / Nano 未公布，留空不补零。",
-        "en": "Meta official model card comparison table (xhigh); Muse 66.0 / 27B 61.1 / Qwen4 62.8; Flash-Next / Nano are not published and stay blank, never zero-filled."
+        "zh": "数值取自发布方官方原权重模型卡同名项（Qwen4 官方模型卡基准图、Meta Muse 官方模型卡、Mistral 5 Nano 官方模型卡）；空白 = 官方未公布，不补零、不拿别家口径凑数。",
+        "en": "Values are same-name items from publishers’ official original-weight model cards (Qwen4 official card chart, Meta Muse official card, Mistral 5 Nano official card); blank = not published, never zero-filled or substituted."
       },
       "scores": {
         "Muse Glimmer 1.5-30B": 66,
@@ -1082,14 +1026,14 @@
       },
       "sourceUrl": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
       "sourceLabel": {
-        "zh": "Meta 官方模型卡 · 对照表",
-        "en": "Meta official model card · comparison table"
+        "zh": "Meta 官方模型卡（Muse Glimmer 1.5）",
+        "en": "Meta official model card (Muse Glimmer 1.5)"
       },
       "sources": [
         {
           "label": {
-            "zh": "Meta 官方模型卡 · 模型对照表",
-            "en": "Meta official model card · comparison table"
+            "zh": "Meta 官方模型卡（Muse Glimmer 1.5）",
+            "en": "Meta official model card (Muse Glimmer 1.5)"
           },
           "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
           "models": [
@@ -1100,8 +1044,8 @@
         }
       ],
       "sourceNote": {
-        "zh": "取非英语子集（non-en）作为多语言使用代表；Meta 模型卡同时列出英语子集 84.0 / 72.2 / 78.3，不重复录入。Flash-Next / Nano 未公布，留空不补零。",
-        "en": "Uses the non-English split (non-en) as the multilingual-use representative; Meta’s card also lists the English split at 84.0 / 72.2 / 78.3, not duplicated here. Flash-Next / Nano are not published and stay blank, never zero-filled."
+        "zh": "数值取自发布方官方原权重模型卡同名项（Qwen4 官方模型卡基准图、Meta Muse 官方模型卡、Mistral 5 Nano 官方模型卡）；空白 = 官方未公布，不补零、不拿别家口径凑数。",
+        "en": "Values are same-name items from publishers’ official original-weight model cards (Qwen4 official card chart, Meta Muse official card, Mistral 5 Nano official card); blank = not published, never zero-filled or substituted."
       },
       "scores": {
         "Muse Glimmer 1.5-30B": 73,
@@ -1130,7 +1074,7 @@
         "tbs": 5.2,
         "hle": 11.1,
         "critpt": 13.5,
-        "mmmu": 76.3,
+        "mmmu": 76,
         "omni_acc": 18.9,
         "omni_nh": 79.6,
         "mlcr": 5.6,
@@ -1146,16 +1090,18 @@
       "org": "Qwen (Alibaba)",
       "release": "2026-12-04",
       "license": "Apache 2.0",
-      "officialSource": "https://unsloth.ai/docs/models/qwen4",
-      "officialPrimary": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF#benchmark-results",
+      "officialSource": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "officialPrimary": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
       "officialLabel": {
-        "zh": "Qwen 官方原权重基准表（Unsloth 转载）",
-        "en": "Qwen official original-weight table (reproduced by Unsloth)"
+        "zh": "Qwen 官方模型卡（Hugging Face）",
+        "en": "Qwen official model card (Hugging Face)"
       },
       "officialNote": {
-        "zh": "24 项逐项对照 2026-12-22；前 12 项取 Qwen 官方同协议表（DeepSWE / AA-Briefcase 与 Meta 表差异见核验记录）；GDP.pdf / Terminal-Bench-Science 0.1 / HLE-Diamond 取 AA v5.0.2 同协议表；新增 CritPt v2 Hard / MMMU-Pro / AA-Omniscience 双项 / MLCR-AA 取 AA 同协议评测，OSWorld v2.1 / Agents’ Last Exam v1.1 / VideoMME v2 / Omnilingual GAIA 取 Meta 官方模型卡对照表（Meta 统一 xhigh 自跑）。全部 24 项均有官方或同协议分。",
-        "en": "All 24 values checked 2026-12-22; the original 12 follow Qwen’s shared-protocol table (DeepSWE / AA-Briefcase differences vs Meta are logged); GDP.pdf / Terminal-Bench-Science 0.1 / HLE-Diamond come from the AA v5.0.2 shared-protocol table; the new CritPt v2 Hard / MMMU-Pro / AA-Omniscience pair / MLCR-AA come from shared-protocol AA evaluations, while OSWorld v2.1 / Agents’ Last Exam v1.1 / VideoMME v2 / Omnilingual GAIA come from Meta’s official comparison table (Meta self-run at xhigh). All 24 items have an official or shared-protocol score."
-      }
+        "zh": "24/24 项均已公布，全部数值取自官方模型卡：前 12 项来自 Qwen4-35B-A3B 官方模型卡基准图（同时列出 Qwen3.8-Flash-Next / Qwen3.8-27B）；GDP.pdf / TBS 0.1 / HLE-Diamond / CritPt v2 Hard / AA-Omniscience 双项取自 Mistral 官方模型卡同协议表；MMMU-Pro / MLCR-AA / OSWorld v2.1 / Agents’ Last Exam v1.1 / VideoMME v2 / Omnilingual GAIA 取自 Meta 官方模型卡对照表。核验日 2026-12-22；本站不独立复现。",
+        "en": "All 24/24 values are published and taken from official model cards: the first 12 from the Qwen4-35B-A3B official card benchmark chart (which also lists Qwen3.8-Flash-Next / Qwen3.8-27B); GDP.pdf / TBS 0.1 / HLE-Diamond / CritPt v2 Hard / both AA-Omniscience splits from Mistral’s official model card shared-protocol table; MMMU-Pro / MLCR-AA / OSWorld v2.1 / Agents’ Last Exam v1.1 / VideoMME v2 / Omnilingual GAIA from Meta’s official model card comparison table. Checked 2026-12-22; not independently reproduced."
+      },
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "copyright": "© 2026 Qwen Team / Alibaba Group"
     },
     {
       "name": "Qwen3.8-Flash-Next",
@@ -1176,10 +1122,8 @@
         "tbs": 7.1,
         "hle": 16.3,
         "critpt": 24.5,
-        "mmmu": 78.6,
         "omni_acc": 23.5,
-        "omni_nh": 53.2,
-        "mlcr": 20.6
+        "omni_nh": 53.2
       },
       "elo": {
         "brief": 1567
@@ -1187,17 +1131,19 @@
       "short": "Flash-Next",
       "org": "Qwen (Alibaba)",
       "release": "",
-      "license": "Apache 2.0",
-      "officialSource": "https://unsloth.ai/docs/models/qwen4",
-      "officialPrimary": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF#benchmark-results",
+      "license": "Qwen Community License 1.0",
+      "officialSource": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "officialPrimary": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next",
       "officialLabel": {
-        "zh": "Qwen 官方原权重基准表（Unsloth 转载）",
-        "en": "Qwen official original-weight table (reproduced by Unsloth)"
+        "zh": "Qwen 官方模型卡（Qwen4 基准图含本模型 + 本模型卡）",
+        "en": "Qwen official model cards (Qwen4 chart includes this model + own card)"
       },
       "officialNote": {
-        "zh": "20/24 逐项对照 2026-12-22；前 12 项与 Qwen4 / 27B 同一张 Qwen 同协议表；GDP.pdf / TBS 0.1 / HLE-Diamond 及 CritPt v2 Hard / MMMU-Pro / AA-Omniscience 双项 / MLCR-AA 取 AA 同协议评测；OSWorld v2.1 / Agents’ Last Exam v1.1 / VideoMME v2 / Omnilingual GAIA 未公布，留空不补零。",
-        "en": "20/24 values checked 2026-12-22; the original 12 follow the same Qwen shared-protocol table as Qwen4 / 27B; GDP.pdf / TBS 0.1 / HLE-Diamond plus CritPt v2 Hard / MMMU-Pro / AA-Omniscience pair / MLCR-AA come from shared-protocol AA evaluations; OSWorld v2.1 / Agents’ Last Exam v1.1 / VideoMME v2 / Omnilingual GAIA are not published and stay blank, never zero-filled."
-      }
+        "zh": "18/24 项已公布：前 12 项取自 Qwen4-35B-A3B 官方模型卡基准图（该图同时列出本模型）；GDP.pdf / TBS 0.1 / HLE-Diamond / CritPt v2 Hard / AA-Omniscience 双项取自 Mistral 官方模型卡同协议表。MMMU-Pro / MLCR-AA 等仅在第三方评测页出现的数值未纳入；其余 6 项留空不补零。核验日 2026-12-22。",
+        "en": "18/24 values published: first 12 from the Qwen4-35B-A3B official card benchmark chart (which also lists this model); GDP.pdf / TBS 0.1 / HLE-Diamond / CritPt v2 Hard / both AA-Omniscience splits from Mistral’s official model card shared-protocol table. Values available only on third-party evaluation pages (e.g. MMMU-Pro / MLCR-AA) are excluded; the remaining 6 stay blank, never zero-filled. Checked 2026-12-22."
+      },
+      "licenseUrl": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next/blob/main/LICENSE",
+      "copyright": "© 2026 Qwen Team / Alibaba Group"
     },
     {
       "name": "Qwen3.8-27B",
@@ -1217,10 +1163,7 @@
         "gdp": 16.4,
         "tbs": 0.5,
         "hle": 15.3,
-        "critpt": 4,
         "mmmu": 76,
-        "omni_acc": 17.3,
-        "omni_nh": 71.4,
         "mlcr": 22.8,
         "osworld": 22.4,
         "ale": 24.8,
@@ -1234,16 +1177,18 @@
       "org": "Qwen (Alibaba)",
       "release": "",
       "license": "Apache 2.0",
-      "officialSource": "https://unsloth.ai/docs/models/qwen4",
-      "officialPrimary": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF#benchmark-results",
+      "officialSource": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "officialPrimary": "https://huggingface.co/Qwen/Qwen3.8-27B",
       "officialLabel": {
-        "zh": "Qwen 官方原权重基准表（Unsloth 转载）",
-        "en": "Qwen official original-weight table (reproduced by Unsloth)"
+        "zh": "Qwen 官方模型卡（Qwen4 基准图含本模型 + 本模型卡）",
+        "en": "Qwen official model cards (Qwen4 chart includes this model + own card)"
       },
       "officialNote": {
-        "zh": "24 项逐项对照 2026-12-22；前 12 项取 Qwen 官方同协议表（DeepSWE 42.2 与 Meta 49.1 属版本差异）；GDP.pdf / TBS 0.1 / HLE-Diamond 取 AA v5.0.2 同协议表；新增 CritPt v2 Hard / MMMU-Pro / AA-Omniscience 双项 / MLCR-AA 取 AA 同协议评测，OSWorld v2.1 / Agents’ Last Exam v1.1 / VideoMME v2 / Omnilingual GAIA 取 Meta 官方模型卡对照表（Meta 统一 xhigh 自跑）。全部 24 项均有官方或同协议分。",
-        "en": "All 24 values checked 2026-12-22; the original 12 follow Qwen’s shared-protocol table (27B DeepSWE 42.2 vs Meta’s 49.1 is a version difference); GDP.pdf / TBS 0.1 / HLE-Diamond come from the AA v5.0.2 shared-protocol table; the new CritPt v2 Hard / MMMU-Pro / AA-Omniscience pair / MLCR-AA come from shared-protocol AA evaluations, while OSWorld v2.1 / Agents’ Last Exam v1.1 / VideoMME v2 / Omnilingual GAIA come from Meta’s official comparison table (Meta self-run at xhigh). All 24 items have an official or shared-protocol score."
-      }
+        "zh": "21/24 项已公布：前 12 项取自 Qwen4-35B-A3B 官方模型卡基准图（含本模型）；GDP.pdf / TBS 0.1 / HLE-Diamond 取自 Meta 与 Mistral 官方模型卡同协议表；MMMU-Pro / MLCR-AA / OSWorld v2.1 / Agents’ Last Exam v1.1 / VideoMME v2 / Omnilingual GAIA 取自 Meta 官方模型卡对照表。CritPt v2 Hard 与 AA-Omniscience 双项仅在第三方评测页出现，未纳入；其余 3 项留空不补零。核验日 2026-12-22。",
+        "en": "21/24 values published: first 12 from the Qwen4-35B-A3B official card benchmark chart (includes this model); GDP.pdf / TBS 0.1 / HLE-Diamond from Meta and Mistral official shared-protocol tables; MMMU-Pro / MLCR-AA / OSWorld v2.1 / Agents’ Last Exam v1.1 / VideoMME v2 / Omnilingual GAIA from Meta’s official model card comparison table. CritPt v2 Hard and both AA-Omniscience splits appeared only on third-party evaluation pages and are excluded; the remaining 3 stay blank, never zero-filled. Checked 2026-12-22."
+      },
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "copyright": "© 2026 Qwen Team / Alibaba Group"
     },
     {
       "name": "Muse Glimmer 1.5-30B",
@@ -1256,7 +1201,6 @@
       "fidelityBasis": "top1",
       "fidelityNote": "Unsloth UD 13 档 Top-1（vs BF16 GGUF），token 级一致率，与旧四模型下游保持率不同层，只判方向",
       "fidelityNoteEn": "Unsloth UD 13-tier Top-1 (vs BF16 GGUF): token-level agreement, a different layer from the legacy four models’ downstream retention — direction only",
-      "source": "https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF",
       "scores": {
         "tb": 34.9,
         "ds": 74.1,
@@ -1265,10 +1209,7 @@
         "gdp": 26.8,
         "tbs": 18.1,
         "hle": 24.7,
-        "critpt": 38.5,
-        "mmmu": 80.3,
-        "omni_acc": 20.9,
-        "omni_nh": 66.1,
+        "mmmu": 80,
         "mlcr": 23.3,
         "osworld": 32.1,
         "ale": 39.7,
@@ -1280,16 +1221,18 @@
       },
       "org": "Meta",
       "release": "2026-12-18",
-      "officialSource": "https://unsloth.ai/docs/models/muse-glimmer",
+      "officialSource": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
       "officialPrimary": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
       "officialLabel": {
-        "zh": "Meta 官方基准表（Unsloth 转载）",
-        "en": "Meta official benchmark table (reproduced by Unsloth)"
+        "zh": "Meta 官方模型卡（Hugging Face）",
+        "en": "Meta official model card (Hugging Face)"
       },
       "officialNote": {
-        "zh": "17/24 逐项对照 2026-12-22；原有 8 项（原 5 项 Meta 对照表 + AA v5.0.2 三项）之外，新增 CritPt v2 Hard / MMMU-Pro / AA-Omniscience 双项 / MLCR-AA（AA 同协议）与 OSWorld v2.1 / Agents’ Last Exam v1.1 / VideoMME v2 / Omnilingual GAIA（Meta 模型卡对照表）；其余 7 项未公布，留空不补零。",
-        "en": "17/24 values checked 2026-12-22; beyond the original 8 (5 from Meta’s table + 3 AA v5.0.2 items), the new CritPt v2 Hard / MMMU-Pro / AA-Omniscience pair / MLCR-AA (shared-protocol AA) and OSWorld v2.1 / Agents’ Last Exam v1.1 / VideoMME v2 / Omnilingual GAIA (Meta card) were added; the remaining 7 stay blank, never zero-filled."
-      }
+        "zh": "14/24 项已公布，全部取自 Meta 官方模型卡对照表：Terminal Bench 4.1 / DeepSWE / FrontierCode / AutomationBench / AA-Briefcase (Elo) / GDP.pdf / TBS 0.1 / HLE-Diamond / MMMU-Pro / MLCR-AA / OSWorld v2.1 / Agents’ Last Exam v1.1 / VideoMME v2 / Omnilingual GAIA (non-English)。CritPt v2 Hard 与 AA-Omniscience 双项仅在第三方评测页出现，未纳入；其余 10 项留空不补零。核验日 2026-12-22。",
+        "en": "14/24 values published, all from Meta’s official model card comparison table: Terminal Bench 4.1 / DeepSWE / FrontierCode / AutomationBench / AA-Briefcase (Elo) / GDP.pdf / TBS 0.1 / HLE-Diamond / MMMU-Pro / MLCR-AA / OSWorld v2.1 / Agents’ Last Exam v1.1 / VideoMME v2 / Omnilingual GAIA (non-English). CritPt v2 Hard and both AA-Omniscience splits appeared only on third-party evaluation pages and are excluded; the remaining 10 stay blank, never zero-filled. Checked 2026-12-22."
+      },
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "copyright": "© 2026 Meta Platforms, Inc."
     },
     {
       "name": "Mistral 5 Nano 95B",
@@ -1298,11 +1241,10 @@
       "released": "2026-12-17",
       "params": "95.2B 总参 / 6.7B 激活 MoE · 1M 上下文",
       "paramsEn": "95.2B total / 6.7B active MoE · 1M ctx",
-      "license": "Open weights (preview)",
+      "license": "Mistral 5 Ecosystem Open-Weight License",
       "fidelityBasis": "top1",
       "fidelityNote": "Unsloth UD 6 档 Top-1（vs lossless UD-Q8_K_XL）+ Magnitude 3 档 Top-1（vs 原生 MXFP4）；两个参考基线不同，只判方向",
       "fidelityNoteEn": "Unsloth UD 6-tier Top-1 (vs lossless UD-Q8_K_XL) + Magnitude 3-tier Top-1 (vs native MXFP4); two different references — direction only",
-      "source": "https://huggingface.co/unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF",
       "scores": {
         "tb": 32.8,
         "fc": 28.2,
@@ -1311,22 +1253,23 @@
         "tbs": 18.1,
         "hle": 24.6,
         "critpt": 40,
-        "mmmu": 78.4,
         "omni_acc": 19.7,
         "omni_nh": 82.4
       },
       "org": "Mistral AI × NVIDIA",
       "release": "2026-12-17",
       "officialSource": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
-      "officialPrimary": "https://unsloth.ai/docs/models/mistral-5-nemochonk",
+      "officialPrimary": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
       "officialLabel": {
         "zh": "Mistral AI 官方模型卡（Hugging Face）",
         "en": "Mistral AI official model card (Hugging Face)"
       },
       "officialNote": {
-        "zh": "10/24 逐项对照 2026-12-22；原有 6 项 AA 同协议主表之外，新增 CritPt v2 Hard / MMMU-Pro / AA-Omniscience Accuracy 与 Non-Hallucination 4 项，均来自 Mistral 官方模型卡（含 AA 同协议表）；其余 5 项（MLCR-AA / OSWorld v2.1 / Agents’ Last Exam v1.1 / VideoMME v2 / Omnilingual GAIA）未公布，留空不补零。模型卡上的 AA-Briefcase 54.6 是 0–100 指数而非 Elo，故不纳入。",
-        "en": "10/24 values checked 2026-12-22; beyond the original 6 AA shared-protocol items, CritPt v2 Hard / MMMU-Pro / AA-Omniscience Accuracy and Non-Hallucination were added from Mistral’s official model card (including the AA shared-protocol table); the remaining 5 (MLCR-AA / OSWorld v2.1 / Agents’ Last Exam v1.1 / VideoMME v2 / Omnilingual GAIA) are not published and stay blank, never zero-filled. The card’s AA-Briefcase 54.6 is a 0–100 index, not Elo, so it is excluded."
-      }
+        "zh": "9/24 项已公布，全部取自 Mistral AI 官方模型卡主表：Terminal Bench 4.1 / FrontierCode / AutomationBench / GDP.pdf / TBS 0.1 / HLE-Diamond / CritPt v2 Hard / AA-Omniscience Accuracy 与 Non-Hallucination。MMMU-Pro 仅在第三方评测页出现，未纳入；其余 15 项留空不补零。模型卡上的 AA-Briefcase 54.6 是 0–100 指数而非 Elo，故不纳入。核验日 2026-12-22。",
+        "en": "9/24 values published, all from Mistral AI’s official model card main table: Terminal Bench 4.1 / FrontierCode / AutomationBench / GDP.pdf / TBS 0.1 / HLE-Diamond / CritPt v2 Hard / AA-Omniscience Accuracy and Non-Hallucination. MMMU-Pro appeared only on third-party evaluation pages and is excluded; the remaining 15 stay blank, never zero-filled. The card’s AA-Briefcase 54.6 is a 0–100 index, not Elo, so it is excluded. Checked 2026-12-22."
+      },
+      "licenseUrl": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/blob/main/LICENSE.md",
+      "copyright": "© 2026 Mistral AI"
     }
   ],
   "tiers": [
@@ -3069,21 +3012,33 @@
   "verification": {
     "date": "2026-12-22",
     "summary": {
-      "zh": "官方原分共 95 个数值（5 模型 × 24 项中已公布项），逐项对照发布方页面或官方模型卡；其中 CritPt v2 (Hard Subset)、MMMU-Pro、AA-Omniscience v1.1 Accuracy/Non-Hallucination、MLCR-AA 为 AA 同协议第三方评测，OSWorld v2.1、Agents’ Last Exam v1.1、VideoMME v2、Omnilingual GAIA (non-English) 取自 Meta 官方模型卡对照表（Meta 统一 xhigh 自跑，非 Qwen 官方自报）；原有 GDP.pdf / Terminal-Bench-Science 0.1 / HLE-Diamond 为 AA v5.0.2 同协议项。保真度 64 档来自 10 个发布方面板，主面板逐行复核；全部来源链接均在 2026-12-22 实际打开核对。核验只保证转录与口径标注一致，不代表本站独立复现。",
-      "en": "95 official-score values (published cells across 5 models × 24 benchmarks) were checked against publisher pages or official model cards. CritPt v2 (Hard Subset), MMMU-Pro, AA-Omniscience v1.1 Accuracy/Non-Hallucination and MLCR-AA are shared-protocol third-party AA evaluations; OSWorld v2.1, Agents’ Last Exam v1.1, VideoMME v2 and Omnilingual GAIA (non-English) come from Meta’s official comparison table (uniformly self-run at xhigh, not Qwen’s own reports); the existing GDP.pdf / Terminal-Bench-Science 0.1 / HLE-Diamond are AA v5.0.2 shared-protocol items. 64 fidelity tiers come from 10 publisher panels, with primary panels verified row-by-row; every source link was opened and checked on 2026-12-22. Verification means accurate transcription and labeling, not independent reproduction."
+      "zh": "官方原分共 86 个数值（5 模型 × 24 项中已公布项），全部取自三份官方模型卡：Qwen4-35B-A3B（Qwen 官方，Apache-2.0，含三款 Qwen 模型基准图）、Muse Glimmer 1.5（Meta 官方，Apache-2.0）、Mistral 5 Nano（Mistral AI 官方，Mistral 5 Ecosystem Open-Weight License）。原仅在 Artificial Analysis 评测页或镜像出现的 9 个数值已移除，不再直接转载 AA 页面数据；Qwen 三款与 Muse 的原始基准记录见各模型卡。保真度 64 档来自 10 个发布方面板，其中 41 档为 Unsloth 文档公开的单个数值（事实数据引用，未见明确内容许可，台账中单列为低风险待确认项），23 档来自 Apache-2.0 / Mistral 5 许可的 HF 仓库表。全部来源链接均于 2026-12-22 核对；核验只保证转录与口径标注一致，不代表本站独立复现。",
+      "en": "86 official-score values (published cells across 5 models × 24 benchmarks) are all taken from three official model cards: Qwen4-35B-A3B (Qwen, Apache-2.0, benchmark chart covering all three Qwen models), Muse Glimmer 1.5 (Meta, Apache-2.0) and Mistral 5 Nano (Mistral AI, Mistral 5 Ecosystem Open-Weight License). Nine values that appeared only on Artificial Analysis evaluation pages or mirrors were removed; no AA page data is redistributed directly. Original benchmark records for the three Qwen models and Muse are on their model cards. 64 fidelity tiers come from 10 publisher panels: 41 are individual values published in Unsloth docs (factual citation; no explicit content licence found, logged separately as a low-risk item to confirm), and 23 come from HF repositories under Apache-2.0 / Mistral 5 terms. All source links were checked on 2026-12-22; verification means accurate transcription and labelling, not independent reproduction."
     },
     "discrepancies": [
+      {
+        "id": "compliance-removal",
+        "title": {
+          "zh": "合规清理：仅保留官方模型卡可核验的数值",
+          "en": "Compliance cleanup: only values verifiable on official model cards are kept"
+        },
+        "body": {
+          "zh": "为不再直接转载 Artificial Analysis 评测页或其镜像数据，本矩阵移除了 9 个仅在该类页面出现的数值：CritPt v2 Hard 的 Muse 38.5 / 27B 4.0；MMMU-Pro 的 Flash-Next 78.6 / Nano 78.4；AA-Omniscience Accuracy 的 Muse 20.9 / 27B 17.3；Non-Hallucination 的 Muse 66.1 / 27B 71.4；MLCR-AA 的 Flash-Next 20.6。保留的官方分全部可在 Qwen / Meta / Mistral 官方模型卡中逐项核对；覆盖变为 Qwen4 24/24、27B 21/24、Flash-Next 18/24、Muse 14/24、Nano 9/24（合计 86 个值）。空白不补零。",
+          "en": "To stop redistributing Artificial Analysis evaluation pages or mirror data, nine values that appeared only on such pages were removed: CritPt v2 Hard Muse 38.5 / 27B 4.0; MMMU-Pro Flash-Next 78.6 / Nano 78.4; AA-Omniscience Accuracy Muse 20.9 / 27B 17.3; Non-Hallucination Muse 66.1 / 27B 71.4; MLCR-AA Flash-Next 20.6. Every retained official score can be checked item-by-item on Qwen / Meta / Mistral official model cards; coverage is now Qwen4 24/24, 27B 21/24, Flash-Next 18/24, Muse 14/24, Nano 9/24 (86 values). Blanks are never zero-filled."
+        },
+        "url": "https://quant.specul.com/compliance/"
+      },
       {
         "id": "meta-vs-qwen",
         "title": {
           "zh": "Qwen 官方表 vs Meta 对照表",
-          "en": "Qwen official table vs Meta comparison table"
+          "en": "Qwen official chart vs Meta comparison table"
         },
         "body": {
-          "zh": "Meta 的 Muse Glimmer 对照表列出 Qwen4 DeepSWE 63.0（Qwen 原表 61.8）、27B DeepSWE 49.1（原表 42.2）、Qwen4 AA-Briefcase 1485（原表 1486）。本矩阵对 Qwen 系模型统一采用 Qwen 官方同协议表，并在 Muse 行保留 Meta 自己的分数。",
-          "en": "Meta's Muse Glimmer comparison lists Qwen4 DeepSWE 63.0 (Qwen table: 61.8), 27B DeepSWE 49.1 (42.2), and Qwen4 AA-Briefcase 1485 (1486). This matrix uses Qwen's own shared-protocol table for Qwen models and keeps Meta's own scores for Muse."
+          "zh": "Meta 的 Muse Glimmer 对照表列出 Qwen4 DeepSWE 63.0（Qwen 官方表 61.8）、27B DeepSWE 49.1（Qwen 官方表 42.2）、Qwen4 AA-Briefcase 1485（Qwen 官方表 1486）。本矩阵对 Qwen 系模型统一采用 Qwen 官方模型卡基准图，并在 Muse 行保留 Meta 自己的分数；同一模型不同表之间的差异保留原样记录。",
+          "en": "Meta’s Muse Glimmer comparison table lists Qwen4 DeepSWE 63.0 (Qwen official chart: 61.8), 27B DeepSWE 49.1 (Qwen chart: 42.2) and Qwen4 AA-Briefcase 1485 (Qwen chart: 1486). This matrix uses Qwen’s official model-card chart for Qwen models and keeps Meta’s own scores for Muse; differences between tables are recorded as published."
         },
-        "url": "https://unsloth.ai/docs/models/muse-glimmer"
+        "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B"
       },
       {
         "id": "nano-briefcase",
@@ -3093,7 +3048,7 @@
         },
         "body": {
           "zh": "Mistral AI 官方模型卡给出 AA-Briefcase 54.6，但该列是 0–100 指数刻度，不是本矩阵使用的 Elo；因此 Nano 的 AA-Briefcase 留空，不参与估算。同时模型卡另有“Coding Agent Index Terminal Bench 25.8”，与主表 32.8 口径不同，本矩阵取主表 32.8。",
-          "en": "Mistral's official card lists AA-Briefcase 54.6 on a 0–100 index scale, not the Elo scale used here, so Nano is left blank for AA-Briefcase. Its separate Coding Agent Index Terminal Bench of 25.8 is a different protocol; we use 32.8 from the main table."
+          "en": "Mistral’s official card lists AA-Briefcase 54.6 on a 0–100 index scale, not the Elo scale used here, so Nano is left blank for AA-Briefcase. Its separate Coding Agent Index Terminal Bench of 25.8 is a different protocol; we use 32.8 from the main table."
         },
         "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
       },
@@ -3105,7 +3060,7 @@
         },
         "body": {
           "zh": "Unsloth 官方 27B 逐档表为图片，不能稳定转录；本矩阵的 3 个 UD 档（T30–T32）取 ISTA-DASLab GSQ-RCO 卡片同场同协议复测值，按 6 项相对 BF16 比值几何平均。",
-          "en": "Unsloth's official 27B per-tier table is an image and cannot be transcribed reliably; the three UD tiers (T30–T32) use ISTA-DASLab's same-run, same-protocol re-test, computed as the geometric mean of six ratios vs BF16."
+          "en": "Unsloth’s official 27B per-tier table is an image and cannot be transcribed reliably; the three UD tiers (T30–T32) use ISTA-DASLab’s same-run, same-protocol re-test, computed as the geometric mean of six ratios vs BF16."
         },
         "url": "https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF"
       },
@@ -3116,57 +3071,57 @@
           "en": "Partial coverage is never zero-filled"
         },
         "body": {
-          "zh": "Muse 覆盖 17/24、Nano 覆盖 10/24、Flash-Next 覆盖 20/24；未公布项（如 Nano 的 MLCR-AA / OSWorld v2.1 / Agents’ Last Exam v1.1 / VideoMME v2 / Omnilingual GAIA，Muse 的 7 项）保持空白，绝不补零。综合分只对已公布项按 4 类使用场景等权平均并强制标注覆盖数；部分覆盖模型不与 24/24 模型直接横比。",
-          "en": "Muse covers 17/24, Nano 10/24 and Flash-Next 20/24. Unpublished cells (e.g. Nano’s MLCR-AA / OSWorld v2.1 / Agents’ Last Exam v1.1 / VideoMME v2 / Omnilingual GAIA and Muse’s 7 gaps) stay blank and are never zero-filled. The composite averages reported items with four use cases equally weighted and always displays the coverage count; partial-coverage models are not compared directly with 24/24 models."
+          "zh": "清理后覆盖为 Qwen4 24/24、27B 21/24、Flash-Next 18/24、Muse 14/24、Nano 9/24；未公布项保持空白，绝不补零。综合分只对已公布项按 4 类使用场景等权平均并强制标注覆盖数；部分覆盖模型不与 24/24 模型直接横比。",
+          "en": "After cleanup, coverage is Qwen4 24/24, 27B 21/24, Flash-Next 18/24, Muse 14/24, Nano 9/24. Unpublished cells stay blank and are never zero-filled. The composite averages reported benchmarks within four equally weighted use cases and always displays coverage; partial-coverage models are not compared directly with 24/24 models."
         }
-      },
-      {
-        "id": "aa-three-new",
-        "title": {
-          "zh": "AA 同协议第三方评测项的范围与口径",
-          "en": "Scope and protocol of shared-protocol AA third-party evaluations"
-        },
-        "body": {
-          "zh": "现有 AA 同协议项分为两批：原有 GDP.pdf、Terminal-Bench-Science 0.1、HLE-Diamond 锁定 AA v5.0.2；新增 CritPt v2 (Hard Subset)、MMMU-Pro、AA-Omniscience v1.1 Accuracy 与 Non-Hallucination、MLCR-AA 取自 AA 同协议评测页/模型页（Nano 的 CritPt / MMMU-Pro / Omniscience 取自 Mistral 官方模型卡）。Qwen 三款模型自家主表未单列这些项，因此台账按“AA 第三方同协议”标注，不冒充发布方自测；AA v5.1 已用 FrontierPhysics 替换 CritPt，且 GDP.pdf / AutomationBench-AA 有更新版，本矩阵不混用跨版本数值。",
-          "en": "Shared-protocol AA items come in two batches: the existing GDP.pdf, Terminal-Bench-Science 0.1 and HLE-Diamond are locked to AA v5.0.2; the new CritPt v2 (Hard Subset), MMMU-Pro, AA-Omniscience v1.1 Accuracy and Non-Hallucination, and MLCR-AA come from AA evaluation/model pages (Nano’s CritPt / MMMU-Pro / Omniscience are cited from Mistral’s official model card). Qwen’s own main table does not list them, so the ledger labels them as shared-protocol third-party AA evaluations, never as publisher self-tests. AA v5.1 replaces CritPt with FrontierPhysics and updates GDP.pdf / AutomationBench-AA; no cross-version values are mixed here."
-        },
-        "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B"
       },
       {
         "id": "meta-self-run-partial",
         "title": {
-          "zh": "4 项 Meta 对照表项为 Meta 统一自跑，且仅 3/5 覆盖",
-          "en": "Four Meta-table items are Meta self-runs with only 3/5 coverage"
+          "zh": "Meta 对照表项为 Meta 统一自跑，且非 Qwen 官方自报",
+          "en": "Meta comparison-table items are uniformly self-run by Meta, not Qwen self-reports"
         },
         "body": {
-          "zh": "OSWorld v2.1、Agents’ Last Exam v1.1、VideoMME v2、Omnilingual GAIA (non-English) 均取自 Meta 官方模型卡对照表：Meta 对自身及 Qwen3.8-27B / Qwen4 统一 xhigh 自跑，不是 Qwen 官方自报；Flash-Next / Nano 未列出，空白不补零。这 4 项只作同一对照表内的方向比较，不能替代 Qwen 官方评测或跨表混接。",
-          "en": "OSWorld v2.1, Agents’ Last Exam v1.1, VideoMME v2 and Omnilingual GAIA (non-English) come from Meta’s official comparison table: Meta self-ran its own model plus Qwen3.8-27B / Qwen4 at xhigh; these are not Qwen’s own reports. Flash-Next / Nano are absent and stay blank, never zero-filled. Compare these four only within the same table, not against other publishers’ protocols."
+          "zh": "OSWorld v2.1、Agents’ Last Exam v1.1、VideoMME v2、Omnilingual GAIA (non-English)，以及 MMMU-Pro / MLCR-AA 的 Qwen4 / 27B 数值取自 Meta 官方模型卡对照表：Meta 对自身及 Qwen3.8-27B / Qwen4 统一 xhigh 自跑，不是 Qwen 官方自报。Flash-Next / Nano 未列出，空白不补零；这些项只作同一对照表内的方向比较，不能替代 Qwen 官方评测或跨表混接。",
+          "en": "OSWorld v2.1, Agents’ Last Exam v1.1, VideoMME v2, Omnilingual GAIA (non-English), plus the Qwen4 / 27B values for MMMU-Pro and MLCR-AA come from Meta’s official model card comparison table: Meta self-ran its own model and Qwen3.8-27B / Qwen4 uniformly at xhigh, so these are not Qwen’s own reports. Flash-Next / Nano are not listed and stay blank, never zero-filled; use these only for direction within that table, not as substitutes for Qwen’s official evaluations or mixed across tables."
         },
         "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B"
       },
       {
-        "id": "mmmu-rounding",
+        "id": "source-license",
         "title": {
-          "zh": "MMMU-Pro 的整数展示与一位小数精度",
-          "en": "MMMU-Pro integer display vs one-decimal precision"
+          "zh": "官方模型卡许可与本站数据许可边界",
+          "en": "Official model-card licences and the boundary of this site’s data licence"
         },
         "body": {
-          "zh": "AA 的 MMMU-Pro 评测页/模型 FAQ 按整数显示（Muse 80 / Flash-Next 79 / 27B 76 / Qwen4 76），AA 数据镜像与对比页保留一位小数（80.3 / 78.6 / 76.0 / 76.3 / 78.4）。本矩阵统一按一位小数记录；Meta 模型卡对 Muse / 27B / Qwen4 四舍五入为 80 / 76 / 76，属同一口径的显示差异，不是数值冲突。",
-          "en": "AA’s MMMU-Pro evaluation page / model FAQ shows integer percentages (Muse 80 / Flash-Next 79 / 27B 76 / Qwen4 76), while AA data mirrors and comparison pages keep one decimal (80.3 / 78.6 / 76.0 / 76.3 / 78.4). This matrix records one decimal throughout. Meta’s card rounds Muse / 27B / Qwen4 to 80 / 76 / 76 — a display difference within the same protocol, not a value conflict."
+          "zh": "官方分来源的许可：Qwen4-35B-A3B 与 Qwen3.8-27B 为 Apache-2.0；Qwen3.8-Flash-Next 为 Qwen Community License 1.0（不是 Apache-2.0）；Muse Glimmer 1.5 为 Apache-2.0；Mistral 5 Nano 95B 为 Mistral 5 Ecosystem Open-Weight License。本站只引用单个事实数值与基准名称，不复制模型卡全文或图片；模型名称与商标仅作指代，不代表发布方背书。本站原创的整理、归一化、综合分与图表按 CC BY 4.0 提供，但不把第三方原始数据/商标再许可为 CC BY 4.0。",
+          "en": "Licences of official-score sources: Qwen4-35B-A3B and Qwen3.8-27B are Apache-2.0; Qwen3.8-Flash-Next is under the Qwen Community License 1.0 (not Apache-2.0); Muse Glimmer 1.5 is Apache-2.0; Mistral 5 Nano 95B is under the Mistral 5 Ecosystem Open-Weight License. This site quotes individual factual values and benchmark names only, not full model cards or images; model names and marks are used nominatively and imply no endorsement. The site’s original selection, normalisation, composites and charts are CC BY 4.0, without relicensing third-party source data or marks under CC BY 4.0."
         },
-        "url": "https://hyper.ai/cn/llms/evaluations/mmmu-pro"
+        "url": "https://quant.specul.com/compliance/"
       },
       {
-        "id": "omni-precision",
+        "id": "unsloth-docs-status",
         "title": {
-          "zh": "AA-Omniscience 两位小数与净指数的取舍",
-          "en": "AA-Omniscience two-decimal source values and omitted net index"
+          "zh": "Unsloth 文档保真度数值：事实数据引用与待确认项",
+          "en": "Unsloth-docs fidelity values: factual citation and item to confirm"
         },
         "body": {
-          "zh": "AA 模型页对 AA-Omniscience v1.1 给出两位小数（Muse 20.90 / 66.08、Flash-Next 23.53 / 53.23、27B 17.30 / 71.38、Qwen4 18.93 / 79.56、Nano 19.7 / 82.4），本矩阵按一位小数记录。Meta 模型卡只列净指数（Muse -5.9 / 27B -6.0 / Qwen4 2.0），该指数含负值且与 Accuracy、Non-Hallucination 两条分项重复，因此不单独录入，只录 Accuracy 与 Non-Hallucination 两条 0–100 指标。",
-          "en": "AA model pages report AA-Omniscience v1.1 to two decimals (Muse 20.90 / 66.08, Flash-Next 23.53 / 53.23, 27B 17.30 / 71.38, Qwen4 18.93 / 79.56, Nano 19.7 / 82.4); this matrix records one decimal. Meta’s card only lists the net index (Muse -5.9 / 27B -6.0 / Qwen4 2.0), which has negative values and duplicates the two components, so it is omitted; only Accuracy and Non-Hallucination (both 0–100) are recorded."
+          "zh": "64 个量化档中有 41 档的保真度数值来自 Unsloth 文档站（unsloth.ai/docs/models/*）。截至 2026-12-22 未检索到该文档站明确的文本/数据内容许可或可引用的 ToS；Unsloth 的代码包与 HF GGUF 仓库许可（Apache-2.0 / Qwen Community License 1.0）不自动覆盖文档站文本。本站仅提取单个百分比数值并独立制图，未复制原表版式或大段文字，已署名并链接原站；台账中列为低风险“事实数据引用、待确认”项，如权利方提出异议将删除或替换。",
+          "en": "41 of the 64 quant tiers use fidelity values from Unsloth’s documentation site (unsloth.ai/docs/models/*). As of 2026-12-22 no explicit text/data content licence or citable ToS was found for that docs site; Unsloth’s package and HF GGUF repository licences (Apache-2.0 / Qwen Community License 1.0) do not automatically cover docs-site text. This site extracts only individual percentage values and charts them independently, without copying the original table layout or prose, and attributes/links the source. It is logged as a low-risk “factual citation, to confirm” item; we will remove or replace it if the rights holder objects."
         },
-        "url": "https://artificialanalysis.ai/evaluations/omniscience"
+        "url": "https://quant.specul.com/compliance/"
+      },
+      {
+        "id": "mmmu-rounding",
+        "title": {
+          "zh": "MMMU-Pro 仅保留 Meta 官方整数分",
+          "en": "MMMU-Pro keeps only Meta’s official integer scores"
+        },
+        "body": {
+          "zh": "MMMU-Pro 现仅收录 Meta 官方模型卡对照表的整数分：Muse 80 / Qwen3.8-27B 76 / Qwen4 76（10 选项同协议）；不再使用第三方评测页或镜像的一位小数版本。Flash-Next / Nano 未纳入，空白不补零。",
+          "en": "MMMU-Pro now keeps only the integer scores from Meta’s official model card comparison table: Muse 80 / Qwen3.8-27B 76 / Qwen4 76 (same 10-option protocol). One-decimal versions from third-party evaluation pages or mirrors are no longer used. Flash-Next / Nano are excluded and stay blank, never zero-filled."
+        },
+        "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B"
       }
     ]
   }

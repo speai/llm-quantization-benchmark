@@ -29,6 +29,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://quant.specul.com/benchmark/"/>
   </url>
   <url>
+    <loc>https://quant.specul.com/compliance/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://quant.specul.com/compliance/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quant.specul.com/en/compliance/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quant.specul.com/compliance/"/>
+  </url>
+  <url>
+    <loc>https://quant.specul.com/en/compliance/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://quant.specul.com/compliance/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quant.specul.com/en/compliance/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quant.specul.com/compliance/"/>
+  </url>
+  <url>
     <loc>https://quant.specul.com/benchmark/terminal-bench.html</loc>
     <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://quant.specul.com/benchmark/terminal-bench.html"/>

@@ -1,41 +1,59 @@
-# 数据许可 · Data License — CC BY 4.0
+# 数据与内容许可 · Data & Content Licence（分层说明）
 
-本仓库中以下内容的许可为 **Creative Commons Attribution 4.0 International (CC BY 4.0)**，而非 MIT：
+**核验日：2026-12-22** · 详细逐项台账：<https://quant.specul.com/compliance/> · 机器可读台账：`data/rights-ledger.json` · 审计说明：`COMPLIANCE.md`
 
-- `data/matrix4d.json` 数据文件
-- `assets/overview*.svg` / `assets/overview*.png` 与 `assets/bench/**` 静态图表
-- `README.md` / `README.zh.md` 中的图注与文字
-- 页面中内嵌的量化档、官方分、保真度数据（`index.html` / `en/index.html`）
+本仓库（`speai/llm-quantization-benchmark` / <https://quant.specul.com/>）的内容分为**本站原创部分**与**第三方来源数据 / 名称**两类，适用不同许可。此前版本把 `data/matrix4d.json` 及页面内嵌数据整体标为 CC BY 4.0 的表述已过宽，现更正如下。
 
-## 你可以做什么
+## 1. 本站原创内容 — CC BY 4.0
 
-- **共享** — 复制、分发、展示这些数据
-- **改编** — 修改、重组、用于你自己的分析或产品
-- **商用** — 包括商业用途，无需额外许可
+以下**由本站原创**的部分采用 [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/legalcode)：
 
-## 条件
+- 基准的选择、使用场景分组、归一化方法、综合分与估算分算法；
+- 原创的中英文说明、图注、方法论文字与页面编排；
+- 图表视觉设计及由此生成的 `assets/overview*.svg` / `assets/overview*.png` 与 `assets/bench/**` 静态图表；
+- 对公开数值的独立整理、复算与结构化字段（`data/matrix4d.json`、`data/rights-ledger.json` 中属于本站原创的编排与计算结果）。
 
-- **署名（Attribution）** — 必须给出适当信用、提供许可链接、说明是否做了修改。
-- **无额外限制** — 不得用法律条款或技术手段阻止他人行使上述权利。
+**署名要求**：复用上述原创内容时，请保留 `speai/llm-quantization-benchmark`（<https://github.com/speai/llm-quantization-benchmark> / <https://quant.specul.com/>）、许可链接，并注明是否修改。
 
-完整法律文本：<https://creativecommons.org/licenses/by/4.0/legalcode>
+## 2. 不包含在 CC BY 4.0 内、不再许可的第三方内容
 
-## 署名要求（针对本仓库）
+以下内容**不因本仓库的 CC BY 4.0 声明而被再许可**，权利仍归各自权利方；复用者必须同时遵守原权利方的许可与条款：
 
-引用任意数字时，请同时给出：
+- **第三方官方基准分数值**：取自 Qwen / Meta / Mistral 官方模型卡的事实数值（86 个值）。来源与许可见下表及 `data/rights-ledger.json`。
+- **第三方量化保真度测量值**：取自 Unsloth 文档、ISTA-DASLab、KarLexAI、Magnitude 等发布方的实测值（64 个量化档）。其中 41 档来自 Unsloth 文档站的单个百分比事实数值，未获得明确书面再许可，详见 `COMPLIANCE.md` 风险 R2。
+- **模型权重**：Qwen4-35B-A3B、Qwen3.8-27B、Qwen3.8-Flash-Next、Muse Glimmer 1.5-30B、Mistral 5 Nano 95B 的权重与模型卡内容，归各发布方，遵循其自身许可。
+- **基准名称、题目与评测定义**：Terminal Bench、DeepSWE、FrontierCode、GPQA、HLE、OSWorld、VideoMME、MMMU-Pro 等归各自作者或发布机构；本站只引用名称与一句事实性说明，不复制题目、选项或评分脚本。
+- **商标与标识**：Qwen、Meta、Muse Glimmer、Mistral、NemoChonk、Unsloth、ISTA-DASLab、KarLexAI、Magnitude 等名称与标识归各自权利人；本站仅作事实识别与对比中的名义使用，不暗示合作或背书，且全站不使用模型厂商 Logo。
 
-1. 本仓库出处：`speai/llm-quantization-benchmark`（<https://github.com/speai/llm-quantization-benchmark>）
-2. **原始发布方** — 具体见 `data/matrix4d.json` 每个量化档的 `source` 字段（Unsloth、QUASAR-QAT、ISTA-DASLab、KarLexAI、LookAtMyQuant、Magnitude 等），以及官方分来源（Qwen 官方模型卡、Meta / Mistral 官方模型卡、AA 评测表）
-3. 协议与采集日期 — 同一发布方、同一协议下的数字才可比；数据核验日见 `data/matrix4d.json` 的 `dataChecked`（2026-12-22）
+## 3. 官方分来源与许可（86 个值）
 
-示例：
+| 来源（官方模型卡） | 发布方 | 许可 | 版权声明 | 用于数据 |
+|---|---|---|---|---|
+| [Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) | Qwen Team / Alibaba Group | Apache-2.0 | © 2026 Qwen Team / Alibaba Group | 36 个值：Qwen4 / Qwen3.8-Flash-Next / Qwen3.8-27B 的前 12 项基准图数值 |
+| [Muse Glimmer 1.5-30B](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B) | Meta Platforms, Inc. | Apache-2.0 | © 2026 Meta Platforms, Inc. | 29 个值：Muse 14 项 + 同表 Qwen3.8-27B / Qwen4 15 项 |
+| [Mistral 5 Nano 95B](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview) | Mistral AI | [Mistral 5 Ecosystem Open-Weight License](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/blob/main/LICENSE.md) | © 2026 Mistral AI | 21 个值：Nano 9 项 + 同表 Qwen4 / Qwen3.8-Flash-Next 12 项 |
 
-> 数据来源：speai/llm-quantization-benchmark（<https://quant.specul.com/>），原始发布方 Unsloth Dynamic v3.1（<https://unsloth.ai/docs/models/qwen4>），采集于 2026-12-22。
+说明：`Qwen3.8-Flash-Next` 自身仓库许可为 [Qwen Community License 1.0](https://huggingface.co/Qwen/Qwen3.8-Flash-Next/blob/main/LICENSE)（不是 Apache-2.0）；`Qwen3.8-27B` 自身仓库为 Apache-2.0。本站仅引用单个事实数值与基准名称，不复制模型卡全文或图片。
 
-## 不在许可范围内
+## 4. 量化保真度来源与许可（64 档 / 10 个面板）
 
-- **原始模型权重**（Qwen4-35B-A3B、Qwen3.8-27B、Qwen3.8-Flash-Next、Muse Glimmer 1.5-30B、Mistral 5 Nano 95B）— 版权归各自发布方，遵循其模型卡声明的 license。
-- **Benchmark 题目与数据集**（Terminal Bench、DeepSWE、GPQA 等）— 版权归各自数据集作者。
-- 上述内容的商标、名称与标识。
+| 来源 | 档数 | 许可 / 条款状态 | 使用边界 |
+|---|---|---|---|
+| [Unsloth 文档站](https://unsloth.ai/docs/models/qwen4)（另有 qwen3.8-next / muse-glimmer / mistral-5-nemochonk） | 41 | 截至 2026-12-22 未检索到明确内容许可或可引用 ToS | 仅提取单个百分比事实数值并独立制图、署名与链接；低风险待确认，权利方异议即删除或替换（风险 R2） |
+| [ISTA-DASLab GSQ-RCO 仓库](https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF)（3 个） | 15 | Apache-2.0 | 引用 README 数值及几何平均口径，保留署名 |
+| [KarLexAI Qwen3.8-27B GGUF](https://huggingface.co/KarLexAI/Qwen3.8-27B-GGUF) | 5 | Apache-2.0 | 非主档参照，注明小样本局限 |
+| [magnitudedev NemoChonk Nano GGUF](https://huggingface.co/magnitudedev/NemoChonk-Nano-95B-A7B-Preview-GGUF) | 3 | Mistral 5 Ecosystem Open-Weight License | 引用 Top-1 保真度并注明参考基线不同 |
 
-本仓库只是对**公开数字**的整理、核对与可视化，不对原始内容主张权利。
+## 5. 已移除的受限来源
+
+已于 2026-12-22 从全站数据与页面中移除 Artificial Analysis 评测页及其镜像（HyperAI、BenchLeader）的 **9 个数值** 与全部 `artificialanalysis.ai` / `hyper.ai` / `benchleader.com` 来源链接，原因与明细见 `COMPLIANCE.md` 与 `/compliance/` 风险登记 R1。
+
+## 6. 数据核验与免责声明
+
+- 本站未独立复现任何官方基准或量化保真度数值；均为发布方公开自测或基于公开数据的二次加工，估算分是跨口径拼接的方向性结果，不可当作可引用的实测分。
+- 许可状态基于 2026-12-22 可访问的公开文本；第三方条款可能更新，以原权利方最新文本为准。
+- 本说明不构成律师意见，也不承诺“零法律风险”。如认为本站使用不当或署名有误，请通过 [GitHub Issues](https://github.com/speai/llm-quantization-benchmark/issues) 联系，我们将在核实后更正、删除或替换。
+
+## 7. 示例署名
+
+> 数据整理：speai/llm-quantization-benchmark（https://quant.specul.com/），原创整理与图表 CC BY 4.0。官方分数值来源：Qwen4-35B-A3B / Muse Glimmer 1.5-30B / Mistral 5 Nano 95B 官方模型卡；量化保真度来源：Unsloth 文档、ISTA-DASLab、KarLexAI、Magnitude（详见 https://quant.specul.com/compliance/ ）。第三方数据与商标不适用本站 CC BY 4.0 再许可，采集核验日 2026-12-22。

@@ -22,7 +22,12 @@ SOFTWARE.
 
 ---
 
-NOTE: This MIT license covers the source code under tools/, templates/ and the
-page scripts (assets/matrix4d.js, brand.js). The datasets under data/ and the
-charts under assets/overview* are licensed separately under CC BY 4.0
-(see LICENSE-DATA.md).
+NOTE: This MIT license covers the original source code under tools/, templates/,
+the page scripts (assets/matrix4d.js, brand.js), all stylesheets
+(assets/site.css, assets/brand.css, assets/brand-compat.css and
+benchmark/benchmark.css), and the build/check tooling. Original datasets,
+written descriptions, normalisation/composite methods and generated charts are
+licensed separately under CC BY 4.0, EXCEPT third-party raw scores, fidelity
+measurements, model/benchmark names and trademarks, which remain with their
+respective rights holders and are not relicensed here (see LICENSE-DATA.md,
+data/rights-ledger.json and https://quant.specul.com/compliance/).

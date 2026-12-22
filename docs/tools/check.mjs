@@ -68,40 +68,46 @@ ok(topicDefs.length === 4 && topicDefs.map((t) => t.key).join(',') === 'code,age
 ok(topicItems.length === data.benchmarks.length && new Set(topicItems).size === data.benchmarks.length, `purpose mini-composites must partition all ${NB} benchmarks (no overlap / no omission)`);
 
 const comp = computeComposites(data);
-// deliberate coverage / score checks for the original 3 AA items + 9 additions
+// deliberate coverage / score checks after 2026-12-22 licence cleanup (AA/HyperAI/BenchLeader cells removed)
 const expectedNew = {
   gdp: { 'Qwen4-35B-A3B': 15.6, 'Qwen3.8-Flash-Next': 15.6, 'Qwen3.8-27B': 16.4, 'Muse Glimmer 1.5-30B': 26.8, 'Mistral 5 Nano 95B': 23.6 },
   tbs: { 'Qwen4-35B-A3B': 5.2, 'Qwen3.8-Flash-Next': 7.1, 'Qwen3.8-27B': 0.5, 'Muse Glimmer 1.5-30B': 18.1, 'Mistral 5 Nano 95B': 18.1 },
   hle: { 'Qwen4-35B-A3B': 11.1, 'Qwen3.8-Flash-Next': 16.3, 'Qwen3.8-27B': 15.3, 'Muse Glimmer 1.5-30B': 24.7, 'Mistral 5 Nano 95B': 24.6 },
-  critpt: { 'Qwen4-35B-A3B': 13.5, 'Qwen3.8-Flash-Next': 24.5, 'Qwen3.8-27B': 4.0, 'Muse Glimmer 1.5-30B': 38.5, 'Mistral 5 Nano 95B': 40.0 },
-  mmmu: { 'Qwen4-35B-A3B': 76.3, 'Qwen3.8-Flash-Next': 78.6, 'Qwen3.8-27B': 76.0, 'Muse Glimmer 1.5-30B': 80.3, 'Mistral 5 Nano 95B': 78.4 },
-  omni_acc: { 'Qwen4-35B-A3B': 18.9, 'Qwen3.8-Flash-Next': 23.5, 'Qwen3.8-27B': 17.3, 'Muse Glimmer 1.5-30B': 20.9, 'Mistral 5 Nano 95B': 19.7 },
-  omni_nh: { 'Qwen4-35B-A3B': 79.6, 'Qwen3.8-Flash-Next': 53.2, 'Qwen3.8-27B': 71.4, 'Muse Glimmer 1.5-30B': 66.1, 'Mistral 5 Nano 95B': 82.4 },
-  mlcr: { 'Qwen4-35B-A3B': 5.6, 'Qwen3.8-Flash-Next': 20.6, 'Qwen3.8-27B': 22.8, 'Muse Glimmer 1.5-30B': 23.3 },
+  critpt: { 'Qwen4-35B-A3B': 13.5, 'Qwen3.8-Flash-Next': 24.5, 'Qwen3.8-27B': undefined, 'Muse Glimmer 1.5-30B': undefined, 'Mistral 5 Nano 95B': 40.0 },
+  mmmu: { 'Qwen4-35B-A3B': 76, 'Qwen3.8-Flash-Next': undefined, 'Qwen3.8-27B': 76, 'Muse Glimmer 1.5-30B': 80, 'Mistral 5 Nano 95B': undefined },
+  omni_acc: { 'Qwen4-35B-A3B': 18.9, 'Qwen3.8-Flash-Next': 23.5, 'Qwen3.8-27B': undefined, 'Muse Glimmer 1.5-30B': undefined, 'Mistral 5 Nano 95B': 19.7 },
+  omni_nh: { 'Qwen4-35B-A3B': 79.6, 'Qwen3.8-Flash-Next': 53.2, 'Qwen3.8-27B': undefined, 'Muse Glimmer 1.5-30B': undefined, 'Mistral 5 Nano 95B': 82.4 },
+  mlcr: { 'Qwen4-35B-A3B': 5.6, 'Qwen3.8-Flash-Next': undefined, 'Qwen3.8-27B': 22.8, 'Muse Glimmer 1.5-30B': 23.3, 'Mistral 5 Nano 95B': undefined },
   osworld: { 'Qwen4-35B-A3B': 17.2, 'Qwen3.8-27B': 22.4, 'Muse Glimmer 1.5-30B': 32.1 },
   ale: { 'Qwen4-35B-A3B': 28.9, 'Qwen3.8-27B': 24.8, 'Muse Glimmer 1.5-30B': 39.7 },
   videomme: { 'Qwen4-35B-A3B': 62.8, 'Qwen3.8-27B': 61.1, 'Muse Glimmer 1.5-30B': 66.0 },
   omnigaia: { 'Qwen4-35B-A3B': 63.9, 'Qwen3.8-27B': 61.3, 'Muse Glimmer 1.5-30B': 73.0 },
 };
-const OLD_AA = ['gdp', 'tbs', 'hle'];
 const NEW_KEYS = ['critpt', 'mmmu', 'omni_acc', 'omni_nh', 'mlcr', 'osworld', 'ale', 'videomme', 'omnigaia'];
 for (const k of Object.keys(expectedNew)) {
   for (const m of data.models) {
     const want = expectedNew[k][m.name];
     const got = m.scores[k];
-    ok(got === want, `benchmark ${k} score wrong for ${m.name}: got ${got}, want ${want}`);
+    if (want === undefined) ok(got === undefined, `removed/restricted value still present for ${k} / ${m.name}: ${got}`);
+    else ok(got === want, `benchmark ${k} score wrong for ${m.name}: got ${got}, want ${want}`);
   }
 }
-const expectedCov = { 'Qwen4-35B-A3B': 24, 'Qwen3.8-Flash-Next': 20, 'Qwen3.8-27B': 24, 'Muse Glimmer 1.5-30B': 17, 'Mistral 5 Nano 95B': 10 };
+const expectedCov = { 'Qwen4-35B-A3B': 24, 'Qwen3.8-Flash-Next': 18, 'Qwen3.8-27B': 21, 'Muse Glimmer 1.5-30B': 14, 'Mistral 5 Nano 95B': 9 };
 for (const m of data.models) ok(comp.models[m.name].cov === expectedCov[m.name], `coverage wrong for ${m.name}: ${comp.models[m.name].cov}`);
 const totalOfficial = data.models.reduce((n, m) => n + data.benchmarks.filter((b) => officialOf(m, b) != null).length, 0);
-ok(totalOfficial === 95, `expected 95 official-score values, got ${totalOfficial}`);
-for (const k of OLD_AA) {
-  const b = data.benchmarks.find((x) => x.key === k);
-  const urls = new Set((b.sources || []).map((s) => s.url));
-  ok(urls.has('https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B') && urls.has('https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview'), `AA benchmark ${k} must cite both Meta and Mistral model cards`);
-  const covModels = new Set((b.sources || []).flatMap((s) => s.models || []));
-  ok(data.models.every((m) => covModels.has(m.name)), `AA benchmark ${k} sources must cover all 5 models`);
+ok(totalOfficial === 86, `expected 86 official-score values, got ${totalOfficial}`);
+const ALLOWED_SOURCES = new Set([
+  'https://huggingface.co/Qwen/Qwen4-35B-A3B',
+  'https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B',
+  'https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview',
+]);
+const forbiddenHost = /artificialanalysis\.ai|hyper\.ai|benchleader\.com/i;
+ok(!forbiddenHost.test(JSON.stringify(data)), 'cleaned data still contains restricted source hosts');
+for (const b of data.benchmarks) {
+  ok((b.sources || []).every((s) => ALLOWED_SOURCES.has(s.url)), `benchmark ${b.key} cites a source outside the three official model cards`);
+  ok(!forbiddenHost.test(JSON.stringify(b)), `benchmark ${b.key} still mentions restricted host`);
+  const scoredModels = data.models.filter((m) => officialOf(m, b) != null).map((m) => m.name);
+  ok(scoredModels.every((n) => (b.sources || []).some((s) => (s.models || []).includes(n))), `benchmark ${b.key} source list does not cover every scored model`);
 }
 for (const k of NEW_KEYS) {
   const b = data.benchmarks.find((x) => x.key === k);
@@ -112,18 +118,30 @@ for (const k of NEW_KEYS) {
   ok((b.sources || []).every((s) => /^https?:\/\//.test(s.url || '')), `new benchmark ${k} has invalid source URL`);
   ok((b.sources || []).length >= 1, `new benchmark ${k} has no sources`);
 }
-// specific source provenance checks for the 9 additions
-for (const k of ['critpt', 'mmmu', 'omni_acc', 'omni_nh', 'mlcr']) {
+for (const k of ['critpt', 'omni_acc', 'omni_nh']) {
   const b = data.benchmarks.find((x) => x.key === k);
-  ok((b.sources || []).some((s) => /artificialanalysis\.ai\//.test(s.url)), `AA-based benchmark ${k} must cite artificialanalysis.ai`);
+  ok(b.sources.length === 1 && b.sources[0].url === 'https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview' && b.sources[0].models.join('|') === 'Qwen4-35B-A3B|Qwen3.8-Flash-Next|Mistral 5 Nano 95B', `benchmark ${k} must cite only Mistral card for Qwen4/Flash/Nano`);
 }
-for (const k of ['critpt', 'mmmu', 'omni_acc', 'omni_nh']) {
+for (const k of ['mmmu', 'mlcr']) {
   const b = data.benchmarks.find((x) => x.key === k);
-  ok((b.sources || []).some((s) => s.url === 'https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview' && (s.models || []).includes('Mistral 5 Nano 95B')), `benchmark ${k} must cite Mistral card for Nano`);
+  ok(b.sources.length === 1 && b.sources[0].url === 'https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B' && b.sources[0].models.join('|') === 'Muse Glimmer 1.5-30B|Qwen3.8-27B|Qwen4-35B-A3B', `benchmark ${k} must cite only Meta card for Muse/27B/Qwen4`);
 }
 for (const k of ['osworld', 'ale', 'videomme', 'omnigaia']) {
   const b = data.benchmarks.find((x) => x.key === k);
-  ok((b.sources || []).some((s) => s.url === 'https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B' && (s.models || []).includes('Muse Glimmer 1.5-30B') && (s.models || []).includes('Qwen3.8-27B') && (s.models || []).includes('Qwen4-35B-A3B')), `Meta-table benchmark ${k} must cite Meta card for Muse/27B/Qwen4`);
+  ok(b.sources.some((s) => s.url === 'https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B' && s.models.includes('Muse Glimmer 1.5-30B') && s.models.includes('Qwen3.8-27B') && s.models.includes('Qwen4-35B-A3B')), `Meta-table benchmark ${k} must cite Meta card for Muse/27B/Qwen4`);
+}
+const expectedLic = {
+  'Qwen4-35B-A3B': ['Apache 2.0', 'https://huggingface.co/Qwen/Qwen4-35B-A3B'],
+  'Qwen3.8-Flash-Next': ['Qwen Community License 1.0', 'https://huggingface.co/Qwen/Qwen4-35B-A3B'],
+  'Qwen3.8-27B': ['Apache 2.0', 'https://huggingface.co/Qwen/Qwen4-35B-A3B'],
+  'Muse Glimmer 1.5-30B': ['Apache 2.0', 'https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B'],
+  'Mistral 5 Nano 95B': ['Mistral 5 Ecosystem Open-Weight License', 'https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview'],
+};
+for (const m of data.models) {
+  ok(m.license === expectedLic[m.name][0], `license wrong for ${m.name}: ${m.license}`);
+  ok(m.officialSource === expectedLic[m.name][1], `officialSource wrong for ${m.name}: ${m.officialSource}`);
+  ok(/^https?:\/\//.test(m.licenseUrl || ''), `licenseUrl missing for ${m.name}`);
+  ok(!forbiddenHost.test(JSON.stringify(m)), `model ${m.name} still mentions restricted source host`);
 }
 for (const b of data.benchmarks) ok(comp.max[b.key] > 0, 'no official score for benchmark ' + b.key);
 for (const m of data.models) {
@@ -188,10 +206,11 @@ for (const pid of Object.keys(data.panelMeta || {})) {
 ok(data.verification && data.verification.date === data.dataChecked, 'verification.date mismatch');
 ok(data.verification && data.verification.summary && data.verification.summary.zh && data.verification.summary.en, 'verification.summary missing');
 ok(Array.isArray(data.verification && data.verification.discrepancies) && data.verification.discrepancies.length >= 5, 'verification.discrepancies too few');
-ok(/95/.test(data.verification.summary.zh) && /95/.test(data.verification.summary.en), 'verification.summary missing 95 official scores');
-for (const id of ['aa-three-new', 'meta-self-run-partial', 'mmmu-rounding', 'omni-precision', 'partial-coverage']) {
+ok(/86/.test(data.verification.summary.zh) && /86/.test(data.verification.summary.en), 'verification.summary missing 86 official scores');
+for (const id of ['compliance-removal', 'source-license', 'unsloth-docs-status', 'meta-self-run-partial', 'mmmu-rounding', 'partial-coverage']) {
   ok(data.verification.discrepancies.some((x) => x.id === id), 'missing discrepancy note: ' + id);
 }
+ok(!data.verification.discrepancies.some((x) => ['aa-three-new', 'omni-precision'].includes(x.id)), 'stale AA discrepancy note remains');
 for (const d of (data.verification && data.verification.discrepancies) || []) {
   for (const lang of ['zh', 'en']) {
     ok(d.title && d.title[lang], `discrepancy ${d.id} missing title.${lang}`);
@@ -263,7 +282,8 @@ for (const [rel, lang, canonical] of [['index.html', 'zh', 'https://quant.specul
   ok(h.includes('来源台账') || h.includes('Source ledger'), rel + ': source ledger wording missing');
   ok(h.includes('UD-Q2_K_XL'), rel + ': unified reference tier not mentioned');
   ok(h.includes(`${NB} 项基准`) || h.includes(`${NB} benchmarks`), rel + `: ${NB}-benchmark copy missing`);
-  ok(h.includes('17/24') && h.includes('10/24') && h.includes('20/24'), rel + ': 24-benchmark coverage copy missing');
+  for (const c of ['24/24', '21/24', '18/24', '14/24', '9/24']) ok(h.includes(c), rel + ': post-cleanup coverage copy missing ' + c);
+  ok(h.includes('/compliance/') || h.includes('/en/compliance/'), rel + ': compliance ledger link missing');
   ok(!/15\/15|8\/15|6\/15|15 项基准|15 benchmarks|15-benchmark|12 项基准/.test(h), rel + ': stale 15-benchmark copy present');
   ok((h.match(/class="pk-minitopic"/g) || []).length === topicDefs.length, rel + ': mini cards not grouped into 4 use-case headings');
   const m = h.match(/<script id="pkData" type="application\/json">([\s\S]*?)<\/script>/);
@@ -404,7 +424,9 @@ for (const rm of readmes) {
   ok(t.includes('https://quant.specul.com/'), rm.rel + ': live URL missing');
   ok(t.includes('64') && t.includes(String(NB)) && (t.includes('5 模型') || t.includes('5 models')), rm.rel + ': counts missing');
   ok(t.includes('5 模型') || t.includes('5 models'), rm.rel + ': 5-model count missing');
-  ok(t.includes('17/24') && t.includes('10/24'), rm.rel + ': 24-benchmark coverage copy missing');
+  for (const c of ['21/24', '18/24', '14/24', '9/24']) ok(t.includes(c), rm.rel + ': post-cleanup coverage copy missing ' + c);
+  ok(t.includes(`${rm.site}compliance/`), rm.rel + ': compliance ledger link missing');
+  ok(t.includes('86'), rm.rel + ': official-score count 86 missing');
   for (const tp of topicDefs) ok(t.includes(String(tp.name[rm.lang]).replace(/&/g, '&amp;')), rm.rel + ': README small charts not grouped under use-case heading ' + tp.name[rm.lang]);
   ok(!/15\/15|8\/15|6\/15|15 benchmarks|15 项基准|15-benchmark/.test(t), rm.rel + ': stale 15-benchmark copy present');
   ok(!/Inkling/i.test(t), rm.rel + ': removed Inkling2 Mini still mentioned');
@@ -450,9 +472,10 @@ for (const rm of readmes) {
     ok(exists(prefix + 'index.html'), 'missing ' + prefix + 'index.html');
     const hub = exists(prefix + 'index.html') ? read(prefix + 'index.html') : '';
     if (hub) {
-      ok(hub.includes('95 个官方分数值') || hub.includes('95 official-score values'), prefix + 'index hub missing 95 official-score count');
+      ok(hub.includes('86 个官方分数值') || hub.includes('86 official-score values'), prefix + 'index hub missing 86 official-score count');
       ok(hub.includes(`${NB} 项基准`) || hub.includes(`${NB} benchmarks`), prefix + 'index hub missing 24-benchmark count');
-      ok(hub.includes('17/24') && hub.includes('10/24') && hub.includes('20/24'), prefix + 'index hub missing 24-benchmark coverage copy');
+      for (const c of ['21/24', '18/24', '14/24', '9/24']) ok(hub.includes(c), prefix + 'index hub missing coverage copy ' + c);
+      ok(hub.includes('/compliance/') || hub.includes('/en/compliance/'), prefix + 'index hub missing compliance link');
       ok(hub.includes('量化基准专栏') || hub.includes('Quantization Benchmark Column'), prefix + 'index hub title missing');
       ok(hub.includes('id="idxGrid"') && hub.includes('id="idxVram"') && hub.includes('id="idxMatrix"'), prefix + 'index hub interactive blocks missing');
       ok(hub.includes('核心方法') || hub.includes('Core method'), prefix + 'index hub method missing');
@@ -464,7 +487,7 @@ for (const rm of readmes) {
       ok(hub.includes('64 个量化档') || hub.includes('64 tiers') || hub.includes('64 quant'), prefix + 'index hub missing 64-tier count');
       ok(hub.includes('5 个模型') || hub.includes('5 models'), prefix + 'index hub missing 5-model count');
       ok(hub.includes('https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF') && hub.includes('https://unsloth.ai/docs/models/muse-glimmer'), prefix + 'index hub ledger source links missing');
-      ok(hub.includes('Meta 的 Muse Glimmer') || hub.includes('Meta\'s Muse Glimmer') || hub.includes('Qwen official table vs Meta'), prefix + 'index hub discrepancy record missing');
+      ok(hub.includes('Meta 的 Muse Glimmer') || hub.includes('Meta\'s Muse Glimmer') || hub.includes('Meta’s Muse Glimmer') || hub.includes('Qwen official chart vs Meta'), prefix + 'index hub discrepancy record missing');
       for (const m of metricsForCheck) ok(hub.includes(`href="./${m.slug}.html"`), prefix + `index hub missing link ${m.slug}`);
       ok(hub.includes('id="bwData"') && hub.includes('/benchmark/benchmark.js?v='), prefix + 'index hub missing bwData/script');
       ok(hub.includes(`https://quant.specul.com/${prefix}index.html`) || hub.includes(`https://quant.specul.com/${prefix}`), prefix + 'index canonical wrong');
@@ -514,9 +537,45 @@ for (const rm of readmes) {
     }
   }
   const sm = read('sitemap.xml');
-  ok((sm.match(/<url>/g) || []).length === 4 + 2 * NB, `sitemap should contain ${4 + 2 * NB} urls (2 home + 2 hubs + ${2 * NB} standalone benchmark pages)`);
+  ok((sm.match(/<url>/g) || []).length === 6 + 2 * NB, `sitemap should contain ${6 + 2 * NB} urls (2 home + 2 hubs + 2 compliance + ${2 * NB} standalone benchmark pages)`);
   for (const b of data.benchmarks) ok(sm.includes(`/benchmark/${SLUGS[b.key]}.html`) && sm.includes(`/en/benchmark/${SLUGS[b.key]}.html`), 'sitemap missing ' + b.key);
   ok(sm.includes('https://quant.specul.com/benchmark/') && sm.includes('https://quant.specul.com/en/benchmark/'), 'sitemap missing benchmark hubs');
+  ok(sm.includes('https://quant.specul.com/compliance/') && sm.includes('https://quant.specul.com/en/compliance/'), 'sitemap missing compliance pages');
+}
+// ---------- compliance / rights ledger ----------
+{
+  ok(exists('COMPLIANCE.md') && exists('data/rights-ledger.json'), 'missing COMPLIANCE.md or rights-ledger.json');
+  const ledger = JSON.parse(read('data/rights-ledger.json'));
+  ok(ledger.checked === data.dataChecked, 'rights-ledger checked date mismatch');
+  ok(ledger.officialScoreSources.length === 3, 'rights-ledger must list 3 official model card sources');
+  ok(ledger.officialScoreSources.every((o) => ALLOWED_SOURCES.has(o.url) && o.licenseName && o.licenseUrl && o.copyright && o.usageBasis.zh && o.usageBasis.en && o.boundaries.zh && o.boundaries.en), 'official source ledger entries incomplete or cite non-official URL');
+  ok(ledger.fidelitySources.reduce((n, o) => n + o.tiers, 0) === data.tiers.length, 'fidelity ledger tier count mismatch');
+  ok(ledger.fidelitySources.some((o) => o.id === 'unsloth-docs' && o.tiers === 41 && o.licenseStatus === 'no-explicit-content-licence-found'), 'Unsloth docs residual-risk entry missing');
+  ok(ledger.models.length === data.models.length, 'rights ledger model count mismatch');
+  ok(ledger.riskRegister.some((r) => r.id === 'R1' && r.status === 'resolved') && ledger.riskRegister.some((r) => r.id === 'R2' && r.status === 'open-low'), 'rights ledger risk register R1/R2 missing');
+  ok(!forbiddenHost.test(read('data/rights-ledger.json').match(/"url":\s*"[^"]+"/g).join(' ')), 'rights ledger URL fields still cite forbidden hosts');
+  for (const [rel, lang] of [['compliance/index.html', 'zh'], ['en/compliance/index.html', 'en']]) {
+    ok(exists(rel), 'missing ' + rel);
+    if (!exists(rel)) continue;
+    const h = read(rel);
+    ok(h.includes('数据来源、许可与版权台账') || h.includes('Data Sources, Licences & Copyright Ledger'), rel + ': heading missing');
+    ok(h.includes('https://huggingface.co/Qwen/Qwen4-35B-A3B') && h.includes('https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B') && h.includes('https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview'), rel + ': official source links missing');
+    ok(h.includes('Unsloth') && h.includes('41'), rel + ': Unsloth residual-risk disclosure missing');
+    ok(h.includes('CC BY 4.0') && h.includes('MIT'), rel + ': layered licence explanation missing');
+    ok(!/href="https?:\/\/(?:www\.)?(?:artificialanalysis\.ai|hyper\.ai|benchleader\.com)/i.test(h), rel + ': compliance page links to forbidden hosts');
+    ok(h.includes('id="bwData"') === false && h.includes('/benchmark/benchmark.css'), rel + ': compliance page should be static with benchmark css');
+    const ld = [...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+    ok(ld.length === 1, rel + ': compliance JSON-LD missing');
+    if (ld[0]) { try { JSON.parse(ld[0][1]); } catch (e) { ok(false, rel + ': compliance JSON-LD invalid'); } }
+  }
+  for (const rel of ['index.html', 'en/index.html']) {
+    const h = read(rel);
+    ok(!/href="https?:\/\/(?:www\.)?(?:artificialanalysis\.ai|hyper\.ai|benchleader\.com)/i.test(h), rel + ': links to restricted host remain');
+  }
+  const ldText = read('LICENSE-DATA.md');
+  ok(ldText.includes('不再许可') && ldText.includes('Qwen Community License 1.0') && ldText.includes('Mistral 5 Ecosystem Open-Weight License') && ldText.includes('Unsloth'), 'LICENSE-DATA layered licence / corrections missing');
+  ok(ldText.includes('不因本仓库的 CC BY 4.0 声明而被再许可') && !/^以下内容的许可为/s.test(ldText), 'LICENSE-DATA still implies blanket CC BY over third-party data');
+  ok(read('LICENSE').includes('benchmark.css'), 'LICENSE missing CSS coverage');
 }
 ok(read('CNAME').trim() === 'quant.specul.com', 'CNAME wrong');
 ok(exists('.nojekyll'), 'missing .nojekyll');

@@ -1,0 +1,101 @@
+# quant.specul.com 全站数据来源、授权链与版权合规核查报告
+
+**核验日：2026-12-22** · 仓库：`speai/llm-quantization-benchmark` · 站点：<https://quant.specul.com/>  
+机器台账：`data/rights-ledger.json` · 页面台账：<https://quant.specul.com/compliance/> · 许可说明：`LICENSE-DATA.md`
+
+> 本报告是对公开来源、许可文本与使用边界的内部核查记录，**不构成律师意见，也不承诺“零法律风险”**；第三方条款可能更新，以原权利方最新文本为准。
+
+## 1. 核查范围与结论摘要
+
+核查对象为 `docs/` 下站点展示的全部内容：24 项基准定义与说明、5 个模型 × 24 项中的全部官方分数值、64 个量化档的保真度数值与体积、模型名称/商标、图表、页面文字、脚本与样式。
+
+| 项目 | 核查后状态 |
+|---|---|
+| 官方分数值 | **86 个**，全部可逐项追溯到 **3 份官方模型卡**（Qwen / Meta / Mistral），均在开放或公开模型许可下发布 |
+| 量化档 | **64 档 / 10 个面板**，其中 23 档来自 Apache-2.0 / Mistral 5 许可的 HF 仓库，41 档为 Unsloth 文档事实数值（低风险待确认） |
+| 基准名称 | 24 项，仅使用名称与一句事实性说明并链接原发布方，不复制题目/选项/评分脚本 |
+| 图像与素材 | 全部为本地生成 SVG/PNG 或自有品牌资产，无外部字体、CDN、外链图片、模型厂商 Logo |
+| 已清除受限来源 | Artificial Analysis 评测页 / 镜像（HyperAI、BenchLeader）的 **9 个数值**及全部相关来源链接 |
+| 许可文件 | 已拆分原创内容 CC BY 4.0 与第三方内容排除范围，修正 Qwen3.8-Flash-Next / Mistral 5 Nano 许可字段与 CSS 覆盖范围 |
+| 剩余风险 | 1 项低风险待确认（Unsloth 文档站 41 档保真度数值无明确内容许可）；商标均为名义使用；不承诺零风险 |
+
+## 2. 发现的问题与已完成的整改
+
+### 2.1 Artificial Analysis（AA）条款冲突 —— 已解决
+
+- **原问题**：站点 20 个模型-基准对直接引用 `artificialanalysis.ai` 评测页或 FAQ。AA `Terms of Use` §2.1 仅授予个人、非商业使用许可；§2.2(a) 禁止分发与商业利用网站内容；§2.2(c) 禁止访问其网站以构建类似或竞争性服务；§2.2(d) 禁止以任何方式复制、传播、转载或展示任何部分内容；§2.5 明确全部知识产权归 AA 或其供应商且无默示许可。本站是公开的基准对比站，直接触发合同与反不正当竞争风险，仅靠署名无法消除。
+- **整改**：不再直接引用 AA 页面或镜像；将官方分全部切换到 Qwen / Meta / Mistral 官方模型卡，并移除 9 个仅见于 AA 页面或镜像的数值（下表）。清洗后全站数据、页面、README 中 `artificialanalysis.ai` 引用为 0。
+
+| 基准 | 被移除的模型-数值 | 仅保留的官方模型卡来源 |
+|---|---|---|
+| CritPt v2 Hard | Muse 38.5；Qwen3.8-27B 4.0 | Mistral 官方卡：Qwen4 13.5 / Flash-Next 24.5 / Nano 40.0 |
+| MMMU-Pro | Flash-Next 78.6；Nano 78.4 | Meta 官方卡：Muse 80 / 27B 76 / Qwen4 76 |
+| AA-Omniscience Accuracy | Muse 20.9；27B 17.3 | Mistral 官方卡：Qwen4 18.9 / Flash-Next 23.5 / Nano 19.7 |
+| AA-Omniscience Non-Hallucination | Muse 66.1；27B 71.4 | Mistral 官方卡：Qwen4 79.6 / Flash-Next 53.2 / Nano 82.4 |
+| MLCR-AA | Flash-Next 20.6 | Meta 官方卡：Muse 23.3 / 27B 22.8 / Qwen4 5.6 |
+
+覆盖变为：Qwen4-35B-A3B 24/24、Qwen3.8-27B 21/24、Qwen3.8-Flash-Next 18/24、Muse Glimmer 1.5-30B 14/24、Mistral 5 Nano 95B 9/24；空白不补零，综合分自动按已公布项重算。
+
+> 说明：Qwen4 / Meta / Mistral 官方模型卡自身列有 AA-* 评测项并公开作为官方对照表；本站引用的是模型卡中已公开的单个事实数值，来源栏明确标注为模型卡，不再抓取或转载 AA 页面，也不再引用 AA 名称作为数据来源链接。部分基准名称本身含 `AA-`（Artificial Analysis 的评测名称），仅作事实性名称指代，不复制其题目或定义文本。
+
+### 2.2 HyperAI / BenchLeader 二次转载 —— 已解决
+
+- HyperAI 条款仅授予个人、不可转让、非商业使用平台服务的许可，并称平台内容（含数据、评估）受版权保护，未经事先授权不得复制、分发、商业利用或复用；BenchLeader 条款亦限制大量转载第三方数字。
+- **整改**：删除全部 `hyper.ai`、`benchleader.com` 来源链接及对应二手中转数值（已包含在 2.1 移除的 9 个数值中）。
+
+### 2.3 模型许可标注错误 —— 已修正
+
+- `Qwen3.8-Flash-Next` 原标为 `Apache 2.0`，实际 HF 仓库为 `qwen-community-1.0`（Qwen Community License 1.0）→ 已改为 `Qwen Community License 1.0` 并附原仓库 `LICENSE` 链接。
+- `Mistral 5 Nano 95B` 原标为 `Open weights (preview)`，实际为 `Mistral 5 Ecosystem Open-Weight License` → 已改为正式许可名并附 `LICENSE.md` 链接。
+- 其余：Qwen4-35B-A3B、Qwen3.8-27B、Muse Glimmer 1.5-30B 确认为 Apache-2.0。
+- Mistral 5 Nano 原 `source` 字段指向 `unsloth/Mistral-5-Nano-95B-A7B-Preview-GGUF`（API 返回 401），已删除该无效字段，统一使用 Mistral 官方模型卡。
+
+### 2.4 Unsloth 文档站保真度 —— 低风险待确认（剩余主要事项）
+
+- 64 个量化档中 **41 档**（Qwen4 21、Muse 13、Nano 6、Flash-Next 1）的保真度百分比取自 `unsloth.ai/docs/models/*`。截至 2026-12-22 未检索到该文档站明确的内容许可或可引用 ToS；Unsloth 代码包（Apache-2.0 / AGPL-3.0）与 HF GGUF 仓库许可（Apache-2.0 / Qwen Community License 1.0）不自动覆盖文档站文本。
+- **处理**：仅提取单个百分比事实数值（非整表版式、非图片、非文案），独立制图与重算，署名并链接原站，在页面、README、`LICENSE-DATA.md`、`rights-ledger.json` 中单列；按《著作权法》第五条，单纯事实数据本身不受著作权保护，且本站未与 Unsloth 建立受其网站条款约束的账户关系，此路径属事实数据引用而非书面许可。
+- **建议后续**：向 Unsloth 发函确认或取得书面许可；若对方提出异议，立即删除/替换这 41 档，并改用 ISTA-DASLab / KarLexAI / Magnitude 等已许可面板重新选统一对照档。风险等级：**低**。
+
+### 2.5 许可范围表述 —— 已修正
+
+- 原 `LICENSE-DATA.md` 将 `data/matrix4d.json` 及页面内嵌数据整体声明为 CC BY 4.0，会把第三方官方分与保真度数值一并“再许可”，属于越权许可与错误归属。
+- 现已分层：本站原创的基准选择/分组、归一化与综合分算法、原创中英文文字、图表视觉设计及生成的图表为 CC BY 4.0；build 脚本、模板、JS 与**全部样式表**（补上此前遗漏的 CSS）为 MIT；第三方原始数值、模型名称/商标、基准名称明确排除在 CC BY 4.0 之外。
+- 新增 `/compliance/` 与 `/en/compliance/` 中英文台账页、`data/rights-ledger.json` 机器台账，并更新 `/benchmark/#ledger`、首页方法说明、README 与页脚链接。
+
+### 2.6 数据源笔误与许可不可核验项 —— 已修正
+
+- 上轮曾把 MMMU-Pro 的 Nano 78.4 标注为来自 Mistral 官方模型卡；复查官方卡并无 MMMU-Pro 行。该数值仅来自二手中转，已随 2.1 移除。
+- `Mistral 5 Nano` 官方卡中的 AA-Briefcase 54.6 为 0–100 指数而非 Elo，继续留空不混用。
+- `Qwen3.8-27B` 的 3 个 Unsloth UD 档沿用 ISTA-DASLab 同协议复测值，已在差异记录中保留说明。
+
+## 3. 权利状态总表
+
+| 内容类别 | 数量 / 范围 | 权利方 | 许可 / 状态 | 使用依据 |
+|---|---|---|---|---|
+| Qwen 官方模型卡数值 | 36 个值（Qwen4 / Flash-Next / 27B × 12 项） | Qwen Team / Alibaba Group | Apache-2.0（Flash-Next 自身仓库为 Qwen Community License 1.0） | 开放许可；单个事实数值引用，保留署名 |
+| Meta 官方模型卡数值 | 29 个值（Muse 14 + Qwen 对照 15） | Meta Platforms, Inc. | Apache-2.0 | 开放许可；对照表内方向比较 |
+| Mistral 官方模型卡数值 | 21 个值（Nano 9 + Qwen 对照 12） | Mistral AI | Mistral 5 Ecosystem Open-Weight License | 修改版 MIT 风格开放权重许可；单个事实数值引用 |
+| ISTA-DASLab 保真度 | 15 档 | ISTA-DASLab | Apache-2.0 | 引用数值与几何平均口径 |
+| KarLexAI 保真度 | 5 档 | KarLexAI | Apache-2.0 | 引用数值，注明小样本局限 |
+| Magnitude 保真度 | 3 档 | Magnitude | Mistral 5 Ecosystem Open-Weight License | 引用 Top-1 数值，注明基线不同 |
+| Unsloth 文档保真度 | 41 档 | Unsloth AI | 无明确内容许可（待确认） | 单个事实数值引用 + 独立制图 + 署名链接；低风险 |
+| 本站原创整理/算法/图表/文字 | 全站 | specul.com / speai | CC BY 4.0 | 原创内容 |
+| 本站代码/模板/样式 | 全站 | specul.com / speai | MIT | 原创代码 |
+| 模型名称、基准名称、商标 | 全站文字 | 各权利人 | 不适用再许可；名义使用 | 事实识别与对比，无 Logo、无背书暗示 |
+
+## 4. 法律依据与风险分析摘要（非律师意见）
+
+- **《著作权法》（2020 修正）第五条**：不适用于单纯事实消息、通用数表等；单个 benchmark 分数与测量值本身更接近事实数据，著作权保护弱。但**第十五条**：汇编不构成作品的数据/材料，其选择或编排具有独创性的可作为汇编作品保护，行使不得侵犯原作品权利——因此本站不复制第三方表格版式与完整汇编，只做独立选择、归一化与重绘。
+- **《著作权法》第二十四条**：为介绍、评论、说明适当引用须指明作者与作品名称，且不得影响作品正常使用或不合理损害权利人合法权益。本站所有来源均署名并链接；对 AA 页面不再直接转载，避免实质性替代。
+- **合同 / 网站条款**：AA、HyperAI、BenchLeader 的条款对访问其网站的用户形成合同约束；本站已停止直接访问/引用其受限页面内容并删除相关数据，消除合同与“类似/竞争性服务”条款风险。
+- **《反不正当竞争法》（2025 修订）第十三条、第二十九条**与最高法第 47 批指导性案例：未经许可获取并向公众提供实质性替代他人服务的数据集合可能构成不正当竞争；删除 AA 直接数据并改用官方模型卡公开事实后，该风险显著降低。
+- **《民法典》合同编与《数据安全法》第五十一条**：提示应遵守合法数据来源与合同约定；本站不绕过技术措施、不抓取登录后数据。
+
+## 5. 复核与更正渠道
+
+- 逐项页面台账：<https://quant.specul.com/compliance/>（中文）/ <https://quant.specul.com/en/compliance/>（英文）
+- 机器台账：`docs/data/rights-ledger.json`
+- 差异与核验记录：<https://quant.specul.com/benchmark/#ledger>
+- 更正、署名或删除请求：<https://github.com/speai/llm-quantization-benchmark/issues>
+
+**核验日：2026-12-22。**
