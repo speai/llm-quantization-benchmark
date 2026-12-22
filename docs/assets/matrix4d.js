@@ -188,13 +188,14 @@ function render(){
   $('pkStat').textContent=T.showing+' '+rows.length+' '+T.of+' '+scoped().length+' '+T.tiersTotal;
   drawChart(rows);
   if(!rows.length){$('pkRows').innerHTML='<tr><td colspan="8" style="text-align:center;padding:2em;color:var(--ink-dim)">'+esc(T.noFit)+'</td></tr>';return}
+  var TL=DATA.en?['Tier','Model','Org / panel','Size GB','Fidelity','Est. score','vs official','Source']:['量化档','模型','机构 / 面板','体积 GB','保真度','估算分','占官方','来源'];
   $('pkRows').innerHTML=rows.map(function(t,i){
     var e=est(t),id=t.id||t.model+'|'+t.q,rel=(e.val/e.base*100);
     var pm=t.primary?'<span class="pk-tag">'+esc(T.primary)+'</span>':'';
     var src=/^https?:\/\//.test(t.source||'')?'<a href="'+esc(t.source)+'" target="_blank" rel="noopener">'+(DATA.en?'Source ↗':'来源 ↗')+'</a>':esc(t.source||t.panel);
     return '<tr data-id="'+esc(id)+'"'+(state.lockedId===id?' style="background:color-mix(in srgb,var(--brand) 14%,transparent)"':'')+'>'+
-      '<td>'+pm+esc(t.q)+'</td><td>'+esc(sn(t.model))+(isPartial(t.model)?'†':'')+'</td><td>'+esc(t.provider)+'<div style="font-size:.85em;color:var(--ink-dim)">'+esc(t.protocol)+'</div></td>'+
-      '<td class="num">'+t.gb+'</td><td class="num">'+t.fidelity.toFixed(2)+'%</td><td class="num"><b>'+e.val.toFixed(1)+'</b></td><td class="num">'+rel.toFixed(1)+'%</td><td>'+src+'</td></tr>';
+      '<td data-label="'+TL[0]+'">'+pm+esc(t.q)+'</td><td data-label="'+TL[1]+'">'+esc(sn(t.model))+(isPartial(t.model)?'†':'')+'</td><td data-label="'+TL[2]+'">'+esc(t.provider)+'<div style="font-size:.85em;color:var(--ink-dim)">'+esc(t.protocol)+'</div></td>'+
+      '<td data-label="'+TL[3]+'" class="num">'+t.gb+'</td><td data-label="'+TL[4]+'" class="num">'+t.fidelity.toFixed(2)+'%</td><td data-label="'+TL[5]+'" class="num"><b>'+e.val.toFixed(1)+'</b></td><td data-label="'+TL[6]+'" class="num">'+rel.toFixed(1)+'%</td><td data-label="'+TL[7]+'">'+src+'</td></tr>';
   }).join('');
 }
 /* init controls */
