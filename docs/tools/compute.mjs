@@ -4,13 +4,13 @@
  *
  * 口径：
  *  1. 每项基准，以全部收录模型中该基准的最高官方分 = 100，做归一化（Elo 项按比例折算，仅方向参考）。
- *  2. 模型综合分 = 其已公布基准项的归一化分等权算术平均；coverage = 已公布项数（0–12）。
- *     - 3 个模型覆盖 12/12（Qwen4 / Flash-Next / 27B，可互比、可横比）。
- *     - Muse 覆盖 5/12（TB / DeepSWE / FrontierCode / AutomationBench / Briefcase）。
- *     - Nano 覆盖 3/12（TB / FrontierCode / AutomationBench，AA 官方同协议表）。
- *  3. 共同 3 项综合分 comp3 = 仅用 tb / fc / auto 三项的归一化均值 —— 6 个模型全覆盖、同口径可比。
+ *  2. 模型综合分 = 其已公布基准项的归一化分等权算术平均；coverage = 已公布项数（0–15）。
+ *     - 3 个模型覆盖 15/15（Qwen4 / Flash-Next / 27B，可互比、可横比）。
+ *     - Muse 覆盖 8/15（TB / DeepSWE / FrontierCode / AutomationBench / Briefcase / GDP.pdf / TBS 0.1 / HLE-Diamond）。
+ *     - Nano 覆盖 6/15（TB / FrontierCode / AutomationBench / GDP.pdf / TBS 0.1 / HLE-Diamond，AA 官方同协议表）。
+ *  3. 共同 3 项综合分 comp3 = 仅用 tb / fc / auto 三项的归一化均值 —— 5 个模型全覆盖、同口径可比。
  *  4. 估算综合分 = 综合分 × 保真度 ÷ 100（方向性估算）。
- *  5. 统一对照档：6 个模型唯一共同拥有的同名 Unsloth GGUF 档 UD-Q2_K_XL（见 data.composite.unifiedRef），
+ *  5. 统一对照档：5 个模型唯一共同拥有的同名 Unsloth GGUF 档 UD-Q2_K_XL（见 data.composite.unifiedRef），
  *     综合总览首图、散点图标签与结论表都按这一档的保真度计算估算分。
  */
 export function officialOf(model, bench) {

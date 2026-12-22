@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * build_benchmark.mjs — 从 data/matrix4d.json 生成基准专栏首页 + 12 个基准独立页（中英文）。
+ * build_benchmark.mjs — 从 data/matrix4d.json 生成基准专栏首页 + 全部基准独立页（中英文）。
  * 产物：benchmark/index.html、benchmark/<slug>.html、en/benchmark/index.html、en/benchmark/<slug>.html，
  * 并同步 sitemap.xml。来源台账由 data 中的 officialSource / panelMeta / verification 动态生成。
  */
@@ -26,12 +26,14 @@ const NT = data.counts.tiers;
 const NB = data.counts.benchmarks;
 const PANELS = [...new Set(data.tiers.map((t) => t.panel))];
 const NP = PANELS.length;
+const TOTAL_OFFICIAL = data.models.reduce((n, m) => n + data.benchmarks.filter((b) => officialOf(m, b) != null).length, 0);
 
-const SLUG = { tb: 'terminal-bench', ds: 'deepswe', fc: 'frontiercode', nl: 'nl2repo', apex: 'apex-agents', work: 'work360', auto: 'automationbench', health: 'healthbench', gpqa: 'gpqa', chart: 'chartography', video: 'videoindex', brief: 'aa-briefcase' };
+const SLUG = { tb: 'terminal-bench', ds: 'deepswe', fc: 'frontiercode', nl: 'nl2repo', apex: 'apex-agents', work: 'work360', auto: 'automationbench', health: 'healthbench', gpqa: 'gpqa', chart: 'chartography', video: 'videoindex', brief: 'aa-briefcase', gdp: 'gdp-pdf', tbs: 'terminal-bench-science', hle: 'hle-diamond' };
 const SUB = {
   tb: 'Agentic terminal tasks', ds: 'Software engineering', fc: 'Frontier code generation', nl: 'Natural language to repo',
   apex: 'Agentic composite', work: 'Workflow tasks', auto: 'Automation tasks', health: 'Medical QA',
   gpqa: 'Science reasoning QA', chart: 'Chart understanding', video: 'Video retrieval', brief: 'Arena Elo (different scale)',
+  gdp: 'PDF document understanding', tbs: 'Science terminal tasks', hle: 'Hard knowledge & reasoning',
 };
 const metrics = data.benchmarks.map((b) => ({ key: b.key, slug: SLUG[b.key], name: b.name, sub: SUB[b.key], elo: !!b.elo }));
 if (metrics.some((m) => !m.slug || !m.sub)) throw new Error('missing benchmark slug/sub mapping');
@@ -58,7 +60,7 @@ const TEXT = {
     crumbHub: '量化选型矩阵 4D',
     crumbBack: '返回基准专栏',
     toMatrixShort: '量化选型矩阵 4D',
-    navGrid: '12 项基准',
+    navGrid: `${NB} 项基准`,
     navMatrix: '显存最优档',
     navCommon: '机构共同性',
     navLedger: '来源台账',
@@ -67,7 +69,7 @@ const TEXT = {
     formula: '估算分(M, Q, T) = 官方分(M, T) × 保真度(Q) ÷ 100',
     methodP: `官方分来自各模型发布时的官方原权重表：Qwen 系（Qwen4-35B-A3B / Qwen3.8-Flash-Next / Qwen3.8-27B）取 Qwen 官方同协议表，Muse Glimmer 1.5-30B 取 Meta 官方表，Mistral 5 Nano 95B 取 Mistral AI 官方模型卡主表。保真度来自各发布方对自己量化档的实测保持率（面板内逐测试几何平均；Muse / Nano 及 Flash-Next 的 Unsloth 档为 Top-1 一致率，与下游保持率不同层）。两层来自不同评测，结果是方向性估算，不是实测分。`,
     methodNote: '估算分是跨口径拼接的方向性结果：官方基准是 agentic / 通用专项，量化保真度来自各家自测（AIME25 / GPQA-D / LCB / 4-Bench 等），两者没有公共任务子集。唯一字面交集 GPQA 的题目子集也不同。只能判断“谁明显更好 / 是否接近”，不可当可引用的实测分。本站未独立复现这些分数，均为发布方自测或基于公开数据的二次加工。',
-    gridH: '12 项基准一览',
+    gridH: `${NB} 项基准一览`,
     gridP: `点任一基准进入独立页：可选模型（${NM} 个模型全名）、选机构、选显存档位，也可一键全选。卡片里的小图和“最优”会随下方显存档位切换同步重算。`,
     matrixH: '全部基准 · 当前显存下的最优档',
     matrixP: '每格 = 该模型在该基准、该显存档位内估算分最高的量化档。切换显存档位重算；— = 该模型尚未公布该基准官方分。',
@@ -86,10 +88,10 @@ const TEXT = {
     note: '估算分是跨口径拼接的方向性结果：官方基准是 agentic / 通用专项，量化保真度来自各家自测（AIME25 / GPQA-D / LCB / 4-Bench 等），两者没有公共任务子集。唯一字面交集 GPQA 的题目子集也不同。只能判断“谁明显更好 / 是否接近”，不可当可引用的实测分。 本站未独立复现这些分数，均为发布方自测或基于公开数据的二次加工。 数据核验日：' + DATE + '。',
     ledgerH: '来源台账 · 数据核验',
     ledgerIntro: `所有官方分与保真度均逐项对照发布方页面；核验日 ${DATE}。本页只做转录与口径标注，不独立复现。`,
-    ledgerStats: [`${NM} 个模型`, `${NB} 项基准`, `44 个官方分数值`, `${NT} 个量化档`, `${NP} 个保真度面板`, `0 个补零`],
+    ledgerStats: [`${NM} 个模型`, `${NB} 项基准`, `${TOTAL_OFFICIAL} 个官方分数值`, `${NT} 个量化档`, `${NP} 个保真度面板`, `0 个补零`],
     ledgerA: '① 官方原权重分来源（按模型）',
     ledgerB: '② 量化保真度来源（按面板）',
-    ledgerC: '③ 12 项基准定义与官方分来源',
+    ledgerC: `③ ${NB} 项基准定义与官方分来源`,
     ledgerD: '④ 核验记录与已知差异',
     thA: '<tr><th>模型</th><th class="num">官方覆盖</th><th>官方基准来源</th><th>核验记录</th></tr>',
     thB: '<tr><th>模型</th><th>面板 / 发布方</th><th class="num">档数</th><th>口径层级</th><th>来源</th><th>说明</th></tr>',
@@ -109,7 +111,7 @@ const TEXT = {
     crumbHub: 'Quantization Selection Matrix 4D',
     crumbBack: 'Back to benchmark column',
     toMatrixShort: 'Quantization Selection Matrix 4D',
-    navGrid: '12 benchmarks',
+    navGrid: `${NB} benchmarks`,
     navMatrix: 'Best tier by VRAM',
     navCommon: 'Institutional commonality',
     navLedger: 'Source ledger',
@@ -118,7 +120,7 @@ const TEXT = {
     formula: 'Estimated score (M, Q, T) = Official score (M, T) × Fidelity (Q) ÷ 100',
     methodP: `Official scores come from each model's official original-weight table: Qwen models (Qwen4-35B-A3B / Qwen3.8-Flash-Next / Qwen3.8-27B) from Qwen's shared-protocol table, Muse Glimmer 1.5-30B from Meta's official table, and Mistral 5 Nano 95B from Mistral AI's official model card (main table). Fidelity comes from each publisher's measured retention for its own quantization tiers (per-test geometric mean within the panel; Muse / Nano and Flash-Next's Unsloth tier use Top-1 agreement, a different layer from downstream accuracy retention). The two layers come from different evaluations, so the result is a directional estimate, not a measured score.`,
     methodNote: 'Estimated scores are directional results stitched across protocols: official benchmarks are agentic/general-task, while quantization fidelity comes from publisher self-tests (AIME25/GPQA-D/LCB/4-Bench, etc.), with no common task subsets. The only literal overlap is GPQA, but the question subsets also differ. Use this only to judge which is clearly better or close, never as a citable measured score. This site has not independently reproduced these scores; all are publisher self-tests or secondary processing of public data.',
-    gridH: 'Overview of 12 Benchmarks',
+    gridH: `Overview of ${NB} Benchmarks`,
     gridP: `Click any benchmark to open its standalone page: choose models (all ${NM} full names), choose organisation, choose VRAM cap, or select all in one click. Mini charts and “Best” badges follow the VRAM selector below.`,
     matrixH: 'All benchmarks · best tier under the selected VRAM cap',
     matrixP: 'Each cell = the highest estimated tier for that model on that benchmark within the selected VRAM cap. Switch the cap to recalculate; — = no official score published for this benchmark.',
@@ -137,10 +139,10 @@ const TEXT = {
     note: 'Estimated scores are directional results stitched across protocols: official benchmarks are agentic/general tasks, quantization fidelity comes from publisher self-tests (AIME25/GPQA-D/LCB/4-Bench, etc.), with no common task subsets. The only literal overlap is GPQA, but the question subsets also differ. Use this only to judge which is clearly better or close, never as a citable measured score. This site has not independently reproduced these scores; all are publisher self-tests or secondary processing of public data. Data checked: ' + DATE + '.',
     ledgerH: 'Source ledger · data verification',
     ledgerIntro: `Every official score and fidelity value was checked against publisher pages; verified ${DATE}. This page only transcribes and labels methods — it does not independently reproduce them.`,
-    ledgerStats: [`${NM} models`, `${NB} benchmarks`, `44 official-score values`, `${NT} quant tiers`, `${NP} fidelity panels`, `0 zero-filled cells`],
+    ledgerStats: [`${NM} models`, `${NB} benchmarks`, `${TOTAL_OFFICIAL} official-score values`, `${NT} quant tiers`, `${NP} fidelity panels`, `0 zero-filled cells`],
     ledgerA: '① Official original-weight score sources (by model)',
     ledgerB: '② Quantization fidelity sources (by panel)',
-    ledgerC: '③ 12 benchmark definitions and official-score sources',
+    ledgerC: `③ ${NB} benchmark definitions and official-score sources`,
     ledgerD: '④ Verification log and known discrepancies',
     thA: '<tr><th>Model</th><th class="num">Official coverage</th><th>Official benchmark source</th><th>Verification note</th></tr>',
     thB: '<tr><th>Model</th><th>Panel / publisher</th><th class="num">Tiers</th><th>Fidelity layer</th><th>Source</th><th>Notes</th></tr>',
@@ -358,4 +360,4 @@ for (const lang of ['zh', 'en']) {
   for (const m of metrics) metricMain(lang, m);
 }
 sitemap();
-console.log(`benchmark pages built: 2 hubs + ${metrics.length * 2} standalone pages · css ${cssVer} · js ${jsVer} · sitemap ${2 + metrics.length * 2} urls`);
+console.log(`benchmark pages built: 2 hubs + ${metrics.length * 2} standalone pages · css ${cssVer} · js ${jsVer} · sitemap ${4 + metrics.length * 2} urls`);

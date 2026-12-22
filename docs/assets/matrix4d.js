@@ -199,7 +199,7 @@ $('pkPlot').addEventListener('click',function(ev){
 function render(){
   var metric=metricBy(state.metric)||DATA.metrics[0],titleEl=$('pkChartTitle'),descEl=$('pkChartDesc');
   if(titleEl){
-    if(metric.key==='comp')titleEl.textContent=DATA.en?'Composite · 12-benchmark normalised':'综合分 · 12 项归一化';
+    if(metric.key==='comp')titleEl.textContent=metric.name.replace(/^★\s*/,'');
     else if(metric.topic)titleEl.textContent=metric.name+(DATA.en?' · '+metric.itemCount+'-benchmark mini-composite':' · '+metric.itemCount+' 项专题小综合');
     else titleEl.textContent=metric.name+(DATA.en?' · size × estimated score':' · 体积 × 估算分');
   }

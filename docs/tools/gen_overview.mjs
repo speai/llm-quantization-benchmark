@@ -6,7 +6,7 @@
  *      每项基准以「全部收录模型的最高官方分 = 100」归一化；
  *      柱高 = 统一对照档 Unsloth UD-Q2_K_XL 的估算达成率 = 官方分 × 保真度 ÷ 100 ÷ 最高官方分 × 100；
  *      ${data.models.length} 个模型用同一个量化名（Unsloth UD-Q2_K_XL，唯一共同同名 Unsloth GGUF 档）对比；缺项留空不补。
- *      底部三段：全 12 项综合平均达成率（3 个 12/12 模型）/ 扩展模型部分覆盖（Muse、Nano）/ 共同 3 项（5 模型同口径）。
+ *      底部三段：全 15 项综合平均达成率（3 个 15/15 模型）/ 扩展模型部分覆盖（Muse 8/15、Nano 6/15）/ 共同 3 项（5 模型同口径）。
  *
  *   B. 综合分散点（体积 × 综合估算分） assets/overview-scatter*.{svg,png}   1320 × 720
  *
@@ -73,7 +73,7 @@ function commonAch(name) {
 
 const AT = {
   zh: {
-    title: '五模型 · 12 项基准综合选型总览',
+    title: `五模型 · ${NBENCH} 项基准综合选型总览`,
     sub1: `统一对照档 = Unsloth ${REFQ}（${data.models.length} 模型唯一共同同名 Unsloth GGUF 档）· 每项基准的官方最高分 = 100（按全部 ${data.models.length} 个收录模型归一化）· 柱高 = 官方分 × 保真度 ÷ 100 · ${data.counts.tiers} 档 / ${data.counts.models} 模型 / ${NBENCH} 项基准 · 核验 ${CHECKED}`,
     sub2: `⚠ 估算只判方向：Qwen4 为 4-Bench 准确率保持率；27B 为任务+PPL 几何平均；Flash-Next GSQ 为任务保持率、UD 档为 Top-1；Muse / Nano 为 Top-1 一致率；跨模型不引用绝对分。缺项留空不补。`,
     yax: '相对官方最高分 %',
@@ -86,7 +86,7 @@ const AT = {
     footR: `数据 CC BY 4.0 · ${CHECKED}`,
   },
   en: {
-    title: 'Five models · 12-benchmark composite selection overview',
+    title: `Five models · ${NBENCH}-benchmark composite selection overview`,
     sub1: `Unified tier = Unsloth ${REFQ} (only same-name Unsloth GGUF tier shared by all ${data.models.length} models) · each benchmark max official = 100 across ${data.models.length} models · bar = official × fidelity ÷ 100 · ${data.counts.tiers} tiers / ${data.counts.models} models / ${NBENCH} benchmarks · checked ${CHECKED}`,
     sub2: '⚠ Directional estimate only: Qwen4 uses 4-Bench accuracy retention; 27B uses task+PPL geometric mean; Flash-Next GSQ uses task retention and its UD tier uses Top-1; Muse / Nano use Top-1 agreement. No absolute cross-model claims. Missing items stay blank, never zero-filled.',
     yax: '% of top official score',
@@ -166,13 +166,14 @@ function comprehensiveSvg(lang, themeName) {
       const ly = mi % 2 === 0 ? y - 4 : y - 15;
       push(`<text x="${(x + barW / 2).toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" font-size="9.6" font-weight="700" fill="${c.dim}">${Math.round(val)}</text>`);
     });
-    // x label rotated
+    // x label rotated (shorten only the longest label so 15 groups do not collide)
     const lx = A_PL + gi * gw + gw / 2;
     const ly = A_PB + 20;
-    push(`<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="end" font-size="12.5" fill="${c.dim}" transform="rotate(-32 ${lx.toFixed(1)} ${ly.toFixed(1)})">${esc(b.name)}</text>`);
+    const short = b.key === 'tbs' ? 'Terminal-Bench-Sci 0.1' : b.name;
+    push(`<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="end" font-size="11.6" fill="${c.dim}" transform="rotate(-42 ${lx.toFixed(1)} ${ly.toFixed(1)})">${esc(short)}</text>`);
   });
 
-  // ---- Section A: full 12/12 models
+  // ---- Section A: full 15/15 models
   const fullModels = data.models.filter((m) => comp.models[m.name].full).map((m) => ({ name: m.name, label: sn(m.name), value: compositeAch(m.name) })).sort((a, b) => b.value - a.value);
   let y = 672;
   push(`<text x="${A_PL}" y="${y}" font-size="15.5" font-weight="700" fill="${c.ink}">${esc(t.secA)}</text>`);
@@ -228,7 +229,7 @@ const ST = {
   zh: {
     title: '五模型 · 体积 × 综合估算分',
     sub: `估算综合分 = 综合分（${NBENCH} 项归一化等权均值）× 保真度 ÷ 100 · ${data.counts.tiers} 个量化档 / ${data.counts.models} 模型 / ${NBENCH} 项基准 · 数据核验 ${CHECKED}`,
-    note: '● 实心大点 = 推荐主档　◎ 绿圈 = 保真度 ≥ 98%　◌ 虚线圈 = 部分覆盖（Muse 5/12 · Nano 3/12）　标注 = 统一对照档 UD-Q2_K_XL',
+    note: `● 实心大点 = 推荐主档　◎ 绿圈 = 保真度 ≥ 98%　◌ 虚线圈 = 部分覆盖（Muse ${covOf('Muse Glimmer 1.5-30B')}/${NBENCH} · Nano ${covOf('Mistral 5 Nano 95B')}/${NBENCH}）　标注 = 统一对照档 UD-Q2_K_XL`,
     yax: '估算综合分 ↑',
     xax: '体积 GB（对数轴） →',
     footL: `${REPO} · 数据 data/matrix4d.json · 口径 综合分 × 保真度 ÷ 100`,
@@ -244,7 +245,7 @@ const ST = {
   en: {
     title: 'Five models · size × estimated composite',
     sub: `Estimated composite = composite (${NBENCH}-benchmark normalised equal-weight mean) × fidelity ÷ 100 · ${data.counts.tiers} quant tiers / ${data.counts.models} models / ${NBENCH} benchmarks · data checked ${CHECKED}`,
-    note: '● Large solid dot = recommended primary tier　◎ Green ring = fidelity ≥ 98%　◌ Dashed ring = partial coverage (Muse 5/12 · Nano 3/12)　Label = unified tier UD-Q2_K_XL',
+    note: `● Large solid dot = recommended primary tier　◎ Green ring = fidelity ≥ 98%　◌ Dashed ring = partial coverage (Muse ${covOf('Muse Glimmer 1.5-30B')}/${NBENCH} · Nano ${covOf('Mistral 5 Nano 95B')}/${NBENCH})　Label = unified tier UD-Q2_K_XL`,
     yax: 'Estimated composite ↑',
     xax: 'Size GB (log scale) →',
     footL: `${REPO} · data data/matrix4d.json · method composite × fidelity ÷ 100`,

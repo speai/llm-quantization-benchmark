@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * gen_bench_thumbs.mjs — 12 项基准的静态小图（中英 × 明暗）
+ * gen_bench_thumbs.mjs — 全部基准的静态小图（中英 × 明暗）
  *
  * 每张图统一用 Unsloth UD-Q2_K_XL 档的估算分：
  *   柱长 = 估算分 ÷ 该基准最高官方分（=100）· 右侧标注 估算分 · 达成率%
@@ -21,7 +21,7 @@ const comp = computeComposites(data);
 const SVG_ONLY = process.argv.includes('--svg-only');
 const CHECKED = data.dataChecked;
 const REFQ = data.composite.unifiedRef.q;
-const SLUG = { tb: 'terminal-bench', ds: 'deepswe', fc: 'frontiercode', nl: 'nl2repo', apex: 'apex-agents', work: 'work360', auto: 'automationbench', health: 'healthbench', gpqa: 'gpqa', chart: 'chartography', video: 'videoindex', brief: 'aa-briefcase' };
+const SLUG = { tb: 'terminal-bench', ds: 'deepswe', fc: 'frontiercode', nl: 'nl2repo', apex: 'apex-agents', work: 'work360', auto: 'automationbench', health: 'healthbench', gpqa: 'gpqa', chart: 'chartography', video: 'videoindex', brief: 'aa-briefcase', gdp: 'gdp-pdf', tbs: 'terminal-bench-science', hle: 'hle-diamond' };
 const FONT = `-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif`;
 const W = 880, H = 470;
 const THEMES = {

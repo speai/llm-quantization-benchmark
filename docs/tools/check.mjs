@@ -15,7 +15,8 @@ const ok = (cond, msg) => { if (!cond) problems.push(msg); };
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 const exists = (rel) => fs.existsSync(path.join(ROOT, rel));
 const REPO = 'https://github.com/speai/llm-quantization-benchmark';
-const SLUGS = { tb: 'terminal-bench', ds: 'deepswe', fc: 'frontiercode', nl: 'nl2repo', apex: 'apex-agents', work: 'work360', auto: 'automationbench', health: 'healthbench', gpqa: 'gpqa', chart: 'chartography', video: 'videoindex', brief: 'aa-briefcase' };
+const SLUGS = { tb: 'terminal-bench', ds: 'deepswe', fc: 'frontiercode', nl: 'nl2repo', apex: 'apex-agents', work: 'work360', auto: 'automationbench', health: 'healthbench', gpqa: 'gpqa', chart: 'chartography', video: 'videoindex', brief: 'aa-briefcase', gdp: 'gdp-pdf', tbs: 'terminal-bench-science', hle: 'hle-diamond' };
+const NB = 15;
 
 // ---------- data ----------
 const data = JSON.parse(read('data/matrix4d.json'));
@@ -23,11 +24,13 @@ ok(data.repo === REPO, 'data.repo does not point to the renamed repository');
 ok(data.counts.tiers === data.tiers.length, 'counts.tiers mismatch');
 ok(data.tiers.length === 64, `expected 64 tiers, got ${data.tiers.length}`);
 ok(data.models.length === 5, `expected 5 models, got ${data.models.length}`);
-ok(data.benchmarks.length === 12, 'expected 12 benchmarks');
+ok(data.counts.benchmarks === NB && data.benchmarks.length === NB, `expected ${NB} benchmarks, got ${data.benchmarks.length}`);
+ok(new Set(data.benchmarks.map((b) => b.key)).size === NB, 'benchmark keys must be unique');
+for (const k of ['gdp', 'tbs', 'hle']) ok(data.benchmarks.some((b) => b.key === k), 'missing new benchmark ' + k);
 ok(!data.models.some((m) => /Inkling/i.test(m.name)), 'Inkling2 Mini must be removed from models');
 ok(!data.tiers.some((t) => /Inkling/i.test(t.model)), 'Inkling2 Mini tiers must be removed');
 ok(!JSON.stringify(data.composite.unifiedRef.tiers).includes('Inkling'), 'Inkling2 Mini must be removed from unifiedRef');
-ok(data.sourceVerified === data.dataChecked && data.dataChecked === '2026-12-21', 'source verification date missing/mismatch');
+ok(data.sourceVerified === data.dataChecked && data.dataChecked === '2026-12-22', 'source verification date missing/mismatch');
 ok(data.predecessor === 'https://github.com/lifeidle/llm-quant-benchmarks', 'predecessor note missing');
 ok(!data.models.some((m) => /Mistral 5 Flash|M5-Flash|422B/.test(m.name)), 'Mistral 5 Flash 422B must be removed');
 ok(!data.tiers.some((t) => /Mistral 5 Flash|M5-Flash|422B/.test(t.model)), 'M5-Flash tiers must be removed');
@@ -37,7 +40,8 @@ ok(ref && ref.q === 'UD-Q2_K_XL' && ref.provider === 'Unsloth Dynamic v3.1' && r
 ok(ref && data.models.every((m) => ref.tiers[m.name]), 'unifiedRef missing a model mapping');
 ok(ref && Object.keys(ref.tiers).length === data.models.length, 'unifiedRef has extra or missing model keys');
 
-// purpose mini-composites: partition the 12 benchmarks into use-case groups
+// purpose mini-composites: partition the 15 benchmarks into 3 use-case groups of 5
+// (keep the per-benchmark 5-model coverage checks below)
 const topicDefs = (data.composite && data.composite.topics) || [];
 const topicKeys = new Set();
 const topicItems = [];
@@ -48,16 +52,34 @@ for (const t of topicDefs) {
     ok(t.name && t.name[lang], `topic ${t.key} missing name.${lang}`);
     ok(t.desc && t.desc[lang], `topic ${t.key} missing desc.${lang}`);
   }
-  ok(Array.isArray(t.items) && t.items.length >= 2, `topic ${t.key} needs at least 2 benchmarks`);
+  ok(Array.isArray(t.items) && t.items.length === 5, `topic ${t.key} should contain 5 benchmarks`);
   for (const k of t.items || []) {
     ok(data.benchmarks.some((b) => b.key === k), `topic ${t.key} references unknown benchmark ${k}`);
     topicItems.push(k);
   }
 }
 ok(topicDefs.length === 3, `expected 3 purpose mini-composites, got ${topicDefs.length}`);
-ok(topicItems.length === data.benchmarks.length && new Set(topicItems).size === data.benchmarks.length, 'purpose mini-composites must partition all 12 benchmarks (no overlap / no omission)');
+ok(topicItems.length === data.benchmarks.length && new Set(topicItems).size === data.benchmarks.length, `purpose mini-composites must partition all ${NB} benchmarks (no overlap / no omission)`);
 
 const comp = computeComposites(data);
+// deliberate coverage / score checks for the 3 AA additions
+const expectedNew = {
+  gdp: { 'Qwen4-35B-A3B': 15.6, 'Qwen3.8-Flash-Next': 15.6, 'Qwen3.8-27B': 16.4, 'Muse Glimmer 1.5-30B': 26.8, 'Mistral 5 Nano 95B': 23.6 },
+  tbs: { 'Qwen4-35B-A3B': 5.2, 'Qwen3.8-Flash-Next': 7.1, 'Qwen3.8-27B': 0.5, 'Muse Glimmer 1.5-30B': 18.1, 'Mistral 5 Nano 95B': 18.1 },
+  hle: { 'Qwen4-35B-A3B': 11.1, 'Qwen3.8-Flash-Next': 16.3, 'Qwen3.8-27B': 15.3, 'Muse Glimmer 1.5-30B': 24.7, 'Mistral 5 Nano 95B': 24.6 },
+};
+for (const k of Object.keys(expectedNew)) for (const m of data.models) ok(m.scores[k] === expectedNew[k][m.name], `new benchmark ${k} score wrong for ${m.name}`);
+const expectedCov = { 'Qwen4-35B-A3B': 15, 'Qwen3.8-Flash-Next': 15, 'Qwen3.8-27B': 15, 'Muse Glimmer 1.5-30B': 8, 'Mistral 5 Nano 95B': 6 };
+for (const m of data.models) ok(comp.models[m.name].cov === expectedCov[m.name], `coverage wrong for ${m.name}: ${comp.models[m.name].cov}`);
+const totalOfficial = data.models.reduce((n, m) => n + data.benchmarks.filter((b) => officialOf(m, b) != null).length, 0);
+ok(totalOfficial === 59, `expected 59 official-score values, got ${totalOfficial}`);
+for (const k of Object.keys(expectedNew)) {
+  const b = data.benchmarks.find((x) => x.key === k);
+  const urls = new Set((b.sources || []).map((s) => s.url));
+  ok(urls.has('https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B') && urls.has('https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview'), `new benchmark ${k} must cite both Meta and Mistral model cards`);
+  const covModels = new Set((b.sources || []).flatMap((s) => s.models || []));
+  ok(data.models.every((m) => covModels.has(m.name)), `new benchmark ${k} sources must cover all 5 models`);
+}
 for (const b of data.benchmarks) ok(comp.max[b.key] > 0, 'no official score for benchmark ' + b.key);
 for (const m of data.models) {
   const cm = comp.models[m.name];
@@ -113,7 +135,9 @@ for (const pid of Object.keys(data.panelMeta || {})) {
 }
 ok(data.verification && data.verification.date === data.dataChecked, 'verification.date mismatch');
 ok(data.verification && data.verification.summary && data.verification.summary.zh && data.verification.summary.en, 'verification.summary missing');
-ok(Array.isArray(data.verification && data.verification.discrepancies) && data.verification.discrepancies.length >= 4, 'verification.discrepancies too few');
+ok(Array.isArray(data.verification && data.verification.discrepancies) && data.verification.discrepancies.length >= 5, 'verification.discrepancies too few');
+ok(/59/.test(data.verification.summary.zh) && /59/.test(data.verification.summary.en), 'verification.summary missing 59 official scores');
+ok(data.verification.discrepancies.some((x) => x.id === 'aa-three-new'), 'missing AA third-party discrepancy note for the 3 new benchmarks');
 for (const d of (data.verification && data.verification.discrepancies) || []) {
   for (const lang of ['zh', 'en']) {
     ok(d.title && d.title[lang], `discrepancy ${d.id} missing title.${lang}`);
@@ -155,6 +179,8 @@ for (const f of ['vramTier', 'quantFamily', 'provider', 'providerEn', 'bits', 'b
 }
 for (const lang of ['zh', 'en']) {
   for (const k of ['compCov', 'compAxis', 'partialTip', 'metricComp', 'sweetPt']) ok(data.labels[lang] && data.labels[lang][k], `labels missing ${lang}.${k}`);
+  ok(data.labels[lang].metricComp.includes(String(NB)), `labels ${lang}.metricComp must mention ${NB} benchmarks`);
+  ok(data.labels[lang].partialTip.includes(`${NB}/${NB}`), `labels ${lang}.partialTip must mention ${NB}/${NB} coverage`);
   ok(data.labels[lang] && !/24GB|24 GB/.test(JSON.stringify(data.labels[lang])), `labels ${lang} still mention 24GB`);
   ok(data.labels[lang] && Object.keys(data.labels[lang]).length >= 20, 'labels too few for ' + lang);
 }
@@ -167,7 +193,7 @@ for (const [rel, lang, canonical] of [['index.html', 'zh', 'https://quant.specul
   ok(!h.includes('<!--PK_DATA-->'), rel + ': PK_DATA placeholder not replaced');
   ok(!h.includes('<!--PK_METRICS-->'), rel + ': PK_METRICS placeholder not replaced');
   ok(!h.includes('<!--PK_MINI-->'), rel + ': PK_MINI placeholder not replaced');
-  ok((h.match(/class="pk-minicard"/g) || []).length === data.benchmarks.length, rel + ': 12 mini benchmark cards missing');
+  ok((h.match(/class="pk-minicard"/g) || []).length === data.benchmarks.length, rel + `: ${NB} mini benchmark cards missing`);
   for (const b of data.benchmarks) ok(h.includes(`data-mini="${b.key}"`) && h.includes(`${lang === 'en' ? '/en' : ''}/benchmark/${SLUGS[b.key]}.html`), rel + ': mini card missing for ' + b.key);
   ok(h.includes(REPO), rel + ': renamed repo link missing');
   ok(!h.includes('speai/quant'), rel + ': old repo link still present');
@@ -182,6 +208,8 @@ for (const [rel, lang, canonical] of [['index.html', 'zh', 'https://quant.specul
   ok(h.includes('/benchmark/#ledger') || h.includes('/en/benchmark/#ledger'), rel + ': source ledger anchor missing');
   ok(h.includes('来源台账') || h.includes('Source ledger'), rel + ': source ledger wording missing');
   ok(h.includes('UD-Q2_K_XL'), rel + ': unified reference tier not mentioned');
+  ok(h.includes(`${NB} 项基准`) || h.includes(`${NB} benchmarks`), rel + ': 15-benchmark copy missing');
+  ok(h.includes('8/15') || h.includes('8/15'), rel + ': 15-benchmark coverage copy missing');
   const m = h.match(/<script id="pkData" type="application\/json">([\s\S]*?)<\/script>/);
   ok(!!m, rel + ': pkData missing');
   if (m) {
@@ -218,7 +246,7 @@ for (const [rel, lang, canonical] of [['index.html', 'zh', 'https://quant.specul
     }
   }
   ok(h.includes(`<link href="${canonical}" rel="canonical"/>`), rel + ': canonical wrong');
-  ok(h.indexOf('id="chart"') > 0 && h.indexOf('id="chart"') < h.indexOf('id="benchmarks"') && h.indexOf('id="benchmarks"') < h.indexOf('id="filters"') && h.indexOf('id="filters"') < h.indexOf('id="about"'), rel + ': homepage order must be chart → 12 benchmark minis → collapsible deep-dive → about');
+  ok(h.indexOf('id="chart"') > 0 && h.indexOf('id="chart"') < h.indexOf('id="benchmarks"') && h.indexOf('id="benchmarks"') < h.indexOf('id="filters"') && h.indexOf('id="filters"') < h.indexOf('id="about"'), rel + ': homepage order must be chart → benchmark minis → collapsible deep-dive → about');
   ok(h.indexOf('id="pkMetric"') > h.indexOf('id="chart"') && h.indexOf('id="pkMetric"') < h.indexOf('id="pkPlot"'), rel + ': benchmark task picker must sit above the main chart');
   ok(h.indexOf('id="pkModels"') > h.indexOf('id="chart"') && h.indexOf('id="pkModels"') < h.indexOf('id="pkPlot"'), rel + ': model picker must sit above the main chart');
   ok(h.includes('class="pk-chart-shell"') && h.includes('class="pk-taskcol"') && h.includes('class="pk-charthead"') && h.includes('id="pkChartTitle"') && h.includes('id="pkChartDesc"') && h.includes('class="pk-pick" id="pkPick"') && h.includes('id="pkMiniGrid"'), rel + ': chart shell / task column / chart desc / pick detail / mini grid missing');
@@ -281,7 +309,7 @@ for (const [n, w0, h0] of imgSpecs) {
     ok(w === w0 && h === h0, `${n}.png unexpected size ${w}x${h} (want ${w0}x${h0})`);
   }
 }
-// 12 benchmark thumbnails × 2 languages × 2 themes (SVG + PNG 880×470)
+// 15 benchmark thumbnails × 2 languages × 2 themes (SVG + PNG 880×470)
 for (const lang of ['zh', 'en']) for (const theme of ['light', 'dark']) for (const b of data.benchmarks) {
   const slug = SLUGS[b.key];
   const svgRel = `assets/bench/${lang}-${theme}/${slug}.svg`;
@@ -315,10 +343,10 @@ for (const rm of readmes) {
     ok(fs.existsSync(path.join(rm.imgBase, mm[1])), rm.rel + ': missing referenced image ' + mm[1]);
     reqImages++;
   }
-  ok(reqImages >= 26, rm.rel + ': expected 2 lead images + 12×2 theme small images, got ' + reqImages);
+  ok(reqImages >= 6 + 2 * NB, rm.rel + `: expected 2 lead images + ${NB}×2 theme small images, got ${reqImages}`);
   ok(t.length < 16000, rm.rel + ': README should stay image-first / compact (<16 KB), got ' + t.length);
   ok(t.includes('https://quant.specul.com/'), rm.rel + ': live URL missing');
-  ok(t.includes('64') && t.includes('12') && t.includes('5 模型') || t.includes('5 models'), rm.rel + ': counts missing');
+  ok(t.includes('64') && t.includes(String(NB)) && (t.includes('5 模型') || t.includes('5 models')), rm.rel + ': counts missing');
   ok(t.includes('5 模型') || t.includes('5 models'), rm.rel + ': 5-model count missing');
   ok(!/Inkling/i.test(t), rm.rel + ': removed Inkling2 Mini still mentioned');
   ok(!/78 档|78 tiers|78 个量化档|6 模型|6 models|六模型|Six models|四模型|four models/.test(t), rm.rel + ': stale 6-model / 78-tier copy present');
@@ -332,7 +360,7 @@ for (const rm of readmes) {
   ok(t.includes('UD-Q2_K_XL'), rm.rel + ': unified reference tier missing');
   ok(!/24GB\s*(单卡|预算|内|首选|最优|single-card|budget)/i.test(t), rm.rel + ': 24GB budget wording still present');
   ok(!t.includes('Best tier within 24GB') && !t.includes('24GB 内首选') && !t.includes('M5-Flash†'), rm.rel + ': old M5-Flash / 24GB copy still present');
-  // 12 benchmark small images + links to each standalone page
+  // all benchmark small images + links to each standalone page
   for (const b of data.benchmarks) {
     const slug = SLUGS[b.key];
     ok(t.includes(`${rm.site}benchmark/${slug}.html`), rm.rel + ': missing standalone page link ' + slug);
@@ -363,6 +391,8 @@ for (const rm of readmes) {
     ok(exists(prefix + 'index.html'), 'missing ' + prefix + 'index.html');
     const hub = exists(prefix + 'index.html') ? read(prefix + 'index.html') : '';
     if (hub) {
+      ok(hub.includes('59 个官方分数值') || hub.includes('59 official-score values'), prefix + 'index hub missing 59 official-score count');
+      ok(hub.includes(`${NB} 项基准`) || hub.includes(`${NB} benchmarks`), prefix + 'index hub missing 15-benchmark count');
       ok(hub.includes('量化基准专栏') || hub.includes('Quantization Benchmark Column'), prefix + 'index hub title missing');
       ok(hub.includes('id="idxGrid"') && hub.includes('id="idxVram"') && hub.includes('id="idxMatrix"'), prefix + 'index hub interactive blocks missing');
       ok(hub.includes('核心方法') || hub.includes('Core method'), prefix + 'index hub method missing');
@@ -397,7 +427,7 @@ for (const rm of readmes) {
       ok(h.includes(`<h1>${escForCheck(b.name)}</h1>`), rel + ': h1 wrong');
       ok(h.includes('id="mtChart"') && h.includes('id="mtModels"') && h.includes('id="mtPanels"') && h.includes('id="mtVram"') && h.includes('id="mtRows"'), rel + ': interactive chart/table blocks missing');
       ok(h.includes('估算质量分') || h.includes('estimated quality score'), rel + ': metric heading missing');
-      ok(h.includes('2026-12-21'), rel + ': data check date missing');
+      ok(h.includes('2026-12-22'), rel + ': data check date missing');
       ok(h.includes('bw-srcbox') && h.includes('./index.html#ledger'), rel + ': page source box / ledger link missing');
       ok(h.includes('bw-navcard') && (h.includes('来源</th>') || h.includes('Source</th>')), rel + ': benchmark nav / source column missing');
       ok(!/Inkling/i.test(h), rel + ': removed Inkling2 Mini still mentioned');
@@ -424,7 +454,7 @@ for (const rm of readmes) {
     }
   }
   const sm = read('sitemap.xml');
-  ok((sm.match(/<url>/g) || []).length === 28, 'sitemap should contain 28 urls (2 home + 2 hubs + 24 standalone benchmark pages)');
+  ok((sm.match(/<url>/g) || []).length === 4 + 2 * NB, `sitemap should contain ${4 + 2 * NB} urls (2 home + 2 hubs + ${2 * NB} standalone benchmark pages)`);
   for (const b of data.benchmarks) ok(sm.includes(`/benchmark/${SLUGS[b.key]}.html`) && sm.includes(`/en/benchmark/${SLUGS[b.key]}.html`), 'sitemap missing ' + b.key);
   ok(sm.includes('https://quant.specul.com/benchmark/') && sm.includes('https://quant.specul.com/en/benchmark/'), 'sitemap missing benchmark hubs');
 }

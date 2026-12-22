@@ -17,7 +17,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const data = JSON.parse(read('data/matrix4d.json'));
 const comp = computeComposites(data);
-const BENCH_SLUG = { tb: 'terminal-bench', ds: 'deepswe', fc: 'frontiercode', nl: 'nl2repo', apex: 'apex-agents', work: 'work360', auto: 'automationbench', health: 'healthbench', gpqa: 'gpqa', chart: 'chartography', video: 'videoindex', brief: 'aa-briefcase' };
+const BENCH_SLUG = { tb: 'terminal-bench', ds: 'deepswe', fc: 'frontiercode', nl: 'nl2repo', apex: 'apex-agents', work: 'work360', auto: 'automationbench', health: 'healthbench', gpqa: 'gpqa', chart: 'chartography', video: 'videoindex', brief: 'aa-briefcase', gdp: 'gdp-pdf', tbs: 'terminal-bench-science', hle: 'hle-diamond' };
 const escHtml = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 function topicDefs() {
@@ -45,7 +45,7 @@ function metricButtons(lang) {
   const main = `<button aria-pressed="true" class="pk-metric" data-key="comp">${escHtml(data.labels[lang].metricComp)}</button>`;
   const topicLabel = `<span class="pk-mgroup-label">${en ? 'Purpose mini-composites' : '专题小综合 · 按用途'}</span>`;
   const topicBtns = topics.map((t) => `<button aria-pressed="false" class="pk-metric" data-key="comp_${escHtml(t.key)}">${escHtml(t.name[lang])}</button>`).join('');
-  const benchLabel = `<span class="pk-mgroup-label">${en ? 'Individual benchmarks · 12' : '单项基准 · 12 项'}</span>`;
+  const benchLabel = `<span class="pk-mgroup-label">${en ? 'Individual benchmarks · ' + data.benchmarks.length : '单项基准 · ' + data.benchmarks.length + ' 项'}</span>`;
   const benchBtns = data.benchmarks.map((b) => `<button aria-pressed="false" class="pk-metric" data-key="${escHtml(b.key)}">${escHtml(b.name)}</button>`).join('');
   return main + topicLabel + `<div class="pk-mgroup pk-mgroup-topics">${topicBtns}</div>` + benchLabel + `<div class="pk-mgroup pk-mgroup-bench">${benchBtns}</div>`;
 }

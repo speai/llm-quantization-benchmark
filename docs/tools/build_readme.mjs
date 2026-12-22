@@ -4,7 +4,7 @@
  *   ../README.md（英文，仓库根）与 README.zh.md（中文，docs/）
  *
  * 说明、公式、来源台账、逐档明细全部链接到在线站点；README 只保留：
- * 2 张主图 + 12 项基准小图（每张点进独立页）+ 少量入口链接。
+ * 2 张主图 + 每项基准小图（每张点进独立页）+ 少量入口链接。
  * 用法：node tools/build_readme.mjs
  */
 import fs from 'node:fs';
@@ -18,10 +18,11 @@ const data = JSON.parse(fs.readFileSync(path.join(SITE_ROOT, 'data/matrix4d.json
 const NB = data.benchmarks.length;
 const NM = data.models.length;
 const NT = data.tiers.length;
+const NDISC = (data.verification && data.verification.discrepancies ? data.verification.discrepancies.length : 0);
 const CHECKED = data.dataChecked;
 const REFQ = data.composite.unifiedRef.q;
 const PRED = 'https://github.com/lifeidle/llm-quant-benchmarks';
-const SLUG = { tb: 'terminal-bench', ds: 'deepswe', fc: 'frontiercode', nl: 'nl2repo', apex: 'apex-agents', work: 'work360', auto: 'automationbench', health: 'healthbench', gpqa: 'gpqa', chart: 'chartography', video: 'videoindex', brief: 'aa-briefcase' };
+const SLUG = { tb: 'terminal-bench', ds: 'deepswe', fc: 'frontiercode', nl: 'nl2repo', apex: 'apex-agents', work: 'work360', auto: 'automationbench', health: 'healthbench', gpqa: 'gpqa', chart: 'chartography', video: 'videoindex', brief: 'aa-briefcase', gdp: 'gdp-pdf', tbs: 'terminal-bench-science', hle: 'hle-diamond' };
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const ZH = 'https://quant.specul.com/';
 const EN = 'https://quant.specul.com/en/';
@@ -59,9 +60,9 @@ const meta = {
     smallH: `${NB} benchmarks · small charts`,
     smallLead: `Each small chart uses the unified tier **Unsloth \`${REFQ}\`**: bar = estimated score ÷ the benchmark's top official score (= 100). Click any chart to open its standalone page for parameters, all ${NT} tier rows and official sources. Missing official scores stay blank, never zero-filled.`,
     exploreH: 'Explore',
-    explore: `- **[Interactive matrix](${EN})** — switch benchmark / model, apply 4D filters and lock any tier.\n- **[Benchmark column](${EN}benchmark/)** — ${NB} standalone pages, VRAM matrix, commonality and the [source ledger](${EN}benchmark/#ledger).\n- **[Data sources & verification](${EN}benchmark/#ledger)** — every official score and fidelity panel traced to its publisher URL; verification date ${CHECKED}; 4 documented discrepancies.\n- **[Raw dataset](docs/data/matrix4d.json)** · [Build scripts](docs/tools/) · [Data license](docs/LICENSE-DATA.md) · [Code license](docs/LICENSE).`,
+    explore: `- **[Interactive matrix](${EN})** — switch benchmark / model, apply 4D filters and lock any tier.\n- **[Benchmark column](${EN}benchmark/)** — ${NB} standalone pages, VRAM matrix, commonality and the [source ledger](${EN}benchmark/#ledger).\n- **[Data sources & verification](${EN}benchmark/#ledger)** — every official score and fidelity panel traced to its publisher URL; verification date ${CHECKED}; ${NDISC} documented discrepancies.\n- **[Raw dataset](docs/data/matrix4d.json)** · [Build scripts](docs/tools/) · [Data license](docs/LICENSE-DATA.md) · [Code license](docs/LICENSE).`,
     methodH: 'Read the chart correctly',
-    method: `- **Estimated score(M, Q, T) = official score(M, T) × fidelity(Q) ÷ 100.**\n- **Composite** = equal-weight mean of ${NB} benchmarks normalised to the top official score = 100; partial-coverage models are marked † and never zero-filled.\n- **Directional only:** panels differ across publishers (accuracy retention, task+PPL, Top-1), so compare direction — not citable measured scores. [Read the full method and the 4 discrepancy notes](${EN}benchmark/#ledger).`,
+    method: `- **Estimated score(M, Q, T) = official score(M, T) × fidelity(Q) ÷ 100.**\n- **Composite** = equal-weight mean of ${NB} benchmarks normalised to the top official score = 100; partial-coverage models are marked † and never zero-filled.\n- **Directional only:** panels differ across publishers (accuracy retention, task+PPL, Top-1), so compare direction — not citable measured scores. [Read the full method and the ${NDISC} discrepancy notes](${EN}benchmark/#ledger).`,
     modelsH: 'Models & updates',
     modelsLine: data.models.map((m) => m.name).join(' · '),
     update: `Data checked **${CHECKED}** · This repo continues [lifeidle/llm-quant-benchmarks](${PRED}) (same author); since ${CHECKED}, model, benchmark, tier and source-ledger updates land here.`,
@@ -98,9 +99,9 @@ const meta = {
     smallH: `${NB} 项基准 · 小图一览`,
     smallLead: `每张小图统一用 **Unsloth \`${REFQ}\`** 档：柱长 = 估算分 ÷ 该基准最高官方分（= 100）。点任意小图进入对应基准独立页，查看参数细节、全部 ${NT} 档明细与官方来源。官方未公布的项留空，不补零。`,
     exploreH: '入口',
-    explore: `- **[在线交互首页](${ZH})** — 切换基准任务 / 模型，4D 筛选并锁定任意量化档。\n- **[基准专栏](${ZH}benchmark/)** — ${NB} 项独立页、显存矩阵、机构共同性与[来源台账](${ZH}benchmark/#ledger)。\n- **[数据来源与核验](${ZH}benchmark/#ledger)** — 每个官方分与保真度面板逐条对应发布方 URL；核验日 ${CHECKED}；含 4 条差异记录。\n- **[原始数据](data/matrix4d.json)** · [构建脚本](tools/) · [数据许可](LICENSE-DATA.md) · [代码许可](LICENSE)。`,
+    explore: `- **[在线交互首页](${ZH})** — 切换基准任务 / 模型，4D 筛选并锁定任意量化档。\n- **[基准专栏](${ZH}benchmark/)** — ${NB} 项独立页、显存矩阵、机构共同性与[来源台账](${ZH}benchmark/#ledger)。\n- **[数据来源与核验](${ZH}benchmark/#ledger)** — 每个官方分与保真度面板逐条对应发布方 URL；核验日 ${CHECKED}；含 ${NDISC} 条差异记录。\n- **[原始数据](data/matrix4d.json)** · [构建脚本](tools/) · [数据许可](LICENSE-DATA.md) · [代码许可](LICENSE)。`,
     methodH: '读图口径',
-    method: `- **估算分(M, Q, T) = 官方分(M, T) × 保真度(Q) ÷ 100。**\n- **综合分** = ${NB} 项基准各自以最高官方分 = 100 归一化后的等权平均；部分覆盖模型标 †，缺项不补零。\n- **只判方向**：各发布方面板不同（准确率保持率 / 任务+PPL / Top-1），不引用绝对分。 [查看完整方法与 4 条差异记录](${ZH}benchmark/#ledger)。`,
+    method: `- **估算分(M, Q, T) = 官方分(M, T) × 保真度(Q) ÷ 100。**\n- **综合分** = ${NB} 项基准各自以最高官方分 = 100 归一化后的等权平均；部分覆盖模型标 †，缺项不补零。\n- **只判方向**：各发布方面板不同（准确率保持率 / 任务+PPL / Top-1），不引用绝对分。 [查看完整方法与 ${NDISC} 条差异记录](${ZH}benchmark/#ledger)。`,
     modelsH: '模型与更新',
     modelsLine: data.models.map((m) => m.name).join(' · '),
     update: `数据核验 **${CHECKED}** · 本仓接续 [lifeidle/llm-quant-benchmarks](${PRED})（同一作者）；自 ${CHECKED} 起，模型、基准、量化档与来源台账均在本仓更新。`,

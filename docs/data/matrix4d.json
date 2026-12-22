@@ -7,9 +7,9 @@
   "site": "https://quant.specul.com/",
   "repo": "https://github.com/speai/llm-quantization-benchmark",
   "upstream": "https://models.specul.com/benchmark/",
-  "dataChecked": "2026-12-21",
-  "pageUpdated": "2026-12-21",
-  "generated": "2026-12-21",
+  "dataChecked": "2026-12-22",
+  "pageUpdated": "2026-12-22",
+  "generated": "2026-12-22",
   "license": {
     "code": "MIT",
     "data": "CC BY 4.0"
@@ -17,7 +17,7 @@
   "counts": {
     "tiers": 64,
     "models": 5,
-    "benchmarks": 12
+    "benchmarks": 15
   },
   "benchmarks": [
     {
@@ -511,6 +511,147 @@
         "zh": "数值为发布方原权重（BF16 等）官方表同名项；空白 = 官方未公布，不补零、不拿别家口径凑数。",
         "en": "Values are same-name items from publishers' original-weight official tables; blank = not published, never zero-filled or substituted."
       }
+    },
+    {
+      "key": "gdp",
+      "name": "GDP.pdf",
+      "elo": false,
+      "desc": {
+        "zh": "Artificial Analysis 的专业文档／PDF 长文档理解评测：阅读长篇专业文档并完成相应任务，按准确率计分。",
+        "en": "Artificial Analysis benchmark for professional PDF document understanding: reading long professional documents and completing tasks, scored by accuracy."
+      },
+      "protocol": {
+        "zh": "PDF 专业文档理解准确率（越高越好）",
+        "en": "Professional PDF document-understanding accuracy (higher is better)"
+      },
+      "sourceUrl": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+      "sourceLabel": {
+        "zh": "Meta / Mistral 官方模型卡（AA v5.0.2 同协议表）",
+        "en": "Meta / Mistral official model cards (AA v5.0.2 shared table)"
+      },
+      "sources": [
+        {
+          "label": {
+            "zh": "Meta 官方模型卡（AA v5.0.2 同协议表）",
+            "en": "Meta official model card (AA v5.0.2 shared table)"
+          },
+          "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+          "models": [
+            "Muse Glimmer 1.5-30B",
+            "Qwen3.8-27B"
+          ]
+        },
+        {
+          "label": {
+            "zh": "Mistral AI 官方模型卡（AA v5.0.2 同协议表）",
+            "en": "Mistral AI official model card (AA v5.0.2 shared table)"
+          },
+          "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+          "models": [
+            "Mistral 5 Nano 95B",
+            "Qwen4-35B-A3B",
+            "Qwen3.8-Flash-Next"
+          ]
+        }
+      ],
+      "sourceNote": {
+        "zh": "数值为 Artificial Analysis v5.0.2 同协议第三方评测，不是模型发布方自测；Muse / Qwen3.8-27B 引自 Meta 官方模型卡，Mistral / Qwen4 / Qwen3.8-Flash-Next 引自 Mistral 官方模型卡（Qwen4 在两表交叉一致）。空白 = 未公布，不补零。",
+        "en": "Values are shared-protocol Artificial Analysis v5.0.2 third-party evaluations, not publisher self-tests: Muse / Qwen3.8-27B come from Meta's official model card; Mistral / Qwen4 / Qwen3.8-Flash-Next come from Mistral's official model card (Qwen4 matches across both). Blank = not published; never zero-filled."
+      }
+    },
+    {
+      "key": "tbs",
+      "name": "Terminal-Bench-Science 0.1",
+      "elo": false,
+      "desc": {
+        "zh": "Artificial Analysis 的科学计算终端 agent 评测：在终端环境中完成科学计算与研究型任务，按任务完成率计分。",
+        "en": "Artificial Analysis terminal-agent benchmark for scientific computing: completing scientific and research tasks in a terminal, scored by task completion rate."
+      },
+      "protocol": {
+        "zh": "科学终端任务得分（越高越好）",
+        "en": "Scientific terminal-task score (higher is better)"
+      },
+      "sourceUrl": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+      "sourceLabel": {
+        "zh": "Meta / Mistral 官方模型卡（AA v5.0.2 同协议表）",
+        "en": "Meta / Mistral official model cards (AA v5.0.2 shared table)"
+      },
+      "sources": [
+        {
+          "label": {
+            "zh": "Meta 官方模型卡（AA v5.0.2 同协议表）",
+            "en": "Meta official model card (AA v5.0.2 shared table)"
+          },
+          "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+          "models": [
+            "Muse Glimmer 1.5-30B",
+            "Qwen3.8-27B"
+          ]
+        },
+        {
+          "label": {
+            "zh": "Mistral AI 官方模型卡（AA v5.0.2 同协议表）",
+            "en": "Mistral AI official model card (AA v5.0.2 shared table)"
+          },
+          "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+          "models": [
+            "Mistral 5 Nano 95B",
+            "Qwen4-35B-A3B",
+            "Qwen3.8-Flash-Next"
+          ]
+        }
+      ],
+      "sourceNote": {
+        "zh": "数值为 Artificial Analysis v5.0.2 同协议第三方评测，不是模型发布方自测；Muse / Qwen3.8-27B 引自 Meta 官方模型卡，Mistral / Qwen4 / Qwen3.8-Flash-Next 引自 Mistral 官方模型卡（Qwen4 在两表交叉一致）。空白 = 未公布，不补零。",
+        "en": "Values are shared-protocol Artificial Analysis v5.0.2 third-party evaluations, not publisher self-tests: Muse / Qwen3.8-27B come from Meta's official model card; Mistral / Qwen4 / Qwen3.8-Flash-Next come from Mistral's official model card (Qwen4 matches across both). Blank = not published; never zero-filled."
+      }
+    },
+    {
+      "key": "hle",
+      "name": "HLE-Diamond",
+      "elo": false,
+      "desc": {
+        "zh": "Humanity's Last Exam（HLE）的高难度 Diamond 子集，由 Artificial Analysis 在闭卷、无工具条件下评测，按准确率计分。",
+        "en": "The hard Diamond subset of Humanity's Last Exam (HLE), run by Artificial Analysis closed-book and without tools, scored by accuracy."
+      },
+      "protocol": {
+        "zh": "闭卷知识推理准确率（越高越好）",
+        "en": "Closed-book knowledge-reasoning accuracy (higher is better)"
+      },
+      "sourceUrl": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+      "sourceLabel": {
+        "zh": "Meta / Mistral 官方模型卡（AA v5.0.2 同协议表）",
+        "en": "Meta / Mistral official model cards (AA v5.0.2 shared table)"
+      },
+      "sources": [
+        {
+          "label": {
+            "zh": "Meta 官方模型卡（AA v5.0.2 同协议表）",
+            "en": "Meta official model card (AA v5.0.2 shared table)"
+          },
+          "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+          "models": [
+            "Muse Glimmer 1.5-30B",
+            "Qwen3.8-27B"
+          ]
+        },
+        {
+          "label": {
+            "zh": "Mistral AI 官方模型卡（AA v5.0.2 同协议表）",
+            "en": "Mistral AI official model card (AA v5.0.2 shared table)"
+          },
+          "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+          "models": [
+            "Mistral 5 Nano 95B",
+            "Qwen4-35B-A3B",
+            "Qwen3.8-Flash-Next"
+          ]
+        }
+      ],
+      "sourceNote": {
+        "zh": "数值为 Artificial Analysis v5.0.2 同协议第三方评测，不是模型发布方自测；Muse / Qwen3.8-27B 引自 Meta 官方模型卡，Mistral / Qwen4 / Qwen3.8-Flash-Next 引自 Mistral 官方模型卡（Qwen4 在两表交叉一致）。空白 = 未公布，不补零。",
+        "en": "Values are shared-protocol Artificial Analysis v5.0.2 third-party evaluations, not publisher self-tests: Muse / Qwen3.8-27B come from Meta's official model card; Mistral / Qwen4 / Qwen3.8-Flash-Next come from Mistral's official model card (Qwen4 matches across both). Blank = not published; never zero-filled."
+      }
     }
   ],
   "models": [
@@ -528,7 +669,10 @@
         "health": 47.4,
         "gpqa": 86.9,
         "chart": 27.8,
-        "video": 52.9
+        "video": 52.9,
+        "gdp": 15.6,
+        "tbs": 5.2,
+        "hle": 11.1
       },
       "elo": {
         "brief": 1486
@@ -544,8 +688,8 @@
         "en": "Qwen official original-weight table (reproduced by Unsloth)"
       },
       "officialNote": {
-        "zh": "12 项逐项对照 2026-12-21；与 Meta 对照表存在 2 项版本差异（DeepSWE / AA-Briefcase），本矩阵以 Qwen 原表为准。",
-        "en": "All 12 values checked 2026-12-21; Meta's comparison table differs on two items (DeepSWE / AA-Briefcase), so Qwen's own table is authoritative here."
+        "zh": "15 项逐项对照 2026-12-22；前 12 项与 Meta 对照表存在 2 项版本差异（DeepSWE / AA-Briefcase），本矩阵以 Qwen 原表为准；新增 GDP.pdf / Terminal-Bench-Science 0.1 / HLE-Diamond 取自 AA v5.0.2 同协议表（Meta / Mistral 官方模型卡），Qwen 官方主表未单列。",
+        "en": "All 15 values checked 2026-12-22; the original 12 follow Qwen's table where Meta differs on two items (DeepSWE / AA-Briefcase); the three new AA items (GDP.pdf / Terminal-Bench-Science 0.1 / HLE-Diamond) come from AA v5.0.2 tables in Meta / Mistral cards, not Qwen's own table."
       }
     },
     {
@@ -562,7 +706,10 @@
         "health": 34.8,
         "gpqa": 91.7,
         "chart": 24.6,
-        "video": 51.4
+        "video": 51.4,
+        "gdp": 15.6,
+        "tbs": 7.1,
+        "hle": 16.3
       },
       "elo": {
         "brief": 1567
@@ -578,8 +725,8 @@
         "en": "Qwen official original-weight table (reproduced by Unsloth)"
       },
       "officialNote": {
-        "zh": "12 项逐项对照 2026-12-21；与 Qwen4 / 27B 同一张同协议表。",
-        "en": "All 12 values checked 2026-12-21 on the same shared-protocol table as Qwen4 / 27B."
+        "zh": "15 项逐项对照 2026-12-22；前 12 项与 Qwen4 / 27B 同一张 Qwen 同协议表；新增 3 项取自 AA v5.0.2 同协议表（Mistral 官方模型卡），Qwen 官方主表未单列。",
+        "en": "All 15 values checked 2026-12-22; the original 12 follow the same Qwen shared-protocol table as Qwen4 / 27B; the three new AA items come from the AA v5.0.2 table on Mistral's card, not Qwen's own table."
       }
     },
     {
@@ -596,7 +743,10 @@
         "health": 29.8,
         "gpqa": 89.2,
         "chart": 27.8,
-        "video": 51.9
+        "video": 51.9,
+        "gdp": 16.4,
+        "tbs": 0.5,
+        "hle": 15.3
       },
       "elo": {
         "brief": 1391
@@ -612,8 +762,8 @@
         "en": "Qwen official original-weight table (reproduced by Unsloth)"
       },
       "officialNote": {
-        "zh": "12 项逐项对照 2026-12-21；DeepSWE 取 Qwen 原表 42.2（Meta 对照表为 49.1，属不同版本口径）。",
-        "en": "All 12 values checked 2026-12-21; DeepSWE uses Qwen's 42.2 (Meta's table lists 49.1 under different settings)."
+        "zh": "15 项逐项对照 2026-12-22；前 12 项中 DeepSWE 取 Qwen 原表 42.2（Meta 对照表为 49.1，属不同版本口径）；新增 3 项取自 Meta 官方模型卡 AA v5.0.2 同协议表，Qwen 官方主表未单列。",
+        "en": "All 15 values checked 2026-12-22; DeepSWE uses Qwen's 42.2 (Meta's table lists 49.1 under different settings); the three new AA items come from the AA v5.0.2 table on Meta's card, not Qwen's own table."
       }
     },
     {
@@ -632,7 +782,10 @@
         "tb": 34.9,
         "ds": 74.1,
         "fc": 26.2,
-        "auto": 65
+        "auto": 65,
+        "gdp": 26.8,
+        "tbs": 18.1,
+        "hle": 24.7
       },
       "elo": {
         "brief": 1547
@@ -646,8 +799,8 @@
         "en": "Meta official benchmark table (reproduced by Unsloth)"
       },
       "officialNote": {
-        "zh": "5 项同名项已对照 2026-12-21；AA-Briefcase 为 Meta 同表 Elo；其余 7 项官方未公布，不补零。",
-        "en": "5 same-name items checked 2026-12-21; AA-Briefcase Elo is from the same Meta table; 7 unreported items are left blank."
+        "zh": "8 项同名项已对照 2026-12-22：原 5 项来自 Meta 对照表（含 AA-Briefcase Elo），新增 GDP.pdf / Terminal-Bench-Science 0.1 / HLE-Diamond 取 Meta 模型卡 AA v5.0.2 同协议表；其余 7 项官方未公布，不补零。",
+        "en": "8 same-name items checked 2026-12-22: the original 5 from Meta's comparison table (including AA-Briefcase Elo), plus GDP.pdf / Terminal-Bench-Science 0.1 / HLE-Diamond from the AA v5.0.2 table on Meta's model card; the remaining 7 are left blank."
       }
     },
     {
@@ -665,7 +818,10 @@
       "scores": {
         "tb": 32.8,
         "fc": 28.2,
-        "auto": 70.2
+        "auto": 70.2,
+        "gdp": 23.6,
+        "tbs": 18.1,
+        "hle": 24.6
       },
       "org": "Mistral AI × NVIDIA",
       "release": "2026-12-17",
@@ -676,8 +832,8 @@
         "en": "Mistral AI official model card (Hugging Face)"
       },
       "officialNote": {
-        "zh": "3 项主表 AA 同协议项已核对 2026-12-21；模型卡上的 AA-Briefcase 54.6 是 0–100 指数而非 Elo（且与 Elo 量纲不同），故不纳入。",
-        "en": "3 AA shared-protocol items from the main table checked 2026-12-21; the card's AA-Briefcase 54.6 is a 0–100 index, not Elo, so it is excluded."
+        "zh": "6 项主表 AA 同协议项已核对 2026-12-22（含新增 GDP.pdf / Terminal-Bench-Science 0.1 / HLE-Diamond）；模型卡上的 AA-Briefcase 54.6 是 0–100 指数而非 Elo，故不纳入。",
+        "en": "6 AA shared-protocol items from the main table checked 2026-12-22 (including the new GDP.pdf / Terminal-Bench-Science 0.1 / HLE-Diamond); the card's AA-Briefcase 54.6 is a 0–100 index, not Elo, so it is excluded."
       }
     }
   ],
@@ -2123,12 +2279,12 @@
       "tiersTotal": "档",
       "compCov": "综合覆盖",
       "compAxis": "估算综合分 ↑",
-      "partialTip": "† 部分覆盖：综合分只含该模型已公布的基准项（不补零，不与 12/12 模型直接横比）",
+      "partialTip": "† 部分覆盖：综合分只含该模型已公布的基准项（不补零，不与 15/15 模型直接横比）",
       "topicCov": "专题覆盖",
       "topicAxis": "估算专题分 ↑",
       "partialTipTopic": "† 部分覆盖：专题小综合只含该模型在本专题已公布的基准项（不补零，不与全覆盖模型直接横比）",
       "topicMissing": "本专题无官方分",
-      "metricComp": "★ 综合分 · 12 项归一化"
+      "metricComp": "★ 综合分 · 15 项归一化"
     },
     "en": {
       "all": "All",
@@ -2151,12 +2307,12 @@
       "tiersTotal": "tiers",
       "compCov": "Composite coverage",
       "compAxis": "Estimated composite ↑",
-      "partialTip": "† Partial coverage: composite averages only the benchmarks the model reports (no zero-fill; not comparable with 12/12 models)",
+      "partialTip": "† Partial coverage: composite averages only the benchmarks the model reports (no zero-fill; not comparable with 15/15 models)",
       "topicCov": "Topic coverage",
       "topicAxis": "Estimated topic ↑",
       "partialTipTopic": "† Partial coverage: this mini-composite averages only the benchmarks the model reports in this topic (no zero-fill; not comparable with full-coverage models)",
       "topicMissing": "No official score in this topic",
-      "metricComp": "★ Composite · 12-bench mean"
+      "metricComp": "★ Composite · 15-bench mean"
     }
   },
   "predecessor": "https://github.com/lifeidle/llm-quant-benchmarks",
@@ -2204,10 +2360,16 @@
           "en": "Long-horizon coding"
         },
         "desc": {
-          "zh": "面向多步骤、长链条软件工程：终端 agentic 任务、仓库级修复、复杂约束代码生成与自然语言建仓。",
-          "en": "Purpose: long-horizon software engineering — terminal agentic tasks, repo-level fixes, constrained code generation and NL-to-repo builds."
+          "zh": "面向多步骤、长链条软件工程：终端 agentic 任务、仓库级修复、复杂约束代码生成、自然语言建仓与科学计算终端任务。",
+          "en": "Purpose: long-horizon software engineering — terminal agentic tasks, repo-level fixes, constrained code generation, NL-to-repo builds and scientific terminal tasks."
         },
-        "items": ["tb", "ds", "fc", "nl"]
+        "items": [
+          "tb",
+          "ds",
+          "fc",
+          "nl",
+          "tbs"
+        ]
       },
       {
         "key": "agent",
@@ -2216,10 +2378,16 @@
           "en": "Agents & workflow automation"
         },
         "desc": {
-          "zh": "面向工具调用与多步骤业务流程：agentic 综合任务、真实工作流、流程自动化与专业办公交付。",
-          "en": "Purpose: tool use and multi-step business workflows — agentic tasks, realistic workflows, process automation and professional deliverables."
+          "zh": "面向工具调用与多步骤业务流程：agentic 综合任务、真实工作流、流程自动化、专业办公交付与 PDF 长文档理解。",
+          "en": "Purpose: tool use and multi-step business workflows — agentic tasks, realistic workflows, process automation, professional deliverables and PDF document understanding."
         },
-        "items": ["apex", "work", "auto", "brief"]
+        "items": [
+          "apex",
+          "work",
+          "auto",
+          "brief",
+          "gdp"
+        ]
       },
       {
         "key": "knowledge",
@@ -2228,10 +2396,16 @@
           "en": "Knowledge & multimodal"
         },
         "desc": {
-          "zh": "面向专业问答与视觉/视频理解：医学与研究生级知识问答，以及图表和视频内容理解。",
-          "en": "Purpose: expert knowledge and multimodal understanding — medical and graduate-level QA, chart reading and video comprehension."
+          "zh": "面向专业问答、高难度推理与视觉/视频理解：医学与研究生级知识、闭卷高难推理，以及图表和视频内容理解。",
+          "en": "Purpose: expert knowledge, hard reasoning and multimodal understanding — medical and graduate-level QA, difficult closed-book reasoning, chart reading and video comprehension."
         },
-        "items": ["health", "gpqa", "chart", "video"]
+        "items": [
+          "health",
+          "gpqa",
+          "chart",
+          "video",
+          "hle"
+        ]
       }
     ]
   },
@@ -2377,12 +2551,12 @@
       }
     }
   },
-  "sourceVerified": "2026-12-21",
+  "sourceVerified": "2026-12-22",
   "verification": {
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "summary": {
-      "zh": "官方原分共 44 个数值（5 模型 × 12 项中已公布项），逐项对照发布方页面；保真度 64 档来自 10 个发布方面板，主面板逐行复核；全部来源链接均在 2026-12-21 实际打开核对。核验只保证转录与口径标注一致，不代表本站独立复现。",
-      "en": "44 official-score values (published cells across 5 models × 12 benchmarks) were checked against publisher pages; 64 fidelity tiers come from 10 publisher panels, with primary panels verified row-by-row; every source link was opened and checked on 2026-12-21. Verification means accurate transcription and labeling, not independent reproduction."
+      "zh": "官方原分共 59 个数值（5 模型 × 15 项中已公布项），逐项对照发布方页面或官方模型卡；其中新增 GDP.pdf / Terminal-Bench-Science 0.1 / HLE-Diamond 为 AA v5.0.2 同协议第三方评测，数值引自 Meta / Mistral 官方模型卡（Qwen 主表未单列）。保真度 64 档来自 10 个发布方面板，主面板逐行复核；全部来源链接均在 2026-12-22 实际打开核对。核验只保证转录与口径标注一致，不代表本站独立复现。",
+      "en": "59 official-score values (published cells across 5 models × 15 benchmarks) were checked against publisher pages or official model cards; the three new items GDP.pdf / Terminal-Bench-Science 0.1 / HLE-Diamond are shared-protocol AA v5.0.2 third-party evaluations taken from Meta / Mistral model cards (not Qwen's own table). 64 fidelity tiers come from 10 publisher panels, with primary panels verified row-by-row; every source link was opened and checked on 2026-12-22. Verification means accurate transcription and labeling, not independent reproduction."
     },
     "discrepancies": [
       {
@@ -2428,9 +2602,21 @@
           "en": "Partial coverage is never zero-filled"
         },
         "body": {
-          "zh": "Muse 官方只公布 5 项同名分，Nano 只公布 3 项 AA 同协议分；其余 7 / 9 项保持空白，综合分只对已公布项平均并标覆盖 5/12、3/12，不与 12/12 模型直接横比。",
-          "en": "Muse publishes 5 same-name scores and Nano 3 AA shared-protocol scores; the remaining 7 / 9 cells stay blank. Composite averages only reported items and marks 5/12 or 3/12 coverage, never compared head-to-head with 12/12 models."
+          "zh": "Muse 官方只公布 8 项同名分，Nano 只公布 6 项 AA 同协议分；其余 7 / 9 项保持空白，综合分只对已公布项平均并标覆盖 8/15、6/15，不与 15/15 模型直接横比。",
+          "en": "Muse publishes 8 same-name scores and Nano 6 AA shared-protocol scores; the remaining 7 / 9 cells stay blank. Composite averages only reported items and marks 8/15 or 6/15 coverage, never compared head-to-head with 15/15 models."
         }
+      },
+      {
+        "id": "aa-three-new",
+        "title": {
+          "zh": "新增 3 项为 AA v5.0.2 同协议第三方评测",
+          "en": "Three new items are shared-protocol AA v5.0.2 third-party evaluations"
+        },
+        "body": {
+          "zh": "GDP.pdf、Terminal-Bench-Science 0.1、HLE-Diamond 来自 Artificial Analysis v5.0.2 同一协议表；Muse / Qwen3.8-27B 的数值引自 Meta 官方模型卡，Mistral / Qwen4 / Qwen3.8-Flash-Next 的数值引自 Mistral 官方模型卡（Qwen4 两表一致）。Qwen 三款模型自家主表未单列这 3 项，因此来源台账按“AA 第三方同协议”标注，不冒充发布方自测；空白不补零。",
+          "en": "GDP.pdf, Terminal-Bench-Science 0.1 and HLE-Diamond come from one shared Artificial Analysis v5.0.2 table: Muse / Qwen3.8-27B values are cited from Meta's official model card; Mistral / Qwen4 / Qwen3.8-Flash-Next values are cited from Mistral's official model card (Qwen4 agrees across both). Qwen's own tables do not list these three items, so the ledger labels them as shared-protocol AA third-party evaluations rather than publisher self-tests; blanks are never zero-filled."
+        },
+        "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B"
       }
     ]
   }
