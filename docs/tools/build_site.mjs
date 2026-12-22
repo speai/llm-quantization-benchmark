@@ -17,7 +17,13 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const data = JSON.parse(read('data/matrix4d.json'));
 const comp = computeComposites(data);
-const BENCH_SLUG = { tb: 'terminal-bench', ds: 'deepswe', fc: 'frontiercode', nl: 'nl2repo', apex: 'apex-agents', work: 'work360', auto: 'automationbench', health: 'healthbench', gpqa: 'gpqa', chart: 'chartography', video: 'videoindex', brief: 'aa-briefcase', gdp: 'gdp-pdf', tbs: 'terminal-bench-science', hle: 'hle-diamond' };
+const BENCH_SLUG = {
+  tb: 'terminal-bench', ds: 'deepswe', fc: 'frontiercode', nl: 'nl2repo', apex: 'apex-agents',
+  work: 'work360', auto: 'automationbench', health: 'healthbench', gpqa: 'gpqa', chart: 'chartography',
+  video: 'videoindex', brief: 'aa-briefcase', gdp: 'gdp-pdf', tbs: 'terminal-bench-science', hle: 'hle-diamond',
+  critpt: 'critpt-v2', mmmu: 'mmmu-pro', omni_acc: 'aa-omniscience-accuracy', omni_nh: 'aa-omniscience-non-hallucination',
+  mlcr: 'mlcr-aa', osworld: 'osworld-v2-1', ale: 'agents-last-exam-v1-1', videomme: 'videomme-v2', omnigaia: 'omnilingual-gaia',
+};
 const escHtml = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 function topicDefs() {
@@ -52,15 +58,23 @@ function metricButtons(lang) {
 
 function miniCards(lang) {
   const en = lang === 'en';
-  return data.benchmarks.map((b) => {
+  const card = (b) => {
     const slug = BENCH_SLUG[b.key];
+    if (!slug) throw new Error('missing benchmark slug: ' + b.key);
     const href = `${en ? '/en' : ''}/benchmark/${slug}.html`;
     const cov = data.models.filter((m) => officialOf(m, b) != null).length;
     const open = en ? 'Details →' : '查看明细 →';
     const covLabel = en ? `${cov}/5 models` : `${cov}/5 模型`;
     const title = en ? `${b.name} — open standalone benchmark page` : `${b.name} — 打开基准独立页`;
     return `<a aria-label="${escHtml(title)}" class="pk-minicard" data-key="${b.key}" href="${href}"><div class="pk-minihead"><h3>${escHtml(b.name)}</h3><span class="pk-minicov">${covLabel}</span></div><div class="pk-miniplot" data-mini="${b.key}"></div><div class="pk-minifoot"><span data-minifoot="${b.key}"></span><span class="pk-minigo">${open}</span></div></a>`;
-  }).join('\n');
+  };
+  const blocks = [];
+  for (const t of topicDefs()) {
+    const items = t.items.map((k) => data.benchmarks.find((b) => b.key === k)).filter(Boolean);
+    blocks.push(`<div class="pk-minitopic"><span>${escHtml(t.name[lang])}</span><em>${items.length}</em></div>`);
+    items.forEach((b) => blocks.push(card(b)));
+  }
+  return blocks.join('\n');
 }
 
 function modelsForPk() {

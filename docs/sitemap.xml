@@ -238,4 +238,130 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://quant.specul.com/en/benchmark/hle-diamond.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://quant.specul.com/benchmark/hle-diamond.html"/>
   </url>
+  <url>
+    <loc>https://quant.specul.com/benchmark/critpt-v2.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://quant.specul.com/benchmark/critpt-v2.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quant.specul.com/en/benchmark/critpt-v2.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quant.specul.com/benchmark/critpt-v2.html"/>
+  </url>
+  <url>
+    <loc>https://quant.specul.com/en/benchmark/critpt-v2.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://quant.specul.com/benchmark/critpt-v2.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quant.specul.com/en/benchmark/critpt-v2.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quant.specul.com/benchmark/critpt-v2.html"/>
+  </url>
+  <url>
+    <loc>https://quant.specul.com/benchmark/mmmu-pro.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://quant.specul.com/benchmark/mmmu-pro.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quant.specul.com/en/benchmark/mmmu-pro.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quant.specul.com/benchmark/mmmu-pro.html"/>
+  </url>
+  <url>
+    <loc>https://quant.specul.com/en/benchmark/mmmu-pro.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://quant.specul.com/benchmark/mmmu-pro.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quant.specul.com/en/benchmark/mmmu-pro.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quant.specul.com/benchmark/mmmu-pro.html"/>
+  </url>
+  <url>
+    <loc>https://quant.specul.com/benchmark/aa-omniscience-accuracy.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://quant.specul.com/benchmark/aa-omniscience-accuracy.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quant.specul.com/en/benchmark/aa-omniscience-accuracy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quant.specul.com/benchmark/aa-omniscience-accuracy.html"/>
+  </url>
+  <url>
+    <loc>https://quant.specul.com/en/benchmark/aa-omniscience-accuracy.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://quant.specul.com/benchmark/aa-omniscience-accuracy.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quant.specul.com/en/benchmark/aa-omniscience-accuracy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quant.specul.com/benchmark/aa-omniscience-accuracy.html"/>
+  </url>
+  <url>
+    <loc>https://quant.specul.com/benchmark/aa-omniscience-non-hallucination.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://quant.specul.com/benchmark/aa-omniscience-non-hallucination.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quant.specul.com/en/benchmark/aa-omniscience-non-hallucination.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quant.specul.com/benchmark/aa-omniscience-non-hallucination.html"/>
+  </url>
+  <url>
+    <loc>https://quant.specul.com/en/benchmark/aa-omniscience-non-hallucination.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://quant.specul.com/benchmark/aa-omniscience-non-hallucination.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quant.specul.com/en/benchmark/aa-omniscience-non-hallucination.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quant.specul.com/benchmark/aa-omniscience-non-hallucination.html"/>
+  </url>
+  <url>
+    <loc>https://quant.specul.com/benchmark/mlcr-aa.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://quant.specul.com/benchmark/mlcr-aa.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quant.specul.com/en/benchmark/mlcr-aa.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quant.specul.com/benchmark/mlcr-aa.html"/>
+  </url>
+  <url>
+    <loc>https://quant.specul.com/en/benchmark/mlcr-aa.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://quant.specul.com/benchmark/mlcr-aa.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quant.specul.com/en/benchmark/mlcr-aa.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quant.specul.com/benchmark/mlcr-aa.html"/>
+  </url>
+  <url>
+    <loc>https://quant.specul.com/benchmark/osworld-v2-1.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://quant.specul.com/benchmark/osworld-v2-1.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quant.specul.com/en/benchmark/osworld-v2-1.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quant.specul.com/benchmark/osworld-v2-1.html"/>
+  </url>
+  <url>
+    <loc>https://quant.specul.com/en/benchmark/osworld-v2-1.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://quant.specul.com/benchmark/osworld-v2-1.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quant.specul.com/en/benchmark/osworld-v2-1.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quant.specul.com/benchmark/osworld-v2-1.html"/>
+  </url>
+  <url>
+    <loc>https://quant.specul.com/benchmark/agents-last-exam-v1-1.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://quant.specul.com/benchmark/agents-last-exam-v1-1.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quant.specul.com/en/benchmark/agents-last-exam-v1-1.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quant.specul.com/benchmark/agents-last-exam-v1-1.html"/>
+  </url>
+  <url>
+    <loc>https://quant.specul.com/en/benchmark/agents-last-exam-v1-1.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://quant.specul.com/benchmark/agents-last-exam-v1-1.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quant.specul.com/en/benchmark/agents-last-exam-v1-1.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quant.specul.com/benchmark/agents-last-exam-v1-1.html"/>
+  </url>
+  <url>
+    <loc>https://quant.specul.com/benchmark/videomme-v2.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://quant.specul.com/benchmark/videomme-v2.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quant.specul.com/en/benchmark/videomme-v2.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quant.specul.com/benchmark/videomme-v2.html"/>
+  </url>
+  <url>
+    <loc>https://quant.specul.com/en/benchmark/videomme-v2.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://quant.specul.com/benchmark/videomme-v2.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quant.specul.com/en/benchmark/videomme-v2.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quant.specul.com/benchmark/videomme-v2.html"/>
+  </url>
+  <url>
+    <loc>https://quant.specul.com/benchmark/omnilingual-gaia.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://quant.specul.com/benchmark/omnilingual-gaia.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quant.specul.com/en/benchmark/omnilingual-gaia.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quant.specul.com/benchmark/omnilingual-gaia.html"/>
+  </url>
+  <url>
+    <loc>https://quant.specul.com/en/benchmark/omnilingual-gaia.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://quant.specul.com/benchmark/omnilingual-gaia.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quant.specul.com/en/benchmark/omnilingual-gaia.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quant.specul.com/benchmark/omnilingual-gaia.html"/>
+  </url>
 </urlset>

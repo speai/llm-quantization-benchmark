@@ -22,7 +22,13 @@ const NDISC = (data.verification && data.verification.discrepancies ? data.verif
 const CHECKED = data.dataChecked;
 const REFQ = data.composite.unifiedRef.q;
 const PRED = 'https://github.com/lifeidle/llm-quant-benchmarks';
-const SLUG = { tb: 'terminal-bench', ds: 'deepswe', fc: 'frontiercode', nl: 'nl2repo', apex: 'apex-agents', work: 'work360', auto: 'automationbench', health: 'healthbench', gpqa: 'gpqa', chart: 'chartography', video: 'videoindex', brief: 'aa-briefcase', gdp: 'gdp-pdf', tbs: 'terminal-bench-science', hle: 'hle-diamond' };
+const SLUG = {
+  tb: 'terminal-bench', ds: 'deepswe', fc: 'frontiercode', nl: 'nl2repo', apex: 'apex-agents',
+  work: 'work360', auto: 'automationbench', health: 'healthbench', gpqa: 'gpqa', chart: 'chartography',
+  video: 'videoindex', brief: 'aa-briefcase', gdp: 'gdp-pdf', tbs: 'terminal-bench-science', hle: 'hle-diamond',
+  critpt: 'critpt-v2', mmmu: 'mmmu-pro', omni_acc: 'aa-omniscience-accuracy', omni_nh: 'aa-omniscience-non-hallucination',
+  mlcr: 'mlcr-aa', osworld: 'osworld-v2-1', ale: 'agents-last-exam-v1-1', videomme: 'videomme-v2', omnigaia: 'omnilingual-gaia',
+};
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const ZH = 'https://quant.specul.com/';
 const EN = 'https://quant.specul.com/en/';
@@ -38,11 +44,11 @@ const meta = {
     toolsDir: 'docs/tools/',
     page: (slug) => `${EN}benchmark/${slug}.html`,
     title: 'LLM Quantization Benchmark',
-    subtitle: `Official original-weight score × quantization fidelity = estimated score · ${NM} models / ${NT} tiers / ${NB} benchmarks`,
+    subtitle: `Official original-weight score × quantization fidelity = estimated score · ${NM} models / ${NT} tiers / ${NB} benchmarks / 4 use cases`,
     badges: [
       ['Live site', 'quant.specul.com', '4c6ef5', EN],
       ['Benchmark column', `${NB} pages`, '0ca678', `${EN}benchmark/`],
-      ['Source ledger', `checked ${CHECKED}`, 'e8590c', `${EN}benchmark/#ledger`],
+      ['Source ledger', `checked ${CHECKED.replace(/-/g, '.')}`, 'e8590c', `${EN}benchmark/#ledger`],
       ['Models', String(NM), '1c7ed6', '#lead-chart'],
       ['Quant tiers', String(NT), '7048e8', '#size-composite'],
       ['Data', 'CC BY 4.0', '868e96', 'docs/LICENSE-DATA.md'],
@@ -58,11 +64,11 @@ const meta = {
     scatterAlt: `${NT} quantization tiers across ${NM} models: size GB (log) × estimated composite score`,
     scatterCap: 'Click the chart to open the live matrix and lock any tier.',
     smallH: `${NB} benchmarks · small charts`,
-    smallLead: `Each small chart uses the unified tier **Unsloth \`${REFQ}\`**: bar = estimated score ÷ the benchmark's top official score (= 100). Click any chart to open its standalone page for parameters, all ${NT} tier rows and official sources. Missing official scores stay blank, never zero-filled.`,
+    smallLead: `Each small chart uses the unified tier **Unsloth \`${REFQ}\`**: bar = estimated score ÷ the benchmark's top official score (= 100), grouped by the four use cases used in the composite. Click any chart to open its standalone page for parameters, all ${NT} tier rows and official sources. Missing official scores stay blank, never zero-filled.`,
     exploreH: 'Explore',
     explore: `- **[Interactive matrix](${EN})** — switch benchmark / model, apply 4D filters and lock any tier.\n- **[Benchmark column](${EN}benchmark/)** — ${NB} standalone pages, VRAM matrix, commonality and the [source ledger](${EN}benchmark/#ledger).\n- **[Data sources & verification](${EN}benchmark/#ledger)** — every official score and fidelity panel traced to its publisher URL; verification date ${CHECKED}; ${NDISC} documented discrepancies.\n- **[Raw dataset](docs/data/matrix4d.json)** · [Build scripts](docs/tools/) · [Data license](docs/LICENSE-DATA.md) · [Code license](docs/LICENSE).`,
     methodH: 'Read the chart correctly',
-    method: `- **Estimated score(M, Q, T) = official score(M, T) × fidelity(Q) ÷ 100.**\n- **Composite** = equal-weight mean of ${NB} benchmarks normalised to the top official score = 100; partial-coverage models are marked † and never zero-filled.\n- **Directional only:** panels differ across publishers (accuracy retention, task+PPL, Top-1), so compare direction — not citable measured scores. [Read the full method and the ${NDISC} discrepancy notes](${EN}benchmark/#ledger).`,
+    method: `- **Estimated score(M, Q, T) = official score(M, T) × fidelity(Q) ÷ 100.**\n- **Use-case composite:** the ${NB} benchmarks are grouped into 4 use cases (long-horizon coding / agents & workflow automation / knowledge & multimodal / scientific reasoning & factuality). Each benchmark is normalised to the top official score = 100; within each use case, reported benchmarks are equal-weight averaged; the composite is the equal-weight mean of the 4 use-case scores. Coverage: Qwen4 24/24 · 27B 24/24 · Flash-Next 20/24 · Muse 17/24 · Nano 10/24. Partial-coverage models are marked † and never zero-filled.\n- **Directional only:** panels differ across publishers (accuracy retention, task+PPL, Top-1), so compare direction — not citable measured scores. [Read the full method and the ${NDISC} discrepancy notes](${EN}benchmark/#ledger).`,
     modelsH: 'Models & updates',
     modelsLine: data.models.map((m) => m.name).join(' · '),
     update: `Data checked **${CHECKED}** · This repo continues [lifeidle/llm-quant-benchmarks](${PRED}) (same author); since ${CHECKED}, model, benchmark, tier and source-ledger updates land here.`,
@@ -77,11 +83,11 @@ const meta = {
     toolsDir: 'tools/',
     page: (slug) => `${ZH}benchmark/${slug}.html`,
     title: 'LLM Quantization Benchmark',
-    subtitle: `官方原权重分 × 量化保真度 = 估算分 · ${NM} 模型 / ${NT} 个量化档 / ${NB} 项基准`,
+    subtitle: `官方原权重分 × 量化保真度 = 估算分 · ${NM} 模型 / ${NT} 个量化档 / ${NB} 项基准 / 4 类使用场景`,
     badges: [
       ['Live site', 'quant.specul.com', '4c6ef5', ZH],
       ['Benchmark pages', `${NB} pages`, '0ca678', `${ZH}benchmark/`],
-      ['Source ledger', `checked ${CHECKED}`, 'e8590c', `${ZH}benchmark/#ledger`],
+      ['Source ledger', `checked ${CHECKED.replace(/-/g, '.')}`, 'e8590c', `${ZH}benchmark/#ledger`],
       ['Models', String(NM), '1c7ed6', '#lead-chart'],
       ['Quant tiers', String(NT), '7048e8', '#size-composite'],
       ['Data', 'CC BY 4.0', '868e96', 'LICENSE-DATA.md'],
@@ -97,11 +103,11 @@ const meta = {
     scatterAlt: `${NM} 个模型 ${NT} 个量化档：体积 GB（对数轴）× 综合估算分`,
     scatterCap: '点图进入在线矩阵，点任意圆点锁定该档位明细。',
     smallH: `${NB} 项基准 · 小图一览`,
-    smallLead: `每张小图统一用 **Unsloth \`${REFQ}\`** 档：柱长 = 估算分 ÷ 该基准最高官方分（= 100）。点任意小图进入对应基准独立页，查看参数细节、全部 ${NT} 档明细与官方来源。官方未公布的项留空，不补零。`,
+    smallLead: `每张小图统一用 **Unsloth \`${REFQ}\`** 档：柱长 = 估算分 ÷ 该基准最高官方分（= 100），按综合分使用的 4 类场景分组。点任意小图进入对应基准独立页，查看参数细节、全部 ${NT} 档明细与官方来源。官方未公布的项留空，不补零。`,
     exploreH: '入口',
     explore: `- **[在线交互首页](${ZH})** — 切换基准任务 / 模型，4D 筛选并锁定任意量化档。\n- **[基准专栏](${ZH}benchmark/)** — ${NB} 项独立页、显存矩阵、机构共同性与[来源台账](${ZH}benchmark/#ledger)。\n- **[数据来源与核验](${ZH}benchmark/#ledger)** — 每个官方分与保真度面板逐条对应发布方 URL；核验日 ${CHECKED}；含 ${NDISC} 条差异记录。\n- **[原始数据](data/matrix4d.json)** · [构建脚本](tools/) · [数据许可](LICENSE-DATA.md) · [代码许可](LICENSE)。`,
     methodH: '读图口径',
-    method: `- **估算分(M, Q, T) = 官方分(M, T) × 保真度(Q) ÷ 100。**\n- **综合分** = ${NB} 项基准各自以最高官方分 = 100 归一化后的等权平均；部分覆盖模型标 †，缺项不补零。\n- **只判方向**：各发布方面板不同（准确率保持率 / 任务+PPL / Top-1），不引用绝对分。 [查看完整方法与 ${NDISC} 条差异记录](${ZH}benchmark/#ledger)。`,
+    method: `- **估算分(M, Q, T) = 官方分(M, T) × 保真度(Q) ÷ 100。**\n- **场景综合分**：${NB} 项基准按使用目的分为 4 类场景（长程代码开发 / Agent 与流程自动化 / 专业知识与多模态 / 科研推理与事实校准）；每项以最高官方分 = 100 归一化，场景内对已公布项等权平均，综合分 = 4 个场景分等权平均。覆盖：Qwen4 24/24 · 27B 24/24 · Flash-Next 20/24 · Muse 17/24 · Nano 10/24；部分覆盖模型标 †，缺项不补零。\n- **只判方向**：各发布方面板不同（准确率保持率 / 任务+PPL / Top-1），不引用绝对分。 [查看完整方法与 ${NDISC} 条差异记录](${ZH}benchmark/#ledger)。`,
     modelsH: '模型与更新',
     modelsLine: data.models.map((m) => m.name).join(' · '),
     update: `数据核验 **${CHECKED}** · 本仓接续 [lifeidle/llm-quant-benchmarks](${PRED})（同一作者）；自 ${CHECKED} 起，模型、基准、量化档与来源台账均在本仓更新。`,
@@ -115,15 +121,22 @@ function picture(m, lang, slug, alt) {
 }
 
 function thumbTable(m, lang) {
-  const cells = data.benchmarks.map((b) => {
+  const cell = (b) => {
     const slug = SLUG[b.key];
-    const alt = lang === 'zh'
-      ? `${b.name} — ${NM} 模型在统一档 Unsloth ${REFQ} 的估算分与达成率`
-      : `${b.name} — ${NM}-model estimated score and achievement at unified tier Unsloth ${REFQ}`;
+    const alt = `${b.name} · ${lang === 'zh' ? '小图' : 'chart'}`;
     return `<td align="center" width="50%">\n<a href="${m.page(slug)}">${picture(m, lang, slug, alt)}</a>\n</td>`;
-  });
+  };
   let rows = '';
-  for (let i = 0; i < cells.length; i += 2) rows += `<tr>\n${cells[i]}\n${cells[i + 1] || '<td></td>'}\n</tr>\n`;
+  const topics = (data.composite && data.composite.topics) || [];
+  const assigned = new Set();
+  for (const t of topics) {
+    const items = t.items.map((k) => data.benchmarks.find((b) => b.key === k)).filter(Boolean);
+    items.forEach((b) => assigned.add(b.key));
+    rows += `<tr>\n<td colspan="2" align="left"><b>${esc(t.name[lang])} · ${items.length}</b></td>\n</tr>\n`;
+    for (let i = 0; i < items.length; i += 2) rows += `<tr>\n${cell(items[i])}\n${items[i + 1] ? cell(items[i + 1]) : '<td></td>'}\n</tr>\n`;
+  }
+  const rest = data.benchmarks.filter((b) => !assigned.has(b.key));
+  for (let i = 0; i < rest.length; i += 2) rows += `<tr>\n${cell(rest[i])}\n${rest[i + 1] ? cell(rest[i + 1]) : '<td></td>'}\n</tr>\n`;
   return `<table>\n${rows}</table>`;
 }
 

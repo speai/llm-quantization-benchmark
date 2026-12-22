@@ -15,8 +15,14 @@ const ok = (cond, msg) => { if (!cond) problems.push(msg); };
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 const exists = (rel) => fs.existsSync(path.join(ROOT, rel));
 const REPO = 'https://github.com/speai/llm-quantization-benchmark';
-const SLUGS = { tb: 'terminal-bench', ds: 'deepswe', fc: 'frontiercode', nl: 'nl2repo', apex: 'apex-agents', work: 'work360', auto: 'automationbench', health: 'healthbench', gpqa: 'gpqa', chart: 'chartography', video: 'videoindex', brief: 'aa-briefcase', gdp: 'gdp-pdf', tbs: 'terminal-bench-science', hle: 'hle-diamond' };
-const NB = 15;
+const SLUGS = {
+  tb: 'terminal-bench', ds: 'deepswe', fc: 'frontiercode', nl: 'nl2repo', apex: 'apex-agents',
+  work: 'work360', auto: 'automationbench', health: 'healthbench', gpqa: 'gpqa', chart: 'chartography',
+  video: 'videoindex', brief: 'aa-briefcase', gdp: 'gdp-pdf', tbs: 'terminal-bench-science', hle: 'hle-diamond',
+  critpt: 'critpt-v2', mmmu: 'mmmu-pro', omni_acc: 'aa-omniscience-accuracy', omni_nh: 'aa-omniscience-non-hallucination',
+  mlcr: 'mlcr-aa', osworld: 'osworld-v2-1', ale: 'agents-last-exam-v1-1', videomme: 'videomme-v2', omnigaia: 'omnilingual-gaia',
+};
+const NB = 24;
 
 // ---------- data ----------
 const data = JSON.parse(read('data/matrix4d.json'));
@@ -26,7 +32,7 @@ ok(data.tiers.length === 64, `expected 64 tiers, got ${data.tiers.length}`);
 ok(data.models.length === 5, `expected 5 models, got ${data.models.length}`);
 ok(data.counts.benchmarks === NB && data.benchmarks.length === NB, `expected ${NB} benchmarks, got ${data.benchmarks.length}`);
 ok(new Set(data.benchmarks.map((b) => b.key)).size === NB, 'benchmark keys must be unique');
-for (const k of ['gdp', 'tbs', 'hle']) ok(data.benchmarks.some((b) => b.key === k), 'missing new benchmark ' + k);
+for (const k of ['gdp', 'tbs', 'hle', 'critpt', 'mmmu', 'omni_acc', 'omni_nh', 'mlcr', 'osworld', 'ale', 'videomme', 'omnigaia']) ok(data.benchmarks.some((b) => b.key === k), 'missing benchmark ' + k);
 ok(!data.models.some((m) => /Inkling/i.test(m.name)), 'Inkling2 Mini must be removed from models');
 ok(!data.tiers.some((t) => /Inkling/i.test(t.model)), 'Inkling2 Mini tiers must be removed');
 ok(!JSON.stringify(data.composite.unifiedRef.tiers).includes('Inkling'), 'Inkling2 Mini must be removed from unifiedRef');
@@ -40,8 +46,8 @@ ok(ref && ref.q === 'UD-Q2_K_XL' && ref.provider === 'Unsloth Dynamic v3.1' && r
 ok(ref && data.models.every((m) => ref.tiers[m.name]), 'unifiedRef missing a model mapping');
 ok(ref && Object.keys(ref.tiers).length === data.models.length, 'unifiedRef has extra or missing model keys');
 
-// purpose mini-composites: partition the 15 benchmarks into 3 use-case groups of 5
-// (keep the per-benchmark 5-model coverage checks below)
+// purpose mini-composites: partition all 24 benchmarks into 4 use-case groups (5 / 8 / 6 / 5)
+const TOPIC_SIZES = { code: 5, agent: 8, knowledge: 6, science: 5 };
 const topicDefs = (data.composite && data.composite.topics) || [];
 const topicKeys = new Set();
 const topicItems = [];
@@ -52,33 +58,72 @@ for (const t of topicDefs) {
     ok(t.name && t.name[lang], `topic ${t.key} missing name.${lang}`);
     ok(t.desc && t.desc[lang], `topic ${t.key} missing desc.${lang}`);
   }
-  ok(Array.isArray(t.items) && t.items.length === 5, `topic ${t.key} should contain 5 benchmarks`);
+  ok(Array.isArray(t.items) && t.items.length === TOPIC_SIZES[t.key], `topic ${t.key} should contain ${TOPIC_SIZES[t.key]} benchmarks`);
   for (const k of t.items || []) {
     ok(data.benchmarks.some((b) => b.key === k), `topic ${t.key} references unknown benchmark ${k}`);
     topicItems.push(k);
   }
 }
-ok(topicDefs.length === 3, `expected 3 purpose mini-composites, got ${topicDefs.length}`);
+ok(topicDefs.length === 4 && topicDefs.map((t) => t.key).join(',') === 'code,agent,knowledge,science', `expected 4 purpose mini-composites code,agent,knowledge,science; got ${topicDefs.map((t) => t.key).join(',')}`);
 ok(topicItems.length === data.benchmarks.length && new Set(topicItems).size === data.benchmarks.length, `purpose mini-composites must partition all ${NB} benchmarks (no overlap / no omission)`);
 
 const comp = computeComposites(data);
-// deliberate coverage / score checks for the 3 AA additions
+// deliberate coverage / score checks for the original 3 AA items + 9 additions
 const expectedNew = {
   gdp: { 'Qwen4-35B-A3B': 15.6, 'Qwen3.8-Flash-Next': 15.6, 'Qwen3.8-27B': 16.4, 'Muse Glimmer 1.5-30B': 26.8, 'Mistral 5 Nano 95B': 23.6 },
   tbs: { 'Qwen4-35B-A3B': 5.2, 'Qwen3.8-Flash-Next': 7.1, 'Qwen3.8-27B': 0.5, 'Muse Glimmer 1.5-30B': 18.1, 'Mistral 5 Nano 95B': 18.1 },
   hle: { 'Qwen4-35B-A3B': 11.1, 'Qwen3.8-Flash-Next': 16.3, 'Qwen3.8-27B': 15.3, 'Muse Glimmer 1.5-30B': 24.7, 'Mistral 5 Nano 95B': 24.6 },
+  critpt: { 'Qwen4-35B-A3B': 13.5, 'Qwen3.8-Flash-Next': 24.5, 'Qwen3.8-27B': 4.0, 'Muse Glimmer 1.5-30B': 38.5, 'Mistral 5 Nano 95B': 40.0 },
+  mmmu: { 'Qwen4-35B-A3B': 76.3, 'Qwen3.8-Flash-Next': 78.6, 'Qwen3.8-27B': 76.0, 'Muse Glimmer 1.5-30B': 80.3, 'Mistral 5 Nano 95B': 78.4 },
+  omni_acc: { 'Qwen4-35B-A3B': 18.9, 'Qwen3.8-Flash-Next': 23.5, 'Qwen3.8-27B': 17.3, 'Muse Glimmer 1.5-30B': 20.9, 'Mistral 5 Nano 95B': 19.7 },
+  omni_nh: { 'Qwen4-35B-A3B': 79.6, 'Qwen3.8-Flash-Next': 53.2, 'Qwen3.8-27B': 71.4, 'Muse Glimmer 1.5-30B': 66.1, 'Mistral 5 Nano 95B': 82.4 },
+  mlcr: { 'Qwen4-35B-A3B': 5.6, 'Qwen3.8-Flash-Next': 20.6, 'Qwen3.8-27B': 22.8, 'Muse Glimmer 1.5-30B': 23.3 },
+  osworld: { 'Qwen4-35B-A3B': 17.2, 'Qwen3.8-27B': 22.4, 'Muse Glimmer 1.5-30B': 32.1 },
+  ale: { 'Qwen4-35B-A3B': 28.9, 'Qwen3.8-27B': 24.8, 'Muse Glimmer 1.5-30B': 39.7 },
+  videomme: { 'Qwen4-35B-A3B': 62.8, 'Qwen3.8-27B': 61.1, 'Muse Glimmer 1.5-30B': 66.0 },
+  omnigaia: { 'Qwen4-35B-A3B': 63.9, 'Qwen3.8-27B': 61.3, 'Muse Glimmer 1.5-30B': 73.0 },
 };
-for (const k of Object.keys(expectedNew)) for (const m of data.models) ok(m.scores[k] === expectedNew[k][m.name], `new benchmark ${k} score wrong for ${m.name}`);
-const expectedCov = { 'Qwen4-35B-A3B': 15, 'Qwen3.8-Flash-Next': 15, 'Qwen3.8-27B': 15, 'Muse Glimmer 1.5-30B': 8, 'Mistral 5 Nano 95B': 6 };
+const OLD_AA = ['gdp', 'tbs', 'hle'];
+const NEW_KEYS = ['critpt', 'mmmu', 'omni_acc', 'omni_nh', 'mlcr', 'osworld', 'ale', 'videomme', 'omnigaia'];
+for (const k of Object.keys(expectedNew)) {
+  for (const m of data.models) {
+    const want = expectedNew[k][m.name];
+    const got = m.scores[k];
+    ok(got === want, `benchmark ${k} score wrong for ${m.name}: got ${got}, want ${want}`);
+  }
+}
+const expectedCov = { 'Qwen4-35B-A3B': 24, 'Qwen3.8-Flash-Next': 20, 'Qwen3.8-27B': 24, 'Muse Glimmer 1.5-30B': 17, 'Mistral 5 Nano 95B': 10 };
 for (const m of data.models) ok(comp.models[m.name].cov === expectedCov[m.name], `coverage wrong for ${m.name}: ${comp.models[m.name].cov}`);
 const totalOfficial = data.models.reduce((n, m) => n + data.benchmarks.filter((b) => officialOf(m, b) != null).length, 0);
-ok(totalOfficial === 59, `expected 59 official-score values, got ${totalOfficial}`);
-for (const k of Object.keys(expectedNew)) {
+ok(totalOfficial === 95, `expected 95 official-score values, got ${totalOfficial}`);
+for (const k of OLD_AA) {
   const b = data.benchmarks.find((x) => x.key === k);
   const urls = new Set((b.sources || []).map((s) => s.url));
-  ok(urls.has('https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B') && urls.has('https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview'), `new benchmark ${k} must cite both Meta and Mistral model cards`);
+  ok(urls.has('https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B') && urls.has('https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview'), `AA benchmark ${k} must cite both Meta and Mistral model cards`);
   const covModels = new Set((b.sources || []).flatMap((s) => s.models || []));
-  ok(data.models.every((m) => covModels.has(m.name)), `new benchmark ${k} sources must cover all 5 models`);
+  ok(data.models.every((m) => covModels.has(m.name)), `AA benchmark ${k} sources must cover all 5 models`);
+}
+for (const k of NEW_KEYS) {
+  const b = data.benchmarks.find((x) => x.key === k);
+  const cited = new Set((b.sources || []).flatMap((s) => s.models || []));
+  for (const m of data.models) {
+    if (m.scores[k] != null) ok(cited.has(m.name), `new benchmark ${k} source list does not cover scored model ${m.name}`);
+  }
+  ok((b.sources || []).every((s) => /^https?:\/\//.test(s.url || '')), `new benchmark ${k} has invalid source URL`);
+  ok((b.sources || []).length >= 1, `new benchmark ${k} has no sources`);
+}
+// specific source provenance checks for the 9 additions
+for (const k of ['critpt', 'mmmu', 'omni_acc', 'omni_nh', 'mlcr']) {
+  const b = data.benchmarks.find((x) => x.key === k);
+  ok((b.sources || []).some((s) => /artificialanalysis\.ai\//.test(s.url)), `AA-based benchmark ${k} must cite artificialanalysis.ai`);
+}
+for (const k of ['critpt', 'mmmu', 'omni_acc', 'omni_nh']) {
+  const b = data.benchmarks.find((x) => x.key === k);
+  ok((b.sources || []).some((s) => s.url === 'https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview' && (s.models || []).includes('Mistral 5 Nano 95B')), `benchmark ${k} must cite Mistral card for Nano`);
+}
+for (const k of ['osworld', 'ale', 'videomme', 'omnigaia']) {
+  const b = data.benchmarks.find((x) => x.key === k);
+  ok((b.sources || []).some((s) => s.url === 'https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B' && (s.models || []).includes('Muse Glimmer 1.5-30B') && (s.models || []).includes('Qwen3.8-27B') && (s.models || []).includes('Qwen4-35B-A3B')), `Meta-table benchmark ${k} must cite Meta card for Muse/27B/Qwen4`);
 }
 for (const b of data.benchmarks) ok(comp.max[b.key] > 0, 'no official score for benchmark ' + b.key);
 for (const m of data.models) {
@@ -100,6 +145,13 @@ for (const m of data.models) {
     if (expectedCov === 0) ok(tm.score === null, `topic ${t.key} should be null for ${m.name}`);
     else ok(typeof tm.score === 'number' && tm.score > 0 && tm.score <= 100.01, `topic ${t.key} score out of range for ${m.name}: ${tm.score}`);
   }
+  // composite must be the equal-weight mean of the available use-case scores (blank not zero-filled)
+  const tRaw = topicDefs.map((t) => comp.topics[t.key].models[m.name].raw).filter((v) => v != null);
+  const wantCompRaw = tRaw.reduce((a, b) => a + b, 0) / tRaw.length;
+  ok(Math.abs(cm.compRaw - wantCompRaw) < 1e-9, `composite for ${m.name} is not the equal-weight mean of use-case scores`);
+  ok(cm.topicsCovered === tRaw.length, `topicsCovered wrong for ${m.name}`);
+  const wantComp3 = data.composite.common.reduce((a, k) => a + cm.norms[k], 0) / data.composite.common.length;
+  ok(Math.abs(cm.comp3Raw - wantComp3) < 1e-9, `common-3 composite wrong for ${m.name}`);
   // unified reference tier must be a valid Unsloth UD-Q2_K_XL tier of this model
   const rt = unifiedRefTier(data, m.name);
   ok(rt && rt.q === 'UD-Q2_K_XL' && rt.provider.startsWith('Unsloth Dynamic v3.1'), `bad unified reference tier for ${m.name}`);
@@ -136,8 +188,10 @@ for (const pid of Object.keys(data.panelMeta || {})) {
 ok(data.verification && data.verification.date === data.dataChecked, 'verification.date mismatch');
 ok(data.verification && data.verification.summary && data.verification.summary.zh && data.verification.summary.en, 'verification.summary missing');
 ok(Array.isArray(data.verification && data.verification.discrepancies) && data.verification.discrepancies.length >= 5, 'verification.discrepancies too few');
-ok(/59/.test(data.verification.summary.zh) && /59/.test(data.verification.summary.en), 'verification.summary missing 59 official scores');
-ok(data.verification.discrepancies.some((x) => x.id === 'aa-three-new'), 'missing AA third-party discrepancy note for the 3 new benchmarks');
+ok(/95/.test(data.verification.summary.zh) && /95/.test(data.verification.summary.en), 'verification.summary missing 95 official scores');
+for (const id of ['aa-three-new', 'meta-self-run-partial', 'mmmu-rounding', 'omni-precision', 'partial-coverage']) {
+  ok(data.verification.discrepancies.some((x) => x.id === id), 'missing discrepancy note: ' + id);
+}
 for (const d of (data.verification && data.verification.discrepancies) || []) {
   for (const lang of ['zh', 'en']) {
     ok(d.title && d.title[lang], `discrepancy ${d.id} missing title.${lang}`);
@@ -208,8 +262,10 @@ for (const [rel, lang, canonical] of [['index.html', 'zh', 'https://quant.specul
   ok(h.includes('/benchmark/#ledger') || h.includes('/en/benchmark/#ledger'), rel + ': source ledger anchor missing');
   ok(h.includes('来源台账') || h.includes('Source ledger'), rel + ': source ledger wording missing');
   ok(h.includes('UD-Q2_K_XL'), rel + ': unified reference tier not mentioned');
-  ok(h.includes(`${NB} 项基准`) || h.includes(`${NB} benchmarks`), rel + ': 15-benchmark copy missing');
-  ok(h.includes('8/15') || h.includes('8/15'), rel + ': 15-benchmark coverage copy missing');
+  ok(h.includes(`${NB} 项基准`) || h.includes(`${NB} benchmarks`), rel + `: ${NB}-benchmark copy missing`);
+  ok(h.includes('17/24') && h.includes('10/24') && h.includes('20/24'), rel + ': 24-benchmark coverage copy missing');
+  ok(!/15\/15|8\/15|6\/15|15 项基准|15 benchmarks|15-benchmark|12 项基准/.test(h), rel + ': stale 15-benchmark copy present');
+  ok((h.match(/class="pk-minitopic"/g) || []).length === topicDefs.length, rel + ': mini cards not grouped into 4 use-case headings');
   const m = h.match(/<script id="pkData" type="application\/json">([\s\S]*?)<\/script>/);
   ok(!!m, rel + ': pkData missing');
   if (m) {
@@ -309,7 +365,7 @@ for (const [n, w0, h0] of imgSpecs) {
     ok(w === w0 && h === h0, `${n}.png unexpected size ${w}x${h} (want ${w0}x${h0})`);
   }
 }
-// 15 benchmark thumbnails × 2 languages × 2 themes (SVG + PNG 880×470)
+// 24 benchmark thumbnails × 2 languages × 2 themes (SVG + PNG 880×470)
 for (const lang of ['zh', 'en']) for (const theme of ['light', 'dark']) for (const b of data.benchmarks) {
   const slug = SLUGS[b.key];
   const svgRel = `assets/bench/${lang}-${theme}/${slug}.svg`;
@@ -348,6 +404,9 @@ for (const rm of readmes) {
   ok(t.includes('https://quant.specul.com/'), rm.rel + ': live URL missing');
   ok(t.includes('64') && t.includes(String(NB)) && (t.includes('5 模型') || t.includes('5 models')), rm.rel + ': counts missing');
   ok(t.includes('5 模型') || t.includes('5 models'), rm.rel + ': 5-model count missing');
+  ok(t.includes('17/24') && t.includes('10/24'), rm.rel + ': 24-benchmark coverage copy missing');
+  for (const tp of topicDefs) ok(t.includes(String(tp.name[rm.lang]).replace(/&/g, '&amp;')), rm.rel + ': README small charts not grouped under use-case heading ' + tp.name[rm.lang]);
+  ok(!/15\/15|8\/15|6\/15|15 benchmarks|15 项基准|15-benchmark/.test(t), rm.rel + ': stale 15-benchmark copy present');
   ok(!/Inkling/i.test(t), rm.rel + ': removed Inkling2 Mini still mentioned');
   ok(!/78 档|78 tiers|78 个量化档|6 模型|6 models|六模型|Six models|四模型|four models/.test(t), rm.rel + ': stale 6-model / 78-tier copy present');
   ok(t.includes(`${rm.site}benchmark/#ledger`), rm.rel + ': source ledger link missing');
@@ -391,8 +450,9 @@ for (const rm of readmes) {
     ok(exists(prefix + 'index.html'), 'missing ' + prefix + 'index.html');
     const hub = exists(prefix + 'index.html') ? read(prefix + 'index.html') : '';
     if (hub) {
-      ok(hub.includes('59 个官方分数值') || hub.includes('59 official-score values'), prefix + 'index hub missing 59 official-score count');
-      ok(hub.includes(`${NB} 项基准`) || hub.includes(`${NB} benchmarks`), prefix + 'index hub missing 15-benchmark count');
+      ok(hub.includes('95 个官方分数值') || hub.includes('95 official-score values'), prefix + 'index hub missing 95 official-score count');
+      ok(hub.includes(`${NB} 项基准`) || hub.includes(`${NB} benchmarks`), prefix + 'index hub missing 24-benchmark count');
+      ok(hub.includes('17/24') && hub.includes('10/24') && hub.includes('20/24'), prefix + 'index hub missing 24-benchmark coverage copy');
       ok(hub.includes('量化基准专栏') || hub.includes('Quantization Benchmark Column'), prefix + 'index hub title missing');
       ok(hub.includes('id="idxGrid"') && hub.includes('id="idxVram"') && hub.includes('id="idxMatrix"'), prefix + 'index hub interactive blocks missing');
       ok(hub.includes('核心方法') || hub.includes('Core method'), prefix + 'index hub method missing');

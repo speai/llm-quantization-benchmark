@@ -2,11 +2,12 @@
 /**
  * gen_overview.mjs — 由 data/matrix4d.json 生成 README 用的静态总览图（中英 × 明暗）
  *
- *   A. 综合总览（分组柱状图） assets/overview*.{svg,png}         1560 × 1240
+ *   A. 综合总览（4 类使用场景分组柱状图 + 场景分矩阵） assets/overview*.{svg,png}   1560 × 1240
+ *      24 项基准按 4 类使用场景分组（代码 5 / Agent 8 / 知识多模态 6 / 科研推理 5）；
  *      每项基准以「全部收录模型的最高官方分 = 100」归一化；
  *      柱高 = 统一对照档 Unsloth UD-Q2_K_XL 的估算达成率 = 官方分 × 保真度 ÷ 100 ÷ 最高官方分 × 100；
- *      ${data.models.length} 个模型用同一个量化名（Unsloth UD-Q2_K_XL，唯一共同同名 Unsloth GGUF 档）对比；缺项留空不补。
- *      底部三段：全 15 项综合平均达成率（3 个 15/15 模型）/ 扩展模型部分覆盖（Muse 8/15、Nano 6/15）/ 共同 3 项（5 模型同口径）。
+ *      5 个模型用同一个量化名（Unsloth UD-Q2_K_XL，唯一共同同名 Unsloth GGUF 档）对比；缺项留空不补。
+ *      底部：场景综合平均达成率（4 场景等权）/ 四类场景分矩阵 / 共同 3 项（5 模型同口径）。
  *
  *   B. 综合分散点（体积 × 综合估算分） assets/overview-scatter*.{svg,png}   1320 × 720
  *
@@ -28,6 +29,7 @@ const REPO = 'github.com/speai/llm-quantization-benchmark';
 const NBENCH = data.benchmarks.length;
 const NFULL = data.models.filter((m) => comp.models[m.name].full).length;
 const REFQ = data.composite.unifiedRef.q;
+const TOPICS = data.composite.topics || [];
 
 const rep = {};
 for (const m of data.models) rep[m.name] = unifiedRefTier(data, m.name);
@@ -42,20 +44,28 @@ const FONT = `-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microso
 const THEMES = {
   light: {
     bg: '#ffffff', ink: '#1f2328', dim: '#57606a', faint: '#7d8590', grid: '#e6e8eb', axis: '#c4cad2',
-    teal: '#0a8f6c', warn: '#d9480f', footLine: '#e6e8eb', track: '#f1f3f5', val: '#1f2328',
+    teal: '#0a8f6c', warn: '#d9480f', footLine: '#e6e8eb', track: '#f1f3f5', val: '#1f2328', rowAlt: '#f7f8fa',
   },
   dark: {
     bg: '#0d1117', ink: '#e6edf3', dim: '#9aa4af', faint: '#768390', grid: '#1f2630', axis: '#39414c',
-    teal: '#2fbf8f', warn: '#ffa94d', footLine: '#1f2630', track: '#161b22', val: '#e6edf3',
+    teal: '#2fbf8f', warn: '#ffa94d', footLine: '#1f2630', track: '#161b22', val: '#e6edf3', rowAlt: '#11161d',
   },
 };
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
+const XSHORT = {
+  tb: 'Terminal-Bench', ds: 'DeepSWE', fc: 'FrontierCode', nl: 'NL2Repo', tbs: 'Terminal-Bench-Sci 0.1',
+  apex: 'APEX-Agents', work: 'Work360', auto: 'AutomationBench', brief: 'AA-Briefcase', gdp: 'GDP.pdf',
+  osworld: 'OSWorld v2.1', ale: "Agents' Last Exam", omnigaia: 'Omnilingual GAIA',
+  health: 'HealthBench', gpqa: 'GPQA', chart: 'Chartography', video: 'VideoIndex', mmmu: 'MMMU-Pro', videomme: 'VideoMME v2',
+  critpt: 'CritPt v2 Hard', hle: 'HLE-Diamond', mlcr: 'MLCR-AA', omni_acc: 'AA-Omniscience Acc', omni_nh: 'AA-Omniscience Non-Halluc.',
+};
+
 /* =========================================================================================
- * A. 综合总览 · 分组柱状图（统一档 Unsloth UD-Q2_K_XL）
+ * A. 综合总览 · 4 类使用场景分组柱状图（统一档 Unsloth UD-Q2_K_XL）
  * ======================================================================================= */
 const AW = 1560, AH = 1240;
-const A_PL = 64, A_PR = 1536, A_PT = 172, A_PB = 552, A_YMAX = 106;
+const A_PL = 64, A_PR = 1536, A_YMAX = 106;
 
 function achOf(m, b) {
   const v = officialOf(m, b);
@@ -73,51 +83,56 @@ function commonAch(name) {
 
 const AT = {
   zh: {
-    title: `五模型 · ${NBENCH} 项基准综合选型总览`,
-    sub1: `统一对照档 = Unsloth ${REFQ}（${data.models.length} 模型唯一共同同名 Unsloth GGUF 档）· 每项基准的官方最高分 = 100（按全部 ${data.models.length} 个收录模型归一化）· 柱高 = 官方分 × 保真度 ÷ 100 · ${data.counts.tiers} 档 / ${data.counts.models} 模型 / ${NBENCH} 项基准 · 核验 ${CHECKED}`,
-    sub2: `⚠ 估算只判方向：Qwen4 为 4-Bench 准确率保持率；27B 为任务+PPL 几何平均；Flash-Next GSQ 为任务保持率、UD 档为 Top-1；Muse / Nano 为 Top-1 一致率；跨模型不引用绝对分。缺项留空不补。`,
-    yax: '相对官方最高分 %',
-    secA: `综合平均达成率（全 ${NBENCH} 项 · 仅 ${NFULL} 个 ${NBENCH}/${NBENCH} 覆盖模型，可相互比较）`,
-    secB: '扩展模型 · 部分覆盖（只按已公布项平均，不与上栏直接比较）',
-    secC: `共同 3 项（Terminal Bench 4.1 / FrontierCode 2.0 / AutomationBench-AA）平均达成率 · ${data.models.length} 模型同口径可比`,
+    title: `五模型 · ${NBENCH} 项基准 · ${TOPICS.length} 类使用场景选型总览`,
+    sub1: `统一对照档 = Unsloth ${REFQ}（${data.models.length} 模型唯一共同同名 GGUF 档）· 每项基准按全部 ${data.models.length} 个收录模型最高官方分 = 100 归一化 · 柱高 = 官方分 × 保真度 ÷ 100 · ${data.counts.tiers} 档 / ${data.counts.models} 模型 / ${NBENCH} 项基准 · 核验 ${CHECKED}`,
+    sub2: `⚠ 估算只判方向：Qwen4 为 4-Bench 准确率保持率；27B 为任务+PPL 几何平均；Flash-Next 任务保持率/Top-1；Muse / Nano 为 Top-1 一致率；跨模型不引用绝对分，缺项留空不补。`,
+    sub3: `综合分 = ${TOPICS.length} 类使用场景等权（场景内已公布基准等权，空白不补零）；部分覆盖模型标 †，不与 ${NBENCH}/${NBENCH} 模型直接横比`,
+    panelSuffix: ' · 相对最高官方分 %',
+    secComp: `统一档估算综合分（4 类场景综合分 × 统一档保真度）`,
+    secMatrix: `四类使用场景基准分（0–100；官方分归一化，未乘保真度）`,
+    matrixHead: ['模型', '综合分', '代码', 'Agent', '知识', '科研', '覆盖'],
+    secC: `共同 3 项平均达成率（× 统一档保真度）· 5 模型同口径可比`,
     partialNote: '† 部分覆盖',
     repHead: `统一对照档（Unsloth ${REFQ}）：`,
-    footL: `${REPO} · 数据 data/matrix4d.json · 每项最高官方分=100 归一化 → 等权平均 × ${REFQ} 保真度 · 来源台账见站内 /benchmark/#ledger`,
+    sourceLine: `来源：Qwen / Meta / Mistral 官方模型卡 + Artificial Analysis 同协议评测页；逐项来源与差异记录见站内 /benchmark/#ledger`,
+    footL: `${REPO} · 数据 data/matrix4d.json · 最高官方分 = 100 → 场景内等权 → ${TOPICS.length} 场景等权 → × 保真度`,
     footR: `数据 CC BY 4.0 · ${CHECKED}`,
   },
   en: {
-    title: `Five models · ${NBENCH}-benchmark composite selection overview`,
-    sub1: `Unified tier = Unsloth ${REFQ} (only same-name Unsloth GGUF tier shared by all ${data.models.length} models) · each benchmark max official = 100 across ${data.models.length} models · bar = official × fidelity ÷ 100 · ${data.counts.tiers} tiers / ${data.counts.models} models / ${NBENCH} benchmarks · checked ${CHECKED}`,
-    sub2: '⚠ Directional estimate only: Qwen4 uses 4-Bench accuracy retention; 27B uses task+PPL geometric mean; Flash-Next GSQ uses task retention and its UD tier uses Top-1; Muse / Nano use Top-1 agreement. No absolute cross-model claims. Missing items stay blank, never zero-filled.',
-    yax: '% of top official score',
-    secA: `Composite mean achievement (all ${NBENCH} benchmarks · only the ${NFULL} models with ${NBENCH}/${NBENCH} coverage; mutually comparable)`,
-    secB: 'Extended models · partial coverage (mean over reported items only; not directly comparable with the section above)',
-    secC: `Common-3 mean achievement (Terminal Bench 4.1 / FrontierCode 2.0 / AutomationBench-AA) · comparable across all ${data.models.length} models`,
+    title: `Five models · ${NBENCH} benchmarks · ${TOPICS.length} use-case selection overview`,
+    sub1: `Unified tier = Unsloth ${REFQ} (only same-name GGUF tier shared by all ${data.models.length} models) · each benchmark normalised to 100 at the highest official score across ${data.models.length} models · bar = official × fidelity ÷ 100 · ${data.counts.tiers} tiers / ${data.counts.models} models / ${NBENCH} benchmarks · checked ${CHECKED}`,
+    sub2: `⚠ Directional only: Qwen4 uses 4-Bench accuracy retention; 27B task+PPL geometric mean; Flash-Next task retention/Top-1; Muse / Nano Top-1 agreement; no absolute cross-model claims, missing items stay blank.`,
+    sub3: `Composite = equal-weight mean of ${TOPICS.length} use-case scores (reported benchmarks equal-weight within each case; no zero-fill); † = partial coverage, not directly comparable with ${NBENCH}/${NBENCH} models`,
+    panelSuffix: ' · % of top official score',
+    secComp: `Unified-tier estimated composite (4-use-case composite × unified-tier fidelity)`,
+    secMatrix: `Four use-case baseline scores (0–100; official-normalised, before fidelity)`,
+    matrixHead: ['Model', 'Comp.', 'Code', 'Agent', 'Know.', 'Sci.', 'Coverage'],
+    secC: `Common-3 mean achievement (× unified-tier fidelity) · comparable across all ${data.models.length} models`,
     partialNote: '† partial coverage',
     repHead: `Unified reference tier (Unsloth ${REFQ}):`,
-    footL: `${REPO} · data data/matrix4d.json · max official = 100 → equal-weight mean × ${REFQ} fidelity · source ledger at /benchmark/#ledger`,
+    sourceLine: `Sources: Qwen / Meta / Mistral official model cards + shared-protocol Artificial Analysis evaluations; per-item ledger & discrepancies at /benchmark/#ledger`,
+    footL: `${REPO} · data data/matrix4d.json · max official = 100 → within-case mean → ${TOPICS.length} cases equal-weight → × fidelity`,
     footR: `Data CC BY 4.0 · ${CHECKED}`,
   },
 };
 
-function hbarRows(items, x0, yFirst, rowH, labelW, trackW, valueDigits) {
-  // items: [{name, value, label}] sorted desc; returns svg string
+function hbarRows(items, c, x0, yFirst, rowH, labelW, trackW, valueDigits) {
   const out = [];
   items.forEach((it, i) => {
-    const cy = yFirst + i * rowH; // center
-    const c = colorOf(it.name);
+    const cy = yFirst + i * rowH;
+    const col = colorOf(it.name);
     const lx = x0, bx = x0 + labelW, by = cy - 8;
     const w = Math.max(2, trackW * Math.min(it.value, 100) / 100);
-    out.push(`<text x="${lx}" y="${(cy + 4.5).toFixed(1)}" font-size="13" font-weight="600" fill="${c}">${esc(it.label)}</text>`);
-    out.push(`<rect x="${bx}" y="${by.toFixed(1)}" width="${trackW}" height="16" rx="4" fill="${THEMES._cur.track}"/>`);
-    out.push(`<rect x="${bx}" y="${by.toFixed(1)}" width="${w.toFixed(1)}" height="16" rx="4" fill="${c}" opacity="${isPartial(it.name) ? '0.82' : '0.95'}"/>`);
-    out.push(`<text x="${(bx + w + 8).toFixed(1)}" y="${(cy + 4.5).toFixed(1)}" font-size="13" font-weight="700" fill="${THEMES._cur.val}">${fmt(it.value, valueDigits)}</text>`);
+    out.push(`<text x="${lx}" y="${(cy + 4).toFixed(1)}" font-size="11.5" font-weight="600" fill="${col}">${esc(it.label)}</text>`);
+    out.push(`<rect x="${bx}" y="${by.toFixed(1)}" width="${trackW}" height="16" rx="4" fill="${c.track}"/>`);
+    out.push(`<rect x="${bx}" y="${by.toFixed(1)}" width="${w.toFixed(1)}" height="16" rx="4" fill="${col}" opacity="${isPartial(it.name) ? '0.78' : '0.95'}"/>`);
+    out.push(`<text x="${(bx + w + 8).toFixed(1)}" y="${(cy + 4).toFixed(1)}" font-size="11.5" font-weight="700" fill="${c.val}">${fmt(it.value, valueDigits)}</text>`);
   });
   return out.join('\n');
 }
 
 function comprehensiveSvg(lang, themeName) {
-  const c = THEMES[themeName]; THEMES._cur = c;
+  const c = THEMES[themeName];
   const t = AT[lang];
   const out = [];
   const push = (s) => out.push(s);
@@ -125,92 +140,130 @@ function comprehensiveSvg(lang, themeName) {
   push(`<rect width="${AW}" height="${AH}" fill="${c.bg}"/>`);
 
   // header
-  push(`<text x="40" y="46" font-size="27" font-weight="700" fill="${c.ink}">${esc(t.title)}</text>`);
-  push(`<text x="40" y="74" font-size="13.2" fill="${c.dim}">${esc(t.sub1)}</text>`);
-  push(`<text x="40" y="96" font-size="12.2" fill="${c.warn}">${esc(t.sub2)}</text>`);
+  push(`<text x="40" y="42" font-size="25.5" font-weight="700" fill="${c.ink}">${esc(t.title)}</text>`);
+  push(`<text x="40" y="67" font-size="12.3" fill="${c.dim}">${esc(t.sub1)}</text>`);
+  push(`<text x="40" y="87" font-size="11.2" fill="${c.warn}">${esc(t.sub2)}</text>`);
+  push(`<text x="40" y="107" font-size="11.4" fill="${c.dim}">${esc(t.sub3)}</text>`);
 
-  // legend row
+  // legend row: full model names
   {
-    let x = 40; const y = 132;
+    let x = 40; const y = 136;
     for (const m of data.models) {
-      const label = sn(m.name) + (isPartial(m.name) ? '†' : '');
-      push(`<circle cx="${(x + 6).toFixed(1)}" cy="${(y - 4.5).toFixed(1)}" r="5.5" fill="${m.color}"/>`);
-      push(`<text x="${(x + 17).toFixed(1)}" y="${y}" font-size="13.5" font-weight="600" fill="${c.ink}">${esc(label)}</text>`);
-      x += 17 + label.length * 7.6 + 22;
+      const label = m.name + (isPartial(m.name) ? '†' : '');
+      push(`<circle cx="${(x + 5).toFixed(1)}" cy="${(y - 4).toFixed(1)}" r="5" fill="${m.color}"/>`);
+      push(`<text x="${(x + 15).toFixed(1)}" y="${y}" font-size="12" font-weight="600" fill="${c.ink}">${esc(label)}</text>`);
+      x += 15 + label.length * 6.55 + 15;
     }
-    push(`<text x="${(x + 4).toFixed(1)}" y="${y}" font-size="12" fill="${c.faint}">${esc(t.partialNote)}</text>`);
+    push(`<text x="${(x + 2).toFixed(1)}" y="${y}" font-size="11" fill="${c.faint}">${esc(t.partialNote)}</text>`);
   }
 
-  // plot frame + y grid
-  const Y = (v) => A_PB - (v / A_YMAX) * (A_PB - A_PT);
-  for (const v of [0, 20, 40, 60, 80, 100]) {
-    const y = Y(v);
-    push(`<line x1="${A_PL}" y1="${y.toFixed(1)}" x2="${A_PR}" y2="${y.toFixed(1)}" stroke="${v === 0 ? c.axis : c.grid}" stroke-width="1"/>`);
-    push(`<text x="${A_PL - 10}" y="${(y + 4.5).toFixed(1)}" text-anchor="end" font-size="12.5" fill="${c.faint}">${v}</text>`);
-  }
-  push(`<text x="20" y="${(A_PT + A_PB) / 2}" text-anchor="middle" font-size="12.5" font-weight="600" fill="${c.dim}" transform="rotate(-90 20 ${(A_PT + A_PB) / 2})">${esc(t.yax)}</text>`);
-
-  // bars
-  const gw = (A_PR - A_PL) / NBENCH;
-  const barGap = 2.2;
-  const barW = (gw - 20 - barGap * (data.models.length - 1)) / data.models.length;
-  data.benchmarks.forEach((b, gi) => {
-    const gx = A_PL + gi * gw + 10;
-    data.models.forEach((m, mi) => {
-      const val = achOf(m, b);
-      if (val == null) return;
-      const x = gx + mi * (barW + barGap);
-      const y = Y(Math.min(val, A_YMAX));
-      const h = A_PB - y;
-      push(`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${Math.max(1, h).toFixed(1)}" rx="1.8" fill="${m.color}" opacity="${isPartial(m.name) ? '0.86' : '0.95'}"/>`);
-      const ly = mi % 2 === 0 ? y - 4 : y - 15;
-      push(`<text x="${(x + barW / 2).toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" font-size="9.6" font-weight="700" fill="${c.dim}">${Math.round(val)}</text>`);
+  // draw one use-case panel
+  function drawPanel(x, y, w, topic) {
+    const items = topic.items.map((k) => data.benchmarks.find((b) => b.key === k)).filter(Boolean);
+    push(`<text x="${x}" y="${(y + 15).toFixed(1)}" font-size="14.5" font-weight="700" fill="${c.ink}">${esc(topic.name[lang])} · ${items.length}<tspan font-size="9.8" font-weight="400" fill="${c.faint}">${esc(t.panelSuffix)}</tspan></text>`);
+    const top = y + 28, base = y + 180, pl = x + 40, pr = x + w - 8;
+    const Y = (v) => base - (Math.min(v, 100) / 100) * (base - top);
+    // grid + y labels
+    for (const v of [0, 20, 40, 60, 80, 100]) {
+      const gy = Y(v);
+      push(`<line x1="${pl}" y1="${gy.toFixed(1)}" x2="${pr}" y2="${gy.toFixed(1)}" stroke="${v === 0 ? c.axis : c.grid}" stroke-width="1"/>`);
+      push(`<text x="${pl - 7}" y="${(gy + 3.6).toFixed(1)}" text-anchor="end" font-size="10.2" fill="${c.faint}">${v}</text>`);
+    }
+    const gw = (pr - pl) / items.length;
+    const barGap = 1.5;
+    const barW = Math.max(6, (gw - 12 - barGap * (data.models.length - 1)) / data.models.length);
+    const valFont = items.length >= 8 ? 7.5 : items.length >= 6 ? 8.0 : 8.5;
+    items.forEach((b, gi) => {
+      const gx = pl + gi * gw + 6;
+      data.models.forEach((m, mi) => {
+        const val = achOf(m, b);
+        if (val == null) return;
+        const bx = gx + mi * (barW + barGap);
+        const by = Y(val);
+        const bh = base - by;
+        push(`<rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${barW.toFixed(1)}" height="${Math.max(1, bh).toFixed(1)}" rx="1.6" fill="${m.color}" opacity="${isPartial(m.name) ? '0.78' : '0.95'}"/>`);
+        const ly = mi % 2 === 0 ? by - 3.2 : by - 11.2;
+        push(`<text x="${(bx + barW / 2).toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" font-size="${valFont}" font-weight="700" fill="${c.dim}">${Math.round(val)}</text>`);
+      });
+      const lx = pl + gi * gw + gw / 2;
+      const ly = base + 14;
+      push(`<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="end" font-size="9.8" fill="${c.dim}" transform="rotate(-32 ${lx.toFixed(1)} ${ly.toFixed(1)})">${esc(XSHORT[b.key] || b.name)}</text>`);
     });
-    // x label rotated (shorten only the longest label so 15 groups do not collide)
-    const lx = A_PL + gi * gw + gw / 2;
-    const ly = A_PB + 20;
-    const short = b.key === 'tbs' ? 'Terminal-Bench-Sci 0.1' : b.name;
-    push(`<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="end" font-size="11.6" fill="${c.dim}" transform="rotate(-42 ${lx.toFixed(1)} ${ly.toFixed(1)})">${esc(short)}</text>`);
-  });
+    }
 
-  // ---- Section A: full 15/15 models
-  const fullModels = data.models.filter((m) => comp.models[m.name].full).map((m) => ({ name: m.name, label: sn(m.name), value: compositeAch(m.name) })).sort((a, b) => b.value - a.value);
-  let y = 672;
-  push(`<text x="${A_PL}" y="${y}" font-size="15.5" font-weight="700" fill="${c.ink}">${esc(t.secA)}</text>`);
-  push(hbarRows(fullModels, A_PL, y + 34, 30, 130, 1170, 1));
+  // 2 × 2 topic panels
+  const LX = 44, LW = 716, RX = 790, RW = 738;
+  const R1Y = 156, R2Y = 448;
+  const [t0, t1, t2, t3] = TOPICS;
+  if (t0) drawPanel(LX, R1Y, LW, t0);
+  if (t1) drawPanel(RX, R1Y, RW, t1);
+  if (t2) drawPanel(LX, R2Y, LW, t2);
+  if (t3) drawPanel(RX, R2Y, RW, t3);
 
-  // ---- Section B: partial coverage models
-  const partialModels = data.models.filter((m) => !comp.models[m.name].full).map((m) => ({
-    name: m.name, label: `${sn(m.name)} · ${covOf(m.name)}/${NBENCH}`, value: compositeAch(m.name),
+  // ---- Section A: use-case composite achievement (left)
+  const compModels = data.models.map((m) => ({
+    name: m.name,
+    label: `${sn(m.name)} · ${covOf(m.name)}/${NBENCH}${isPartial(m.name) ? '†' : ''}`,
+    value: compositeAch(m.name),
   })).sort((a, b) => b.value - a.value);
-  y = 842;
-  push(`<text x="${A_PL}" y="${y}" font-size="15.5" font-weight="700" fill="${c.ink}">${esc(t.secB)}</text>`);
-  push(hbarRows(partialModels, A_PL, y + 32, 28, 150, 1150, 1));
+  let y = 756;
+  push(`<text x="${LX}" y="${y}" font-size="14.8" font-weight="700" fill="${c.ink}">${esc(t.secComp)}</text>`);
+  push(hbarRows(compModels, c, LX, y + 31, 28, 146, 500, 1));
 
-  // ---- Section C: common 3 items, all models (two columns)
+  // ---- Section B: four use-case score matrix (right)
+  push(`<text x="${RX}" y="${y}" font-size="14.8" font-weight="700" fill="${c.ink}">${esc(t.secMatrix)}</text>`);
+  {
+    const colW = [140, 96, 98, 102, 102, 98, 102];
+    const cx = []; let acc = RX;
+    for (const w of colW) { cx.push(acc); acc += w; }
+    const hY = y + 30;
+    t.matrixHead.forEach((h, i) => {
+      push(`<text x="${(cx[i] + (i === 0 ? 0 : colW[i] / 2)).toFixed(1)}" y="${hY}" text-anchor="${i === 0 ? 'start' : 'middle'}" font-size="11" font-weight="700" fill="${c.dim}">${esc(h)}</text>`);
+    });
+    push(`<line x1="${RX}" y1="${(hY + 8).toFixed(1)}" x2="${RX + colW.reduce((a, b) => a + b, 0)}" y2="${(hY + 8).toFixed(1)}" stroke="${c.grid}" stroke-width="1"/>`);
+    data.models.forEach((m, ri) => {
+      const cy = hY + 30 + ri * 28;
+      if (ri % 2 === 0) push(`<rect x="${RX - 4}" y="${(cy - 15).toFixed(1)}" width="${colW.reduce((a, b) => a + b, 0) + 8}" height="22" rx="4" fill="${c.rowAlt}"/>`);
+      const model = comp.models[m.name];
+      const vals = [
+        ['comp', comp.models[m.name].comp],
+        ...TOPICS.map((tp) => [tp.key, comp.topics[tp.key].models[m.name].score]),
+      ];
+      push(`<text x="${cx[0]}" y="${(cy + 4).toFixed(1)}" font-size="12" font-weight="700" fill="${m.color}">${esc(m.short)}</text>`);
+      vals.forEach(([, v], vi) => {
+        const px = cx[vi + 1] + colW[vi + 1] / 2;
+        const txt = v == null ? '—' : fmt(v, 1);
+        push(`<text x="${px.toFixed(1)}" y="${(cy + 4).toFixed(1)}" text-anchor="middle" font-size="11.6" font-weight="${vi === 0 ? '700' : '600'}" fill="${v == null ? c.faint : c.ink}">${txt}</text>`);
+      });
+      const covTxt = `${model.cov}/${NBENCH}${model.full ? '' : '†'}`;
+      push(`<text x="${(cx[6] + colW[6] / 2).toFixed(1)}" y="${(cy + 4).toFixed(1)}" text-anchor="middle" font-size="11.2" font-weight="600" fill="${model.full ? c.teal : c.warn}">${covTxt}</text>`);
+    });
+    push(`<line x1="${RX}" y1="${(hY + 176).toFixed(1)}" x2="${RX + colW.reduce((a, b) => a + b, 0)}" y2="${(hY + 176).toFixed(1)}" stroke="${c.grid}" stroke-width="1"/>`);
+  }
+
+  // ---- Section C: common 3 items, all models (single compact column so all 5 share one baseline)
   const allCommon = data.models.map((m) => ({ name: m.name, label: sn(m.name), value: commonAch(m.name) })).sort((a, b) => b.value - a.value);
-  y = 974;
-  push(`<text x="${A_PL}" y="${y}" font-size="15.5" font-weight="700" fill="${c.ink}">${esc(t.secC)}</text>`);
-  const colL = allCommon.slice(0, 3), colR = allCommon.slice(3);
-  push(hbarRows(colL, A_PL, y + 30, 24, 112, 520, 1));
-  push(hbarRows(colR, 800, y + 30, 24, 112, 520, 1));
+  y = 988;
+  push(`<text x="${LX}" y="${y}" font-size="14.8" font-weight="700" fill="${c.ink}">${esc(t.secC)}</text>`);
+  push(hbarRows(allCommon, c, LX, y + 26, 19, 112, 1300, 1));
 
-  // ---- unified reference tiers footnote (two lines)
+  // ---- source line + unified reference tiers footnote
+  push(`<text x="${LX}" y="1124" font-size="11.2" fill="${c.faint}">${esc(t.sourceLine)}</text>`);
   {
     const items = data.models.map((m) => {
       const r = rep[m.name];
       return `${sn(m.name)} ${r.q} ${r.gb}GB (${fmt(r.fidelity, 2)}%)`;
     });
     const perLine = [items.slice(0, 3).join(' · '), items.slice(3).join(' · ')];
-    push(`<text x="${A_PL}" y="1114" font-size="12.5" font-weight="600" fill="${c.dim}">${esc(t.repHead)}</text>`);
-    push(`<text x="${A_PL}" y="1134" font-size="12" fill="${c.faint}">${esc(perLine[0])}</text>`);
-    push(`<text x="${A_PL}" y="1152" font-size="12" fill="${c.faint}">${esc(perLine[1])}</text>`);
+    push(`<text x="${LX}" y="1148" font-size="12.2" font-weight="600" fill="${c.dim}">${esc(t.repHead)}</text>`);
+    push(`<text x="${LX}" y="1168" font-size="11.8" fill="${c.faint}">${esc(perLine[0])}</text>`);
+    push(`<text x="${LX}" y="1186" font-size="11.8" fill="${c.faint}">${esc(perLine[1])}</text>`);
   }
 
   // footer
   push(`<line x1="40" y1="${AH - 32}" x2="${AW - 40}" y2="${AH - 32}" stroke="${c.footLine}" stroke-width="1"/>`);
-  push(`<text x="40" y="${AH - 11}" font-size="12" fill="${c.faint}">${esc(t.footL)}</text>`);
-  push(`<text x="${AW - 40}" y="${AH - 11}" text-anchor="end" font-size="12" fill="${c.faint}">${esc(t.footR)}</text>`);
+  push(`<text x="40" y="${AH - 11}" font-size="11.8" fill="${c.faint}">${esc(t.footL)}</text>`);
+  push(`<text x="${AW - 40}" y="${AH - 11}" text-anchor="end" font-size="11.8" fill="${c.faint}">${esc(t.footR)}</text>`);
   push('</svg>');
   return out.join('\n') + '\n';
 }
@@ -228,8 +281,8 @@ const estComp = (tr) => comp.models[tr.model].compRaw * tr.fidelity / 100;
 const ST = {
   zh: {
     title: '五模型 · 体积 × 综合估算分',
-    sub: `估算综合分 = 综合分（${NBENCH} 项归一化等权均值）× 保真度 ÷ 100 · ${data.counts.tiers} 个量化档 / ${data.counts.models} 模型 / ${NBENCH} 项基准 · 数据核验 ${CHECKED}`,
-    note: `● 实心大点 = 推荐主档　◎ 绿圈 = 保真度 ≥ 98%　◌ 虚线圈 = 部分覆盖（Muse ${covOf('Muse Glimmer 1.5-30B')}/${NBENCH} · Nano ${covOf('Mistral 5 Nano 95B')}/${NBENCH}）　标注 = 统一对照档 UD-Q2_K_XL`,
+    sub: `估算综合分 = 综合分（${TOPICS.length} 类使用场景等权）× 保真度 ÷ 100 · ${data.counts.tiers} 个量化档 / ${data.counts.models} 模型 / ${NBENCH} 项基准 · 数据核验 ${CHECKED}`,
+    note: `● 实心大点 = 推荐主档　◎ 绿圈 = 保真度 ≥ 98%　◌ 虚线圈 = 部分覆盖（Flash-Next ${covOf('Qwen3.8-Flash-Next')}/${NBENCH} · Muse ${covOf('Muse Glimmer 1.5-30B')}/${NBENCH} · Nano ${covOf('Mistral 5 Nano 95B')}/${NBENCH}）　文字 = 统一对照档 Unsloth ${REFQ}：模型 · 体积GB → 估算综合分`,
     yax: '估算综合分 ↑',
     xax: '体积 GB（对数轴） →',
     footL: `${REPO} · 数据 data/matrix4d.json · 口径 综合分 × 保真度 ÷ 100`,
@@ -244,8 +297,8 @@ const ST = {
   },
   en: {
     title: 'Five models · size × estimated composite',
-    sub: `Estimated composite = composite (${NBENCH}-benchmark normalised equal-weight mean) × fidelity ÷ 100 · ${data.counts.tiers} quant tiers / ${data.counts.models} models / ${NBENCH} benchmarks · data checked ${CHECKED}`,
-    note: `● Large solid dot = recommended primary tier　◎ Green ring = fidelity ≥ 98%　◌ Dashed ring = partial coverage (Muse ${covOf('Muse Glimmer 1.5-30B')}/${NBENCH} · Nano ${covOf('Mistral 5 Nano 95B')}/${NBENCH})　Label = unified tier UD-Q2_K_XL`,
+    sub: `Estimated composite = composite (${TOPICS.length} use cases equal-weight) × fidelity ÷ 100 · ${data.counts.tiers} quant tiers / ${data.counts.models} models / ${NBENCH} benchmarks · data checked ${CHECKED}`,
+    note: `● Large solid dot = recommended primary tier　◎ Green ring = fidelity ≥ 98%　◌ Dashed ring = partial coverage (Flash-Next ${covOf('Qwen3.8-Flash-Next')}/${NBENCH} · Muse ${covOf('Muse Glimmer 1.5-30B')}/${NBENCH} · Nano ${covOf('Mistral 5 Nano 95B')}/${NBENCH})　Labels = unified tier Unsloth ${REFQ}: model · size GB → estimated composite`,
     yax: 'Estimated composite ↑',
     xax: 'Size GB (log scale) →',
     footL: `${REPO} · data data/matrix4d.json · method composite × fidelity ÷ 100`,
@@ -271,17 +324,17 @@ function scatterSvg(lang, themeName) {
   // header
   push(`<text x="40" y="42" font-size="24" font-weight="700" fill="${c.ink}">${esc(t.title)}</text>`);
   push(`<text x="40" y="66" font-size="13" fill="${c.dim}">${esc(t.sub)}</text>`);
-  push(`<text x="40" y="90" font-size="11.8" fill="${c.faint}">${esc(t.note)}</text>`);
+  push(`<text x="40" y="90" font-size="11.1" fill="${c.faint}">${esc(t.note)}</text>`);
 
-  // legend chips (short names) top-right
+  // legend chips (full model names) top-right
   {
-    const items = data.models.map((m) => ({ label: sn(m.name) + (isPartial(m.name) ? '†' : ''), color: m.color }));
-    const fs = 12.5, gap = 14;
-    const widths = items.map((it) => 15 + it.label.length * 7.0 + 6);
+    const items = data.models.map((m) => ({ label: m.name + (isPartial(m.name) ? '†' : ''), color: m.color }));
+    const fs = 11.3, gap = 10;
+    const widths = items.map((it) => 15 + it.label.length * 6.15 + 5);
     const total = widths.reduce((a, b) => a + b, 0) + gap * (items.length - 1);
     let x = S_PR - total; const y = 36;
     items.forEach((it, i) => {
-      push(`<circle cx="${(x + 5).toFixed(1)}" cy="${y - 4}" r="4.5" fill="${it.color}"/>`);
+      push(`<circle cx="${(x + 5).toFixed(1)}" cy="${y - 4}" r="4.3" fill="${it.color}"/>`);
       push(`<text x="${(x + 14).toFixed(1)}" y="${y}" font-size="${fs}" font-weight="600" fill="${c.dim}">${esc(it.label)}</text>`);
       x += widths[i] + gap;
     });
@@ -317,15 +370,53 @@ function scatterSvg(lang, themeName) {
     if (tr.primary) push(`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="1.8" fill="${c.bg}"/>`);
   }
 
-  // labels: unified reference tier per model (Unsloth UD-Q2_K_XL)
-  const label = (tr, dx, dy, anchor) => {
-    const cx = SX(tr.gb), cy = SY(estComp(tr));
-    const txt = `${sn(tr.model)} · ${tr.q} · ${tr.gb}GB → ${fmt(estComp(tr))}`;
-    push(`<text x="${(cx + dx).toFixed(1)}" y="${(cy + dy).toFixed(1)}" text-anchor="${anchor}" font-size="12.5" font-weight="600" fill="${c.ink}" paint-order="stroke" stroke="${c.bg}" stroke-width="4" stroke-linejoin="round">${esc(txt)}</text>`);
+  // labels: unified reference tier per model (Unsloth UD-Q2_K_XL) — auto-placed to avoid all points & other labels
+  const placedLabels = [];
+  const wEst = (s) => s.length * 6.8 + 10;
+  const hitsObstacle = (b) => {
+    if (b.x < S_PL + 4 || b.x + b.w > S_PR - 4 || b.yTop < S_PT + 4 || b.yBot > S_PB - 4) return true;
+    const overlapRect = (x1, y1, x2, y2) => b.x < x2 && b.x + b.w > x1 && b.yTop < y2 && b.yBot > y1;
+    for (const p of pts) {
+      const pr = (p.tr.primary ? 5.2 : 4.2) + 8;
+      if (overlapRect(p.cx - pr, p.cy - pr, p.cx + pr, p.cy + pr)) return true;
+    }
+    for (const q of placedLabels) {
+      if (overlapRect(q.x - 5, q.yTop - 4, q.x + q.w + 5, q.yBot + 4)) return true;
+    }
+    return false;
   };
-  for (const m of data.models) {
-    const o = t.offs[m.name];
-    label(rep[m.name], o.dx, o.dy, o.anchor);
+  const labelSpecs = data.models.map((m) => {
+    const tr = rep[m.name];
+    const cx = SX(tr.gb), cy = SY(estComp(tr));
+    const txt = `${m.name} · ${tr.gb}GB → ${fmt(estComp(tr))}`;
+    const w = wEst(txt);
+    const cands = [];
+    for (const dy of [-18, -32, 26, 40, -48, 56, 72, -66, -82, 90]) {
+      cands.push(['end', -14, dy]);
+      cands.push(['start', 14, dy]);
+    }
+    let chosen = null;
+    for (const [anchor, dx, dy] of cands) {
+      const tx = cx + dx, baseY = cy + dy;
+      const b = { x: anchor === 'end' ? tx - w : tx, yTop: baseY - 11, yBot: baseY + 2, w, baseY, tx, anchor };
+      if (!hitsObstacle(b)) { chosen = b; break; }
+    }
+    if (!chosen) {
+      const baseY = cy + 90, tx = cx - 14;
+      chosen = { x: tx - w, yTop: baseY - 11, yBot: baseY + 2, w, baseY, tx, anchor: 'end' };
+    }
+    placedLabels.push(chosen);
+    return { ...chosen, cx, cy, txt, color: colorOf(m.name) };
+  });
+  for (const lb of labelSpecs) {
+    const d = Math.hypot(lb.tx - lb.cx, (lb.baseY - 4) - lb.cy);
+    if (d > 27) {
+      const ux = (lb.tx - lb.cx) / d, uy = ((lb.baseY - 4) - lb.cy) / d;
+      const p0 = (lb.cx + ux * 8), q0 = (lb.cy + uy * 8);
+      const p1 = lb.tx - ux * 3, q1 = (lb.baseY - 4) - uy * 3;
+      push(`<line x1="${p0.toFixed(1)}" y1="${q0.toFixed(1)}" x2="${p1.toFixed(1)}" y2="${q1.toFixed(1)}" stroke="${c.faint}" stroke-width="1" opacity=".65"/>`);
+    }
+    push(`<text x="${lb.tx.toFixed(1)}" y="${lb.baseY.toFixed(1)}" text-anchor="${lb.anchor}" font-size="12.5" font-weight="600" fill="${c.ink}" paint-order="stroke" stroke="${c.bg}" stroke-width="4" stroke-linejoin="round">${esc(lb.txt)}</text>`);
   }
 
   // footer
@@ -340,7 +431,7 @@ function scatterSvg(lang, themeName) {
  * 输出
  * ======================================================================================= */
 const outputs = [
-  // A. 综合总览（分组柱状图）
+  // A. 综合总览（分组柱状图 + 场景矩阵）
   ['assets/overview.svg', 'zh', 'light', comprehensiveSvg, AW, AH],
   ['assets/overview-dark.svg', 'zh', 'dark', comprehensiveSvg, AW, AH],
   ['assets/overview-en.svg', 'en', 'light', comprehensiveSvg, AW, AH],

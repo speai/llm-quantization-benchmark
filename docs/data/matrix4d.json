@@ -17,7 +17,7 @@
   "counts": {
     "tiers": 64,
     "models": 5,
-    "benchmarks": 15
+    "benchmarks": 24
   },
   "benchmarks": [
     {
@@ -652,6 +652,462 @@
         "zh": "数值为 Artificial Analysis v5.0.2 同协议第三方评测，不是模型发布方自测；Muse / Qwen3.8-27B 引自 Meta 官方模型卡，Mistral / Qwen4 / Qwen3.8-Flash-Next 引自 Mistral 官方模型卡（Qwen4 在两表交叉一致）。空白 = 未公布，不补零。",
         "en": "Values are shared-protocol Artificial Analysis v5.0.2 third-party evaluations, not publisher self-tests: Muse / Qwen3.8-27B come from Meta's official model card; Mistral / Qwen4 / Qwen3.8-Flash-Next come from Mistral's official model card (Qwen4 matches across both). Blank = not published; never zero-filled."
       }
+    },
+    {
+      "key": "critpt",
+      "name": "CritPt v2 (Hard Subset)",
+      "elo": false,
+      "desc": {
+        "zh": "研究级物理推理硬子集：70 道复合题，允许调用离线 Linux 代码工具，考察跨步骤建模、计算与验证。",
+        "en": "Research-level physics reasoning (Hard Subset): 70 composite problems with offline Linux code tools, testing multi-step modelling, calculation and verification."
+      },
+      "protocol": {
+        "zh": "硬子集准确率 %（越高越好）",
+        "en": "Hard-subset accuracy % (higher is better)"
+      },
+      "sourceUrl": "https://artificialanalysis.ai/evaluations/critpt-v2?critpt-subset=hard",
+      "sourceLabel": {
+        "zh": "AA CritPt v2 官方评测页",
+        "en": "Artificial Analysis CritPt v2 evaluation"
+      },
+      "sources": [
+        {
+          "label": {
+            "zh": "AA CritPt v2 官方评测页",
+            "en": "AA CritPt v2 evaluation"
+          },
+          "url": "https://artificialanalysis.ai/evaluations/critpt-v2?critpt-subset=hard",
+          "models": [
+            "Qwen4-35B-A3B",
+            "Qwen3.8-Flash-Next",
+            "Qwen3.8-27B",
+            "Muse Glimmer 1.5-30B"
+          ]
+        },
+        {
+          "label": {
+            "zh": "Mistral AI 官方模型卡（AA 同协议表）",
+            "en": "Mistral AI official model card (AA shared-protocol table)"
+          },
+          "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+          "models": [
+            "Mistral 5 Nano 95B"
+          ]
+        }
+      ],
+      "sourceNote": {
+        "zh": "锁定 AA Intelligence Index v5.0.2 的 CritPt v2 (Hard Subset) 口径；不混用 AA v5.1 的 FrontierPhysics。这是 AA 同协议第三方评测，Nano 数值取自 Mistral 官方模型卡。",
+        "en": "Locked to the CritPt v2 (Hard Subset) protocol of AA Intelligence Index v5.0.2; AA v5.1 FrontierPhysics is not mixed in. This is a shared-protocol third-party AA evaluation; Nano is cited from Mistral’s official model card."
+      },
+      "scores": {
+        "Qwen4-35B-A3B": 13.5,
+        "Qwen3.8-Flash-Next": 24.5,
+        "Qwen3.8-27B": 4,
+        "Muse Glimmer 1.5-30B": 38.5,
+        "Mistral 5 Nano 95B": 40
+      }
+    },
+    {
+      "key": "mmmu",
+      "name": "MMMU-Pro",
+      "elo": false,
+      "desc": {
+        "zh": "增强版多学科多模态理解：30 个学科、10 选项与纯视觉输入设置，过滤纯文本可答与猜测捷径。",
+        "en": "Enhanced multi-discipline multimodal understanding: 30 subjects, 10 options and vision-only inputs designed to remove text-only shortcuts and guessing."
+      },
+      "protocol": {
+        "zh": "准确率 %（越高越好）",
+        "en": "Accuracy % (higher is better)"
+      },
+      "sourceUrl": "https://artificialanalysis.ai/evaluations/mmmu-pro",
+      "sourceLabel": {
+        "zh": "AA MMMU-Pro 官方评测页",
+        "en": "Artificial Analysis MMMU-Pro evaluation"
+      },
+      "sources": [
+        {
+          "label": {
+            "zh": "AA MMMU-Pro 官方评测页",
+            "en": "AA MMMU-Pro evaluation"
+          },
+          "url": "https://artificialanalysis.ai/evaluations/mmmu-pro",
+          "models": [
+            "Qwen4-35B-A3B",
+            "Qwen3.8-Flash-Next",
+            "Qwen3.8-27B",
+            "Muse Glimmer 1.5-30B"
+          ]
+        },
+        {
+          "label": {
+            "zh": "HyperAI（AA 数据镜像，保留一位小数）",
+            "en": "HyperAI (AA data mirror, one-decimal precision)"
+          },
+          "url": "https://hyper.ai/cn/llms/evaluations/mmmu-pro",
+          "models": [
+            "Qwen3.8-Flash-Next",
+            "Qwen4-35B-A3B"
+          ]
+        },
+        {
+          "label": {
+            "zh": "BenchLeader 模型对比页（AA 数据）",
+            "en": "BenchLeader model comparison (AA data)"
+          },
+          "url": "https://www.benchleader.com/fr/compare/mistral-5-nano-vs-qwen4-35b-a3b",
+          "models": [
+            "Mistral 5 Nano 95B"
+          ]
+        },
+        {
+          "label": {
+            "zh": "Meta 官方模型卡（整数四舍五入交叉核对）",
+            "en": "Meta official model card (rounded-integer cross-check)"
+          },
+          "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+          "models": [
+            "Muse Glimmer 1.5-30B",
+            "Qwen3.8-27B",
+            "Qwen4-35B-A3B"
+          ]
+        },
+        {
+          "label": {
+            "zh": "Mistral 5 Nano 官方模型卡",
+            "en": "Mistral 5 Nano official model card"
+          },
+          "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+          "models": [
+            "Mistral 5 Nano 95B"
+          ]
+        }
+      ],
+      "sourceNote": {
+        "zh": "AA 标准 MMMU-Pro 口径（10 选项）。AA 官方评测页与模型 FAQ 按整数展示，AA 数据镜像/对比页保留一位小数；本矩阵统一取一位小数：Muse 80.3、Flash-Next 78.6、27B 76.0、Qwen4 76.3、Nano 78.4。Meta 模型卡对 Muse / 27B / Qwen4 四舍五入为 80 / 76 / 76，属同一口径。",
+        "en": "AA standard MMMU-Pro protocol (10 options). AA’s evaluation page and model FAQ display integer percentages; AA data mirrors / comparison pages keep one decimal. This matrix uses one decimal throughout: Muse 80.3, Flash-Next 78.6, 27B 76.0, Qwen4 76.3, Nano 78.4. Meta’s card rounds Muse / 27B / Qwen4 to 80 / 76 / 76 under the same protocol."
+      },
+      "scores": {
+        "Qwen4-35B-A3B": 76.3,
+        "Qwen3.8-Flash-Next": 78.6,
+        "Qwen3.8-27B": 76,
+        "Muse Glimmer 1.5-30B": 80.3,
+        "Mistral 5 Nano 95B": 78.4
+      }
+    },
+    {
+      "key": "omni_acc",
+      "name": "AA-Omniscience v1.1 Accuracy",
+      "elo": false,
+      "desc": {
+        "zh": "跨 6 大领域、3,000 道事实题的知识准确率：答对题数占全部题目的比例，不因拒答而调整，衡量“知道多少”。",
+        "en": "Factual accuracy across 3,000 questions in six domains: share of all questions answered correctly, unadjusted for abstention — how much the model knows."
+      },
+      "protocol": {
+        "zh": "准确率 %（越高越好）",
+        "en": "Accuracy % (higher is better)"
+      },
+      "sourceUrl": "https://artificialanalysis.ai/evaluations/omniscience",
+      "sourceLabel": {
+        "zh": "AA-Omniscience 官方评测页",
+        "en": "Artificial Analysis AA-Omniscience evaluation"
+      },
+      "sources": [
+        {
+          "label": {
+            "zh": "AA-Omniscience 官方评测页",
+            "en": "AA-Omniscience evaluation"
+          },
+          "url": "https://artificialanalysis.ai/evaluations/omniscience",
+          "models": [
+            "Qwen4-35B-A3B",
+            "Qwen3.8-Flash-Next",
+            "Qwen3.8-27B",
+            "Muse Glimmer 1.5-30B"
+          ]
+        },
+        {
+          "label": {
+            "zh": "Mistral AI 官方模型卡（AA 同协议表）",
+            "en": "Mistral AI official model card (AA shared-protocol table)"
+          },
+          "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+          "models": [
+            "Mistral 5 Nano 95B"
+          ]
+        }
+      ],
+      "sourceNote": {
+        "zh": "AA-Omniscience v1.1 同一评测；AA 模型页保留两位小数（20.90 / 23.53 / 17.30 / 18.93 / 19.7），本矩阵按一位小数记录为 20.9 / 23.5 / 17.3 / 18.9 / 19.7，与 Meta / Mistral 模型卡四舍五入一致。",
+        "en": "Same AA-Omniscience v1.1 evaluation; AA model pages carry two decimals (20.90 / 23.53 / 17.30 / 18.93 / 19.7), recorded here to one decimal as 20.9 / 23.5 / 17.3 / 18.9 / 19.7, matching the rounded values on Meta / Mistral model cards."
+      },
+      "scores": {
+        "Qwen4-35B-A3B": 18.9,
+        "Qwen3.8-Flash-Next": 23.5,
+        "Qwen3.8-27B": 17.3,
+        "Muse Glimmer 1.5-30B": 20.9,
+        "Mistral 5 Nano 95B": 19.7
+      }
+    },
+    {
+      "key": "omni_nh",
+      "name": "AA-Omniscience v1.1 Non-Hallucination",
+      "elo": false,
+      "desc": {
+        "zh": "AA-Omniscience v1.1 的非幻觉率（= 1 − 幻觉率）：模型在不确定时选择拒答或承认不知道、而非编造答案的比例，衡量“知道自己不知道”。",
+        "en": "Non-Hallucination Rate from AA-Omniscience v1.1 (= 1 − hallucination rate): share of uncertain cases where the model abstains instead of inventing an answer — knowing what it does not know."
+      },
+      "protocol": {
+        "zh": "非幻觉率 %（越高越好；= 1 − 幻觉率）",
+        "en": "Non-hallucination rate % (higher is better; = 1 − hallucination rate)"
+      },
+      "sourceUrl": "https://artificialanalysis.ai/evaluations/omniscience",
+      "sourceLabel": {
+        "zh": "AA-Omniscience 官方评测页",
+        "en": "Artificial Analysis AA-Omniscience evaluation"
+      },
+      "sources": [
+        {
+          "label": {
+            "zh": "AA-Omniscience 官方评测页",
+            "en": "AA-Omniscience evaluation"
+          },
+          "url": "https://artificialanalysis.ai/evaluations/omniscience",
+          "models": [
+            "Qwen4-35B-A3B",
+            "Qwen3.8-Flash-Next",
+            "Qwen3.8-27B",
+            "Muse Glimmer 1.5-30B"
+          ]
+        },
+        {
+          "label": {
+            "zh": "Mistral AI 官方模型卡（AA 同协议表）",
+            "en": "Mistral AI official model card (AA shared-protocol table)"
+          },
+          "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+          "models": [
+            "Mistral 5 Nano 95B"
+          ]
+        }
+      ],
+      "sourceNote": {
+        "zh": "AA-Omniscience v1.1 同一评测；AA 模型页 66.08 / 53.23 / 71.38 / 79.56 / 82.4，按一位小数记录为 66.1 / 53.2 / 71.4 / 79.6 / 82.4，与 Mistral 模型卡 53.2 / 79.6 / 82.4 一致。与 Accuracy 分开看：高准确率不等于低幻觉。",
+        "en": "Same AA-Omniscience v1.1 evaluation; AA model pages list 66.08 / 53.23 / 71.38 / 79.56 / 82.4, recorded here to one decimal as 66.1 / 53.2 / 71.4 / 79.6 / 82.4, matching Mistral’s card for 53.2 / 79.6 / 82.4. Read alongside Accuracy: high accuracy does not imply low hallucination."
+      },
+      "scores": {
+        "Qwen4-35B-A3B": 79.6,
+        "Qwen3.8-Flash-Next": 53.2,
+        "Qwen3.8-27B": 71.4,
+        "Muse Glimmer 1.5-30B": 66.1,
+        "Mistral 5 Nano 95B": 82.4
+      }
+    },
+    {
+      "key": "mlcr",
+      "name": "MLCR-AA",
+      "elo": false,
+      "desc": {
+        "zh": "医疗长上下文推理：在跨多份病历、检查、用药与时间线的碎片化长文本中定位证据并完成综合判断。",
+        "en": "Medical long-context reasoning: locating evidence across fragmented records, tests, medications and timelines to reach a combined judgement."
+      },
+      "protocol": {
+        "zh": "准确率 %（越高越好）",
+        "en": "Accuracy % (higher is better)"
+      },
+      "sourceUrl": "https://artificialanalysis.ai/evaluations/mlcr-aa",
+      "sourceLabel": {
+        "zh": "AA MLCR-AA 官方评测页",
+        "en": "Artificial Analysis MLCR-AA evaluation"
+      },
+      "sources": [
+        {
+          "label": {
+            "zh": "AA MLCR-AA 官方评测页",
+            "en": "AA MLCR-AA evaluation"
+          },
+          "url": "https://artificialanalysis.ai/evaluations/mlcr-aa",
+          "models": [
+            "Qwen4-35B-A3B",
+            "Qwen3.8-Flash-Next",
+            "Qwen3.8-27B",
+            "Muse Glimmer 1.5-30B"
+          ]
+        }
+      ],
+      "sourceNote": {
+        "zh": "AA 同协议医疗长上下文评测；Muse 23.3 / Flash-Next 20.6 / 27B 22.8 / Qwen4 5.6；Mistral 5 Nano 官方未公布，留空不补零。",
+        "en": "Shared-protocol AA medical long-context evaluation; Muse 23.3 / Flash-Next 20.6 / 27B 22.8 / Qwen4 5.6. Mistral 5 Nano has no published score and stays blank, never zero-filled."
+      },
+      "scores": {
+        "Qwen4-35B-A3B": 5.6,
+        "Qwen3.8-Flash-Next": 20.6,
+        "Qwen3.8-27B": 22.8,
+        "Muse Glimmer 1.5-30B": 23.3
+      }
+    },
+    {
+      "key": "osworld",
+      "name": "OSWorld v2.1",
+      "elo": false,
+      "desc": {
+        "zh": "真实 Ubuntu 桌面环境中的长程计算机操作：通过截图、鼠标与键盘完成 108 项跨应用任务，按严格通过率计分。",
+        "en": "Long-horizon computer use in a real Ubuntu desktop: 108 cross-application tasks driven by screenshots, mouse and keyboard, scored by strict pass rate."
+      },
+      "protocol": {
+        "zh": "严格通过率 %（越高越好）",
+        "en": "Strict pass rate % (higher is better)"
+      },
+      "sourceUrl": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+      "sourceLabel": {
+        "zh": "Meta 官方模型卡 · 对照表",
+        "en": "Meta official model card · comparison table"
+      },
+      "sources": [
+        {
+          "label": {
+            "zh": "Meta 官方模型卡 · 模型对照表",
+            "en": "Meta official model card · comparison table"
+          },
+          "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+          "models": [
+            "Muse Glimmer 1.5-30B",
+            "Qwen3.8-27B",
+            "Qwen4-35B-A3B"
+          ]
+        }
+      ],
+      "sourceNote": {
+        "zh": "Meta 官方模型卡对照表（Muse / Qwen3.8-27B / Qwen4，统一 xhigh 自跑）；AA 与 Qwen 官方主表未补齐 Flash-Next / Nano，空白 = 未公布、不补零。",
+        "en": "Meta official model card comparison table (Muse / Qwen3.8-27B / Qwen4, uniformly self-run at xhigh); AA and Qwen’s own main table do not fill Flash-Next / Nano. Blank = not published, never zero-filled."
+      },
+      "scores": {
+        "Muse Glimmer 1.5-30B": 32.1,
+        "Qwen3.8-27B": 22.4,
+        "Qwen4-35B-A3B": 17.2
+      }
+    },
+    {
+      "key": "ale",
+      "name": "Agents' Last Exam v1.1",
+      "elo": false,
+      "desc": {
+        "zh": "跨领域长程 agent 综合任务：在真实工具与多步骤环境中完成 122 项任务，按完整通过率计分。",
+        "en": "Cross-domain long-horizon agent tasks: 122 tasks in realistic tool and multi-step environments, scored by full pass rate."
+      },
+      "protocol": {
+        "zh": "完整通过率 %（越高越好）",
+        "en": "Full pass rate % (higher is better)"
+      },
+      "sourceUrl": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+      "sourceLabel": {
+        "zh": "Meta 官方模型卡 · 对照表",
+        "en": "Meta official model card · comparison table"
+      },
+      "sources": [
+        {
+          "label": {
+            "zh": "Meta 官方模型卡 · 模型对照表",
+            "en": "Meta official model card · comparison table"
+          },
+          "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+          "models": [
+            "Muse Glimmer 1.5-30B",
+            "Qwen3.8-27B",
+            "Qwen4-35B-A3B"
+          ]
+        }
+      ],
+      "sourceNote": {
+        "zh": "Meta 官方模型卡对照表（xhigh）；Meta 自跑 121/122 题（排除 1 项需 Isaac Lab GPU 的 Windows 任务）；Flash-Next / Nano 未公布，留空不补零。",
+        "en": "Meta official model card comparison table (xhigh); Meta self-ran 121 of 122 tasks (excluding one Windows task requiring an Isaac Lab GPU); Flash-Next / Nano are not published and stay blank, never zero-filled."
+      },
+      "scores": {
+        "Muse Glimmer 1.5-30B": 39.7,
+        "Qwen3.8-27B": 24.8,
+        "Qwen4-35B-A3B": 28.9
+      }
+    },
+    {
+      "key": "videomme",
+      "name": "VideoMME v2",
+      "elo": false,
+      "desc": {
+        "zh": "多场景视频理解：在带画面、音频与字幕的视频材料上完成内容识别、时序理解与推理问答。",
+        "en": "Multi-scene video understanding: content recognition, temporal reasoning and QA over video with visuals, audio and subtitles."
+      },
+      "protocol": {
+        "zh": "准确率 %（越高越好）",
+        "en": "Accuracy % (higher is better)"
+      },
+      "sourceUrl": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+      "sourceLabel": {
+        "zh": "Meta 官方模型卡 · 对照表",
+        "en": "Meta official model card · comparison table"
+      },
+      "sources": [
+        {
+          "label": {
+            "zh": "Meta 官方模型卡 · 模型对照表",
+            "en": "Meta official model card · comparison table"
+          },
+          "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+          "models": [
+            "Muse Glimmer 1.5-30B",
+            "Qwen3.8-27B",
+            "Qwen4-35B-A3B"
+          ]
+        }
+      ],
+      "sourceNote": {
+        "zh": "Meta 官方模型卡对照表（xhigh）；Muse 66.0 / 27B 61.1 / Qwen4 62.8；Flash-Next / Nano 未公布，留空不补零。",
+        "en": "Meta official model card comparison table (xhigh); Muse 66.0 / 27B 61.1 / Qwen4 62.8; Flash-Next / Nano are not published and stay blank, never zero-filled."
+      },
+      "scores": {
+        "Muse Glimmer 1.5-30B": 66,
+        "Qwen3.8-27B": 61.1,
+        "Qwen4-35B-A3B": 62.8
+      }
+    },
+    {
+      "key": "omnigaia",
+      "name": "Omnilingual GAIA (non-English)",
+      "elo": false,
+      "desc": {
+        "zh": "Omnilingual GAIA 非英语子集：跨约 10 种非英语语言、借助搜索与工具完成真实世界助手任务，按任务通过率计分。",
+        "en": "Omnilingual GAIA non-English split: real-world assistant tasks in ten non-English languages with search and tool use, scored by task pass rate."
+      },
+      "protocol": {
+        "zh": "非英语子集通过率 %（越高越好）",
+        "en": "Non-English split pass rate % (higher is better)"
+      },
+      "sourceUrl": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+      "sourceLabel": {
+        "zh": "Meta 官方模型卡 · 对照表",
+        "en": "Meta official model card · comparison table"
+      },
+      "sources": [
+        {
+          "label": {
+            "zh": "Meta 官方模型卡 · 模型对照表",
+            "en": "Meta official model card · comparison table"
+          },
+          "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+          "models": [
+            "Muse Glimmer 1.5-30B",
+            "Qwen3.8-27B",
+            "Qwen4-35B-A3B"
+          ]
+        }
+      ],
+      "sourceNote": {
+        "zh": "取非英语子集（non-en）作为多语言使用代表；Meta 模型卡同时列出英语子集 84.0 / 72.2 / 78.3，不重复录入。Flash-Next / Nano 未公布，留空不补零。",
+        "en": "Uses the non-English split (non-en) as the multilingual-use representative; Meta’s card also lists the English split at 84.0 / 72.2 / 78.3, not duplicated here. Flash-Next / Nano are not published and stay blank, never zero-filled."
+      },
+      "scores": {
+        "Muse Glimmer 1.5-30B": 73,
+        "Qwen3.8-27B": 61.3,
+        "Qwen4-35B-A3B": 63.9
+      }
     }
   ],
   "models": [
@@ -672,7 +1128,16 @@
         "video": 52.9,
         "gdp": 15.6,
         "tbs": 5.2,
-        "hle": 11.1
+        "hle": 11.1,
+        "critpt": 13.5,
+        "mmmu": 76.3,
+        "omni_acc": 18.9,
+        "omni_nh": 79.6,
+        "mlcr": 5.6,
+        "osworld": 17.2,
+        "ale": 28.9,
+        "videomme": 62.8,
+        "omnigaia": 63.9
       },
       "elo": {
         "brief": 1486
@@ -688,8 +1153,8 @@
         "en": "Qwen official original-weight table (reproduced by Unsloth)"
       },
       "officialNote": {
-        "zh": "15 项逐项对照 2026-12-22；前 12 项与 Meta 对照表存在 2 项版本差异（DeepSWE / AA-Briefcase），本矩阵以 Qwen 原表为准；新增 GDP.pdf / Terminal-Bench-Science 0.1 / HLE-Diamond 取自 AA v5.0.2 同协议表（Meta / Mistral 官方模型卡），Qwen 官方主表未单列。",
-        "en": "All 15 values checked 2026-12-22; the original 12 follow Qwen's table where Meta differs on two items (DeepSWE / AA-Briefcase); the three new AA items (GDP.pdf / Terminal-Bench-Science 0.1 / HLE-Diamond) come from AA v5.0.2 tables in Meta / Mistral cards, not Qwen's own table."
+        "zh": "24 项逐项对照 2026-12-22；前 12 项取 Qwen 官方同协议表（DeepSWE / AA-Briefcase 与 Meta 表差异见核验记录）；GDP.pdf / Terminal-Bench-Science 0.1 / HLE-Diamond 取 AA v5.0.2 同协议表；新增 CritPt v2 Hard / MMMU-Pro / AA-Omniscience 双项 / MLCR-AA 取 AA 同协议评测，OSWorld v2.1 / Agents’ Last Exam v1.1 / VideoMME v2 / Omnilingual GAIA 取 Meta 官方模型卡对照表（Meta 统一 xhigh 自跑）。全部 24 项均有官方或同协议分。",
+        "en": "All 24 values checked 2026-12-22; the original 12 follow Qwen’s shared-protocol table (DeepSWE / AA-Briefcase differences vs Meta are logged); GDP.pdf / Terminal-Bench-Science 0.1 / HLE-Diamond come from the AA v5.0.2 shared-protocol table; the new CritPt v2 Hard / MMMU-Pro / AA-Omniscience pair / MLCR-AA come from shared-protocol AA evaluations, while OSWorld v2.1 / Agents’ Last Exam v1.1 / VideoMME v2 / Omnilingual GAIA come from Meta’s official comparison table (Meta self-run at xhigh). All 24 items have an official or shared-protocol score."
       }
     },
     {
@@ -709,7 +1174,12 @@
         "video": 51.4,
         "gdp": 15.6,
         "tbs": 7.1,
-        "hle": 16.3
+        "hle": 16.3,
+        "critpt": 24.5,
+        "mmmu": 78.6,
+        "omni_acc": 23.5,
+        "omni_nh": 53.2,
+        "mlcr": 20.6
       },
       "elo": {
         "brief": 1567
@@ -725,8 +1195,8 @@
         "en": "Qwen official original-weight table (reproduced by Unsloth)"
       },
       "officialNote": {
-        "zh": "15 项逐项对照 2026-12-22；前 12 项与 Qwen4 / 27B 同一张 Qwen 同协议表；新增 3 项取自 AA v5.0.2 同协议表（Mistral 官方模型卡），Qwen 官方主表未单列。",
-        "en": "All 15 values checked 2026-12-22; the original 12 follow the same Qwen shared-protocol table as Qwen4 / 27B; the three new AA items come from the AA v5.0.2 table on Mistral's card, not Qwen's own table."
+        "zh": "20/24 逐项对照 2026-12-22；前 12 项与 Qwen4 / 27B 同一张 Qwen 同协议表；GDP.pdf / TBS 0.1 / HLE-Diamond 及 CritPt v2 Hard / MMMU-Pro / AA-Omniscience 双项 / MLCR-AA 取 AA 同协议评测；OSWorld v2.1 / Agents’ Last Exam v1.1 / VideoMME v2 / Omnilingual GAIA 未公布，留空不补零。",
+        "en": "20/24 values checked 2026-12-22; the original 12 follow the same Qwen shared-protocol table as Qwen4 / 27B; GDP.pdf / TBS 0.1 / HLE-Diamond plus CritPt v2 Hard / MMMU-Pro / AA-Omniscience pair / MLCR-AA come from shared-protocol AA evaluations; OSWorld v2.1 / Agents’ Last Exam v1.1 / VideoMME v2 / Omnilingual GAIA are not published and stay blank, never zero-filled."
       }
     },
     {
@@ -746,7 +1216,16 @@
         "video": 51.9,
         "gdp": 16.4,
         "tbs": 0.5,
-        "hle": 15.3
+        "hle": 15.3,
+        "critpt": 4,
+        "mmmu": 76,
+        "omni_acc": 17.3,
+        "omni_nh": 71.4,
+        "mlcr": 22.8,
+        "osworld": 22.4,
+        "ale": 24.8,
+        "videomme": 61.1,
+        "omnigaia": 61.3
       },
       "elo": {
         "brief": 1391
@@ -762,8 +1241,8 @@
         "en": "Qwen official original-weight table (reproduced by Unsloth)"
       },
       "officialNote": {
-        "zh": "15 项逐项对照 2026-12-22；前 12 项中 DeepSWE 取 Qwen 原表 42.2（Meta 对照表为 49.1，属不同版本口径）；新增 3 项取自 Meta 官方模型卡 AA v5.0.2 同协议表，Qwen 官方主表未单列。",
-        "en": "All 15 values checked 2026-12-22; DeepSWE uses Qwen's 42.2 (Meta's table lists 49.1 under different settings); the three new AA items come from the AA v5.0.2 table on Meta's card, not Qwen's own table."
+        "zh": "24 项逐项对照 2026-12-22；前 12 项取 Qwen 官方同协议表（DeepSWE 42.2 与 Meta 49.1 属版本差异）；GDP.pdf / TBS 0.1 / HLE-Diamond 取 AA v5.0.2 同协议表；新增 CritPt v2 Hard / MMMU-Pro / AA-Omniscience 双项 / MLCR-AA 取 AA 同协议评测，OSWorld v2.1 / Agents’ Last Exam v1.1 / VideoMME v2 / Omnilingual GAIA 取 Meta 官方模型卡对照表（Meta 统一 xhigh 自跑）。全部 24 项均有官方或同协议分。",
+        "en": "All 24 values checked 2026-12-22; the original 12 follow Qwen’s shared-protocol table (27B DeepSWE 42.2 vs Meta’s 49.1 is a version difference); GDP.pdf / TBS 0.1 / HLE-Diamond come from the AA v5.0.2 shared-protocol table; the new CritPt v2 Hard / MMMU-Pro / AA-Omniscience pair / MLCR-AA come from shared-protocol AA evaluations, while OSWorld v2.1 / Agents’ Last Exam v1.1 / VideoMME v2 / Omnilingual GAIA come from Meta’s official comparison table (Meta self-run at xhigh). All 24 items have an official or shared-protocol score."
       }
     },
     {
@@ -785,7 +1264,16 @@
         "auto": 65,
         "gdp": 26.8,
         "tbs": 18.1,
-        "hle": 24.7
+        "hle": 24.7,
+        "critpt": 38.5,
+        "mmmu": 80.3,
+        "omni_acc": 20.9,
+        "omni_nh": 66.1,
+        "mlcr": 23.3,
+        "osworld": 32.1,
+        "ale": 39.7,
+        "videomme": 66,
+        "omnigaia": 73
       },
       "elo": {
         "brief": 1547
@@ -799,8 +1287,8 @@
         "en": "Meta official benchmark table (reproduced by Unsloth)"
       },
       "officialNote": {
-        "zh": "8 项同名项已对照 2026-12-22：原 5 项来自 Meta 对照表（含 AA-Briefcase Elo），新增 GDP.pdf / Terminal-Bench-Science 0.1 / HLE-Diamond 取 Meta 模型卡 AA v5.0.2 同协议表；其余 7 项官方未公布，不补零。",
-        "en": "8 same-name items checked 2026-12-22: the original 5 from Meta's comparison table (including AA-Briefcase Elo), plus GDP.pdf / Terminal-Bench-Science 0.1 / HLE-Diamond from the AA v5.0.2 table on Meta's model card; the remaining 7 are left blank."
+        "zh": "17/24 逐项对照 2026-12-22；原有 8 项（原 5 项 Meta 对照表 + AA v5.0.2 三项）之外，新增 CritPt v2 Hard / MMMU-Pro / AA-Omniscience 双项 / MLCR-AA（AA 同协议）与 OSWorld v2.1 / Agents’ Last Exam v1.1 / VideoMME v2 / Omnilingual GAIA（Meta 模型卡对照表）；其余 7 项未公布，留空不补零。",
+        "en": "17/24 values checked 2026-12-22; beyond the original 8 (5 from Meta’s table + 3 AA v5.0.2 items), the new CritPt v2 Hard / MMMU-Pro / AA-Omniscience pair / MLCR-AA (shared-protocol AA) and OSWorld v2.1 / Agents’ Last Exam v1.1 / VideoMME v2 / Omnilingual GAIA (Meta card) were added; the remaining 7 stay blank, never zero-filled."
       }
     },
     {
@@ -821,7 +1309,11 @@
         "auto": 70.2,
         "gdp": 23.6,
         "tbs": 18.1,
-        "hle": 24.6
+        "hle": 24.6,
+        "critpt": 40,
+        "mmmu": 78.4,
+        "omni_acc": 19.7,
+        "omni_nh": 82.4
       },
       "org": "Mistral AI × NVIDIA",
       "release": "2026-12-17",
@@ -832,8 +1324,8 @@
         "en": "Mistral AI official model card (Hugging Face)"
       },
       "officialNote": {
-        "zh": "6 项主表 AA 同协议项已核对 2026-12-22（含新增 GDP.pdf / Terminal-Bench-Science 0.1 / HLE-Diamond）；模型卡上的 AA-Briefcase 54.6 是 0–100 指数而非 Elo，故不纳入。",
-        "en": "6 AA shared-protocol items from the main table checked 2026-12-22 (including the new GDP.pdf / Terminal-Bench-Science 0.1 / HLE-Diamond); the card's AA-Briefcase 54.6 is a 0–100 index, not Elo, so it is excluded."
+        "zh": "10/24 逐项对照 2026-12-22；原有 6 项 AA 同协议主表之外，新增 CritPt v2 Hard / MMMU-Pro / AA-Omniscience Accuracy 与 Non-Hallucination 4 项，均来自 Mistral 官方模型卡（含 AA 同协议表）；其余 5 项（MLCR-AA / OSWorld v2.1 / Agents’ Last Exam v1.1 / VideoMME v2 / Omnilingual GAIA）未公布，留空不补零。模型卡上的 AA-Briefcase 54.6 是 0–100 指数而非 Elo，故不纳入。",
+        "en": "10/24 values checked 2026-12-22; beyond the original 6 AA shared-protocol items, CritPt v2 Hard / MMMU-Pro / AA-Omniscience Accuracy and Non-Hallucination were added from Mistral’s official model card (including the AA shared-protocol table); the remaining 5 (MLCR-AA / OSWorld v2.1 / Agents’ Last Exam v1.1 / VideoMME v2 / Omnilingual GAIA) are not published and stay blank, never zero-filled. The card’s AA-Briefcase 54.6 is a 0–100 index, not Elo, so it is excluded."
       }
     }
   ],
@@ -2279,12 +2771,12 @@
       "tiersTotal": "档",
       "compCov": "综合覆盖",
       "compAxis": "估算综合分 ↑",
-      "partialTip": "† 部分覆盖：综合分只含该模型已公布的基准项（不补零，不与 15/15 模型直接横比）",
+      "partialTip": "† 部分覆盖：综合分只含该模型已公布的基准项（不补零，不与 24/24 模型直接横比）",
       "topicCov": "专题覆盖",
       "topicAxis": "估算专题分 ↑",
       "partialTipTopic": "† 部分覆盖：专题小综合只含该模型在本专题已公布的基准项（不补零，不与全覆盖模型直接横比）",
       "topicMissing": "本专题无官方分",
-      "metricComp": "★ 综合分 · 15 项归一化"
+      "metricComp": "★ 综合分 · 24 项 / 4 场景等权"
     },
     "en": {
       "all": "All",
@@ -2307,32 +2799,32 @@
       "tiersTotal": "tiers",
       "compCov": "Composite coverage",
       "compAxis": "Estimated composite ↑",
-      "partialTip": "† Partial coverage: composite averages only the benchmarks the model reports (no zero-fill; not comparable with 15/15 models)",
+      "partialTip": "† Partial coverage: composite averages only the benchmarks the model reports (no zero-fill; not comparable with 24/24 models)",
       "topicCov": "Topic coverage",
       "topicAxis": "Estimated topic ↑",
       "partialTipTopic": "† Partial coverage: this mini-composite averages only the benchmarks the model reports in this topic (no zero-fill; not comparable with full-coverage models)",
       "topicMissing": "No official score in this topic",
-      "metricComp": "★ Composite · 15-bench mean"
+      "metricComp": "★ Composite · 24 benchmarks / 4 use cases"
     }
   },
   "predecessor": "https://github.com/lifeidle/llm-quant-benchmarks",
   "composite": {
     "key": "comp",
     "name": {
-      "zh": "综合分",
-      "en": "Composite"
+      "zh": "综合分（4 类使用场景等权）",
+      "en": "Composite (4 use cases equal-weight)"
     },
     "nameLong": {
-      "zh": "综合分（每项最高官方分=100，等权平均）",
-      "en": "Composite (per-benchmark max official = 100, equal-weight mean)"
+      "zh": "综合分（4 类使用场景等权：场景内基准等权，每项最高官方分=100）",
+      "en": "Composite (4 use cases equal-weight; benchmarks equal-weight within each use case, each normalised to max official = 100)"
     },
     "common": [
       "tb",
       "fc",
       "auto"
     ],
-    "method": "每项基准以全部收录模型的最高官方分 = 100 归一化，对模型已公布的项取等权算术平均；Elo 项按比例折算只作方向参考。估算综合分 = 综合分 × 保真度 ÷ 100。",
-    "methodEn": "Each benchmark is normalised to the highest official score among all covered models (=100); equal-weight arithmetic mean over the items a model reports. Elo is ratio-scaled for direction only. Estimated composite = composite × fidelity ÷ 100.",
+    "method": "先把 24 项基准按使用目的分为 4 个场景（长程代码开发 / Agent 与流程自动化 / 专业知识与多模态 / 科研推理与事实校准）。每项基准以全部收录模型的最高官方分 = 100 归一化（Elo 项按比例折算，仅方向参考），场景内对模型已公布项取等权平均，再对 4 个场景等权平均。空白不补零；部分覆盖模型必须带覆盖数，不与 24/24 模型直接横比。估算综合分 = 综合分 × 保真度 ÷ 100。",
+    "methodEn": "The 24 benchmarks are grouped by intended use into four use cases (long-horizon coding / agents & workflow automation / knowledge & multimodal / scientific reasoning & factuality). Each benchmark is normalised to the highest official score among all covered models (=100; Elo ratio-scaled for direction only). Within each use case, reported benchmarks are averaged with equal weights; the overall composite is the equal-weight mean of the four use-case scores. Blanks are never zero-filled; partial-coverage models always carry a coverage count and are not compared directly with 24/24 models. Estimated composite = composite × fidelity ÷ 100.",
     "unifiedRef": {
       "q": "UD-Q2_K_XL",
       "provider": "Unsloth Dynamic v3.1",
@@ -2378,15 +2870,18 @@
           "en": "Agents & workflow automation"
         },
         "desc": {
-          "zh": "面向工具调用与多步骤业务流程：agentic 综合任务、真实工作流、流程自动化、专业办公交付与 PDF 长文档理解。",
-          "en": "Purpose: tool use and multi-step business workflows — agentic tasks, realistic workflows, process automation, professional deliverables and PDF document understanding."
+          "zh": "面向工具调用、桌面操作与多步骤业务流程：agentic 综合任务、真实工作流、流程自动化、专业办公交付、PDF 长文档、桌面 GUI 操作、长程通用 agent 与多语言检索。",
+          "en": "Purpose: tool use, desktop operation and multi-step workflows — agentic tasks, realistic workflows, process automation, professional deliverables, PDF documents, desktop GUI control, long-horizon general agents and multilingual research."
         },
         "items": [
           "apex",
           "work",
           "auto",
           "brief",
-          "gdp"
+          "gdp",
+          "osworld",
+          "ale",
+          "omnigaia"
         ]
       },
       {
@@ -2396,15 +2891,34 @@
           "en": "Knowledge & multimodal"
         },
         "desc": {
-          "zh": "面向专业问答、高难度推理与视觉/视频理解：医学与研究生级知识、闭卷高难推理，以及图表和视频内容理解。",
-          "en": "Purpose: expert knowledge, hard reasoning and multimodal understanding — medical and graduate-level QA, difficult closed-book reasoning, chart reading and video comprehension."
+          "zh": "面向专业问答与视觉/视频理解：医学与研究生级知识、图表阅读、长视频理解，以及增强版多学科多模态推理。",
+          "en": "Purpose: expert QA and visual/video understanding — medical and graduate-level knowledge, chart reading, long-video comprehension and enhanced multi-discipline multimodal reasoning."
         },
         "items": [
           "health",
           "gpqa",
           "chart",
           "video",
-          "hle"
+          "mmmu",
+          "videomme"
+        ]
+      },
+      {
+        "key": "science",
+        "name": {
+          "zh": "科研推理与事实校准",
+          "en": "Scientific reasoning & factuality"
+        },
+        "desc": {
+          "zh": "面向高难推理与可信输出：研究级物理推理、闭卷高难推理、医疗长上下文、事实知识准确率与“知道自己不知道”的非幻觉率。",
+          "en": "Purpose: hard reasoning and trustworthy output — research-level physics reasoning, difficult closed-book reasoning, medical long context, factual accuracy and knowing-when-to-abstain calibration."
+        },
+        "items": [
+          "critpt",
+          "hle",
+          "mlcr",
+          "omni_acc",
+          "omni_nh"
         ]
       }
     ]
@@ -2555,8 +3069,8 @@
   "verification": {
     "date": "2026-12-22",
     "summary": {
-      "zh": "官方原分共 59 个数值（5 模型 × 15 项中已公布项），逐项对照发布方页面或官方模型卡；其中新增 GDP.pdf / Terminal-Bench-Science 0.1 / HLE-Diamond 为 AA v5.0.2 同协议第三方评测，数值引自 Meta / Mistral 官方模型卡（Qwen 主表未单列）。保真度 64 档来自 10 个发布方面板，主面板逐行复核；全部来源链接均在 2026-12-22 实际打开核对。核验只保证转录与口径标注一致，不代表本站独立复现。",
-      "en": "59 official-score values (published cells across 5 models × 15 benchmarks) were checked against publisher pages or official model cards; the three new items GDP.pdf / Terminal-Bench-Science 0.1 / HLE-Diamond are shared-protocol AA v5.0.2 third-party evaluations taken from Meta / Mistral model cards (not Qwen's own table). 64 fidelity tiers come from 10 publisher panels, with primary panels verified row-by-row; every source link was opened and checked on 2026-12-22. Verification means accurate transcription and labeling, not independent reproduction."
+      "zh": "官方原分共 95 个数值（5 模型 × 24 项中已公布项），逐项对照发布方页面或官方模型卡；其中 CritPt v2 (Hard Subset)、MMMU-Pro、AA-Omniscience v1.1 Accuracy/Non-Hallucination、MLCR-AA 为 AA 同协议第三方评测，OSWorld v2.1、Agents’ Last Exam v1.1、VideoMME v2、Omnilingual GAIA (non-English) 取自 Meta 官方模型卡对照表（Meta 统一 xhigh 自跑，非 Qwen 官方自报）；原有 GDP.pdf / Terminal-Bench-Science 0.1 / HLE-Diamond 为 AA v5.0.2 同协议项。保真度 64 档来自 10 个发布方面板，主面板逐行复核；全部来源链接均在 2026-12-22 实际打开核对。核验只保证转录与口径标注一致，不代表本站独立复现。",
+      "en": "95 official-score values (published cells across 5 models × 24 benchmarks) were checked against publisher pages or official model cards. CritPt v2 (Hard Subset), MMMU-Pro, AA-Omniscience v1.1 Accuracy/Non-Hallucination and MLCR-AA are shared-protocol third-party AA evaluations; OSWorld v2.1, Agents’ Last Exam v1.1, VideoMME v2 and Omnilingual GAIA (non-English) come from Meta’s official comparison table (uniformly self-run at xhigh, not Qwen’s own reports); the existing GDP.pdf / Terminal-Bench-Science 0.1 / HLE-Diamond are AA v5.0.2 shared-protocol items. 64 fidelity tiers come from 10 publisher panels, with primary panels verified row-by-row; every source link was opened and checked on 2026-12-22. Verification means accurate transcription and labeling, not independent reproduction."
     },
     "discrepancies": [
       {
@@ -2602,21 +3116,57 @@
           "en": "Partial coverage is never zero-filled"
         },
         "body": {
-          "zh": "Muse 官方只公布 8 项同名分，Nano 只公布 6 项 AA 同协议分；其余 7 / 9 项保持空白，综合分只对已公布项平均并标覆盖 8/15、6/15，不与 15/15 模型直接横比。",
-          "en": "Muse publishes 8 same-name scores and Nano 6 AA shared-protocol scores; the remaining 7 / 9 cells stay blank. Composite averages only reported items and marks 8/15 or 6/15 coverage, never compared head-to-head with 15/15 models."
+          "zh": "Muse 覆盖 17/24、Nano 覆盖 10/24、Flash-Next 覆盖 20/24；未公布项（如 Nano 的 MLCR-AA / OSWorld v2.1 / Agents’ Last Exam v1.1 / VideoMME v2 / Omnilingual GAIA，Muse 的 7 项）保持空白，绝不补零。综合分只对已公布项按 4 类使用场景等权平均并强制标注覆盖数；部分覆盖模型不与 24/24 模型直接横比。",
+          "en": "Muse covers 17/24, Nano 10/24 and Flash-Next 20/24. Unpublished cells (e.g. Nano’s MLCR-AA / OSWorld v2.1 / Agents’ Last Exam v1.1 / VideoMME v2 / Omnilingual GAIA and Muse’s 7 gaps) stay blank and are never zero-filled. The composite averages reported items with four use cases equally weighted and always displays the coverage count; partial-coverage models are not compared directly with 24/24 models."
         }
       },
       {
         "id": "aa-three-new",
         "title": {
-          "zh": "新增 3 项为 AA v5.0.2 同协议第三方评测",
-          "en": "Three new items are shared-protocol AA v5.0.2 third-party evaluations"
+          "zh": "AA 同协议第三方评测项的范围与口径",
+          "en": "Scope and protocol of shared-protocol AA third-party evaluations"
         },
         "body": {
-          "zh": "GDP.pdf、Terminal-Bench-Science 0.1、HLE-Diamond 来自 Artificial Analysis v5.0.2 同一协议表；Muse / Qwen3.8-27B 的数值引自 Meta 官方模型卡，Mistral / Qwen4 / Qwen3.8-Flash-Next 的数值引自 Mistral 官方模型卡（Qwen4 两表一致）。Qwen 三款模型自家主表未单列这 3 项，因此来源台账按“AA 第三方同协议”标注，不冒充发布方自测；空白不补零。",
-          "en": "GDP.pdf, Terminal-Bench-Science 0.1 and HLE-Diamond come from one shared Artificial Analysis v5.0.2 table: Muse / Qwen3.8-27B values are cited from Meta's official model card; Mistral / Qwen4 / Qwen3.8-Flash-Next values are cited from Mistral's official model card (Qwen4 agrees across both). Qwen's own tables do not list these three items, so the ledger labels them as shared-protocol AA third-party evaluations rather than publisher self-tests; blanks are never zero-filled."
+          "zh": "现有 AA 同协议项分为两批：原有 GDP.pdf、Terminal-Bench-Science 0.1、HLE-Diamond 锁定 AA v5.0.2；新增 CritPt v2 (Hard Subset)、MMMU-Pro、AA-Omniscience v1.1 Accuracy 与 Non-Hallucination、MLCR-AA 取自 AA 同协议评测页/模型页（Nano 的 CritPt / MMMU-Pro / Omniscience 取自 Mistral 官方模型卡）。Qwen 三款模型自家主表未单列这些项，因此台账按“AA 第三方同协议”标注，不冒充发布方自测；AA v5.1 已用 FrontierPhysics 替换 CritPt，且 GDP.pdf / AutomationBench-AA 有更新版，本矩阵不混用跨版本数值。",
+          "en": "Shared-protocol AA items come in two batches: the existing GDP.pdf, Terminal-Bench-Science 0.1 and HLE-Diamond are locked to AA v5.0.2; the new CritPt v2 (Hard Subset), MMMU-Pro, AA-Omniscience v1.1 Accuracy and Non-Hallucination, and MLCR-AA come from AA evaluation/model pages (Nano’s CritPt / MMMU-Pro / Omniscience are cited from Mistral’s official model card). Qwen’s own main table does not list them, so the ledger labels them as shared-protocol third-party AA evaluations, never as publisher self-tests. AA v5.1 replaces CritPt with FrontierPhysics and updates GDP.pdf / AutomationBench-AA; no cross-version values are mixed here."
         },
         "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B"
+      },
+      {
+        "id": "meta-self-run-partial",
+        "title": {
+          "zh": "4 项 Meta 对照表项为 Meta 统一自跑，且仅 3/5 覆盖",
+          "en": "Four Meta-table items are Meta self-runs with only 3/5 coverage"
+        },
+        "body": {
+          "zh": "OSWorld v2.1、Agents’ Last Exam v1.1、VideoMME v2、Omnilingual GAIA (non-English) 均取自 Meta 官方模型卡对照表：Meta 对自身及 Qwen3.8-27B / Qwen4 统一 xhigh 自跑，不是 Qwen 官方自报；Flash-Next / Nano 未列出，空白不补零。这 4 项只作同一对照表内的方向比较，不能替代 Qwen 官方评测或跨表混接。",
+          "en": "OSWorld v2.1, Agents’ Last Exam v1.1, VideoMME v2 and Omnilingual GAIA (non-English) come from Meta’s official comparison table: Meta self-ran its own model plus Qwen3.8-27B / Qwen4 at xhigh; these are not Qwen’s own reports. Flash-Next / Nano are absent and stay blank, never zero-filled. Compare these four only within the same table, not against other publishers’ protocols."
+        },
+        "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B"
+      },
+      {
+        "id": "mmmu-rounding",
+        "title": {
+          "zh": "MMMU-Pro 的整数展示与一位小数精度",
+          "en": "MMMU-Pro integer display vs one-decimal precision"
+        },
+        "body": {
+          "zh": "AA 的 MMMU-Pro 评测页/模型 FAQ 按整数显示（Muse 80 / Flash-Next 79 / 27B 76 / Qwen4 76），AA 数据镜像与对比页保留一位小数（80.3 / 78.6 / 76.0 / 76.3 / 78.4）。本矩阵统一按一位小数记录；Meta 模型卡对 Muse / 27B / Qwen4 四舍五入为 80 / 76 / 76，属同一口径的显示差异，不是数值冲突。",
+          "en": "AA’s MMMU-Pro evaluation page / model FAQ shows integer percentages (Muse 80 / Flash-Next 79 / 27B 76 / Qwen4 76), while AA data mirrors and comparison pages keep one decimal (80.3 / 78.6 / 76.0 / 76.3 / 78.4). This matrix records one decimal throughout. Meta’s card rounds Muse / 27B / Qwen4 to 80 / 76 / 76 — a display difference within the same protocol, not a value conflict."
+        },
+        "url": "https://hyper.ai/cn/llms/evaluations/mmmu-pro"
+      },
+      {
+        "id": "omni-precision",
+        "title": {
+          "zh": "AA-Omniscience 两位小数与净指数的取舍",
+          "en": "AA-Omniscience two-decimal source values and omitted net index"
+        },
+        "body": {
+          "zh": "AA 模型页对 AA-Omniscience v1.1 给出两位小数（Muse 20.90 / 66.08、Flash-Next 23.53 / 53.23、27B 17.30 / 71.38、Qwen4 18.93 / 79.56、Nano 19.7 / 82.4），本矩阵按一位小数记录。Meta 模型卡只列净指数（Muse -5.9 / 27B -6.0 / Qwen4 2.0），该指数含负值且与 Accuracy、Non-Hallucination 两条分项重复，因此不单独录入，只录 Accuracy 与 Non-Hallucination 两条 0–100 指标。",
+          "en": "AA model pages report AA-Omniscience v1.1 to two decimals (Muse 20.90 / 66.08, Flash-Next 23.53 / 53.23, 27B 17.30 / 71.38, Qwen4 18.93 / 79.56, Nano 19.7 / 82.4); this matrix records one decimal. Meta’s card only lists the net index (Muse -5.9 / 27B -6.0 / Qwen4 2.0), which has negative values and duplicates the two components, so it is omitted; only Accuracy and Non-Hallucination (both 0–100) are recorded."
+        },
+        "url": "https://artificialanalysis.ai/evaluations/omniscience"
       }
     ]
   }

@@ -28,12 +28,21 @@ const PANELS = [...new Set(data.tiers.map((t) => t.panel))];
 const NP = PANELS.length;
 const TOTAL_OFFICIAL = data.models.reduce((n, m) => n + data.benchmarks.filter((b) => officialOf(m, b) != null).length, 0);
 
-const SLUG = { tb: 'terminal-bench', ds: 'deepswe', fc: 'frontiercode', nl: 'nl2repo', apex: 'apex-agents', work: 'work360', auto: 'automationbench', health: 'healthbench', gpqa: 'gpqa', chart: 'chartography', video: 'videoindex', brief: 'aa-briefcase', gdp: 'gdp-pdf', tbs: 'terminal-bench-science', hle: 'hle-diamond' };
+const SLUG = {
+  tb: 'terminal-bench', ds: 'deepswe', fc: 'frontiercode', nl: 'nl2repo', apex: 'apex-agents',
+  work: 'work360', auto: 'automationbench', health: 'healthbench', gpqa: 'gpqa', chart: 'chartography',
+  video: 'videoindex', brief: 'aa-briefcase', gdp: 'gdp-pdf', tbs: 'terminal-bench-science', hle: 'hle-diamond',
+  critpt: 'critpt-v2', mmmu: 'mmmu-pro', omni_acc: 'aa-omniscience-accuracy', omni_nh: 'aa-omniscience-non-hallucination',
+  mlcr: 'mlcr-aa', osworld: 'osworld-v2-1', ale: 'agents-last-exam-v1-1', videomme: 'videomme-v2', omnigaia: 'omnilingual-gaia',
+};
 const SUB = {
   tb: 'Agentic terminal tasks', ds: 'Software engineering', fc: 'Frontier code generation', nl: 'Natural language to repo',
   apex: 'Agentic composite', work: 'Workflow tasks', auto: 'Automation tasks', health: 'Medical QA',
   gpqa: 'Science reasoning QA', chart: 'Chart understanding', video: 'Video retrieval', brief: 'Arena Elo (different scale)',
   gdp: 'PDF document understanding', tbs: 'Science terminal tasks', hle: 'Hard knowledge & reasoning',
+  critpt: 'Research-level physics reasoning', mmmu: 'Multimodal reasoning (10-option)', omni_acc: 'Factual accuracy, 3,000 questions',
+  omni_nh: 'Non-hallucination / abstention calibration', mlcr: 'Medical long-context reasoning', osworld: 'Desktop computer use',
+  ale: 'Long-horizon general agents', videomme: 'Video understanding', omnigaia: 'Multilingual agentic research (non-English)',
 };
 const metrics = data.benchmarks.map((b) => ({ key: b.key, slug: SLUG[b.key], name: b.name, sub: SUB[b.key], elo: !!b.elo }));
 if (metrics.some((m) => !m.slug || !m.sub)) throw new Error('missing benchmark slug/sub mapping');
@@ -67,7 +76,7 @@ const TEXT = {
     navMatrixShort: '打开矩阵 4D →',
     methodH: '核心方法',
     formula: '估算分(M, Q, T) = 官方分(M, T) × 保真度(Q) ÷ 100',
-    methodP: `官方分来自各模型发布时的官方原权重表：Qwen 系（Qwen4-35B-A3B / Qwen3.8-Flash-Next / Qwen3.8-27B）取 Qwen 官方同协议表，Muse Glimmer 1.5-30B 取 Meta 官方表，Mistral 5 Nano 95B 取 Mistral AI 官方模型卡主表。保真度来自各发布方对自己量化档的实测保持率（面板内逐测试几何平均；Muse / Nano 及 Flash-Next 的 Unsloth 档为 Top-1 一致率，与下游保持率不同层）。两层来自不同评测，结果是方向性估算，不是实测分。`,
+    methodP: `官方分来自四类公开来源：① Qwen 系三款模型的原 12 项取 Qwen 官方同协议表；② Muse 原 5 项取 Meta 官方表、Mistral 5 Nano 主表取 Mistral AI 官方模型卡；③ GDP.pdf / Terminal-Bench-Science 0.1 / HLE-Diamond（AA v5.0.2）与 CritPt v2 (Hard Subset) / MMMU-Pro / AA-Omniscience Accuracy & Non-Hallucination / MLCR-AA（AA 同协议）为 AA 第三方评测，数值取自 AA 页面、Meta / Mistral 官方模型卡及 AA 数据镜像；④ OSWorld v2.1 / Agents’ Last Exam v1.1 / VideoMME v2 / Omnilingual GAIA (non-English) 取自 Meta 官方模型卡对照表（Meta 统一 xhigh 自跑，非 Qwen 官方自报）。保真度来自各发布方对自己量化档的实测保持率（面板内逐测试几何平均；Muse / Nano 及 Flash-Next 的 Unsloth 档为 Top-1 一致率，与下游保持率不同层）。两层来自不同评测，结果是方向性估算，不是实测分。`,
     methodNote: '估算分是跨口径拼接的方向性结果：官方基准是 agentic / 通用专项，量化保真度来自各家自测（AIME25 / GPQA-D / LCB / 4-Bench 等），两者没有公共任务子集。唯一字面交集 GPQA 的题目子集也不同。只能判断“谁明显更好 / 是否接近”，不可当可引用的实测分。本站未独立复现这些分数，均为发布方自测或基于公开数据的二次加工。',
     gridH: `${NB} 项基准一览`,
     gridP: `点任一基准进入独立页：可选模型（${NM} 个模型全名）、选机构、选显存档位，也可一键全选。卡片里的小图和“最优”会随下方显存档位切换同步重算。`,
@@ -118,7 +127,7 @@ const TEXT = {
     navMatrixShort: 'Open Matrix 4D →',
     methodH: 'Core method',
     formula: 'Estimated score (M, Q, T) = Official score (M, T) × Fidelity (Q) ÷ 100',
-    methodP: `Official scores come from each model's official original-weight table: Qwen models (Qwen4-35B-A3B / Qwen3.8-Flash-Next / Qwen3.8-27B) from Qwen's shared-protocol table, Muse Glimmer 1.5-30B from Meta's official table, and Mistral 5 Nano 95B from Mistral AI's official model card (main table). Fidelity comes from each publisher's measured retention for its own quantization tiers (per-test geometric mean within the panel; Muse / Nano and Flash-Next's Unsloth tier use Top-1 agreement, a different layer from downstream accuracy retention). The two layers come from different evaluations, so the result is a directional estimate, not a measured score.`,
+    methodP: `Official scores come from four kinds of public sources: (1) the original 12 items for Qwen models come from Qwen's shared-protocol table; (2) Muse's original 5 from Meta's official table and Mistral 5 Nano's main table from Mistral AI's official model card; (3) GDP.pdf / Terminal-Bench-Science 0.1 / HLE-Diamond (AA v5.0.2) and CritPt v2 (Hard Subset) / MMMU-Pro / AA-Omniscience Accuracy & Non-Hallucination / MLCR-AA (shared-protocol AA) are third-party AA evaluations cited from AA pages, Meta / Mistral official model cards and AA data mirrors; (4) OSWorld v2.1 / Agents' Last Exam v1.1 / VideoMME v2 / Omnilingual GAIA (non-English) come from Meta's official model card comparison table (Meta self-run at xhigh, not Qwen's own reports). Fidelity comes from each publisher's measured retention for its own quantization tiers (per-test geometric mean within the panel; Muse / Nano and Flash-Next's Unsloth tier use Top-1 agreement, a different layer from downstream accuracy retention). The two layers come from different evaluations, so the result is a directional estimate, not a measured score.`,
     methodNote: 'Estimated scores are directional results stitched across protocols: official benchmarks are agentic/general-task, while quantization fidelity comes from publisher self-tests (AIME25/GPQA-D/LCB/4-Bench, etc.), with no common task subsets. The only literal overlap is GPQA, but the question subsets also differ. Use this only to judge which is clearly better or close, never as a citable measured score. This site has not independently reproduced these scores; all are publisher self-tests or secondary processing of public data.',
     gridH: `Overview of ${NB} Benchmarks`,
     gridP: `Click any benchmark to open its standalone page: choose models (all ${NM} full names), choose organisation, choose VRAM cap, or select all in one click. Mini charts and “Best” badges follow the VRAM selector below.`,
