@@ -62,7 +62,7 @@ function drawMiniGrid(){
     if(best)foot.innerHTML=(DATA.en?'Best est. <b>':'最高估算 <b>')+best.val.toFixed(1)+'</b> · '+esc(best.model);
   });
 }
-var state={model:DATA.fixedModel||'ALL',vramTier:[],quantFamily:[],bits:[],provider:[],protocol:[],primaryOnly:false,metric:DATA.metrics[0].key,lockedId:null,showLabels:false};
+var state={model:DATA.fixedModel||'ALL',vramTier:[],quantFamily:[],bits:[],provider:[],protocol:[],primaryOnly:false,metric:DATA.metrics[0].key,lockedId:null,showLabels:false,killOn:true};
 var byLayer={vramTier:DATA.vramTier,quantFamily:DATA.quantFamily,bits:DATA.bits,provider:DATA.provider,protocol:DATA.protocol};
 var LAYERS=[['vramTier','pkVram'],['quantFamily','pkQuant'],['bits','pkBits'],['provider','pkProvider'],['protocol','pkProtocol']];
 function scoped(){return DATA.tiers.filter(function(t){return state.model==='ALL'||t.model===state.model})}
@@ -130,8 +130,12 @@ function drawChart(rows){
   [0,.25,.5,.75,1].forEach(function(f){var gx=PL+f*iw;s+='<line class="gv" x1="'+gx+'" x2="'+gx+'" y1="'+PT+'" y2="'+(PH-PB)+'"/><text class="tk" x="'+gx+'" y="'+(PH-PB+18)+'" text-anchor="middle">'+fx(xmin+f*(xmax-xmin))+'</text>'});
   s+='<text class="ax" x="'+PL+'" y="'+(PT-12)+'">'+esc(curMetric&&curMetric.topic?T.topicAxis:(state.metric==='comp'&&T.compAxis?T.compAxis:(DATA.en?'Estimated score ↑':'估算分 ↑')))+'</text>';
   s+='<text class="ax" x="'+(PW-PR)+'" y="'+(PH-6)+'" text-anchor="end">'+esc(DATA.en?'Size GB →':'体积 GB →')+'</text>';
-  var sorted=pts.slice().sort(function(a,b){return a.t.gb-b.t.gb}),hi=-1e9,front=[];
+  var sorted=pts.slice().sort(function(a,b){return a.t.gb-b.t.gb||b.e.val-a.e.val}),hi=-1e9,front=[];
   sorted.forEach(function(p){if(p.e.val>hi){front.push(p);hi=p.e.val}});
+  if(state.killOn&&front.length>1){
+    var fp=front.map(function(p){return X(p.t.gb).toFixed(1)+','+Y(p.e.val).toFixed(1)}).join(' ');
+    s+='<polyline class="kill-curve" points="'+fp+'"/>';
+  }
   var used=[],lock=state.lockedId;
   pts.forEach(function(p){
     var t=p.t,cx=X(t.gb),cy=Y(p.e.val),isF=front.indexOf(p)>=0,sweet=(t.fidelity>=98);
@@ -154,7 +158,11 @@ function drawChart(rows){
   $('pkChartStat').textContent=T.ptsIn+' '+rows.length+' '+T.points+(state.lockedId?' · '+T.locked+' '+state.lockedId:'');
   var partials=[];pts.forEach(function(p){if(isPartial(p.t.model)){var c=covOf(mby(p.t.model),curMetric),lab=sn(p.t.model)+' '+c.cov+'/'+c.total;if(partials.indexOf(lab)<0)partials.push(lab)}});
   var missing=[];if(curMetric&&curMetric.topic)DATA.models.forEach(function(m){if(covOf(m,curMetric).cov===0)missing.push(sn(m.name))});
-  $('pkLegend').innerHTML='<span>● '+esc(T.solidMain)+'</span><span>◎ '+esc(T.sweetPt)+'</span>'+
+  var killLeg='';
+  if(state.killOn&&front.length>1){
+    killLeg='<span class="pk-killleg" style="flex-basis:100%"><i></i>'+esc(DATA.en?('Cut line · frontier connecting the highest estimated score at each size · '+front.length+' frontier tiers'):('斩杀线 · 同等体积下最高估算分前沿 · 连接 '+front.length+' 个前沿档位'))+'</span>';
+  }
+  $('pkLegend').innerHTML='<span>● '+esc(T.solidMain)+'</span><span>◎ '+esc(T.sweetPt)+'</span>'+killLeg+
     (partials.length?'<span style="flex-basis:100%;color:var(--ink-dim)">'+esc(curMetric&&curMetric.topic?T.partialTipTopic:T.partialTip)+(DATA.en?' (':'（')+esc(partials.join(' · '))+(DATA.en?')':'）')+'</span>':'')+
     (missing.length?'<span style="flex-basis:100%;color:var(--ink-dim)">'+esc(T.topicMissing)+(DATA.en?': ':'：')+esc(missing.join(' · '))+'</span>':'');
   updatePick();
@@ -235,5 +243,7 @@ $('pkClear').onclick=function(){clearLayerSel();state.model=DATA.fixedModel||'AL
 $('pkPrimary').onclick=function(){state.primaryOnly=!state.primaryOnly;this.setAttribute('aria-pressed',state.primaryOnly?'true':'false');render()};
 $('pkReset').onclick=function(){state.lockedId=null;render()};
 $('pkLabels').onchange=function(ev){state.showLabels=ev.target.checked;drawChart(chartRows)};
+var kOn=$('pkKillOn');
+if(kOn)kOn.onchange=function(){state.killOn=kOn.checked;drawChart(chartRows)};
 buildModelBtns();buildLayers();drawMiniGrid();render();
 })();
