@@ -358,6 +358,6 @@
 <text x="44" y="1168" font-size="11.8" fill="#7d8590">Qwen4 UD-Q2_K_XL 16.2GB (99.48%) · Flash-Next UD-IQ2_XS 75.83GB (99.40%) · 27B UD-Q2_K_XL 9.8GB (97.66%)</text>
 <text x="44" y="1186" font-size="11.8" fill="#7d8590">Muse UD-Q2_K_XL 12.44GB (91.30%) · Nano UD-Q2_K_XL 38.33GB (91.27%)</text>
 <line x1="40" y1="1208" x2="1520" y2="1208" stroke="#e6e8eb" stroke-width="1"/>
-<text x="40" y="1229" font-size="11.8" fill="#7d8590">github.com/speai/llm-quantization-benchmark · data data/matrix4d.json · max official = 100 → within-case mean → 4 cases equal-weight → × fidelity</text>
+<text x="40" y="1229" font-size="11.8" fill="#7d8590">github.com/speai/local-llm-quantization-benchmark · data data/matrix4d.json · max official = 100 → within-case mean → 4 cases equal-weight → × fidelity</text>
 <text x="1520" y="1229" text-anchor="end" font-size="11.8" fill="#7d8590">Data CC BY 4.0 · 2026-12-22</text>
 </svg>

@@ -146,7 +146,7 @@ function page(lang, { rel, title, desc, main }) {
     '@context': 'https://schema.org', '@type': 'WebPage', name: title, description: desc, url: canonical,
     inLanguage: en ? 'en' : 'zh-CN',
     isPartOf: { '@type': 'WebSite', name: 'Specul Quant', url: SITE + '/' },
-    about: { '@type': 'Dataset', name: 'LLM Quantization Benchmark', license: 'https://creativecommons.org/licenses/by/4.0/', sameAs: 'https://github.com/speai/llm-quantization-benchmark' },
+    about: { '@type': 'Dataset', name: 'LLM Quantization Benchmark', license: 'https://creativecommons.org/licenses/by/4.0/', sameAs: 'https://github.com/speai/local-llm-quantization-benchmark' },
     dateModified: DATE,
   };
   head = head.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`);
@@ -252,7 +252,7 @@ table.cp-tbl td:nth-child(1){min-width:170px}
 <h2>${t.noticeH}</h2>
 <div class="cp-stats">${t.stats.map((s) => `<div class="cp-stat">${esc(s)}</div>`).join('')}</div>
 ${t.noticeBody.map((p) => `<p class="bw-sub" style="margin:.65em 0 0">${esc(p)}</p>`).join('')}
-<p class="bw-note">${en ? 'Full texts:' : '完整文本：'} <a href="https://github.com/speai/llm-quantization-benchmark/blob/main/docs/LICENSE-DATA.md" rel="noopener" target="_blank">LICENSE-DATA.md</a> · <a href="https://github.com/speai/llm-quantization-benchmark/blob/main/docs/LICENSE" rel="noopener" target="_blank">LICENSE</a> · <a href="https://github.com/speai/llm-quantization-benchmark/blob/main/docs/data/rights-ledger.json" rel="noopener" target="_blank">rights-ledger.json</a> · <a href="/${en ? 'en/' : ''}benchmark/#ledger">${en ? 'verification log' : '差异与核验记录'}</a></p>
+<p class="bw-note">${en ? 'Full texts:' : '完整文本：'} <a href="https://github.com/speai/local-llm-quantization-benchmark/blob/main/docs/LICENSE-DATA.md" rel="noopener" target="_blank">LICENSE-DATA.md</a> · <a href="https://github.com/speai/local-llm-quantization-benchmark/blob/main/docs/LICENSE" rel="noopener" target="_blank">LICENSE</a> · <a href="https://github.com/speai/local-llm-quantization-benchmark/blob/main/docs/data/rights-ledger.json" rel="noopener" target="_blank">rights-ledger.json</a> · <a href="/${en ? 'en/' : ''}benchmark/#ledger">${en ? 'verification log' : '差异与核验记录'}</a></p>
 </section>
 
 <section class="bw-card" id="official">

@@ -1,6 +1,6 @@
 # quant.specul.com 全站数据来源、授权链与版权合规核查报告
 
-**核验日：2026-12-22** · 仓库：`speai/llm-quantization-benchmark` · 站点：<https://quant.specul.com/>  
+**核验日：2026-12-22** · 仓库：`speai/local-llm-quantization-benchmark` · 站点：<https://quant.specul.com/>  
 机器台账：`data/rights-ledger.json` · 页面台账：<https://quant.specul.com/compliance/> · 许可说明：`LICENSE-DATA.md`
 
 > 本报告是对公开来源、许可文本与使用边界的内部核查记录，**不构成律师意见，也不承诺“零法律风险”**；第三方条款可能更新，以原权利方最新文本为准。
@@ -107,6 +107,6 @@
 - 逐项页面台账：<https://quant.specul.com/compliance/>（中文）/ <https://quant.specul.com/en/compliance/>（英文）
 - 机器台账：`docs/data/rights-ledger.json`
 - 差异与核验记录：<https://quant.specul.com/benchmark/#ledger>
-- 更正、署名或删除请求：<https://github.com/speai/llm-quantization-benchmark/issues>
+- 更正、署名或删除请求：<https://github.com/speai/local-llm-quantization-benchmark/issues>
 
 **核验日：2026-12-22。**

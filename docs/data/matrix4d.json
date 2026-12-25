@@ -5,7 +5,7 @@
     "en": "Quant Selection Matrix 4D"
   },
   "site": "https://quant.specul.com/",
-  "repo": "https://github.com/speai/llm-quantization-benchmark",
+  "repo": "https://github.com/speai/local-llm-quantization-benchmark",
   "upstream": "https://models.specul.com/benchmark/",
   "dataChecked": "2026-12-22",
   "pageUpdated": "2026-12-22",

@@ -2,7 +2,7 @@
 
 **核验日：2026-12-22** · 详细逐项台账：<https://quant.specul.com/compliance/> · 机器可读台账：`data/rights-ledger.json` · 审计说明：`COMPLIANCE.md`
 
-本仓库（`speai/llm-quantization-benchmark` / <https://quant.specul.com/>）的内容分为**本站原创部分**与**第三方来源数据 / 名称**两类，适用不同许可。此前版本把 `data/matrix4d.json` 及页面内嵌数据整体标为 CC BY 4.0 的表述已过宽，现更正如下。
+本仓库（`speai/local-llm-quantization-benchmark` / <https://quant.specul.com/>）的内容分为**本站原创部分**与**第三方来源数据 / 名称**两类，适用不同许可。此前版本把 `data/matrix4d.json` 及页面内嵌数据整体标为 CC BY 4.0 的表述已过宽，现更正如下。
 
 ## 1. 本站原创内容 — CC BY 4.0
 
@@ -13,7 +13,7 @@
 - 图表视觉设计及由此生成的 `assets/overview*.svg` / `assets/overview*.png` 与 `assets/bench/**` 静态图表；
 - 对公开数值的独立整理、复算与结构化字段（`data/matrix4d.json`、`data/rights-ledger.json` 中属于本站原创的编排与计算结果）。
 
-**署名要求**：复用上述原创内容时，请保留 `speai/llm-quantization-benchmark`（<https://github.com/speai/llm-quantization-benchmark> / <https://quant.specul.com/>）、许可链接，并注明是否修改。
+**署名要求**：复用上述原创内容时，请保留 `speai/local-llm-quantization-benchmark`（<https://github.com/speai/local-llm-quantization-benchmark> / <https://quant.specul.com/>）、许可链接，并注明是否修改。
 
 ## 2. 不包含在 CC BY 4.0 内、不再许可的第三方内容
 
@@ -52,8 +52,8 @@
 
 - 本站未独立复现任何官方基准或量化保真度数值；均为发布方公开自测或基于公开数据的二次加工，估算分是跨口径拼接的方向性结果，不可当作可引用的实测分。
 - 许可状态基于 2026-12-22 可访问的公开文本；第三方条款可能更新，以原权利方最新文本为准。
-- 本说明不构成律师意见，也不承诺“零法律风险”。如认为本站使用不当或署名有误，请通过 [GitHub Issues](https://github.com/speai/llm-quantization-benchmark/issues) 联系，我们将在核实后更正、删除或替换。
+- 本说明不构成律师意见，也不承诺“零法律风险”。如认为本站使用不当或署名有误，请通过 [GitHub Issues](https://github.com/speai/local-llm-quantization-benchmark/issues) 联系，我们将在核实后更正、删除或替换。
 
 ## 7. 示例署名
 
-> 数据整理：speai/llm-quantization-benchmark（https://quant.specul.com/），原创整理与图表 CC BY 4.0。官方分数值来源：Qwen4-35B-A3B / Muse Glimmer 1.5-30B / Mistral 5 Nano 95B 官方模型卡；量化保真度来源：Unsloth 文档、ISTA-DASLab、KarLexAI、Magnitude（详见 https://quant.specul.com/compliance/ ）。第三方数据与商标不适用本站 CC BY 4.0 再许可，采集核验日 2026-12-22。
+> 数据整理：speai/local-llm-quantization-benchmark（https://quant.specul.com/），原创整理与图表 CC BY 4.0。官方分数值来源：Qwen4-35B-A3B / Muse Glimmer 1.5-30B / Mistral 5 Nano 95B 官方模型卡；量化保真度来源：Unsloth 文档、ISTA-DASLab、KarLexAI、Magnitude（详见 https://quant.specul.com/compliance/ ）。第三方数据与商标不适用本站 CC BY 4.0 再许可，采集核验日 2026-12-22。

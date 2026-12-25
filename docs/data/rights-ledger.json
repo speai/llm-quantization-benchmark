@@ -2,8 +2,8 @@
   "schema": "rights-ledger/1.0",
   "checked": "2026-12-22",
   "scope": {
-    "zh": "quant.specul.com（GitHub: speai/llm-quantization-benchmark，docs/ 目录）全站展示的官方基准分、量化保真度数值、模型名称、基准名称、图表、文字与代码。",
-    "en": "All official benchmark scores, quantization-fidelity values, model and benchmark names, charts, text and code displayed on quant.specul.com (GitHub: speai/llm-quantization-benchmark, docs/)."
+    "zh": "quant.specul.com（GitHub: speai/local-llm-quantization-benchmark，docs/ 目录）全站展示的官方基准分、量化保真度数值、模型名称、基准名称、图表、文字与代码。",
+    "en": "All official benchmark scores, quantization-fidelity values, model and benchmark names, charts, text and code displayed on quant.specul.com (GitHub: speai/local-llm-quantization-benchmark, docs/)."
   },
   "disclaimer": {
     "zh": "本台账是对公开来源、许可文本与使用边界的内部核查记录，不构成律师意见，也不承诺“零法律风险”。第三方许可文本可能更新，以原始权利方最新文本为准；如权利方提出异议，本站将核实后删除或替换相关内容。",
@@ -316,7 +316,7 @@
   "originalWork": {
     "code": {
       "license": "MIT",
-      "licenseUrl": "https://github.com/speai/llm-quantization-benchmark/blob/main/docs/LICENSE",
+      "licenseUrl": "https://github.com/speai/local-llm-quantization-benchmark/blob/main/docs/LICENSE",
       "scope": {
         "zh": "docs/tools/ 下全部构建与校验脚本、docs/templates/ 模板、docs/assets/matrix4d.js、docs/brand.js 及全部样式表（site.css、brand.css、brand-compat.css、benchmark/benchmark.css 等）。",
         "en": "All build/check scripts under docs/tools/, templates under docs/templates/, docs/assets/matrix4d.js, docs/brand.js and all stylesheets (site.css, brand.css, brand-compat.css, benchmark/benchmark.css, etc.)."
@@ -326,8 +326,8 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/legalcode",
       "scope": {
-        "zh": "本站原创的基准选择与分类、归一化与综合分算法、估算模型、原创中英文说明与图注、图表视觉设计及由此生成的 SVG/PNG 图表；署名须保留“speai/llm-quantization-benchmark / quant.specul.com”并注明是否修改。",
-        "en": "This site’s original benchmark selection and grouping, normalisation and composite algorithm, estimation model, original Chinese/English descriptions and captions, chart visual design and generated SVG/PNG charts; attribution must retain 'speai/llm-quantization-benchmark / quant.specul.com' and indicate changes."
+        "zh": "本站原创的基准选择与分类、归一化与综合分算法、估算模型、原创中英文说明与图注、图表视觉设计及由此生成的 SVG/PNG 图表；署名须保留“speai/local-llm-quantization-benchmark / quant.specul.com”并注明是否修改。",
+        "en": "This site’s original benchmark selection and grouping, normalisation and composite algorithm, estimation model, original Chinese/English descriptions and captions, chart visual design and generated SVG/PNG charts; attribution must retain 'speai/local-llm-quantization-benchmark / quant.specul.com' and indicate changes."
       },
       "exclusions": {
         "zh": "不包含第三方官方基准分数值、第三方保真度测量值、模型名称与商标、基准名称与题目、模型权重。第三方内容不因本仓库的 CC BY 4.0 声明而被再许可；复用者须同时遵守原权利方许可与条款。",
@@ -411,6 +411,6 @@
   ],
   "corrections": {
     "channel": "GitHub Issues",
-    "url": "https://github.com/speai/llm-quantization-benchmark/issues"
+    "url": "https://github.com/speai/local-llm-quantization-benchmark/issues"
   }
 }

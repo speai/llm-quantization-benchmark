@@ -6,7 +6,7 @@
 
 [![Live site](https://img.shields.io/badge/Live%20site-quant.specul.com-4c6ef5?style=flat-square)](https://quant.specul.com/) [![Benchmark pages](https://img.shields.io/badge/Benchmark%20pages-24%20pages-0ca678?style=flat-square)](https://quant.specul.com/benchmark/) [![Source ledger](https://img.shields.io/badge/Source%20ledger-checked%202026.12.22-e8590c?style=flat-square)](https://quant.specul.com/benchmark/#ledger) [![Models](https://img.shields.io/badge/Models-5-1c7ed6?style=flat-square)](#lead-chart) [![Quant tiers](https://img.shields.io/badge/Quant%20tiers-67-7048e8?style=flat-square)](#size-composite) [![Data](https://img.shields.io/badge/Data-Original%20CC%20BY%204.0-868e96?style=flat-square)](LICENSE-DATA.md)
 
-[English](../README.md) · 简体中文 · [在线站](https://quant.specul.com/) · [英文站](https://quant.specul.com/en/) · [基准专栏](https://quant.specul.com/benchmark/) · [来源台账](https://quant.specul.com/benchmark/#ledger) · [版权台账](https://quant.specul.com/compliance/) · [GitHub](https://github.com/speai/llm-quantization-benchmark)
+[English](../README.md) · 简体中文 · [在线站](https://quant.specul.com/) · [英文站](https://quant.specul.com/en/) · [基准专栏](https://quant.specul.com/benchmark/) · [来源台账](https://quant.specul.com/benchmark/#ledger) · [版权台账](https://quant.specul.com/compliance/) · [GitHub](https://github.com/speai/local-llm-quantization-benchmark)
 
 </div>
 

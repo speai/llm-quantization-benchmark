@@ -190,7 +190,7 @@ function page(lang, { rel, title, desc, main }) {
     '@context': 'https://schema.org', '@type': 'Dataset', name: title, description: desc, url: canonical,
     inLanguage: en ? 'en' : 'zh-CN', license: 'https://creativecommons.org/licenses/by/4.0/',
     isPartOf: { '@type': 'WebSite', name: 'Specul Quant', url: SITE + '/' },
-    sameAs: ['https://github.com/speai/llm-quantization-benchmark'],
+    sameAs: ['https://github.com/speai/local-llm-quantization-benchmark'],
     creator: { '@type': 'Organization', name: 'Specul', url: 'https://specul.com/' }, dateModified: DATE,
   };
   head = head.replace(/<title>[\s\S]*?<\/title>/, `<title>${escHtml(title)}</title>`);

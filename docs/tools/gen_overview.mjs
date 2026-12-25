@@ -25,7 +25,7 @@ const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/matrix4d.json'), '
 const comp = computeComposites(data);
 const SVG_ONLY = process.argv.includes('--svg-only');
 const CHECKED = data.dataChecked;
-const REPO = 'github.com/speai/llm-quantization-benchmark';
+const REPO = 'github.com/speai/local-llm-quantization-benchmark';
 const NBENCH = data.benchmarks.length;
 const NFULL = data.models.filter((m) => comp.models[m.name].full).length;
 const REFQ = data.composite.unifiedRef.q;

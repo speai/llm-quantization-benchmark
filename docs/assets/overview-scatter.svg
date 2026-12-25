@@ -245,6 +245,6 @@
 <text x="517.5" y="161.6" text-anchor="end" font-size="12.5" font-weight="600" fill="#1f2328" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">Muse Glimmer 1.5-30B · 12.44GB → 90.6</text>
 <text x="927.0" y="176.6" text-anchor="end" font-size="12.5" font-weight="600" fill="#1f2328" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">Mistral 5 Nano 95B · 38.33GB → 87.6</text>
 <line x1="40" y1="690" x2="1280" y2="690" stroke="#e6e8eb" stroke-width="1"/>
-<text x="40" y="709" font-size="12.2" fill="#7d8590">github.com/speai/llm-quantization-benchmark · 数据 data/matrix4d.json · 口径 综合分 × 保真度 ÷ 100</text>
+<text x="40" y="709" font-size="12.2" fill="#7d8590">github.com/speai/local-llm-quantization-benchmark · 数据 data/matrix4d.json · 口径 综合分 × 保真度 ÷ 100</text>
 <text x="1280" y="709" text-anchor="end" font-size="12.2" fill="#7d8590">数据 CC BY 4.0 · 2026-12-22</text>
 </svg>
