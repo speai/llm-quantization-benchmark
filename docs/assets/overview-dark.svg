@@ -353,7 +353,7 @@
 <rect x="156" y="1082.0" width="1300" height="16" rx="4" fill="#161b22"/>
 <rect x="156" y="1082.0" width="582.1" height="16" rx="4" fill="#1c7ed6" opacity="0.78"/>
 <text x="746.1" y="1094.0" font-size="11.5" font-weight="700" fill="#e6edf3">44.8</text>
-<text x="44" y="1124" font-size="11.2" fill="#768390">来源：Qwen / Meta / Mistral 官方模型卡 + ISTA-DASLab / Unsloth 官方页与 HF 仓库卡 + KarLexAI / Magnitude HF 卡；同尺寸补充对比另含 QUASAR-QAT / Ora / ISTA GSQ-RCO；逐项来源与差异记录见站内 /benchmark/#ledger</text>
+<text x="44" y="1124" font-size="11.2" fill="#768390">来源：Qwen / Meta / Mistral 官方模型卡 + ISTA-DASLab / Unsloth 官方页与 HF 仓库卡 + KarLexAI / Magnitude HF 卡；同尺寸补充对比另含 QUASAR-QAT / Ora / STQ / ISTA GSQ-RCO；逐项来源与差异记录见站内 /benchmark/#ledger</text>
 <text x="44" y="1148" font-size="12.2" font-weight="600" fill="#9aa4af">统一对照档（Unsloth UD-Q2_K_XL；Flash-Next 为 UD-IQ2_XS）：</text>
 <text x="44" y="1168" font-size="11.8" fill="#768390">Qwen4 UD-Q2_K_XL 16.2GB (99.48%) · Flash-Next UD-IQ2_XS 75.83GB (99.40%) · 27B UD-Q2_K_XL 9.8GB (97.66%)</text>
 <text x="44" y="1186" font-size="11.8" fill="#768390">Muse UD-Q2_K_XL 12.44GB (91.30%) · Nano UD-Q2_K_XL 38.33GB (91.27%)</text>

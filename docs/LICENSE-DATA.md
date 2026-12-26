@@ -1,6 +1,6 @@
 # 数据与内容许可 · Data & Content Licence（分层说明）
 
-**核验日：2026-12-26**（同尺寸补充来源复核；主数据复核见 2026-12-22 记录） · 详细逐项台账：<https://quant.specul.com/compliance/> · 机器可读台账：`data/rights-ledger.json` · 审计说明：`COMPLIANCE.md`
+**核验日：2026-12-26**（同尺寸补充来源复核，含 STQ；主数据复核见 2026-12-22 记录） · 详细逐项台账：<https://quant.specul.com/compliance/> · 机器可读台账：`data/rights-ledger.json` · 审计说明：`COMPLIANCE.md`
 
 本仓库（`speai/local-llm-quantization-benchmark` / <https://quant.specul.com/>）的内容分为**本站原创部分**与**第三方来源数据 / 名称**两类，适用不同许可。此前版本把 `data/matrix4d.json` 及页面内嵌数据整体标为 CC BY 4.0 的表述已过宽，现更正如下。
 
@@ -21,7 +21,7 @@
 
 - **第三方官方基准分数值**：取自 Qwen / Meta / Mistral 官方模型卡的事实数值（86 个值）。来源与许可见下表及 `data/rights-ledger.json`。
 - **第三方量化保真度测量值**：取自 Unsloth 文档、ISTA-DASLab、KarLexAI、Magnitude 等发布方的实测值（67 个量化档）。其中 44 档来自 Unsloth 文档站的单个百分比事实数值，未检索到明确内容许可或禁止性条款；按事实数据引用处理，无明确许可不视为障碍、无需另行申请授权，详见 `COMPLIANCE.md` 风险 R2。
-- **同尺寸最高质量量化补充数据**：取自 QUASAR-QAT、Ora、ISTA-DASLab Muse GSQ-RCO、ISTA-DASLab Nano GSQ-RCO 的 24 个补充量化档（13 + 2 + 4 + 5）及 22 个尺寸带的同尺寸对比结论；这些数值仅用于首页/README 的同尺寸对照区，**不并入 67 档综合散点主数据**。来源与许可见第 4b 节及 `data/rights-ledger.json` 的 `sameSizeSources`。
+- **同尺寸最高质量量化补充数据**：取自 QUASAR-QAT、Ora、ISTA-DASLab Muse GSQ-RCO、ISTA-DASLab Nano GSQ-RCO、STQ-Trellis Muse Basalt Packs 的 28 个补充量化档（13 + 2 + 4 + 5 + 4）及 24 个尺寸带的同尺寸对比结论；这些数值仅用于首页/README 的同尺寸对照区，**不并入 67 档综合散点主数据**。来源与许可见第 4b 节及 `data/rights-ledger.json` 的 `sameSizeSources`。
 - **模型权重**：Qwen4-35B-A3B、Qwen3.8-27B、Qwen3.8-Flash-Next、Muse Glimmer 1.5-30B、Mistral 5 Nano 95B 的权重与模型卡内容，归各发布方，遵循其自身许可。
 - **基准名称、题目与评测定义**：Terminal Bench、DeepSWE、FrontierCode、GPQA、HLE、OSWorld、VideoMME、MMMU-Pro 等归各自作者或发布机构；本站只引用名称与一句事实性说明，不复制题目、选项或评分脚本。
 - **商标与标识**：Qwen、Meta、Muse Glimmer、Mistral、NemoChonk、Unsloth、ISTA-DASLab、KarLexAI、Magnitude 等名称与标识归各自权利人；本站仅作事实识别与对比中的名义使用，不暗示合作或背书，且全站不使用模型厂商 Logo。
@@ -45,7 +45,7 @@
 | [KarLexAI Qwen3.8-27B GGUF](https://huggingface.co/KarLexAI/Qwen3.8-27B-GGUF) | 5 | Apache-2.0 | 引用三项均分保持率，注明小样本局限 |
 | [magnitudedev NemoChonk Nano GGUF](https://huggingface.co/magnitudedev/NemoChonk-Nano-95B-A7B-Preview-GGUF) | 3 | Mistral 5 Ecosystem Open-Weight License | 引用 Top-1 保真度并注明参考基线不同 |
 
-## 4b. 同尺寸最高质量量化补充来源（2026-12-26，22 个尺寸带 / 24 个补充档，不计入 67 档主数据）
+## 4b. 同尺寸最高质量量化补充来源（2026-12-26，24 个尺寸带 / 28 个补充档，不计入 67 档主数据）
 
 | 来源 | 补充档数 | 许可 | 版权声明 | 用于哪些数据 |
 |---|---|---|---|---|
@@ -53,8 +53,9 @@
 | [Ora Qwen4-35B-A3B GGUF](https://huggingface.co/oracomputing/Qwen4-35B-A3B-Ora-GGUF) | 2 | Apache-2.0 | © 2026 oracomputing；Qwen 名称归 Qwen Team / Alibaba Group | 2.6bpw（11.87GB）/ 3.5bpw（15.49GB）的 5 基准平均保持率，及与同尺寸 Unsloth / ISTA GSQ 的成对分数 |
 | [ISTA-DASLab Muse Glimmer 1.5-30B GSQ-RCO GGUF](https://huggingface.co/ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF) | 4 | Apache-2.0 | © 2026 ISTA-DASLab；Muse / Meta 名称归 Meta | Muse GSQ-RCO 4 档 Size / On GPU、AIME25 / GPQA-D / LCB v6 任务均分、官方 Recovery 及单次 DeepSWE 参考 |
 | [ISTA-DASLab NemoChonk Nano 95B GSQ-RCO GGUF](https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF) | 5 | Mistral 5 Ecosystem Open-Weight License | © 2026 ISTA-DASLab；NemoChonk / Mistral 名称与权重归 Mistral AI | Nano GSQ-RCO 5 档 Size / On GPU / Embedding、五项任务均分与相对发布时 MXFP4 基线的官方 Recovery |
+| [STQ-Trellis Muse Glimmer 1.5-30B Basalt Packs](https://huggingface.co/florian862-art/Muse-Glimmer-1.5-30B-STQ-Basalt) | 4 | Apache-2.0（随附 Meta Muse Glimmer Usage Policy） | © 2026 florian862-art；STQ / Basalt 工具署名 beamivalice / Sushi、jesdga95；Muse / Meta 名称与权重归 Meta | 4 档文本/整包大小、417 段对话 BF16 对照的 KLD / Top-1 / PPL 比、同面板官方 NVFP4 参考；`.basalt` 需 Basalt 引擎，非 GGUF |
 
-说明：本表数值只用于同尺寸档位比较与证据等级标注，未并入 67 档综合散点主数据，不改变原 67 档统计与许可分层。Unsloth、KarLexAI、Magnitude、ISTA GSQ 在原 67 档中已列出的来源，在同尺寸区沿用同一署名与边界（详见 `rights-ledger.json` 的 `fidelitySources` 与 `sameSizeSources`）。
+说明：本表数值只用于同尺寸档位比较与证据等级标注，未并入 67 档综合散点主数据，不改变原 67 档统计与许可分层。Unsloth、KarLexAI、Magnitude、ISTA GSQ 在原 67 档中已列出的来源，在同尺寸区沿用同一署名与边界（详见 `rights-ledger.json` 的 `fidelitySources` 与 `sameSizeSources`）。STQ 使用 417 段对话的 BF16 token 级口径，与 GSQ 下游任务保持率、Unsloth 10 域 token 口径均不能直接相减，本站只将其列为 Muse 同尺寸并列候选；其 `.basalt` 格式需 Basalt 引擎，并非 GGUF。
 
 ## 5. 已移除的受限来源
 

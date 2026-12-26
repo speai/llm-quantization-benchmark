@@ -113,7 +113,14 @@
 
 ## 8. 2026-12-26 同尺寸补充来源复核
 
-- 为落实“在每个主打模型的相同体积下找最高质量量化”，复核并新增 4 个补充来源：QUASAR-QAT Qwen4-35B-A3B GGUF（13 档，Apache-2.0）、Ora Qwen4-35B-A3B GGUF（2 档，Apache-2.0）、ISTA-DASLab Muse Glimmer 1.5-30B GSQ-RCO GGUF（4 档，Apache-2.0）、ISTA-DASLab NemoChonk Nano 95B GSQ-RCO GGUF（5 档，Mistral 5 Ecosystem Open-Weight License）。
-- 新增数据仅用于首页/README 的“同尺寸最高质量量化”对照区，共覆盖 5 个模型 22 个尺寸带；未并入 67 档综合散点主数据，不改变原 67 档计数、保真度面板与风险登记。
+- 为落实“在每个主打模型的相同体积下找最高质量量化”，首轮复核并新增 4 个补充来源：QUASAR-QAT Qwen4-35B-A3B GGUF（13 档，Apache-2.0）、Ora Qwen4-35B-A3B GGUF（2 档，Apache-2.0）、ISTA-DASLab Muse Glimmer 1.5-30B GSQ-RCO GGUF（4 档，Apache-2.0）、ISTA-DASLab NemoChonk Nano 95B GSQ-RCO GGUF（5 档，Mistral 5 Ecosystem Open-Weight License）。
+- 首轮新增数据仅用于首页/README 的“同尺寸最高质量量化”对照区，共覆盖 5 个模型 22 个尺寸带（随后追加 STQ，见第 9 节，合计 5 个补充来源 / 24 个尺寸带）；未并入 67 档综合散点主数据，不改变原 67 档计数、保真度面板与风险登记。
 - 逐项来源、版权声明、许可链接、使用依据与边界已写入 `data/rights-ledger.json` 的 `sameSizeSources`，并在 `/compliance/` 与 `/en/compliance/` 第 ③ 节展示；`check.mjs` 新增数据完整性、许可状态、页面/README/图片一致性的断言。
 - 原 Unsloth 文档站 44 档事实引用口径不变；同尺寸区引用其数据时沿用原有署名与边界说明。
+
+## 9. 2026-12-26 追加：STQ-Trellis Muse Basalt Packs 复核
+
+- 追加来源：`florian862-art/Muse-Glimmer-1.5-30B-STQ-Basalt`（STQ-Trellis Muse Glimmer 1.5-30B Basalt Packs，4 档：2.00 / 2.50 / 3.00 / 3.50bpw，Apache-2.0，随附 Meta Muse Glimmer Usage Policy）。
+- 使用数据：4 档文本主权重 / 整包大小、417 段对话 BF16 对照的 KLD / Top-1 / PPL 比，以及同面板官方 NVFP4 参考数值；仅用于首页/README 的 Muse 同尺寸卡片与静态图，不并入 67 档综合散点主数据。
+- 口径边界：STQ 为 BF16 token 级口径（417 段对话），GSQ-RCO 为 3 项下游任务保持率，Unsloth 为 10 域 token Top-1；三者不可直接相减，Muse 的 10.5–13.5GB 两档只标“并列候选（口径不同）”。STQ 的 `.basalt` 需要 Basalt 引擎（非 GGUF/llama.cpp）。
+- 台账更新：`data/rights-ledger.json` 新增 `stq-basalt-muse-samesize`，`sameSizeSources` 由 4 增至 5，`sameSizeBands` 由 22 增至 24（Muse 5→7 档）；原 67 档保真度与账本计数保持不变。

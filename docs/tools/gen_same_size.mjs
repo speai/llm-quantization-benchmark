@@ -94,7 +94,7 @@ const T = {
     ],
     badge: { 'head-to-head': '同协议头对头', 'co-leaders': '并列候选', 'cross-protocol': '跨口径参考', 'publisher': '发布方面板', 'qat': 'QAT 路线' },
     foot1: '读图：先锁定体积档位，再看该档首选与证据类型；同尺寸但口径不同时只列并列/参考，不把不同面板百分比直接相减。',
-    foot2: '来源：QUASAR-QAT · Ora · ISTA-DASLab GSQ-RCO · Unsloth · KarLexAI · Magnitude · Meta / Mistral 发布面板；完整证据、许可与 67 档交互主图见 quant.specul.com/#same-size',
+    foot2: '来源：QUASAR-QAT · Ora · STQ (Basalt) · ISTA-DASLab GSQ-RCO · Unsloth · KarLexAI · Magnitude · Meta / Mistral 发布面板；完整证据、许可与 67 档交互主图见 quant.specul.com/#same-size',
   },
   en: {
     title: SS.title.en,
@@ -106,7 +106,7 @@ const T = {
     ],
     badge: { 'head-to-head': 'Head-to-head', 'co-leaders': 'Co-leaders', 'cross-protocol': 'Cross-panel', 'publisher': 'Publisher panel', 'qat': 'QAT path' },
     foot1: 'How to read: lock a size band first, then read the pick and its evidence type; cross-protocol values are shown as ties/reference only and are never subtracted directly.',
-    foot2: 'Sources: QUASAR-QAT · Ora · ISTA-DASLab GSQ-RCO · Unsloth · KarLexAI · Magnitude · Meta / Mistral publisher panels; full evidence, licences and the interactive 67-tier matrix at quant.specul.com/en/#same-size',
+    foot2: 'Sources: QUASAR-QAT · Ora · STQ (Basalt) · ISTA-DASLab GSQ-RCO · Unsloth · KarLexAI · Magnitude · Meta / Mistral publisher panels; full evidence, licences and the interactive 67-tier matrix at quant.specul.com/en/#same-size',
   },
 };
 

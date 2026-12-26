@@ -4,7 +4,7 @@
 
 **在每个主打模型的相同体积下找最高质量量化 · 官方原权重分 × 量化保真度 = 估算分 · 5 模型 / 67 个量化档 / 24 项基准 / 4 类使用场景**
 
-[![Live site](https://img.shields.io/badge/Live%20site-quant.specul.com-4c6ef5?style=flat-square)](https://quant.specul.com/) [![Benchmark pages](https://img.shields.io/badge/Benchmark%20pages-24%20pages-0ca678?style=flat-square)](https://quant.specul.com/benchmark/) [![Source ledger](https://img.shields.io/badge/Source%20ledger-checked%202026.12.26-e8590c?style=flat-square)](https://quant.specul.com/benchmark/#ledger) [![同尺寸档位](https://img.shields.io/badge/%E5%90%8C%E5%B0%BA%E5%AF%B8%E6%A1%A3%E4%BD%8D-22-0ca678?style=flat-square)](#same-size) [![Models](https://img.shields.io/badge/Models-5-1c7ed6?style=flat-square)](#lead-chart) [![Quant tiers](https://img.shields.io/badge/Quant%20tiers-67-7048e8?style=flat-square)](#size-composite) [![Data](https://img.shields.io/badge/Data-Original%20CC%20BY%204.0-868e96?style=flat-square)](LICENSE-DATA.md)
+[![Live site](https://img.shields.io/badge/Live%20site-quant.specul.com-4c6ef5?style=flat-square)](https://quant.specul.com/) [![Benchmark pages](https://img.shields.io/badge/Benchmark%20pages-24%20pages-0ca678?style=flat-square)](https://quant.specul.com/benchmark/) [![Source ledger](https://img.shields.io/badge/Source%20ledger-checked%202026.12.26-e8590c?style=flat-square)](https://quant.specul.com/benchmark/#ledger) [![同尺寸档位](https://img.shields.io/badge/%E5%90%8C%E5%B0%BA%E5%AF%B8%E6%A1%A3%E4%BD%8D-24-0ca678?style=flat-square)](#same-size) [![Models](https://img.shields.io/badge/Models-5-1c7ed6?style=flat-square)](#lead-chart) [![Quant tiers](https://img.shields.io/badge/Quant%20tiers-67-7048e8?style=flat-square)](#size-composite) [![Data](https://img.shields.io/badge/Data-Original%20CC%20BY%204.0-868e96?style=flat-square)](LICENSE-DATA.md)
 
 [English](../README.md) · 简体中文 · [在线站](https://quant.specul.com/) · [英文站](https://quant.specul.com/en/) · [基准专栏](https://quant.specul.com/benchmark/) · [来源台账](https://quant.specul.com/benchmark/#ledger) · [版权台账](https://quant.specul.com/compliance/) · [GitHub](https://github.com/speai/local-llm-quantization-benchmark)
 
@@ -18,10 +18,10 @@
 ## 同尺寸最高质量量化
 
 <p align="center">
-<a href="https://quant.specul.com/#same-size"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/same-size-dark.png"><source media="(prefers-color-scheme: light)" srcset="assets/same-size.png"><img src="assets/same-size.png" alt="5 个主打模型、22 个尺寸带的同尺寸最高质量量化首选" width="100%"></picture></a>
+<a href="https://quant.specul.com/#same-size"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/same-size-dark.png"><source media="(prefers-color-scheme: light)" srcset="assets/same-size.png"><img src="assets/same-size.png" alt="5 个主打模型、24 个尺寸带的同尺寸最高质量量化首选" width="100%"></picture></a>
 </p>
 
-读图：先锁定体积档位，再看该档首选与证据类型（绿 = 同协议头对头；橙 = 跨口径 / 并列候选；蓝 = 发布方面板 / QAT 路线）；跨口径只列并列或参考，不直接相减。点击图片进入[在线站看完整证据、对比与来源](https://quant.specul.com/#same-size)。
+读图：先锁定体积档位，再看该档首选与证据类型（绿 = 同协议头对头；橙 = 跨口径 / 并列候选；蓝 = 发布方面板 / QAT 路线）；跨口径只列并列或参考，不直接相减。STQ 为 417 段对话 BF16 token 口径且需 Basalt 引擎（非 GGUF），因此只列为同尺寸并列候选。点击图片进入[在线站看完整证据、对比与来源](https://quant.specul.com/#same-size)。
 
 <a id="lead-chart"></a>
 ## 首图 · 5 模型 × 24 项基准综合总览

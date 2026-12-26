@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1560 1002" width="1560" height="1002" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" role="img" aria-label="同尺寸最高质量量化">
-<rect width="1560" height="1002" fill="#0f1420"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1560 1105" width="1560" height="1105" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" role="img" aria-label="同尺寸最高质量量化">
+<rect width="1560" height="1105" fill="#0f1420"/>
 <text x="28" y="54" font-size="30" fill="#eef2fb" font-weight="800" text-anchor="start">同尺寸最高质量量化</text>
-<text x="28" y="80" font-size="13.2" fill="#a9b4c9" font-weight="400" text-anchor="start">每个主打模型在自己的体积档位下，哪一款量化质量最高 · 5 模型 / 22 个尺寸带 · 核验 2026-12-26</text>
+<text x="28" y="80" font-size="13.2" fill="#a9b4c9" font-weight="400" text-anchor="start">每个主打模型在自己的体积档位下，哪一款量化质量最高 · 5 模型 / 24 个尺寸带 · 核验 2026-12-26</text>
 <circle cx="1386.52" cy="40" r="4" fill="#91a7ff"/>
 <text x="1394.52" y="44" font-size="11.6" fill="#a9b4c9" font-weight="400" text-anchor="start">发布方自测 / QAT 路线</text>
 <circle cx="1180.288" cy="40" r="4" fill="#ffa94d"/>
@@ -9,7 +9,7 @@
 <circle cx="1009.0880000000001" cy="40" r="4" fill="#38d9a9"/>
 <text x="1017.0880000000001" y="44" font-size="11.6" fill="#a9b4c9" font-weight="400" text-anchor="start">同协议头对头（可直接比）</text>
 <line x1="28" y1="114" x2="1532" y2="114" stroke="#2a3449" stroke-width="1"/>
-<rect x="28" y="156" width="289" height="775.548" rx="14" fill="#161d2e" stroke="#2a3449" stroke-width="1"/>
+<rect x="28" y="156" width="289" height="878.8839999999998" rx="14" fill="#161d2e" stroke="#2a3449" stroke-width="1"/>
 <text x="40" y="184" font-size="16" fill="#eef2fb" font-weight="800" text-anchor="start">Qwen4-35B-A3B</text>
 <text x="40" y="203.2" font-size="11.2" fill="#a9b4c9" font-weight="400" text-anchor="start">13–38GB 基本由 QUASAR-QAT 领先（15–17GB 与</text>
 <text x="40" y="219.44" font-size="11.2" fill="#a9b4c9" font-weight="400" text-anchor="start">Ora 3.5bpw 并列候选）；约 12GB 选 Ora 2.6bpw（</text>
@@ -64,7 +64,7 @@
 <text x="55" y="856.5920000000001" font-size="13.2" fill="#eef2fb" font-weight="800" text-anchor="start">QUASAR-QAT Q6_K</text>
 <text x="55" y="876.8120000000001" font-size="11.6" fill="#a9b4c9" font-weight="400" text-anchor="start">Wiki-2048 KLD 0.0183 · AIME25 73.3% ·</text>
 <text x="55" y="893.9800000000001" font-size="11.6" fill="#a9b4c9" font-weight="400" text-anchor="start">GPQA-D 80.3%</text>
-<rect x="331" y="156" width="289" height="775.548" rx="14" fill="#161d2e" stroke="#2a3449" stroke-width="1"/>
+<rect x="331" y="156" width="289" height="878.8839999999998" rx="14" fill="#161d2e" stroke="#2a3449" stroke-width="1"/>
 <text x="343" y="184" font-size="16" fill="#eef2fb" font-weight="800" text-anchor="start">Qwen3.8-Flash-Next</text>
 <text x="343" y="203.2" font-size="11.2" fill="#a9b4c9" font-weight="400" text-anchor="start">最难分胜负：GSQ 与 Unsloth 在各尺寸几乎打平，</text>
 <text x="343" y="219.44" font-size="11.2" fill="#a9b4c9" font-weight="400" text-anchor="start">但只有各自官方口径，缺同协议头对头；76GB 与</text>
@@ -93,7 +93,7 @@
 <text x="358" y="501.064" font-size="13.2" fill="#eef2fb" font-weight="800" text-anchor="start">GSQ IQ3_S ≈ Unsloth UD-IQ3_XXS</text>
 <text x="358" y="521.284" font-size="11.6" fill="#a9b4c9" font-weight="400" text-anchor="start">GSQ 3 项保持率 100.15% · Unsloth 12 项恢</text>
 <text x="358" y="538.452" font-size="11.6" fill="#a9b4c9" font-weight="400" text-anchor="start">复率 99.9%</text>
-<rect x="634" y="156" width="289" height="775.548" rx="14" fill="#161d2e" stroke="#2a3449" stroke-width="1"/>
+<rect x="634" y="156" width="289" height="878.8839999999998" rx="14" fill="#161d2e" stroke="#2a3449" stroke-width="1"/>
 <text x="646" y="184" font-size="16" fill="#eef2fb" font-weight="800" text-anchor="start">Qwen3.8-27B</text>
 <text x="646" y="203.2" font-size="11.2" fill="#a9b4c9" font-weight="400" text-anchor="start">8.4GB 起 GSQ 有同协议胜绩；9.3GB 与 Unsloth</text>
 <text x="646" y="219.44" font-size="11.2" fill="#a9b4c9" font-weight="400" text-anchor="start">9.8GB 几乎打平；10.1GB IQ3_XXS 是 12GB 内最优</text>
@@ -131,52 +131,69 @@
 <text x="661" y="626.0400000000001" font-size="13.2" fill="#eef2fb" font-weight="800" text-anchor="start">GSQ IQ3_XXS / IQ3_S</text>
 <text x="661" y="646.2600000000001" font-size="11.6" fill="#a9b4c9" font-weight="400" text-anchor="start">3 项保持率：IQ3_XXS 99.22% · IQ3_S</text>
 <text x="661" y="663.4280000000001" font-size="11.6" fill="#a9b4c9" font-weight="400" text-anchor="start">99.81%</text>
-<rect x="937" y="156" width="289" height="775.548" rx="14" fill="#161d2e" stroke="#2a3449" stroke-width="1"/>
+<rect x="937" y="156" width="289" height="878.8839999999998" rx="14" fill="#161d2e" stroke="#2a3449" stroke-width="1"/>
 <text x="949" y="184" font-size="16" fill="#eef2fb" font-weight="800" text-anchor="start">Muse Glimmer 1.5-30B</text>
-<text x="949" y="203.2" font-size="11.2" fill="#a9b4c9" font-weight="400" text-anchor="start">10.7–13.5GB 首选 GSQ-RCO（11.8GB 起接近无损</text>
-<text x="949" y="219.44" font-size="11.2" fill="#a9b4c9" font-weight="400" text-anchor="start">，99.7%）；15.7GB 若走 Meta INT4 QAT 路线，选</text>
-<text x="949" y="235.68" font-size="11.2" fill="#a9b4c9" font-weight="400" text-anchor="start">Unsloth UD-Q4_K_XL；19GB 以上无 GSQ 对手，选</text>
-<text x="949" y="251.92000000000002" font-size="11.2" fill="#a9b4c9" font-weight="400" text-anchor="start">Unsloth UD-Q5/UD-Q8。</text>
+<text x="949" y="203.2" font-size="11.2" fill="#a9b4c9" font-weight="400" text-anchor="start">≤10GB 选 STQ 2.00/2.50（极限压缩）；</text>
+<text x="949" y="219.44" font-size="11.2" fill="#a9b4c9" font-weight="400" text-anchor="start">10.5–13.5GB 与 GSQ 双线并列（STQ 3.50 达 KLD</text>
+<text x="949" y="235.68" font-size="11.2" fill="#a9b4c9" font-weight="400" text-anchor="start">0.0353）；15.7GB 走 UD-Q4_K_XL（QAT）；</text>
+<text x="949" y="251.92000000000002" font-size="11.2" fill="#a9b4c9" font-weight="400" text-anchor="start">≥19GB 上 UD-Q5 / UD-Q8。</text>
 <line x1="949" y1="262.96000000000004" x2="1214" y2="262.96000000000004" stroke="#2a3449" stroke-width="1" stroke-dasharray="3 4"/>
-<rect x="949" y="272.96000000000004" width="265" height="94.988" rx="9" fill="#1e2a55" stroke="#2a3449" stroke-width="1"/>
-<rect x="949" y="272.96000000000004" width="4" height="94.988" rx="2" fill="#91a7ff"/>
+<rect x="949" y="272.96000000000004" width="265" height="98.156" rx="9" fill="#1e2a55" stroke="#2a3449" stroke-width="1"/>
+<rect x="949" y="272.96000000000004" width="4" height="98.156" rx="2" fill="#91a7ff"/>
 <rect x="964" y="282.96000000000004" width="54.480000000000004" height="20" rx="10" fill="#91a7ff"/>
-<text x="991.24" y="297.16" font-size="11.4" fill="#ffffff" font-weight="700" text-anchor="middle">≤11 GB</text>
-<text x="1203" y="315.96000000000004" font-size="10.2" fill="#a9b4c9" font-weight="400" text-anchor="end">10.99 GB（On GPU 8.30 + emb 2.69）</text>
-<text x="964" y="334.16" font-size="13.2" fill="#eef2fb" font-weight="800" text-anchor="start">GSQ-RCO IQ2_XS</text>
-<text x="964" y="354.38000000000005" font-size="11.6" fill="#a9b4c9" font-weight="400" text-anchor="start">3 项任务保持率 95.9%（vs BF16 93.93）</text>
-<rect x="949" y="376.94800000000004" width="265" height="94.988" rx="9" fill="#1e2a55" stroke="#2a3449" stroke-width="1"/>
-<rect x="949" y="376.94800000000004" width="4" height="94.988" rx="2" fill="#91a7ff"/>
-<rect x="964" y="386.94800000000004" width="90.50400000000002" height="20" rx="10" fill="#91a7ff"/>
-<text x="1009.252" y="401.148" font-size="11.4" fill="#ffffff" font-weight="700" text-anchor="middle">11.5–12.5 GB</text>
-<text x="1203" y="419.94800000000004" font-size="10.2" fill="#a9b4c9" font-weight="400" text-anchor="end">11.81 GB（On GPU 9.12 + emb 2.69）</text>
-<text x="964" y="438.148" font-size="13.2" fill="#eef2fb" font-weight="800" text-anchor="start">GSQ-RCO IQ2_S</text>
-<text x="964" y="458.36800000000005" font-size="11.6" fill="#a9b4c9" font-weight="400" text-anchor="start">3 项任务保持率 98.1%</text>
-<rect x="949" y="480.93600000000004" width="265" height="112.15599999999999" rx="9" fill="#1e2a55" stroke="#2a3449" stroke-width="1"/>
-<rect x="949" y="480.93600000000004" width="4" height="112.15599999999999" rx="2" fill="#91a7ff"/>
-<rect x="964" y="490.93600000000004" width="90.50400000000002" height="20" rx="10" fill="#91a7ff"/>
-<text x="1009.252" y="505.136" font-size="11.4" fill="#ffffff" font-weight="700" text-anchor="middle">12.5–13.5 GB</text>
-<text x="1203" y="523.936" font-size="10.2" fill="#a9b4c9" font-weight="400" text-anchor="end">12.63 / 13.44 GB（含 emb 2.69）</text>
-<text x="964" y="542.1360000000001" font-size="13.2" fill="#eef2fb" font-weight="800" text-anchor="start">GSQ-RCO IQ3_XXS / IQ3_S</text>
-<text x="964" y="562.3560000000001" font-size="11.6" fill="#a9b4c9" font-weight="400" text-anchor="start">3 项保持率：IQ3_XXS 99.7% · IQ3_S 98.8%</text>
-<text x="964" y="579.5240000000001" font-size="11.6" fill="#a9b4c9" font-weight="400" text-anchor="start">· 单次 DeepSWE 69.03 / 72.57</text>
-<rect x="949" y="602.092" width="265" height="98.156" rx="9" fill="#1e2a55" stroke="#2a3449" stroke-width="1"/>
-<rect x="949" y="602.092" width="4" height="98.156" rx="2" fill="#91a7ff"/>
-<rect x="964" y="612.092" width="61.092000000000006" height="20" rx="10" fill="#91a7ff"/>
-<text x="994.546" y="626.292" font-size="11.4" fill="#ffffff" font-weight="700" text-anchor="middle">15.7 GB</text>
-<text x="1203" y="626.092" font-size="10.6" fill="#a9b4c9" font-weight="400" text-anchor="end">15.69 GB</text>
-<text x="964" y="649.292" font-size="13.2" fill="#eef2fb" font-weight="800" text-anchor="start">Unsloth UD-Q4_K_XL（QAT 路线）</text>
-<text x="964" y="669.5120000000001" font-size="11.6" fill="#a9b4c9" font-weight="400" text-anchor="start">权重匹配 99.90% vs Meta 自家 GGUF 96.59%</text>
-<text x="964" y="686.6800000000001" font-size="11.6" fill="#a9b4c9" font-weight="400" text-anchor="start">· mean KLD 0.00231 vs 0.00247</text>
-<rect x="949" y="709.248" width="265" height="98.156" rx="9" fill="#1e2a55" stroke="#2a3449" stroke-width="1"/>
-<rect x="949" y="709.248" width="4" height="98.156" rx="2" fill="#91a7ff"/>
-<rect x="964" y="719.248" width="54.480000000000004" height="20" rx="10" fill="#91a7ff"/>
-<text x="991.24" y="733.4480000000001" font-size="11.4" fill="#ffffff" font-weight="700" text-anchor="middle">≥19 GB</text>
-<text x="1203" y="733.248" font-size="10.6" fill="#a9b4c9" font-weight="400" text-anchor="end">21.78 / 29.61 GB</text>
-<text x="964" y="756.4480000000001" font-size="13.2" fill="#eef2fb" font-weight="800" text-anchor="start">Unsloth UD-Q5_K_XL / Q8_0</text>
-<text x="964" y="776.6680000000001" font-size="11.6" fill="#a9b4c9" font-weight="400" text-anchor="start">10 域 Top-1：UD-Q5_K_XL 97.49% · Q8_0</text>
-<text x="964" y="793.8360000000001" font-size="11.6" fill="#a9b4c9" font-weight="400" text-anchor="start">98.60%</text>
-<rect x="1240" y="156" width="289" height="775.548" rx="14" fill="#161d2e" stroke="#2a3449" stroke-width="1"/>
+<text x="991.24" y="297.16" font-size="11.4" fill="#ffffff" font-weight="700" text-anchor="middle">8.1 GB</text>
+<text x="1203" y="296.96000000000004" font-size="10.6" fill="#a9b4c9" font-weight="400" text-anchor="end">文本 8.10GB · 整包 11.74GB</text>
+<text x="964" y="320.16" font-size="13.2" fill="#eef2fb" font-weight="800" text-anchor="start">STQ 2.00bpw-Attn2.50</text>
+<text x="964" y="340.38000000000005" font-size="11.6" fill="#a9b4c9" font-weight="400" text-anchor="start">BF16 Top-1 84.90% · KLD 0.2489 · PPL</text>
+<text x="964" y="357.54800000000006" font-size="11.6" fill="#a9b4c9" font-weight="400" text-anchor="start">1.3121</text>
+<rect x="949" y="380.11600000000004" width="265" height="98.156" rx="9" fill="#1e2a55" stroke="#2a3449" stroke-width="1"/>
+<rect x="949" y="380.11600000000004" width="4" height="98.156" rx="2" fill="#91a7ff"/>
+<rect x="964" y="390.11600000000004" width="54.480000000000004" height="20" rx="10" fill="#91a7ff"/>
+<text x="991.24" y="404.31600000000003" font-size="11.4" fill="#ffffff" font-weight="700" text-anchor="middle">9.7 GB</text>
+<text x="1203" y="404.11600000000004" font-size="10.6" fill="#a9b4c9" font-weight="400" text-anchor="end">文本 9.66GB · 整包 13.30GB</text>
+<text x="964" y="427.31600000000003" font-size="13.2" fill="#eef2fb" font-weight="800" text-anchor="start">STQ 2.50bpw-Attn3.00</text>
+<text x="964" y="447.53600000000006" font-size="11.6" fill="#a9b4c9" font-weight="400" text-anchor="start">BF16 Top-1 89.61% · KLD 0.1201 · PPL</text>
+<text x="964" y="464.70400000000006" font-size="11.6" fill="#a9b4c9" font-weight="400" text-anchor="start">1.1404</text>
+<rect x="949" y="487.27200000000005" width="265" height="98.156" rx="9" fill="#3a2814" stroke="#2a3449" stroke-width="1"/>
+<rect x="949" y="487.27200000000005" width="4" height="98.156" rx="2" fill="#ffa94d"/>
+<rect x="964" y="497.27200000000005" width="90.50400000000002" height="20" rx="10" fill="#ffa94d"/>
+<text x="1009.252" y="511.47200000000004" font-size="11.4" fill="#ffffff" font-weight="700" text-anchor="middle">10.5–11.5 GB</text>
+<text x="1203" y="511.27200000000005" font-size="10.6" fill="#a9b4c9" font-weight="400" text-anchor="end">10.99 / 11.24 GB</text>
+<text x="964" y="534.4720000000001" font-size="13.2" fill="#eef2fb" font-weight="800" text-anchor="start">GSQ-RCO IQ2_XS / STQ 3.00bpw</text>
+<text x="964" y="554.6920000000001" font-size="11.6" fill="#a9b4c9" font-weight="400" text-anchor="start">GSQ 3 项保持率 95.9% · STQ BF16 Top-1</text>
+<text x="964" y="571.8600000000001" font-size="11.6" fill="#a9b4c9" font-weight="400" text-anchor="start">92.43% / KLD 0.0638</text>
+<rect x="949" y="594.4280000000001" width="265" height="94.988" rx="9" fill="#1e2a55" stroke="#2a3449" stroke-width="1"/>
+<rect x="949" y="594.4280000000001" width="4" height="94.988" rx="2" fill="#91a7ff"/>
+<rect x="964" y="604.4280000000001" width="90.50400000000002" height="20" rx="10" fill="#91a7ff"/>
+<text x="1009.252" y="618.6280000000002" font-size="11.4" fill="#ffffff" font-weight="700" text-anchor="middle">11.5–12.5 GB</text>
+<text x="1203" y="637.4280000000001" font-size="10.2" fill="#a9b4c9" font-weight="400" text-anchor="end">11.81 GB（On GPU 9.12 + emb 2.69）</text>
+<text x="964" y="655.6280000000002" font-size="13.2" fill="#eef2fb" font-weight="800" text-anchor="start">GSQ-RCO IQ2_S</text>
+<text x="964" y="675.8480000000002" font-size="11.6" fill="#a9b4c9" font-weight="400" text-anchor="start">3 项任务保持率 98.1%（任务均分 92.15）</text>
+<rect x="949" y="698.4160000000002" width="265" height="98.156" rx="9" fill="#3a2814" stroke="#2a3449" stroke-width="1"/>
+<rect x="949" y="698.4160000000002" width="4" height="98.156" rx="2" fill="#ffa94d"/>
+<rect x="964" y="708.4160000000002" width="90.50400000000002" height="20" rx="10" fill="#ffa94d"/>
+<text x="1009.252" y="722.6160000000002" font-size="11.4" fill="#ffffff" font-weight="700" text-anchor="middle">12.5–13.5 GB</text>
+<text x="1203" y="722.4160000000002" font-size="10.6" fill="#a9b4c9" font-weight="400" text-anchor="end">12.63 / 12.81 GB</text>
+<text x="964" y="745.6160000000002" font-size="13.2" fill="#eef2fb" font-weight="800" text-anchor="start">GSQ-RCO IQ3_XXS / STQ 3.50bpw</text>
+<text x="964" y="765.8360000000002" font-size="11.6" fill="#a9b4c9" font-weight="400" text-anchor="start">GSQ 3 项保持率 99.7% · STQ BF16 Top-1</text>
+<text x="964" y="783.0040000000002" font-size="11.6" fill="#a9b4c9" font-weight="400" text-anchor="start">94.27% / KLD 0.0353</text>
+<rect x="949" y="805.5720000000001" width="265" height="98.156" rx="9" fill="#1e2a55" stroke="#2a3449" stroke-width="1"/>
+<rect x="949" y="805.5720000000001" width="4" height="98.156" rx="2" fill="#91a7ff"/>
+<rect x="964" y="815.5720000000001" width="61.092000000000006" height="20" rx="10" fill="#91a7ff"/>
+<text x="994.546" y="829.7720000000002" font-size="11.4" fill="#ffffff" font-weight="700" text-anchor="middle">15.7 GB</text>
+<text x="1203" y="829.5720000000001" font-size="10.6" fill="#a9b4c9" font-weight="400" text-anchor="end">15.69 GB</text>
+<text x="964" y="852.7720000000002" font-size="13.2" fill="#eef2fb" font-weight="800" text-anchor="start">Unsloth UD-Q4_K_XL（QAT 路线）</text>
+<text x="964" y="872.9920000000002" font-size="11.6" fill="#a9b4c9" font-weight="400" text-anchor="start">权重匹配 99.90% vs Meta 自家 GGUF 96.59%</text>
+<text x="964" y="890.1600000000002" font-size="11.6" fill="#a9b4c9" font-weight="400" text-anchor="start">· mean KLD 0.00231 vs 0.00247</text>
+<rect x="949" y="912.7280000000001" width="265" height="98.156" rx="9" fill="#1e2a55" stroke="#2a3449" stroke-width="1"/>
+<rect x="949" y="912.7280000000001" width="4" height="98.156" rx="2" fill="#91a7ff"/>
+<rect x="964" y="922.7280000000001" width="54.480000000000004" height="20" rx="10" fill="#91a7ff"/>
+<text x="991.24" y="936.9280000000001" font-size="11.4" fill="#ffffff" font-weight="700" text-anchor="middle">≥19 GB</text>
+<text x="1203" y="936.7280000000001" font-size="10.6" fill="#a9b4c9" font-weight="400" text-anchor="end">21.78 / 29.61 GB</text>
+<text x="964" y="959.9280000000001" font-size="13.2" fill="#eef2fb" font-weight="800" text-anchor="start">Unsloth UD-Q5_K_XL / Q8_0</text>
+<text x="964" y="980.1480000000001" font-size="11.6" fill="#a9b4c9" font-weight="400" text-anchor="start">10 域 Top-1：UD-Q5_K_XL 97.49% · Q8_0</text>
+<text x="964" y="997.3160000000001" font-size="11.6" fill="#a9b4c9" font-weight="400" text-anchor="start">98.60%</text>
+<rect x="1240" y="156" width="289" height="878.8839999999998" rx="14" fill="#161d2e" stroke="#2a3449" stroke-width="1"/>
 <text x="1252" y="184" font-size="16" fill="#eef2fb" font-weight="800" text-anchor="start">Mistral 5 Nano 95B</text>
 <text x="1252" y="203.2" font-size="11.2" fill="#a9b4c9" font-weight="400" text-anchor="start">28–40GB 由 GSQ-RCO 全面领先：34GB IQ2_S 达</text>
 <text x="1252" y="219.44" font-size="11.2" fill="#a9b4c9" font-weight="400" text-anchor="start">98.7%，40GB IQ3_S 达 99.9%；Unsloth 4-bit</text>
@@ -213,7 +230,7 @@
 <text x="1267" y="650.22" font-size="13.2" fill="#eef2fb" font-weight="800" text-anchor="start">Magnitude MXFP4 / Unsloth</text>
 <text x="1267" y="668.0400000000001" font-size="13.2" fill="#eef2fb" font-weight="800" text-anchor="start">UD-Q8_K_XL（无损基线）</text>
 <text x="1267" y="688.2600000000001" font-size="11.6" fill="#a9b4c9" font-weight="400" text-anchor="start">Top-1 100% · Magnitude MXFP4 FKL0</text>
-<line x1="28" y1="943.548" x2="1532" y2="943.548" stroke="#2a3449" stroke-width="1"/>
-<text x="28" y="961.548" font-size="11.2" fill="#a9b4c9" font-weight="400" text-anchor="start">读图：先锁定体积档位，再看该档首选与证据类型；同尺寸但口径不同时只列并列/参考，不把不同面板百分比直接相减。</text>
-<text x="28" y="980.548" font-size="11" fill="#7c879d" font-weight="400" text-anchor="start">来源：QUASAR-QAT · Ora · ISTA-DASLab GSQ-RCO · Unsloth · KarLexAI · Magnitude · Meta / Mistral 发布面板；完整证据、许可与 67 档交互主图见 quant.specul.com/#same-size</text>
+<line x1="28" y1="1046.8839999999998" x2="1532" y2="1046.8839999999998" stroke="#2a3449" stroke-width="1"/>
+<text x="28" y="1064.8839999999998" font-size="11.2" fill="#a9b4c9" font-weight="400" text-anchor="start">读图：先锁定体积档位，再看该档首选与证据类型；同尺寸但口径不同时只列并列/参考，不把不同面板百分比直接相减。</text>
+<text x="28" y="1083.8839999999998" font-size="11" fill="#7c879d" font-weight="400" text-anchor="start">来源：QUASAR-QAT · Ora · STQ (Basalt) · ISTA-DASLab GSQ-RCO · Unsloth · KarLexAI · Magnitude · Meta / Mistral 发布面板；完整证据、许可与 67 档交互主图见 quant.specul.com/#same-size</text>
 </svg>

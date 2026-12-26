@@ -353,7 +353,7 @@
 <rect x="156" y="1082.0" width="1300" height="16" rx="4" fill="#f1f3f5"/>
 <rect x="156" y="1082.0" width="582.1" height="16" rx="4" fill="#1c7ed6" opacity="0.78"/>
 <text x="746.1" y="1094.0" font-size="11.5" font-weight="700" fill="#1f2328">44.8</text>
-<text x="44" y="1124" font-size="11.2" fill="#7d8590">Sources: Qwen / Meta / Mistral official model cards + ISTA-DASLab / Unsloth pages &amp; HF cards + KarLexAI / Magnitude HF cards; same-size addendum also cites QUASAR-QAT / Ora / ISTA GSQ-RCO; per-item ledger &amp; discrepancies at /benchmark/#ledger</text>
+<text x="44" y="1124" font-size="11.2" fill="#7d8590">Sources: Qwen / Meta / Mistral official model cards + ISTA-DASLab / Unsloth pages &amp; HF cards + KarLexAI / Magnitude HF cards; same-size addendum also cites QUASAR-QAT / Ora / STQ / ISTA GSQ-RCO; per-item ledger &amp; discrepancies at /benchmark/#ledger</text>
 <text x="44" y="1148" font-size="12.2" font-weight="600" fill="#57606a">Unified reference tier (Unsloth UD-Q2_K_XL; Flash-Next UD-IQ2_XS):</text>
 <text x="44" y="1168" font-size="11.8" fill="#7d8590">Qwen4 UD-Q2_K_XL 16.2GB (99.48%) · Flash-Next UD-IQ2_XS 75.83GB (99.40%) · 27B UD-Q2_K_XL 9.8GB (97.66%)</text>
 <text x="44" y="1186" font-size="11.8" fill="#7d8590">Muse UD-Q2_K_XL 12.44GB (91.30%) · Nano UD-Q2_K_XL 38.33GB (91.27%)</text>

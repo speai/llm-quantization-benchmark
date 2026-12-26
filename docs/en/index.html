@@ -8,7 +8,7 @@
 
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Quant Selection Matrix 4D: best quantization at the same size · 5 models · 67 tiers · 24 benchmarks | Specul</title>
-<meta content="Find the highest-quality GGUF quantization at the same size: 5 locally deployable open models (Qwen4-35B-A3B, Qwen3.8-Flash-Next, Qwen3.8-27B, Muse Glimmer 1.5-30B, Mistral 5 Nano 95B), 67 quant tiers and 24 benchmarks. Start with the same-size best-quantization cards (with QUASAR-QAT / Ora / GSQ-RCO head-to-head evidence), then explore the interactive 24-benchmark composite and purpose mini-composites by size tier, quant family, bit width and publisher." name="description"/>
+<meta content="Find the highest-quality GGUF quantization at the same size: 5 locally deployable open models (Qwen4-35B-A3B, Qwen3.8-Flash-Next, Qwen3.8-27B, Muse Glimmer 1.5-30B, Mistral 5 Nano 95B), 67 quant tiers and 24 benchmarks. Start with the same-size best-quantization cards (with QUASAR-QAT / Ora / STQ / GSQ-RCO same-size evidence), then explore the interactive 24-benchmark composite and purpose mini-composites by size tier, quant family, bit width and publisher." name="description"/>
 <link href="https://quant.specul.com/en/" rel="canonical"/>
 <meta content="website" property="og:type"/>
 <meta content="Quant Selection Matrix 4D · Specul" property="og:site_name"/>
@@ -265,35 +265,55 @@
 </article>
 <article class="ss-card">
 <h3>Muse Glimmer 1.5-30B</h3>
-<p class="ss-headline">From 10.7–13.5GB pick GSQ-RCO (near-lossless from 11.8GB, 99.7%); at 15.7GB on the Meta INT4 QAT path pick Unsloth UD-Q4_K_XL; above 19GB Unsloth UD-Q5/Q8 has no GSQ rival.</p>
+<p class="ss-headline">≤10GB: STQ 2.00/2.50 (extreme compact); 10.5–13.5GB co-leaders with GSQ (STQ 3.50 at KLD 0.0353); 15.7GB: UD-Q4_K_XL (QAT); ≥19GB: UD-Q5 / UD-Q8.</p>
 <ol class="ss-bands"><li class="ss-band ss-ev-publisher">
-<div class="ss-top"><span class="ss-size">≤11 GB</span><span class="ss-badge">Best low tier (cross-panel)</span></div>
-<div class="ss-win"><b>GSQ-RCO IQ2_XS</b><span class="ss-gb">10.99 GB (On GPU 8.30 + emb 2.69)</span></div>
-<p class="ss-metric">3-task retention 95.9% (vs BF16 93.93)</p>
+<div class="ss-top"><span class="ss-size">8.1 GB</span><span class="ss-badge">Extreme compact (12GB)</span></div>
+<div class="ss-win"><b>STQ 2.00bpw-Attn2.50</b><span class="ss-gb">8.10 GB text · 11.74 GB pack</span></div>
+<p class="ss-metric">BF16 Top-1 84.90% · KLD 0.2489 · PPL 1.3121</p>
 <details class="ss-more"><summary>Verdict, evidence & sources</summary>
-<p class="ss-verdict">Under 11GB pick GSQ IQ2_XS: the only tier here with a documented 3-task retention of 95.9%; Unsloth is 0.25GB smaller but has only token Top-1, weaker evidence.</p>
-<p class="ss-compare">GSQ IQ2_XS 10.99GB: AIME25 97.50 / GPQA-D 86.87 / LCB v6 85.90, task mean 90.09. Unsloth UD-IQ2_XXS 10.74GB has 88.87% 10-domain Top-1 on a different metric, not directly comparable.</p>
-<p class="ss-src">Licence：Apache-2.0 · Source：<a href="https://huggingface.co/ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF" rel="noopener" target="_blank">huggingface.co ↗</a> · <a href="https://unsloth.ai/docs/models/muse-glimmer" rel="noopener" target="_blank">unsloth.ai ↗</a></p>
+<p class="ss-verdict">Pick STQ 2.00bpw only for an 8GB-class hard limit or extreme 12GB single-card fits: it squeezes this 30B dense multimodal model into an 11.74GB pack, but quality drops clearly. Above 10GB prefer STQ 2.50 or Unsloth UD-IQ2_XXS.</p>
+<p class="ss-compare">STQ’s own 417-conversation BF16 suite: 2.00bpw-Attn2.50 is 8.10GB text (7.54GiB) and 11.74GB as a full pack (10.93GiB incl. ViT 1.61GiB + DFlash-2 1.74GiB); the same-panel official NVFP4 reference is 15.67GB text with Top-1 93.10%, KLD 0.0491 and PPL 1.0707. The 2.00 tier is 7.05GiB smaller than NVFP4 but loses 8.20pp Top-1 and has ~5.1× NVFP4’s KLD.</p>
+<p class="ss-src">Licence：Apache-2.0 (STQ) + Meta usage policy · Source：<a href="https://huggingface.co/florian862-art/Muse-Glimmer-1.5-30B-STQ-Basalt" rel="noopener" target="_blank">huggingface.co ↗</a></p>
 </details>
 </li>
 <li class="ss-band ss-ev-publisher">
-<div class="ss-top"><span class="ss-size">11.5–12.5 GB</span><span class="ss-badge">Same-panel win</span></div>
+<div class="ss-top"><span class="ss-size">9.7 GB</span><span class="ss-badge">Best under 10GB (Basalt)</span></div>
+<div class="ss-win"><b>STQ 2.50bpw-Attn3.00</b><span class="ss-gb">9.66 GB text · 13.30 GB pack</span></div>
+<p class="ss-metric">BF16 Top-1 89.61% · KLD 0.1201 · PPL 1.1404</p>
+<details class="ss-more"><summary>Verdict, evidence & sources</summary>
+<p class="ss-verdict">Under 10GB pick STQ 2.50bpw: 1.08GB smaller than UD-IQ2_XXS with slightly higher Top-1, making it the best token-fidelity option at ≤10GB. If the budget reaches 10.7GB and you need llama.cpp, UD-IQ2_XXS has lower KLD and remains a solid alternative.</p>
+<p class="ss-compare">STQ 2.50bpw-Attn3.00 is 9.66GB text (9.00GiB) and 13.30GB as a full pack (12.39GiB); BF16 KLD 0.1201, Top-1 89.61%, PPL 1.1404. The closest Unsloth UD-IQ2_XXS is 10.74GB with 10-domain Top-1 88.87% and KLD 0.1085: STQ is 1.08GB smaller and +0.74pp Top-1 but has 10.7% higher KLD — essentially a token-level tie across different corpora (not strictly subtractable).</p>
+<p class="ss-src">Licence：Apache-2.0 (STQ) + Unsloth docs · Source：<a href="https://huggingface.co/florian862-art/Muse-Glimmer-1.5-30B-STQ-Basalt" rel="noopener" target="_blank">huggingface.co ↗</a> · <a href="https://unsloth.ai/docs/models/muse-glimmer" rel="noopener" target="_blank">unsloth.ai ↗</a></p>
+</details>
+</li>
+<li class="ss-band ss-ev-co-leaders">
+<div class="ss-top"><span class="ss-size">10.5–11.5 GB</span><span class="ss-badge">Co-leaders (cross-panel)</span></div>
+<div class="ss-win"><b>GSQ-RCO IQ2_XS / STQ 3.00bpw</b><span class="ss-gb">10.99 / 11.24 GB</span></div>
+<p class="ss-metric">GSQ 3-task retention 95.9% · STQ BF16 Top-1 92.43% / KLD 0.0638</p>
+<details class="ss-more"><summary>Verdict, evidence & sources</summary>
+<p class="ss-verdict">Under 11.5GB it is a two-path tie: for GGUF/llama.cpp plus 3-task downstream evidence choose GSQ IQ2_XS (10.99GB, 95.9%); for Basalt and BF16 token fidelity choose STQ 3.00bpw (11.24GB, Top-1 92.43%, ahead of Unsloth at the same size). No same-protocol head-to-head exists, so no forced winner.</p>
+<p class="ss-compare">GSQ IQ2_XS 10.99GB (On GPU 8.30 + emb 2.69): AIME25 97.50 / GPQA-D 86.87 / LCB v6 85.90, task mean 90.09, 3-task retention 95.9% (BF16 93.93). STQ 3.00bpw-Attn3.50 is 11.24GB text (10.47GiB), 14.88GB full pack (13.86GiB): BF16 KLD 0.0638, Top-1 92.43%, PPL 1.0689. Against official NVFP4 (15.67GB text, KLD 0.0491, Top-1 93.10%) it is 4.12GiB smaller but -0.67pp Top-1 and +29.9% KLD. On token metrics STQ is also above same-size Unsloth UD-IQ2_XS (11.51GB, 10-domain Top-1 90.41%, KLD 0.0835; different corpus).</p>
+<p class="ss-src">Licence：Apache-2.0 (GSQ / STQ) · Source：<a href="https://huggingface.co/ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF" rel="noopener" target="_blank">huggingface.co ↗</a> · <a href="https://huggingface.co/florian862-art/Muse-Glimmer-1.5-30B-STQ-Basalt" rel="noopener" target="_blank">huggingface.co ↗</a> · <a href="https://unsloth.ai/docs/models/muse-glimmer" rel="noopener" target="_blank">unsloth.ai ↗</a></p>
+</details>
+</li>
+<li class="ss-band ss-ev-publisher">
+<div class="ss-top"><span class="ss-size">11.5–12.5 GB</span><span class="ss-badge">Safest under 12GB (GSQ panel)</span></div>
 <div class="ss-win"><b>GSQ-RCO IQ2_S</b><span class="ss-gb">11.81 GB (On GPU 9.12 + emb 2.69)</span></div>
-<p class="ss-metric">3-task retention 98.1%</p>
+<p class="ss-metric">3-task retention 98.1% (task mean 92.15)</p>
 <details class="ss-more"><summary>Verdict, evidence & sources</summary>
-<p class="ss-verdict">The safest pick under 12GB: GSQ IQ2_S delivers 98.1% 3-task retention at 11.81GB, clearly above GSQ IQ2_XS at the same size.</p>
-<p class="ss-compare">Same-panel vs GSQ IQ2_XS (10.99GB) 95.9%: IQ2_S costs +0.82GB for +2.2pp, task mean 92.15; Unsloth UD-Q2_K_XL 12.44GB only reports 10-domain Top-1 91.30%, a different metric.</p>
-<p class="ss-src">Licence：Apache-2.0 · Source：<a href="https://huggingface.co/ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF" rel="noopener" target="_blank">huggingface.co ↗</a> · <a href="https://unsloth.ai/docs/models/muse-glimmer" rel="noopener" target="_blank">unsloth.ai ↗</a></p>
+<p class="ss-verdict">Under 12.5GB, if Basalt is not convenient, GSQ IQ2_S remains the safest GGUF downstream-evidence pick (98.1%); if you have chosen the STQ path, 3.00bpw (11.24GB) saves 0.57GB with higher token fidelity.</p>
+<p class="ss-compare">Same-panel vs GSQ IQ2_XS (10.99GB) 95.9%: IQ2_S costs +0.82GB for +2.2pp, task mean 92.15 (BF16 93.93). Unsloth UD-Q2_K_XL 12.44GB only reports 10-domain Top-1 91.30% (KLD 0.0711); STQ 3.00bpw 11.24GB is stronger on text-token metrics (BF16 Top-1 92.43%, KLD 0.0638) but needs Basalt and has no downstream retention figure — see the previous band.</p>
+<p class="ss-src">Licence：Apache-2.0 (GSQ) · Source：<a href="https://huggingface.co/ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF" rel="noopener" target="_blank">huggingface.co ↗</a> · <a href="https://unsloth.ai/docs/models/muse-glimmer" rel="noopener" target="_blank">unsloth.ai ↗</a> · <a href="https://huggingface.co/florian862-art/Muse-Glimmer-1.5-30B-STQ-Basalt" rel="noopener" target="_blank">huggingface.co ↗</a></p>
 </details>
 </li>
-<li class="ss-band ss-ev-publisher">
-<div class="ss-top"><span class="ss-size">12.5–13.5 GB</span><span class="ss-badge">Near-lossless (same panel)</span></div>
-<div class="ss-win"><b>GSQ-RCO IQ3_XXS / IQ3_S</b><span class="ss-gb">12.63 / 13.44 GB (incl. emb 2.69)</span></div>
-<p class="ss-metric">3-task retention: IQ3_XXS 99.7% · IQ3_S 98.8% · single-run DeepSWE 69.03 / 72.57</p>
+<li class="ss-band ss-ev-co-leaders">
+<div class="ss-top"><span class="ss-size">12.5–13.5 GB</span><span class="ss-badge">Co-leaders (cross-panel)</span></div>
+<div class="ss-win"><b>GSQ-RCO IQ3_XXS / STQ 3.50bpw</b><span class="ss-gb">12.63 / 12.81 GB</span></div>
+<p class="ss-metric">GSQ 3-task retention 99.7% · STQ BF16 Top-1 94.27% / KLD 0.0353</p>
 <details class="ss-more"><summary>Verdict, evidence & sources</summary>
-<p class="ss-verdict">Best quality under 13GB: IQ3_XXS reaches 99.7% at 12.63GB; for long-horizon agents step up to IQ3_S (13.44GB) with higher single-run DeepSWE while 3-task retention stays within noise.</p>
-<p class="ss-compare">IQ3_XXS (12.63GB) task mean 93.66, IQ3_S (13.44GB) 92.80 vs BF16 93.93; single-run DeepSWE baseline 67.26, IQ3_XXS 69.03, IQ3_S 72.57 (card warns single runs are noisy and excludes them from the mean).</p>
-<p class="ss-src">Licence：Apache-2.0 · Source：<a href="https://huggingface.co/ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF" rel="noopener" target="_blank">huggingface.co ↗</a> · <a href="https://unsloth.ai/docs/models/muse-glimmer" rel="noopener" target="_blank">unsloth.ai ↗</a></p>
+<p class="ss-verdict">Under 13.5GB it is a two-path tie: for GGUF/llama.cpp with direct 3-task downstream evidence (99.7%) choose GSQ IQ3_XXS (12.63GB); for Basalt, BF16 fidelity and smaller text weights choose STQ 3.50bpw (12.81GB, KLD 0.0353, 28.2% below official NVFP4 and ahead of same-size Unsloth BF16 tiers). For long-horizon agents GSQ IQ3_S (13.44GB) has higher single-run DeepSWE; no same-protocol head-to-head exists, so no forced winner.</p>
+<p class="ss-compare">GSQ IQ3_XXS 12.63GB (incl. emb 2.69): AIME25 / GPQA-D / LCB v6 task mean 93.66 (BF16 93.93), 3-task retention 99.7%; GSQ IQ3_S 13.44GB is 98.8% (92.80) with single-run DeepSWE 72.57. STQ 3.50bpw-Attn4.00 is 12.81GB text (11.93GiB), 16.45GB full pack (15.32GiB): BF16 Top-1 94.27%, KLD 0.0353, PPL 1.0386 — 2.66GiB smaller than official NVFP4 (15.67GB text) with 28.2% lower KLD and +1.17pp Top-1. Against Unsloth UD-Q3_K_XL (14.12GB: 93.35% Top-1, KLD 0.0454) STQ is 1.31GB smaller with +0.92pp Top-1; against UD-IQ4_XS (15.68GB: 94.86%, KLD 0.0312) it is 2.87GB smaller with -0.59pp Top-1 (different corpora, magnitude only).</p>
+<p class="ss-src">Licence：Apache-2.0 (GSQ / STQ) · Source：<a href="https://huggingface.co/ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF" rel="noopener" target="_blank">huggingface.co ↗</a> · <a href="https://huggingface.co/florian862-art/Muse-Glimmer-1.5-30B-STQ-Basalt" rel="noopener" target="_blank">huggingface.co ↗</a> · <a href="https://unsloth.ai/docs/models/muse-glimmer" rel="noopener" target="_blank">unsloth.ai ↗</a></p>
 </details>
 </li>
 <li class="ss-band ss-ev-qat">
@@ -301,9 +321,9 @@
 <div class="ss-win"><b>Unsloth UD-Q4_K_XL (QAT path)</b><span class="ss-gb">15.69 GB</span></div>
 <p class="ss-metric">Weight match 99.90% vs Meta’s own GGUF 96.59% · mean KLD 0.00231 vs 0.00247</p>
 <details class="ss-more"><summary>Verdict, evidence & sources</summary>
-<p class="ss-verdict">If you need the Meta INT4 QAT path / DFlash drafter, pick UD-Q4_K_XL at 15.7GB (clearly better than Meta’s own GGUF at the same size). For general “downstream quality per GB”, 13.4GB GSQ IQ3_XXS/IQ3_S is already near-lossless and preferred.</p>
+<p class="ss-verdict">If you need the Meta INT4 QAT path or DFlash drafter, pick UD-Q4_K_XL at 15.7GB (clearly better than Meta’s own GGUF at the same size). For a general quality-per-GB goal, 12.5–13.5GB already offers two co-leaders — GSQ IQ3_XXS (99.7% downstream retention) and STQ 3.50bpw (KLD 0.0353) — so there is no need to step up to 15.7GB.</p>
 <p class="ss-compare">At the same 15.69GB as Meta’s INT4 GGUF: UD-Q4_K_XL exactly matches 99.90% of Meta INT4 trained weights (Meta’s own 96.59%, ~34× fewer mismatches), 99% KLD 0.0335 vs 0.0398, Top-1 99.31% vs 99.29%. It is converted from Meta INT4 QAT, not re-quantized from BF16, so do not mix it with BF16-path UD-IQ4_XS (15.68GB, 94.86% 10-domain Top-1).</p>
-<p class="ss-src">Licence：Unsloth docs / GSQ Apache-2.0 · Source：<a href="https://unsloth.ai/docs/models/muse-glimmer" rel="noopener" target="_blank">unsloth.ai ↗</a> · <a href="https://huggingface.co/ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF" rel="noopener" target="_blank">huggingface.co ↗</a></p>
+<p class="ss-src">Licence：Unsloth docs / GSQ / STQ Apache-2.0 · Source：<a href="https://unsloth.ai/docs/models/muse-glimmer" rel="noopener" target="_blank">unsloth.ai ↗</a> · <a href="https://huggingface.co/ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF" rel="noopener" target="_blank">huggingface.co ↗</a> · <a href="https://huggingface.co/florian862-art/Muse-Glimmer-1.5-30B-STQ-Basalt" rel="noopener" target="_blank">huggingface.co ↗</a></p>
 </details>
 </li>
 <li class="ss-band ss-ev-publisher">
@@ -312,11 +332,11 @@
 <p class="ss-metric">10-domain Top-1: UD-Q5_K_XL 97.49% · Q8_0 98.60%</p>
 <details class="ss-more"><summary>Verdict, evidence & sources</summary>
 <p class="ss-verdict">For 19–22GB choose UD-Q5_K_XL; 26GB UD-Q6_K_XL; 30GB full-quality Q8_0.</p>
-<p class="ss-compare">Unsloth same-panel: UD-Q5_K_M (19.19GB) 96.96%, UD-Q5_K_XL (21.78GB) 97.49%, UD-Q6_K_XL (26.25GB) 98.33%, Q8_0 (29.61GB) 98.60%. GSQ-RCO tops out at 13.44GB with no same-size rival.</p>
+<p class="ss-compare">Unsloth same-panel: UD-Q5_K_M (19.19GB) 96.96%, UD-Q5_K_XL (21.78GB) 97.49%, UD-Q6_K_XL (26.25GB) 98.33%, Q8_0 (29.61GB) 98.60%. GSQ-RCO tops out at 13.44GB and STQ at 3.50bpw (12.81GB text, BF16 Top-1 94.27%); neither has a same-size rival here.</p>
 <p class="ss-src">Licence：Unsloth docs · Source：<a href="https://unsloth.ai/docs/models/muse-glimmer" rel="noopener" target="_blank">unsloth.ai ↗</a></p>
 </details>
 </li></ol>
-<p class="ss-mnote">GSQ-RCO sizes are card “Size” (including 2.69GB embeddings, excluding the 3.85GB mmproj); Unsloth sizes are card GB (also excluding mmproj). GSQ reports 3-task downstream retention while Unsloth reports 10-domain token Top-1; compare evidence strength at the same size, never subtract the percentages. Unsloth NVFP4 16.36GB is also QAT-path and needs Blackwell/vLLM, so it is not mixed into the GGUF size ranking.</p>
+<p class="ss-mnote">Sizes: GSQ uses card “Size” (incl. 2.69GB embeddings, excl. 3.85GB mmproj); Unsloth uses main-file GB; STQ uses text weights (incl. embeddings; the full pack adds ViT and DFlash-2). GSQ reports 3-task downstream retention, Unsloth 10-domain token Top-1, and STQ 417-conversation BF16 token Top-1/KLD — three different panels, compared at the same size only and never subtracted directly. STQ’s .basalt needs the Basalt engine (not GGUF/llama.cpp): 3.50 recommends 24GB or 2×16GB, 3.00 fits 16GB all-in, 2.50/2.00 target 12GB. Unsloth NVFP4 16.36GB is also QAT-path (Blackwell/vLLM) and is not mixed into the GGUF ranking.</p>
 </article>
 <article class="ss-card">
 <h3>Mistral 5 Nano 95B</h3>
@@ -363,8 +383,8 @@
 </li></ol>
 <p class="ss-mnote">Nano’s GSQ retention is relative to the released MXFP4 weights (56.46GB, 5-task mean 85.88), not BF16; Unsloth reports Top-1 vs lossless UD-Q8_K_XL, Magnitude Top-1 vs native MXFP4. Never subtract across these panels; still, GSQ gives 95.8–99.9% downstream retention at 28–40GB, the strongest same-size evidence for this model.</p>
 </article></div>
-<p class="ss-method">Method: (1) Size = weight-file size (card “Size” or first weight shard; excludes shared n-gram, mmproj and MTP). GSQ sizes for Muse / Nano use the card’s “Size” including embeddings, with “On GPU” noted. (2) “Head-to-head” means the publisher compared two same-size tiers under one harness; when task sets differ we mark “cross-protocol” or “tied” and never subtract percentages directly. (3) This is the 2026-12-26 same-size addendum; the 67-tier composite scatter keeps its original scope.</p>
-<p class="ss-note">Licences: new sources cited here — QUASAR-QAT, Ora and ISTA-DASLab Muse GSQ — are Apache-2.0; ISTA-DASLab Nano GSQ and Magnitude use the Mistral 5 Ecosystem Open-Weight License. Per-source licences and boundaries are in the rights ledger.</p>
+<p class="ss-method">Method: (1) Size = main weight/file size (card “Size”, main weights or text weights; excludes shared n-gram and mmproj); GSQ sizes for Muse / Nano use the card’s “Size” including embeddings, with “On GPU” noted; STQ uses text weights and notes the full pack incl. ViT + DFlash-2. (2) “Head-to-head” means the publisher compared two same-size tiers under one harness; when task sets or measurement panels differ we mark “cross-protocol” or “co-leaders” and never subtract percentages directly. (3) This is the 2026-12-26 same-size addendum; the 67-tier composite scatter keeps its original scope.</p>
+<p class="ss-note">Licences: new sources cited here — QUASAR-QAT, Ora, ISTA-DASLab Muse GSQ and STQ-Trellis Basalt Packs — are Apache-2.0 (STQ also carries Meta’s Muse Glimmer Usage Policy); ISTA-DASLab Nano GSQ and Magnitude use the Mistral 5 Ecosystem Open-Weight License. Per-source licences and boundaries are in the rights ledger.</p>
 </section>
 <section class="bw-minis" id="benchmarks">
 <div class="bw-minihead">
@@ -422,13 +442,13 @@
 <th>Quantization setting</th><th>Model</th><th>Organisation / panel</th><th class="num">Size (GB)</th><th class="num">Fidelity</th><th class="num">Estimated score</th><th class="num">Share of official</th><th>Source</th>
 </tr></thead><tbody id="pkRows"></tbody></table></div>
 <p class="bw-note"><b>Scope caveat</b>: Fidelity comes from each publisher's own panel, so protocols differ across models. Use it for direction only, never as an absolute score to cite; a share above 100% of official should be read as variance around parity, not as surpassing the original weights. Estimated scores are directional results stitched across protocols; official benchmarks and quantisation self-tests share no common task subset and are not citable measured scores.</p>
-<p class="bw-note">"Recommended tier" means the tier flagged as preferred within the 67-tier chart dataset by the publisher or ledger (such as an ISTA recommendation, a publisher pick or a sweet spot), used as the chart’s representative tier — not an overall cross-model ranking. For the latest same-size picks (including QUASAR-QAT / Ora / GSQ-RCO tiers not in the 67-tier scatter), see the same-size best-quantization section above. This site has not independently reproduced these scores; all are publisher self-tests or secondary processing of public data. Data checked: 2026-12-26.</p>
+<p class="bw-note">"Recommended tier" means the tier flagged as preferred within the 67-tier chart dataset by the publisher or ledger (such as an ISTA recommendation, a publisher pick or a sweet spot), used as the chart’s representative tier — not an overall cross-model ranking. For the latest same-size picks (including QUASAR-QAT / Ora / STQ / GSQ-RCO tiers not in the 67-tier scatter), see the same-size best-quantization section above. This site has not independently reproduced these scores; all are publisher self-tests or secondary processing of public data. Data checked: 2026-12-26.</p>
 </section>
 </div>
 </details>
 <section class="bw-card bw-about" id="about">
 <h2>About this matrix</h2>
-<p class="bw-sub">Core purpose: find the highest-quality quantization at the same size for each flagship model. The same-size best-quantization cards above give the per-size picks across all 5 models (including newly checked QUASAR-QAT / Ora / GSQ-RCO sources, checked 2026-12-26). The interactive chart below then filters all 67 tiers by size, quant family and bit width, starting from the 24-benchmark composite across 4 equally weighted use cases, with purpose mini-composites and individual benchmarks one click away.</p>
+<p class="bw-sub">Core purpose: find the highest-quality quantization at the same size for each flagship model. The same-size best-quantization cards above give the per-size picks across all 5 models (including newly checked QUASAR-QAT / Ora / STQ / GSQ-RCO sources, checked 2026-12-26). The interactive chart below then filters all 67 tiers by size, quant family and bit width, starting from the 24-benchmark composite across 4 equally weighted use cases, with purpose mini-composites and individual benchmarks one click away.</p>
 <p class="bw-aboutmeta"><span class="bw-badge">5 models · 67 quant tiers · 24 benchmarks / 4 use cases · same-size check 2026-12-26</span><a class="bw-sib" href="/en/benchmark/">Benchmark column · 24 standalone pages →</a></p>
 <div class="pk-method" id="method">
 <div class="pk-method-top"><span class="bw-formula">Estimated score (M, Q, T) = Official score (M, T) × Fidelity (Q) ÷ 100</span><span class="pk-method-tag">Composite = 4 use cases equal-weight (24 benchmarks)</span></div>

@@ -4,7 +4,7 @@
 
 **Find the highest-quality quantization at the same size · official original-weight score × quantization fidelity = estimated score · 5 models / 67 tiers / 24 benchmarks / 4 use cases**
 
-[![Live site](https://img.shields.io/badge/Live%20site-quant.specul.com-4c6ef5?style=flat-square)](https://quant.specul.com/en/) [![Benchmark column](https://img.shields.io/badge/Benchmark%20column-24%20pages-0ca678?style=flat-square)](https://quant.specul.com/en/benchmark/) [![Source ledger](https://img.shields.io/badge/Source%20ledger-checked%202026.12.26-e8590c?style=flat-square)](https://quant.specul.com/en/benchmark/#ledger) [![Same-size bands](https://img.shields.io/badge/Same-size%20bands-22-0ca678?style=flat-square)](#same-size) [![Models](https://img.shields.io/badge/Models-5-1c7ed6?style=flat-square)](#lead-chart) [![Quant tiers](https://img.shields.io/badge/Quant%20tiers-67-7048e8?style=flat-square)](#size-composite) [![Data](https://img.shields.io/badge/Data-Original%20CC%20BY%204.0-868e96?style=flat-square)](docs/LICENSE-DATA.md)
+[![Live site](https://img.shields.io/badge/Live%20site-quant.specul.com-4c6ef5?style=flat-square)](https://quant.specul.com/en/) [![Benchmark column](https://img.shields.io/badge/Benchmark%20column-24%20pages-0ca678?style=flat-square)](https://quant.specul.com/en/benchmark/) [![Source ledger](https://img.shields.io/badge/Source%20ledger-checked%202026.12.26-e8590c?style=flat-square)](https://quant.specul.com/en/benchmark/#ledger) [![Same-size bands](https://img.shields.io/badge/Same-size%20bands-24-0ca678?style=flat-square)](#same-size) [![Models](https://img.shields.io/badge/Models-5-1c7ed6?style=flat-square)](#lead-chart) [![Quant tiers](https://img.shields.io/badge/Quant%20tiers-67-7048e8?style=flat-square)](#size-composite) [![Data](https://img.shields.io/badge/Data-Original%20CC%20BY%204.0-868e96?style=flat-square)](docs/LICENSE-DATA.md)
 
 English · [简体中文](docs/README.zh.md) · [Live site](https://quant.specul.com/en/) · [Chinese site](https://quant.specul.com/) · [Benchmark column](https://quant.specul.com/en/benchmark/) · [Source ledger](https://quant.specul.com/en/benchmark/#ledger) · [Rights ledger](https://quant.specul.com/en/compliance/) · [GitHub](https://github.com/speai/local-llm-quantization-benchmark)
 
@@ -18,10 +18,10 @@ English · [简体中文](docs/README.zh.md) · [Live site](https://quant.specul
 ## Best quantization at the same size
 
 <p align="center">
-<a href="https://quant.specul.com/en/#same-size"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/same-size-en-dark.png"><source media="(prefers-color-scheme: light)" srcset="docs/assets/same-size-en.png"><img src="docs/assets/same-size-en.png" alt="Same-size highest-quality quantization picks across the 5 flagship models and 22 size bands" width="100%"></picture></a>
+<a href="https://quant.specul.com/en/#same-size"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/same-size-en-dark.png"><source media="(prefers-color-scheme: light)" srcset="docs/assets/same-size-en.png"><img src="docs/assets/same-size-en.png" alt="Same-size highest-quality quantization picks across the 5 flagship models and 24 size bands" width="100%"></picture></a>
 </p>
 
-How to read: lock a size band, then read the pick and its evidence type (green = head-to-head same protocol; orange = cross-panel / co-leaders; blue = publisher panel / QAT). Cross-protocol values are shown as ties or reference only, never subtracted directly. Click the chart for full evidence, comparisons, licences and sources on the [live site](https://quant.specul.com/en/#same-size).
+How to read: lock a size band, then read the pick and its evidence type (green = head-to-head same protocol; orange = cross-panel / co-leaders; blue = publisher panel / QAT). Cross-protocol values are shown as ties or reference only, never subtracted directly. STQ uses a 417-conversation BF16 token panel and needs the Basalt engine (not GGUF), so it is listed as a co-leader only. Click the chart for full evidence, comparisons, licences and sources on the [live site](https://quant.specul.com/en/#same-size).
 
 <a id="lead-chart"></a>
 ## Lead chart · 5 models × 24 benchmarks

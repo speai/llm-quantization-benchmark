@@ -7,13 +7,13 @@
 
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>量化选型矩阵 4D：5 模型同尺寸最高质量量化 · 67 档基准与 24 项评测 | Specul</title>
-<meta content="帮你在同样体积下找到质量最高的 GGUF 量化：覆盖 Qwen4-35B-A3B、Qwen3.8-Flash-Next、Qwen3.8-27B、Muse Glimmer 1.5-30B、Mistral 5 Nano 95B 共 5 个本地可部署开放模型、67 个量化档与 24 项基准；顶部先看「同尺寸最高质量量化」按体积档位给出首选与同协议证据，再用交互大图看 24 项基准综合分与专题小综合，按体积、量化族、位宽、发布方逐层筛选。" name="description"/>
+<meta content="帮你在同样体积下找到质量最高的 GGUF 量化：覆盖 Qwen4-35B-A3B、Qwen3.8-Flash-Next、Qwen3.8-27B、Muse Glimmer 1.5-30B、Mistral 5 Nano 95B 共 5 个本地可部署开放模型、67 个量化档与 24 项基准；顶部先看「同尺寸最高质量量化」按体积档位给出首选与同协议证据（含 STQ-Basalt 并列候选），再用交互大图看 24 项基准综合分与专题小综合，按体积、量化族、位宽、发布方逐层筛选。" name="description"/>
 <link href="https://quant.specul.com/" rel="canonical"/>
 <meta content="website" property="og:type"/>
 <meta content="量化选型矩阵 4D · Specul" property="og:site_name"/>
 <meta content="https://quant.specul.com/" property="og:url"/>
 <meta content="量化选型矩阵 4D：5 模型同尺寸最高质量量化 · 67 档基准与 24 项评测 | Specul" property="og:title"/>
-<meta content="5 个本地可部署开放模型、67 个量化档、24 项基准：先按体积找同尺寸最高质量量化（含 QUASAR-QAT / Ora / GSQ-RCO 同协议对比），再看综合分与专题小综合。" property="og:description"/>
+<meta content="5 个本地可部署开放模型、67 个量化档、24 项基准：先按体积找同尺寸最高质量量化（含 QUASAR-QAT / Ora / STQ / GSQ-RCO 同尺寸对比），再看综合分与专题小综合。" property="og:description"/>
 <meta content="https://quant.specul.com/assets/overview.png" property="og:image"/>
 <meta content="1560" property="og:image:width"/>
 <meta content="1240" property="og:image:height"/>
@@ -264,35 +264,55 @@
 </article>
 <article class="ss-card">
 <h3>Muse Glimmer 1.5-30B</h3>
-<p class="ss-headline">10.7–13.5GB 首选 GSQ-RCO（11.8GB 起接近无损，99.7%）；15.7GB 若走 Meta INT4 QAT 路线，选 Unsloth UD-Q4_K_XL；19GB 以上无 GSQ 对手，选 Unsloth UD-Q5/UD-Q8。</p>
+<p class="ss-headline">≤10GB 选 STQ 2.00/2.50（极限压缩）；10.5–13.5GB 与 GSQ 双线并列（STQ 3.50 达 KLD 0.0353）；15.7GB 走 UD-Q4_K_XL（QAT）；≥19GB 上 UD-Q5 / UD-Q8。</p>
 <ol class="ss-bands"><li class="ss-band ss-ev-publisher">
-<div class="ss-top"><span class="ss-size">≤11 GB</span><span class="ss-badge">低档最强（跨口径）</span></div>
-<div class="ss-win"><b>GSQ-RCO IQ2_XS</b><span class="ss-gb">10.99 GB（On GPU 8.30 + emb 2.69）</span></div>
-<p class="ss-metric">3 项任务保持率 95.9%（vs BF16 93.93）</p>
+<div class="ss-top"><span class="ss-size">8.1 GB</span><span class="ss-badge">极限压缩（12GB 内）</span></div>
+<div class="ss-win"><b>STQ 2.00bpw-Attn2.50</b><span class="ss-gb">文本 8.10GB · 整包 11.74GB</span></div>
+<p class="ss-metric">BF16 Top-1 84.90% · KLD 0.2489 · PPL 1.3121</p>
 <details class="ss-more"><summary>结论、对比与来源</summary>
-<p class="ss-verdict">11GB 内优先 GSQ IQ2_XS：它是该尺寸唯一给出 3 项下游保持率 95.9% 的档；Unsloth 小 0.25GB 但只有 token Top-1，证据弱一档。</p>
-<p class="ss-compare">GSQ IQ2_XS 10.99GB：AIME25 97.50 / GPQA-D 86.87 / LCB v6 85.90，任务均分 90.09。Unsloth UD-IQ2_XXS 10.74GB 的 10 域 Top-1 为 88.87%，口径不同不可直接相减。</p>
-<p class="ss-src">许可：Apache-2.0 · 来源：<a href="https://huggingface.co/ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF" rel="noopener" target="_blank">huggingface.co ↗</a> · <a href="https://unsloth.ai/docs/models/muse-glimmer" rel="noopener" target="_blank">unsloth.ai ↗</a></p>
+<p class="ss-verdict">8GB 级硬上限或 12GB 单卡极限压缩才选 STQ 2.00bpw：能把 30B 稠密多模态模型压到 11.74GB 整包，但质量明显下降，不适合追求高质量；10GB 以上优先看 STQ 2.50 或 Unsloth UD-IQ2_XXS。</p>
+<p class="ss-compare">STQ 自有 417 段对话 BF16 套件：2.00bpw-Attn2.50 文本 8.10GB（7.54GiB），整包 11.74GB（10.93GiB，含 ViT 1.61GiB + DFlash-2 1.74GiB）；同面板官方 NVFP4 为文本 15.67GB、Top-1 93.10%、KLD 0.0491、PPL 1.0707。2.00 档比 NVFP4 小 7.05GiB，但 Top-1 低 8.20pp、KLD 约为 NVFP4 的 5.1 倍。</p>
+<p class="ss-src">许可：Apache-2.0 (STQ) + Meta usage policy · 来源：<a href="https://huggingface.co/florian862-art/Muse-Glimmer-1.5-30B-STQ-Basalt" rel="noopener" target="_blank">huggingface.co ↗</a></p>
 </details>
 </li>
 <li class="ss-band ss-ev-publisher">
-<div class="ss-top"><span class="ss-size">11.5–12.5 GB</span><span class="ss-badge">同协议档内胜出</span></div>
+<div class="ss-top"><span class="ss-size">9.7 GB</span><span class="ss-badge">10GB 内首选（Basalt）</span></div>
+<div class="ss-win"><b>STQ 2.50bpw-Attn3.00</b><span class="ss-gb">文本 9.66GB · 整包 13.30GB</span></div>
+<p class="ss-metric">BF16 Top-1 89.61% · KLD 0.1201 · PPL 1.1404</p>
+<details class="ss-more"><summary>结论、对比与来源</summary>
+<p class="ss-verdict">10GB 内选 STQ 2.50bpw：比 UD-IQ2_XXS 小 1.08GB、Top-1 略高，是 ≤10GB 档里 token 保真度最好的选择；若预算能到 10.7GB 且用 llama.cpp，UD-IQ2_XXS 的 KLD 更低，仍是稳妥备选。</p>
+<p class="ss-compare">STQ 2.50bpw-Attn3.00 文本 9.66GB（9.00GiB），整包 13.30GB（12.39GiB）；BF16 KLD 0.1201、Top-1 89.61%、PPL 1.1404。最接近的 Unsloth UD-IQ2_XXS 为 10.74GB：10 域 Top-1 88.87%、KLD 0.1085。STQ 小 1.08GB、Top-1 高 0.74pp，但 KLD 高 10.7%，属于不同语料下的 token 口径基本打平（不可严格相减）。</p>
+<p class="ss-src">许可：Apache-2.0 (STQ) + Unsloth docs · 来源：<a href="https://huggingface.co/florian862-art/Muse-Glimmer-1.5-30B-STQ-Basalt" rel="noopener" target="_blank">huggingface.co ↗</a> · <a href="https://unsloth.ai/docs/models/muse-glimmer" rel="noopener" target="_blank">unsloth.ai ↗</a></p>
+</details>
+</li>
+<li class="ss-band ss-ev-co-leaders">
+<div class="ss-top"><span class="ss-size">10.5–11.5 GB</span><span class="ss-badge">并列候选（口径不同）</span></div>
+<div class="ss-win"><b>GSQ-RCO IQ2_XS / STQ 3.00bpw</b><span class="ss-gb">10.99 / 11.24 GB</span></div>
+<p class="ss-metric">GSQ 3 项保持率 95.9% · STQ BF16 Top-1 92.43% / KLD 0.0638</p>
+<details class="ss-more"><summary>结论、对比与来源</summary>
+<p class="ss-verdict">11.5GB 内两条路线并列：要 GGUF/llama.cpp 与 3 项下游任务证据，选 GSQ IQ2_XS（10.99GB，95.9%）；能跑 Basalt、看重 BF16 token 保真度，选 STQ 3.00bpw（11.24GB，Top-1 92.43%，优于 Unsloth 同尺寸档）。两者没有同协议头对头，不硬分高下。</p>
+<p class="ss-compare">GSQ IQ2_XS 10.99GB（On GPU 8.30 + emb 2.69）：AIME25 97.50 / GPQA-D 86.87 / LCB v6 85.90，任务均分 90.09，3 项保持率 95.9%（BF16 93.93）。STQ 3.00bpw-Attn3.50 文本 11.24GB（10.47GiB）、整包 14.88GB（13.86GiB）：BF16 KLD 0.0638、Top-1 92.43%、PPL 1.0689；对比官方 NVFP4（15.67GB 文本，KLD 0.0491、Top-1 93.10%），STQ 小 4.12GiB，但 Top-1 低 0.67pp、KLD 高 29.9%。两者 token 口径都高于同尺寸 Unsloth UD-IQ2_XS（11.51GB，10 域 Top-1 90.41%、KLD 0.0835；语料不同）。</p>
+<p class="ss-src">许可：Apache-2.0 (GSQ / STQ) · 来源：<a href="https://huggingface.co/ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF" rel="noopener" target="_blank">huggingface.co ↗</a> · <a href="https://huggingface.co/florian862-art/Muse-Glimmer-1.5-30B-STQ-Basalt" rel="noopener" target="_blank">huggingface.co ↗</a> · <a href="https://unsloth.ai/docs/models/muse-glimmer" rel="noopener" target="_blank">unsloth.ai ↗</a></p>
+</details>
+</li>
+<li class="ss-band ss-ev-publisher">
+<div class="ss-top"><span class="ss-size">11.5–12.5 GB</span><span class="ss-badge">12GB 内最稳（GSQ 同面板）</span></div>
 <div class="ss-win"><b>GSQ-RCO IQ2_S</b><span class="ss-gb">11.81 GB（On GPU 9.12 + emb 2.69）</span></div>
-<p class="ss-metric">3 项任务保持率 98.1%</p>
+<p class="ss-metric">3 项任务保持率 98.1%（任务均分 92.15）</p>
 <details class="ss-more"><summary>结论、对比与来源</summary>
-<p class="ss-verdict">12GB 内最稳选择：GSQ IQ2_S 以 11.81GB 达到 98.1% 三项保持，明显优于同尺寸 GSQ IQ2_XS。</p>
-<p class="ss-compare">同协议对比 GSQ IQ2_XS（10.99GB）95.9%：IQ2_S 多 0.82GB，换来 +2.2pp，任务均分 92.15；Unsloth UD-Q2_K_XL 12.44GB 只有 10 域 Top-1 91.30%，口径不同。</p>
-<p class="ss-src">许可：Apache-2.0 · 来源：<a href="https://huggingface.co/ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF" rel="noopener" target="_blank">huggingface.co ↗</a> · <a href="https://unsloth.ai/docs/models/muse-glimmer" rel="noopener" target="_blank">unsloth.ai ↗</a></p>
+<p class="ss-verdict">12.5GB 内如果不方便用 Basalt，GSQ IQ2_S 仍是 GGUF 路线下游证据最稳的一档（98.1%）；若已决定走 STQ 3.00bpw（11.24GB），可省 0.57GB 且 token 保真度更高。</p>
+<p class="ss-compare">同协议对比 GSQ IQ2_XS（10.99GB）95.9%：IQ2_S 多 0.82GB，换来 +2.2pp，任务均分 92.15（BF16 93.93）。Unsloth UD-Q2_K_XL 12.44GB 只有 10 域 Top-1 91.30%（KLD 0.0711）；STQ 3.00bpw 11.24GB 的 BF16 Top-1 92.43% / KLD 0.0638 在文本 token 口径更强，但需要 Basalt 且没有下游任务保持率，见上一档。</p>
+<p class="ss-src">许可：Apache-2.0 (GSQ) · 来源：<a href="https://huggingface.co/ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF" rel="noopener" target="_blank">huggingface.co ↗</a> · <a href="https://unsloth.ai/docs/models/muse-glimmer" rel="noopener" target="_blank">unsloth.ai ↗</a> · <a href="https://huggingface.co/florian862-art/Muse-Glimmer-1.5-30B-STQ-Basalt" rel="noopener" target="_blank">huggingface.co ↗</a></p>
 </details>
 </li>
-<li class="ss-band ss-ev-publisher">
-<div class="ss-top"><span class="ss-size">12.5–13.5 GB</span><span class="ss-badge">接近无损（同协议）</span></div>
-<div class="ss-win"><b>GSQ-RCO IQ3_XXS / IQ3_S</b><span class="ss-gb">12.63 / 13.44 GB（含 emb 2.69）</span></div>
-<p class="ss-metric">3 项保持率：IQ3_XXS 99.7% · IQ3_S 98.8% · 单次 DeepSWE 69.03 / 72.57</p>
+<li class="ss-band ss-ev-co-leaders">
+<div class="ss-top"><span class="ss-size">12.5–13.5 GB</span><span class="ss-badge">并列候选（口径不同）</span></div>
+<div class="ss-win"><b>GSQ-RCO IQ3_XXS / STQ 3.50bpw</b><span class="ss-gb">12.63 / 12.81 GB</span></div>
+<p class="ss-metric">GSQ 3 项保持率 99.7% · STQ BF16 Top-1 94.27% / KLD 0.0353</p>
 <details class="ss-more"><summary>结论、对比与来源</summary>
-<p class="ss-verdict">13GB 内质量最高：IQ3_XXS 以 12.63GB 达 99.7%；若跑长程 Agent 可上 IQ3_S（13.44GB），单次 DeepSWE 更高，3 项保持仍在噪声内。</p>
-<p class="ss-compare">IQ3_XXS（12.63GB）任务均分 93.66，IQ3_S（13.44GB）92.80，BF16 93.93；单次 DeepSWE 基线 67.26，IQ3_XXS 69.03、IQ3_S 72.57（卡自警单次噪声大，未计入平均）。</p>
-<p class="ss-src">许可：Apache-2.0 · 来源：<a href="https://huggingface.co/ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF" rel="noopener" target="_blank">huggingface.co ↗</a> · <a href="https://unsloth.ai/docs/models/muse-glimmer" rel="noopener" target="_blank">unsloth.ai ↗</a></p>
+<p class="ss-verdict">13.5GB 内两条路线并列：要 GGUF/llama.cpp 与 3 项下游 99.7% 直接证据，选 GSQ IQ3_XXS（12.63GB）；能跑 Basalt、看重 BF16 保真度与更小文本权重，选 STQ 3.50bpw（12.81GB，KLD 0.0353，比官方 NVFP4 低 28.2%，且优于 Unsloth 同尺寸 BF16 档）。若跑长程 Agent 可看 GSQ IQ3_S（13.44GB），单次 DeepSWE 更高；两者没有同协议头对头，不硬分高下。</p>
+<p class="ss-compare">GSQ IQ3_XXS 12.63GB（含 emb 2.69）：AIME25 / GPQA-D / LCB v6 任务均分 93.66（BF16 93.93），3 项保持率 99.7%；GSQ IQ3_S 13.44GB 为 98.8%（92.80），单次 DeepSWE 72.57。STQ 3.50bpw-Attn4.00 文本 12.81GB（11.93GiB）、整包 16.45GB（15.32GiB）：BF16 Top-1 94.27%、KLD 0.0353、PPL 1.0386；比官方 NVFP4（15.67GB 文本）小 2.66GiB、KLD 低 28.2%、Top-1 高 1.17pp。STQ 对比 Unsloth UD-Q3_K_XL（14.12GB：Top-1 93.35%、KLD 0.0454）小 1.31GB、Top-1 高 0.92pp；对比 UD-IQ4_XS（15.68GB：94.86%、KLD 0.0312）小 2.87GB、Top-1 低 0.59pp（不同语料，仅量级参考）。</p>
+<p class="ss-src">许可：Apache-2.0 (GSQ / STQ) · 来源：<a href="https://huggingface.co/ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF" rel="noopener" target="_blank">huggingface.co ↗</a> · <a href="https://huggingface.co/florian862-art/Muse-Glimmer-1.5-30B-STQ-Basalt" rel="noopener" target="_blank">huggingface.co ↗</a> · <a href="https://unsloth.ai/docs/models/muse-glimmer" rel="noopener" target="_blank">unsloth.ai ↗</a></p>
 </details>
 </li>
 <li class="ss-band ss-ev-qat">
@@ -300,9 +320,9 @@
 <div class="ss-win"><b>Unsloth UD-Q4_K_XL（QAT 路线）</b><span class="ss-gb">15.69 GB</span></div>
 <p class="ss-metric">权重匹配 99.90% vs Meta 自家 GGUF 96.59% · mean KLD 0.00231 vs 0.00247</p>
 <details class="ss-more"><summary>结论、对比与来源</summary>
-<p class="ss-verdict">若明确要走 Meta INT4 QAT 路线/需要 DFlash drafter，15.7GB 选 UD-Q4_K_XL（同尺寸明显优于 Meta 自家 GGUF）；若按“每 GB 下游质量”通用目标，13.4GB 的 GSQ IQ3_XXS/IQ3_S 已接近无损，优先 GSQ。</p>
+<p class="ss-verdict">若明确要走 Meta INT4 QAT 路线或需要 DFlash drafter，15.7GB 选 UD-Q4_K_XL（同尺寸明显优于 Meta 自家 GGUF）；若按通用“每 GB 质量”目标，13.5GB 内已有 GSQ IQ3_XXS（下游 99.7%）与 STQ 3.50bpw（KLD 0.0353）两个并列首选，无需加到 15.7GB。</p>
 <p class="ss-compare">与 Meta INT4 GGUF 同为 15.69GB：UD-Q4_K_XL 精确匹配 Meta INT4 训练权重 99.90%（Meta 自家 96.59%，约 34× 更少失配），99% KLD 0.0335 vs 0.0398，Top-1 99.31% vs 99.29%。注意它从 Meta INT4 QAT 转换，不是 BF16 重压缩，不能与 BF16 路线 UD-IQ4_XS（15.68GB，94.86% 10 域 Top-1）混比。</p>
-<p class="ss-src">许可：Unsloth docs / GSQ Apache-2.0 · 来源：<a href="https://unsloth.ai/docs/models/muse-glimmer" rel="noopener" target="_blank">unsloth.ai ↗</a> · <a href="https://huggingface.co/ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF" rel="noopener" target="_blank">huggingface.co ↗</a></p>
+<p class="ss-src">许可：Unsloth docs / GSQ / STQ Apache-2.0 · 来源：<a href="https://unsloth.ai/docs/models/muse-glimmer" rel="noopener" target="_blank">unsloth.ai ↗</a> · <a href="https://huggingface.co/ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF" rel="noopener" target="_blank">huggingface.co ↗</a> · <a href="https://huggingface.co/florian862-art/Muse-Glimmer-1.5-30B-STQ-Basalt" rel="noopener" target="_blank">huggingface.co ↗</a></p>
 </details>
 </li>
 <li class="ss-band ss-ev-publisher">
@@ -311,11 +331,11 @@
 <p class="ss-metric">10 域 Top-1：UD-Q5_K_XL 97.49% · Q8_0 98.60%</p>
 <details class="ss-more"><summary>结论、对比与来源</summary>
 <p class="ss-verdict">19–22GB 选 UD-Q5_K_XL；26GB 选 UD-Q6_K_XL；30GB 满血选 Q8_0。</p>
-<p class="ss-compare">Unsloth 同协议面板：UD-Q5_K_M（19.19GB）96.96%，UD-Q5_K_XL（21.78GB）97.49%，UD-Q6_K_XL（26.25GB）98.33%，Q8_0（29.61GB）98.60%。GSQ-RCO 最大仅 13.44GB，无同尺寸对手。</p>
+<p class="ss-compare">Unsloth 同协议面板：UD-Q5_K_M（19.19GB）96.96%，UD-Q5_K_XL（21.78GB）97.49%，UD-Q6_K_XL（26.25GB）98.33%，Q8_0（29.61GB）98.60%。GSQ-RCO 最大仅 13.44GB；STQ 最大为 3.50bpw（文本 12.81GB，BF16 Top-1 94.27%），均无同尺寸对手。</p>
 <p class="ss-src">许可：Unsloth docs · 来源：<a href="https://unsloth.ai/docs/models/muse-glimmer" rel="noopener" target="_blank">unsloth.ai ↗</a></p>
 </details>
 </li></ol>
-<p class="ss-mnote">GSQ-RCO 4 档体积为卡上 Size（含 embedding 2.69GB，不含 3.85GB mmproj）；Unsloth 文件大小按卡上 GB（同样不含 mmproj）。GSQ 是 3 项下游保持率，Unsloth 是 10 域 token Top-1，二者只做同尺寸下的证据强弱对比，不能直接相减。Unsloth NVFP4 16.36GB 同为 QAT 路线，需 Blackwell/vLLM 生态，未并入 GGUF 同尺寸排序。</p>
+<p class="ss-mnote">体积口径：GSQ 取卡上 Size（含 embedding 2.69GB，不含 3.85GB mmproj）；Unsloth 取主文件 GB；STQ 取文本主权重（含 embedding，整包另含 ViT 与 DFlash-2）。GSQ 是 3 项下游任务保持率，Unsloth 是 10 域 token Top-1，STQ 是 417 段对话 BF16 token Top-1/KLD，三者口径不同只做同尺寸证据对比，不直接相减。STQ 的 .basalt 需 Basalt 引擎（非 GGUF/llama.cpp）；3.50 推荐 24GB 或 2×16GB，3.00 可 16GB all-in，2.50/2.00 面向 12GB。Unsloth NVFP4 16.36GB 同为 QAT 路线，需 Blackwell/vLLM 生态，未并入 GGUF 排序。</p>
 </article>
 <article class="ss-card">
 <h3>Mistral 5 Nano 95B</h3>
@@ -362,8 +382,8 @@
 </li></ol>
 <p class="ss-mnote">Nano 的 GSQ 恢复率基准是“发布时 MXFP4 权重”（56.46GB，5 项均分 85.88），不是 BF16；Unsloth 是 Top-1 vs 无损 UD-Q8_K_XL，Magnitude 是 Top-1 vs 原生 MXFP4。三种口径不能直接相减；但 GSQ 在 28–40GB 以更小体积给出 95.8–99.9% 的下游恢复，是这一模型最硬的同尺寸证据。</p>
 </article></div>
-<p class="ss-method">口径：① 体积统一按权重文件大小（下载卡上的 Size 或首个权重分片；不含共享 n-gram、mmproj 与 MTP）；Muse / Nano 的 GSQ 取卡上含 embedding 的 Size，并注明 On GPU。② “同协议头对头”指发布方在同一评测设置下直接对比两个同尺寸档；不同发布方的任务集不同时标“跨口径”或“并列”，不把百分比直接相减。③ 本区是 2026-12-26 的同尺寸补充核验；主图 67 档综合散点保持原口径不变。</p>
-<p class="ss-note">许可：本区引用的新增来源 QUASAR-QAT、Ora、ISTA-DASLab Muse GSQ 均为 Apache-2.0；ISTA-DASLab Nano GSQ 与 Magnitude 同为 Mistral 5 Ecosystem Open-Weight License。逐条许可证与使用边界见版权台账。</p>
+<p class="ss-method">口径：① 体积统一按主权重/主文件大小（下载卡上的 Size、主权重或文本权重；不含共享 n-gram 与 mmproj）；Muse / Nano 的 GSQ 取卡上含 embedding 的 Size，并注明 On GPU；STQ 取文本主权重，整包另注含 ViT + DFlash-2。② “同协议头对头”指发布方在同一评测设置下直接对比两个同尺寸档；不同发布方的任务集或测量口径不同时标“跨口径”或“并列”，不把百分比直接相减。③ 本区是 2026-12-26 的同尺寸补充核验；主图 67 档综合散点保持原口径不变。</p>
+<p class="ss-note">许可：本区引用的新增来源 QUASAR-QAT、Ora、ISTA-DASLab Muse GSQ 与 STQ-Trellis Basalt Packs 均为 Apache-2.0（STQ 另随附 Meta Muse Glimmer Usage Policy）；ISTA-DASLab Nano GSQ 与 Magnitude 同为 Mistral 5 Ecosystem Open-Weight License。逐条许可证与使用边界见版权台账。</p>
 </section>
 <section class="bw-minis" id="benchmarks">
 <div class="bw-minihead">
@@ -421,13 +441,13 @@
 <th>量化档</th><th>模型</th><th>机构 / 面板</th><th class="num">体积 GB</th><th class="num">保真度</th><th class="num">估算分</th><th class="num">占官方</th><th>来源</th>
 </tr></thead><tbody id="pkRows"></tbody></table></div>
 <p class="bw-note"><b>口径红线</b>：保真度来自各发布方自己的面板，跨模型口径不同，只判方向、不引用绝对分；占官方 &gt;100% 按“追平基线”的方差读，不表示超越原权重。估算分是跨口径拼接的方向性结果，官方基准与量化自测无公共任务子集，不可当可引用的实测分。</p>
-<p class="bw-note">“推荐主档”＝主图 67 档内发布方/台账标注的优先档（如 ISTA 推荐、发布方推荐档、甜点），用于主图代表档，非跨模型总排名；同尺寸最新首选（含未进 67 档散点的 QUASAR-QAT / Ora / GSQ-RCO 新档）见上方「同尺寸最高质量量化」区。 本站未独立复现这些分数，均为发布方自测或基于公开数据的二次加工。 数据核验日：2026-12-26。</p>
+<p class="bw-note">“推荐主档”＝主图 67 档内发布方/台账标注的优先档（如 ISTA 推荐、发布方推荐档、甜点），用于主图代表档，非跨模型总排名；同尺寸最新首选（含未进 67 档散点的 QUASAR-QAT / Ora / STQ / GSQ-RCO 新档）见上方「同尺寸最高质量量化」区。 本站未独立复现这些分数，均为发布方自测或基于公开数据的二次加工。 数据核验日：2026-12-26。</p>
 </section>
 </div>
 </details>
 <section class="bw-card bw-about" id="about">
 <h2>关于量化选型矩阵 4D</h2>
-<p class="bw-sub">本站核心目的：在每个主打模型的相同体积下，帮你找到质量最高的那一款量化。上方「同尺寸最高质量量化」给出 5 个模型分体积档的首选（含 QUASAR-QAT / Ora / GSQ-RCO 等 2026-12-26 新核验来源）；下面的交互大图再按体积、量化族、位宽逐层筛选 67 个量化档，先看 24 项基准按 4 类使用场景等权后的综合分，也可点专题小综合按用途看，或切到任一单项基准。</p>
+<p class="bw-sub">本站核心目的：在每个主打模型的相同体积下，帮你找到质量最高的那一款量化。上方「同尺寸最高质量量化」给出 5 个模型分体积档的首选（含 QUASAR-QAT / Ora / STQ / GSQ-RCO 等 2026-12-26 新核验来源）；下面的交互大图再按体积、量化族、位宽逐层筛选 67 个量化档，先看 24 项基准按 4 类使用场景等权后的综合分，也可点专题小综合按用途看，或切到任一单项基准。</p>
 <p class="bw-aboutmeta"><span class="bw-badge">5 模型 · 67 个量化档 · 24 项基准 / 4 类场景 · 同尺寸核验 2026-12-26</span><a class="bw-sib" href="/benchmark/">基准专栏 · 24 项独立页 →</a></p>
 <div class="pk-method" id="method">
 <div class="pk-method-top"><span class="bw-formula">估算分(M, Q, T) = 官方分(M, T) × 保真度(Q) ÷ 100</span><span class="pk-method-tag">综合分 = 4 类使用场景等权（24 项基准）</span></div>

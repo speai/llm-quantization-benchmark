@@ -413,7 +413,7 @@ for (const n of ['same-size', 'same-size-dark', 'same-size-en', 'same-size-en-da
   ok(exists(`assets/${n}.svg`) && exists(`assets/${n}.png`), 'missing assets/' + n + '.svg/.png');
   if (exists(`assets/${n}.svg`)) {
     const svg = read(`assets/${n}.svg`);
-    ok(svg.includes('QUASAR-QAT') && svg.includes('GSQ-RCO') && svg.includes('Ora'), `assets/${n}.svg missing same-size sources`);
+    ok(svg.includes('QUASAR-QAT') && svg.includes('GSQ-RCO') && svg.includes('Ora') && svg.includes('STQ') && svg.includes('Basalt'), `assets/${n}.svg missing same-size sources`);
     for (const m of data.models) ok(svg.includes(m.name), `assets/${n}.svg missing model ${m.name}`);
     ok(!/Inkling|24GB|78 档|6 模型/.test(svg), `assets/${n}.svg still contains old copy`);
   }
@@ -461,7 +461,7 @@ for (const rm of readmes) {
   ok(t.length < 18000, rm.rel + ': README should stay image-first / compact (<18 KB), got ' + t.length);
   ok(t.includes('same-size') && t.includes('#same-size') && (t.includes('同尺寸最高质量量化') || t.includes('Best quantization at the same size')), rm.rel + ': same-size section / image missing');
   ok(t.includes('https://quant.specul.com/'), rm.rel + ': live URL missing');
-  ok(t.includes('67') && t.includes(String(NB)) && (t.includes('5 模型') || t.includes('5 models')), rm.rel + ': counts missing');
+  ok(t.includes('67') && t.includes(String(NB)) && (t.includes('5 模型') || t.includes('5 models')) && (t.includes('24 个尺寸带') || t.includes('24 size bands')), rm.rel + ': counts missing');
   ok(t.includes('5 模型') || t.includes('5 models'), rm.rel + ': 5-model count missing');
   for (const c of ['21/24', '18/24', '14/24', '9/24']) ok(t.includes(c), rm.rel + ': post-cleanup coverage copy missing ' + c);
   ok(t.includes(`${rm.site}compliance/`), rm.rel + ': compliance ledger link missing');
@@ -599,12 +599,15 @@ for (const rm of readmes) {
       ok(Array.isArray(b.sources) && b.sources.length > 0 && b.sources.every((u) => /^https:\/\/(huggingface\.co|unsloth\.ai)\//.test(u)), 'sameSize band sources bad ' + m.model);
     }
   }
-  ok(bands === 22, 'sameSize total bands must be 22, got ' + bands);
+  ok(bands === 24, 'sameSize total bands must be 24, got ' + bands);
+  const museSs = ss.models.find((m) => m.model === 'Muse Glimmer 1.5-30B');
+  for (const q of ['STQ 2.00bpw', 'STQ 2.50bpw', 'STQ 3.00bpw', 'STQ 3.50bpw']) ok(museSs && museSs.bands.some((b) => (b.winner + ' ' + (b.winnerEn || '')).includes(q)), 'Muse sameSize missing ' + q);
+  ok(museSs && museSs.bands.length === 7, 'Muse sameSize must have 7 bands, got ' + (museSs && museSs.bands.length));
   const ledger = JSON.parse(read('data/rights-ledger.json'));
-  ok(Array.isArray(ledger.sameSizeSources) && ledger.sameSizeSources.length === 4, 'sameSizeSources must have 4 entries');
+  ok(Array.isArray(ledger.sameSizeSources) && ledger.sameSizeSources.length === 5, 'sameSizeSources must have 5 entries');
   ok(ledger.sameSizeSources.every((o) => o.name && o.name.zh && o.name.en && o.publisher && o.url && /^https:\/\/huggingface\.co\//.test(o.url) && o.checked === data.dataChecked && o.tiers > 0 && o.licenseName && o.licenseUrl && o.licenseStatus && o.copyright && o.dataUsed.zh && o.dataUsed.en && o.usageBasis.zh && o.usageBasis.en && o.boundaries.zh && o.boundaries.en), 'sameSizeSources entries incomplete');
-  ok(ledger.sameSizeSources.some((o) => o.id === 'quasar-qat' && o.licenseStatus === 'cleared') && ledger.sameSizeSources.some((o) => o.id === 'ista-daslab-nano-samesize' && o.licenseStatus === 'cleared-with-model-licence'), 'sameSizeSources licence status wrong');
-  ok(ledger.summary.sameSizeBands === 22 && ledger.summary.sameSizeSources === 4, 'rights-ledger sameSize summary mismatch');
+  ok(ledger.sameSizeSources.some((o) => o.id === 'quasar-qat' && o.licenseStatus === 'cleared') && ledger.sameSizeSources.some((o) => o.id === 'ista-daslab-nano-samesize' && o.licenseStatus === 'cleared-with-model-licence') && ledger.sameSizeSources.some((o) => o.id === 'stq-basalt-muse-samesize' && o.licenseStatus === 'cleared' && o.tiers === 4 && o.url === 'https://huggingface.co/florian862-art/Muse-Glimmer-1.5-30B-STQ-Basalt'), 'sameSizeSources licence status wrong');
+  ok(ledger.summary.sameSizeBands === 24 && ledger.summary.sameSizeSources === 5, 'rights-ledger sameSize summary mismatch');
   ok(ledger.fidelitySources.reduce((n, o) => n + o.tiers, 0) === data.tiers.length, 'sameSize must not change fidelity ledger tier count (67)');
 }
 // ---------- compliance / rights ledger ----------
@@ -628,7 +631,7 @@ for (const rm of readmes) {
     ok(h.includes('https://huggingface.co/Qwen/Qwen4-35B-A3B') && h.includes('https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B') && h.includes('https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview'), rel + ': official source links missing');
     ok(h.includes('Unsloth') && h.includes('44') && (h.includes('0 项待确认阻塞') || h.includes('0 pending blockers')), rel + ': Unsloth non-blocking disclosure / zero pending blockers missing');
     ok(h.includes('CC BY 4.0') && h.includes('MIT'), rel + ': layered licence explanation missing');
-    ok(h.includes('id="same-size"') && h.includes('QUASAR-QAT') && h.includes('Ora') && h.includes('GSQ-RCO'), rel + ': same-size source table missing');
+    ok(h.includes('id="same-size"') && h.includes('QUASAR-QAT') && h.includes('Ora') && h.includes('GSQ-RCO') && h.includes('STQ'), rel + ': same-size source table missing');
     ok(!/href="https?:\/\/(?:www\.)?(?:artificialanalysis\.ai|hyper\.ai|benchleader\.com)/i.test(h), rel + ': compliance page links to forbidden hosts');
     ok(h.includes('id="bwData"') === false && h.includes('/benchmark/benchmark.css'), rel + ': compliance page should be static with benchmark css');
     const ld = [...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
@@ -642,7 +645,7 @@ for (const rm of readmes) {
   const ldText = read('LICENSE-DATA.md');
   ok(ldText.includes('不再许可') && ldText.includes('Qwen Community License 1.0') && ldText.includes('Mistral 5 Ecosystem Open-Weight License') && ldText.includes('Unsloth'), 'LICENSE-DATA layered licence / corrections missing');
   ok(ldText.includes('不因本仓库的 CC BY 4.0 声明而被再许可') && !/^以下内容的许可为/s.test(ldText), 'LICENSE-DATA still implies blanket CC BY over third-party data');
-  ok(ldText.includes('QUASAR-QAT') && ldText.includes('Ora') && ldText.includes('same-size') && ldText.includes('2026-12-26'), 'LICENSE-DATA missing 2026-12-26 same-size addendum');
+  ok(ldText.includes('QUASAR-QAT') && ldText.includes('Ora') && ldText.includes('STQ') && ldText.includes('same-size') && ldText.includes('2026-12-26'), 'LICENSE-DATA missing 2026-12-26 same-size addendum');
   ok(read('LICENSE').includes('benchmark.css'), 'LICENSE missing CSS coverage');
 }
 ok(read('CNAME').trim() === 'quant.specul.com', 'CNAME wrong');
