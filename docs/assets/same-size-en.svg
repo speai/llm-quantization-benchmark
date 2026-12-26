@@ -1,0 +1,223 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1560 1019" width="1560" height="1019" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" role="img" aria-label="Best quantization at the same size">
+<rect width="1560" height="1019" fill="#f4f6fb"/>
+<text x="28" y="54" font-size="30" fill="#172033" font-weight="800" text-anchor="start">Best quantization at the same size</text>
+<text x="28" y="80" font-size="13.2" fill="#5c677c" font-weight="400" text-anchor="start">Within each flagship model's own size bands, which quantization has the highest quality · 5 models / 22 size bands · checked 2026-12-26</text>
+<circle cx="1249.8719999999998" cy="40" r="4" fill="#e8590c"/>
+<text x="1257.8719999999998" y="44" font-size="11.6" fill="#5c677c" font-weight="400" text-anchor="start">Cross-panel / co-leaders (no forced ranking)</text>
+<circle cx="1061.9679999999998" cy="40" r="4" fill="#0ca678"/>
+<text x="1069.9679999999998" y="44" font-size="11.6" fill="#5c677c" font-weight="400" text-anchor="start">Head-to-head same protocol</text>
+<circle cx="1350.096" cy="62" r="4" fill="#4263eb"/>
+<text x="1358.096" y="66" font-size="11.6" fill="#5c677c" font-weight="400" text-anchor="start">Publisher panel / QAT path</text>
+<line x1="28" y1="114" x2="1532" y2="114" stroke="#d9dfeb" stroke-width="1"/>
+<rect x="28" y="156" width="289" height="792.7159999999999" rx="14" fill="#ffffff" stroke="#d9dfeb" stroke-width="1"/>
+<text x="40" y="184" font-size="16" fill="#172033" font-weight="800" text-anchor="start">Qwen4-35B-A3B</text>
+<text x="40" y="203.2" font-size="11.2" fill="#5c677c" font-weight="400" text-anchor="start">QUASAR-QAT leads 13–38GB (15–17GB co-leads</text>
+<text x="40" y="219.44" font-size="11.2" fill="#5c677c" font-weight="400" text-anchor="start">with Ora 3.5bpw); at ~12GB pick Ora 2.6bpw (a</text>
+<text x="40" y="235.68" font-size="11.2" fill="#5c677c" font-weight="400" text-anchor="start">direct same-size win); under 10GB QUASAR and</text>
+<text x="40" y="251.92000000000002" font-size="11.2" fill="#5c677c" font-weight="400" text-anchor="start">Unsloth are near-tied.</text>
+<line x1="40" y1="262.96000000000004" x2="305" y2="262.96000000000004" stroke="#d9dfeb" stroke-width="1" stroke-dasharray="3 4"/>
+<rect x="40" y="272.96000000000004" width="265" height="98.156" rx="9" fill="#e9fbf4" stroke="#d9dfeb" stroke-width="1"/>
+<rect x="40" y="272.96000000000004" width="4" height="98.156" rx="2" fill="#0ca678"/>
+<rect x="55" y="282.96000000000004" width="54.480000000000004" height="20" rx="10" fill="#0ca678"/>
+<text x="82.24000000000001" y="297.16" font-size="11.4" fill="#ffffff" font-weight="700" text-anchor="middle">≤10 GB</text>
+<text x="294" y="296.96000000000004" font-size="10.6" fill="#5c677c" font-weight="400" text-anchor="end">9.74 GB</text>
+<text x="55" y="320.16" font-size="13.2" fill="#172033" font-weight="800" text-anchor="start">QUASAR-QAT IQ1_S</text>
+<text x="55" y="340.38000000000005" font-size="11.6" fill="#5c677c" font-weight="400" text-anchor="start">Wiki-2048 KLD 0.2854 · Chat top-1</text>
+<text x="55" y="357.54800000000006" font-size="11.6" fill="#5c677c" font-weight="400" text-anchor="start">85.36%</text>
+<rect x="40" y="380.11600000000004" width="265" height="80.988" rx="9" fill="#e9fbf4" stroke="#d9dfeb" stroke-width="1"/>
+<rect x="40" y="380.11600000000004" width="4" height="80.988" rx="2" fill="#0ca678"/>
+<rect x="55" y="390.11600000000004" width="67.70400000000001" height="20" rx="10" fill="#0ca678"/>
+<text x="88.852" y="404.31600000000003" font-size="11.4" fill="#ffffff" font-weight="700" text-anchor="middle">11–13 GB</text>
+<text x="294" y="404.11600000000004" font-size="10.6" fill="#5c677c" font-weight="400" text-anchor="end">11.87 GB</text>
+<text x="55" y="427.31600000000003" font-size="13.2" fill="#172033" font-weight="800" text-anchor="start">Ora 2.6bpw</text>
+<text x="55" y="447.53600000000006" font-size="11.6" fill="#5c677c" font-weight="400" text-anchor="start">5-benchmark mean retention 97.9%</text>
+<rect x="40" y="470.10400000000004" width="265" height="98.156" rx="9" fill="#e9fbf4" stroke="#d9dfeb" stroke-width="1"/>
+<rect x="40" y="470.10400000000004" width="4" height="98.156" rx="2" fill="#0ca678"/>
+<rect x="55" y="480.10400000000004" width="67.70400000000001" height="20" rx="10" fill="#0ca678"/>
+<text x="88.852" y="494.30400000000003" font-size="11.4" fill="#ffffff" font-weight="700" text-anchor="middle">13–15 GB</text>
+<text x="294" y="494.10400000000004" font-size="10.6" fill="#5c677c" font-weight="400" text-anchor="end">13.38 GB</text>
+<text x="55" y="517.3040000000001" font-size="13.2" fill="#172033" font-weight="800" text-anchor="start">QUASAR-QAT IQ2_S</text>
+<text x="55" y="537.5240000000001" font-size="11.6" fill="#5c677c" font-weight="400" text-anchor="start">Wiki-2048 KLD 0.1460 (27.6% lower than</text>
+<text x="55" y="554.6920000000001" font-size="11.6" fill="#5c677c" font-weight="400" text-anchor="start">same-size GSQ)</text>
+<rect x="40" y="577.26" width="265" height="133.144" rx="9" fill="#fff4e8" stroke="#d9dfeb" stroke-width="1"/>
+<rect x="40" y="577.26" width="4" height="133.144" rx="2" fill="#e8590c"/>
+<rect x="55" y="587.26" width="67.70400000000001" height="20" rx="10" fill="#e8590c"/>
+<text x="88.852" y="601.46" font-size="11.4" fill="#ffffff" font-weight="700" text-anchor="middle">15–17 GB</text>
+<text x="294" y="601.26" font-size="10.6" fill="#5c677c" font-weight="400" text-anchor="end">15.52 / 16.59 / 15.49 GB</text>
+<text x="55" y="624.46" font-size="13.2" fill="#172033" font-weight="800" text-anchor="start">QUASAR-QAT IQ3_XXS / IQ3_S ≈ Ora</text>
+<text x="55" y="642.2800000000001" font-size="13.2" fill="#172033" font-weight="800" text-anchor="start">3.5bpw</text>
+<text x="55" y="662.5000000000001" font-size="11.6" fill="#5c677c" font-weight="400" text-anchor="start">QUASAR IQ3_XXS: Wiki-2048 KLD</text>
+<text x="55" y="679.6680000000001" font-size="11.6" fill="#5c677c" font-weight="400" text-anchor="start">0.0982; Ora 3.5bpw: 5-bench retention</text>
+<text x="55" y="696.8360000000001" font-size="11.6" fill="#5c677c" font-weight="400" text-anchor="start">99.7%</text>
+<rect x="40" y="719.404" width="265" height="98.156" rx="9" fill="#e9fbf4" stroke="#d9dfeb" stroke-width="1"/>
+<rect x="40" y="719.404" width="4" height="98.156" rx="2" fill="#0ca678"/>
+<rect x="55" y="729.404" width="67.70400000000001" height="20" rx="10" fill="#0ca678"/>
+<text x="88.852" y="743.604" font-size="11.4" fill="#ffffff" font-weight="700" text-anchor="middle">20–24 GB</text>
+<text x="294" y="743.404" font-size="10.6" fill="#5c677c" font-weight="400" text-anchor="end">21.54 GB</text>
+<text x="55" y="766.604" font-size="13.2" fill="#172033" font-weight="800" text-anchor="start">QUASAR-QAT Q4_K_M</text>
+<text x="55" y="786.8240000000001" font-size="11.6" fill="#5c677c" font-weight="400" text-anchor="start">Wiki-2048 KLD 0.0367 · AIME25 79.2% ·</text>
+<text x="55" y="803.9920000000001" font-size="11.6" fill="#5c677c" font-weight="400" text-anchor="start">GPQA-D 81.8%</text>
+<rect x="40" y="826.56" width="265" height="98.156" rx="9" fill="#e9fbf4" stroke="#d9dfeb" stroke-width="1"/>
+<rect x="40" y="826.56" width="4" height="98.156" rx="2" fill="#0ca678"/>
+<rect x="55" y="836.56" width="67.70400000000001" height="20" rx="10" fill="#0ca678"/>
+<text x="88.852" y="850.76" font-size="11.4" fill="#ffffff" font-weight="700" text-anchor="middle">25–39 GB</text>
+<text x="294" y="850.56" font-size="10.6" fill="#5c677c" font-weight="400" text-anchor="end">30.61 GB</text>
+<text x="55" y="873.76" font-size="13.2" fill="#172033" font-weight="800" text-anchor="start">QUASAR-QAT Q6_K</text>
+<text x="55" y="893.98" font-size="11.6" fill="#5c677c" font-weight="400" text-anchor="start">Wiki-2048 KLD 0.0183 · AIME25 73.3% ·</text>
+<text x="55" y="911.148" font-size="11.6" fill="#5c677c" font-weight="400" text-anchor="start">GPQA-D 80.3%</text>
+<rect x="331" y="156" width="289" height="792.7159999999999" rx="14" fill="#ffffff" stroke="#d9dfeb" stroke-width="1"/>
+<text x="343" y="184" font-size="16" fill="#172033" font-weight="800" text-anchor="start">Qwen3.8-Flash-Next</text>
+<text x="343" y="203.2" font-size="11.2" fill="#5c677c" font-weight="400" text-anchor="start">The closest call: GSQ and Unsloth tie at each</text>
+<text x="343" y="219.44" font-size="11.2" fill="#5c677c" font-weight="400" text-anchor="start">size on their own published panels, with no</text>
+<text x="343" y="235.68" font-size="11.2" fill="#5c677c" font-weight="400" text-anchor="start">same-protocol head-to-head; 76GB and 84GB are</text>
+<text x="343" y="251.92000000000002" font-size="11.2" fill="#5c677c" font-weight="400" text-anchor="start">co-leaders.</text>
+<line x1="343" y1="262.96000000000004" x2="608" y2="262.96000000000004" stroke="#d9dfeb" stroke-width="1" stroke-dasharray="3 4"/>
+<rect x="343" y="272.96000000000004" width="265" height="80.988" rx="9" fill="#fff4e8" stroke="#d9dfeb" stroke-width="1"/>
+<rect x="343" y="272.96000000000004" width="4" height="80.988" rx="2" fill="#e8590c"/>
+<rect x="358" y="282.96000000000004" width="67.70400000000001" height="20" rx="10" fill="#e8590c"/>
+<text x="391.852" y="297.16" font-size="11.4" fill="#ffffff" font-weight="700" text-anchor="middle">66–70 GB</text>
+<text x="597" y="296.96000000000004" font-size="10.6" fill="#5c677c" font-weight="400" text-anchor="end">66.38 GB</text>
+<text x="358" y="320.16" font-size="13.2" fill="#172033" font-weight="800" text-anchor="start">Unsloth UD-IQ1_S (reference lead)</text>
+<text x="358" y="340.38000000000005" font-size="11.6" fill="#5c677c" font-weight="400" text-anchor="start">12-benchmark mean recovery 97.9%</text>
+<rect x="343" y="362.94800000000004" width="265" height="98.156" rx="9" fill="#fff4e8" stroke="#d9dfeb" stroke-width="1"/>
+<rect x="343" y="362.94800000000004" width="4" height="98.156" rx="2" fill="#e8590c"/>
+<rect x="358" y="372.94800000000004" width="67.70400000000001" height="20" rx="10" fill="#e8590c"/>
+<text x="391.852" y="387.148" font-size="11.4" fill="#ffffff" font-weight="700" text-anchor="middle">75–80 GB</text>
+<text x="597" y="386.94800000000004" font-size="10.6" fill="#5c677c" font-weight="400" text-anchor="end">75.8 / 75.83 GB</text>
+<text x="358" y="410.148" font-size="13.2" fill="#172033" font-weight="800" text-anchor="start">GSQ IQ3_XXS ≈ Unsloth UD-IQ2_XS</text>
+<text x="358" y="430.36800000000005" font-size="11.6" fill="#5c677c" font-weight="400" text-anchor="start">GSQ 3-task retention 99.41% · Unsloth</text>
+<text x="358" y="447.53600000000006" font-size="11.6" fill="#5c677c" font-weight="400" text-anchor="start">12-bench recovery 99.4%</text>
+<rect x="343" y="470.10400000000004" width="265" height="98.156" rx="9" fill="#fff4e8" stroke="#d9dfeb" stroke-width="1"/>
+<rect x="343" y="470.10400000000004" width="4" height="98.156" rx="2" fill="#e8590c"/>
+<rect x="358" y="480.10400000000004" width="67.70400000000001" height="20" rx="10" fill="#e8590c"/>
+<text x="391.852" y="494.30400000000003" font-size="11.4" fill="#ffffff" font-weight="700" text-anchor="middle">83–90 GB</text>
+<text x="597" y="494.10400000000004" font-size="10.6" fill="#5c677c" font-weight="400" text-anchor="end">83.6 / 83.63 GB</text>
+<text x="358" y="517.3040000000001" font-size="13.2" fill="#172033" font-weight="800" text-anchor="start">GSQ IQ3_S ≈ Unsloth UD-IQ3_XXS</text>
+<text x="358" y="537.5240000000001" font-size="11.6" fill="#5c677c" font-weight="400" text-anchor="start">GSQ 3-task retention 100.15% · Unsloth</text>
+<text x="358" y="554.6920000000001" font-size="11.6" fill="#5c677c" font-weight="400" text-anchor="start">12-bench recovery 99.9%</text>
+<rect x="634" y="156" width="289" height="792.7159999999999" rx="14" fill="#ffffff" stroke="#d9dfeb" stroke-width="1"/>
+<text x="646" y="184" font-size="16" fill="#172033" font-weight="800" text-anchor="start">Qwen3.8-27B</text>
+<text x="646" y="203.2" font-size="11.2" fill="#5c677c" font-weight="400" text-anchor="start">From 8.4GB GSQ has direct wins; 9.3GB ties</text>
+<text x="646" y="219.44" font-size="11.2" fill="#5c677c" font-weight="400" text-anchor="start">Unsloth 9.8GB; 10.1GB IQ3_XXS is best under</text>
+<text x="646" y="235.68" font-size="11.2" fill="#5c677c" font-weight="400" text-anchor="start">12GB; at 6–8GB KLX leads on its narrow sample.</text>
+<line x1="646" y1="246.72000000000003" x2="911" y2="246.72000000000003" stroke="#d9dfeb" stroke-width="1" stroke-dasharray="3 4"/>
+<rect x="646" y="256.72" width="265" height="98.156" rx="9" fill="#eef1ff" stroke="#d9dfeb" stroke-width="1"/>
+<rect x="646" y="256.72" width="4" height="98.156" rx="2" fill="#4263eb"/>
+<rect x="661" y="266.72" width="59.26800000000001" height="20" rx="10" fill="#4263eb"/>
+<text x="690.634" y="280.92" font-size="11.4" fill="#ffffff" font-weight="700" text-anchor="middle">≤7.5 GB</text>
+<text x="900" y="280.72" font-size="10.6" fill="#5c677c" font-weight="400" text-anchor="end">6.19 / 7.21 GB</text>
+<text x="661" y="303.92" font-size="13.2" fill="#172033" font-weight="800" text-anchor="start">KarLexAI KLX IQ1_S / IQ2_XXS</text>
+<text x="661" y="324.14000000000004" font-size="11.6" fill="#5c677c" font-weight="400" text-anchor="start">3-task narrow retention: IQ1_S 66.56% ·</text>
+<text x="661" y="341.30800000000005" font-size="11.6" fill="#5c677c" font-weight="400" text-anchor="start">IQ2_XXS 93.42%</text>
+<rect x="646" y="363.87600000000003" width="265" height="115.976" rx="9" fill="#e9fbf4" stroke="#d9dfeb" stroke-width="1"/>
+<rect x="646" y="363.87600000000003" width="4" height="115.976" rx="2" fill="#0ca678"/>
+<rect x="661" y="373.87600000000003" width="65.88" height="20" rx="10" fill="#0ca678"/>
+<text x="693.94" y="388.076" font-size="11.4" fill="#ffffff" font-weight="700" text-anchor="middle">8–8.4 GB</text>
+<text x="900" y="387.87600000000003" font-size="10.6" fill="#5c677c" font-weight="400" text-anchor="end">8.42 / 8.0 GB</text>
+<text x="661" y="411.076" font-size="13.2" fill="#172033" font-weight="800" text-anchor="start">GSQ IQ2_XS (KLX IQ2_XS 8.0GB</text>
+<text x="661" y="428.896" font-size="13.2" fill="#172033" font-weight="800" text-anchor="start">near-tie)</text>
+<text x="661" y="449.11600000000004" font-size="11.6" fill="#5c677c" font-weight="400" text-anchor="start">GSQ 3-task retention 93.64% · zero-shot</text>
+<text x="661" y="466.28400000000005" font-size="11.6" fill="#5c677c" font-weight="400" text-anchor="start">100.3%</text>
+<rect x="646" y="488.85200000000003" width="265" height="98.156" rx="9" fill="#e9fbf4" stroke="#d9dfeb" stroke-width="1"/>
+<rect x="646" y="488.85200000000003" width="4" height="98.156" rx="2" fill="#0ca678"/>
+<rect x="661" y="498.85200000000003" width="77.28" height="20" rx="10" fill="#0ca678"/>
+<text x="699.64" y="513.052" font-size="11.4" fill="#ffffff" font-weight="700" text-anchor="middle">9.3–9.8 GB</text>
+<text x="900" y="512.8520000000001" font-size="10.6" fill="#5c677c" font-weight="400" text-anchor="end">9.26 / 9.95 GB</text>
+<text x="661" y="536.0520000000001" font-size="13.2" fill="#172033" font-weight="800" text-anchor="start">GSQ IQ2_S ≈ Unsloth UD-Q2_K_XL</text>
+<text x="661" y="556.2720000000002" font-size="11.6" fill="#5c677c" font-weight="400" text-anchor="start">3-task mean 89.55 vs 89.72 · GSQ</text>
+<text x="661" y="573.4400000000002" font-size="11.6" fill="#5c677c" font-weight="400" text-anchor="start">retention 97.47%</text>
+<rect x="646" y="596.008" width="265" height="98.156" rx="9" fill="#e9fbf4" stroke="#d9dfeb" stroke-width="1"/>
+<rect x="646" y="596.008" width="4" height="98.156" rx="2" fill="#0ca678"/>
+<rect x="661" y="606.008" width="67.70400000000001" height="20" rx="10" fill="#0ca678"/>
+<text x="694.852" y="620.2080000000001" font-size="11.4" fill="#ffffff" font-weight="700" text-anchor="middle">10–12 GB</text>
+<text x="900" y="620.008" font-size="10.6" fill="#5c677c" font-weight="400" text-anchor="end">10.09 / 11.77 GB</text>
+<text x="661" y="643.2080000000001" font-size="13.2" fill="#172033" font-weight="800" text-anchor="start">GSQ IQ3_XXS / IQ3_S</text>
+<text x="661" y="663.4280000000001" font-size="11.6" fill="#5c677c" font-weight="400" text-anchor="start">3-task retention: IQ3_XXS 99.22% ·</text>
+<text x="661" y="680.5960000000001" font-size="11.6" fill="#5c677c" font-weight="400" text-anchor="start">IQ3_S 99.81%</text>
+<rect x="937" y="156" width="289" height="792.7159999999999" rx="14" fill="#ffffff" stroke="#d9dfeb" stroke-width="1"/>
+<text x="949" y="184" font-size="16" fill="#172033" font-weight="800" text-anchor="start">Muse Glimmer 1.5-30B</text>
+<text x="949" y="203.2" font-size="11.2" fill="#5c677c" font-weight="400" text-anchor="start">From 10.7–13.5GB pick GSQ-RCO (near-lossless</text>
+<text x="949" y="219.44" font-size="11.2" fill="#5c677c" font-weight="400" text-anchor="start">from 11.8GB, 99.7%); at 15.7GB on the Meta</text>
+<text x="949" y="235.68" font-size="11.2" fill="#5c677c" font-weight="400" text-anchor="start">INT4 QAT path pick Unsloth UD-Q4_K_XL; above</text>
+<text x="949" y="251.92000000000002" font-size="11.2" fill="#5c677c" font-weight="400" text-anchor="start">19GB Unsloth UD-Q5/Q8 has no GSQ rival.</text>
+<line x1="949" y1="262.96000000000004" x2="1214" y2="262.96000000000004" stroke="#d9dfeb" stroke-width="1" stroke-dasharray="3 4"/>
+<rect x="949" y="272.96000000000004" width="265" height="80.988" rx="9" fill="#eef1ff" stroke="#d9dfeb" stroke-width="1"/>
+<rect x="949" y="272.96000000000004" width="4" height="80.988" rx="2" fill="#4263eb"/>
+<rect x="964" y="282.96000000000004" width="54.480000000000004" height="20" rx="10" fill="#4263eb"/>
+<text x="991.24" y="297.16" font-size="11.4" fill="#ffffff" font-weight="700" text-anchor="middle">≤11 GB</text>
+<text x="1203" y="296.96000000000004" font-size="10.6" fill="#5c677c" font-weight="400" text-anchor="end">10.99 GB (On GPU 8.30 + emb 2.69)</text>
+<text x="964" y="320.16" font-size="13.2" fill="#172033" font-weight="800" text-anchor="start">GSQ-RCO IQ2_XS</text>
+<text x="964" y="340.38000000000005" font-size="11.6" fill="#5c677c" font-weight="400" text-anchor="start">3-task retention 95.9% (vs BF16 93.93)</text>
+<rect x="949" y="362.94800000000004" width="265" height="94.988" rx="9" fill="#eef1ff" stroke="#d9dfeb" stroke-width="1"/>
+<rect x="949" y="362.94800000000004" width="4" height="94.988" rx="2" fill="#4263eb"/>
+<rect x="964" y="372.94800000000004" width="90.50400000000002" height="20" rx="10" fill="#4263eb"/>
+<text x="1009.252" y="387.148" font-size="11.4" fill="#ffffff" font-weight="700" text-anchor="middle">11.5–12.5 GB</text>
+<text x="1203" y="405.94800000000004" font-size="10.2" fill="#5c677c" font-weight="400" text-anchor="end">11.81 GB (On GPU 9.12 + emb 2.69)</text>
+<text x="964" y="424.148" font-size="13.2" fill="#172033" font-weight="800" text-anchor="start">GSQ-RCO IQ2_S</text>
+<text x="964" y="444.36800000000005" font-size="11.6" fill="#5c677c" font-weight="400" text-anchor="start">3-task retention 98.1%</text>
+<rect x="949" y="466.93600000000004" width="265" height="112.15599999999999" rx="9" fill="#eef1ff" stroke="#d9dfeb" stroke-width="1"/>
+<rect x="949" y="466.93600000000004" width="4" height="112.15599999999999" rx="2" fill="#4263eb"/>
+<rect x="964" y="476.93600000000004" width="90.50400000000002" height="20" rx="10" fill="#4263eb"/>
+<text x="1009.252" y="491.136" font-size="11.4" fill="#ffffff" font-weight="700" text-anchor="middle">12.5–13.5 GB</text>
+<text x="1203" y="509.93600000000004" font-size="10.2" fill="#5c677c" font-weight="400" text-anchor="end">12.63 / 13.44 GB (incl. emb 2.69)</text>
+<text x="964" y="528.1360000000001" font-size="13.2" fill="#172033" font-weight="800" text-anchor="start">GSQ-RCO IQ3_XXS / IQ3_S</text>
+<text x="964" y="548.3560000000001" font-size="11.6" fill="#5c677c" font-weight="400" text-anchor="start">3-task retention: IQ3_XXS 99.7% · IQ3_S</text>
+<text x="964" y="565.5240000000001" font-size="11.6" fill="#5c677c" font-weight="400" text-anchor="start">98.8% · single-run DeepSWE 69.03 / 72.57</text>
+<rect x="949" y="588.092" width="265" height="98.156" rx="9" fill="#eef1ff" stroke="#d9dfeb" stroke-width="1"/>
+<rect x="949" y="588.092" width="4" height="98.156" rx="2" fill="#4263eb"/>
+<rect x="964" y="598.092" width="61.092000000000006" height="20" rx="10" fill="#4263eb"/>
+<text x="994.546" y="612.292" font-size="11.4" fill="#ffffff" font-weight="700" text-anchor="middle">15.7 GB</text>
+<text x="1203" y="612.092" font-size="10.6" fill="#5c677c" font-weight="400" text-anchor="end">15.69 GB</text>
+<text x="964" y="635.292" font-size="13.2" fill="#172033" font-weight="800" text-anchor="start">Unsloth UD-Q4_K_XL (QAT path)</text>
+<text x="964" y="655.5120000000001" font-size="11.6" fill="#5c677c" font-weight="400" text-anchor="start">Weight match 99.90% vs Meta’s own GGUF</text>
+<text x="964" y="672.6800000000001" font-size="11.6" fill="#5c677c" font-weight="400" text-anchor="start">96.59% · mean KLD 0.00231 vs 0.00247</text>
+<rect x="949" y="695.248" width="265" height="98.156" rx="9" fill="#eef1ff" stroke="#d9dfeb" stroke-width="1"/>
+<rect x="949" y="695.248" width="4" height="98.156" rx="2" fill="#4263eb"/>
+<rect x="964" y="705.248" width="54.480000000000004" height="20" rx="10" fill="#4263eb"/>
+<text x="991.24" y="719.4480000000001" font-size="11.4" fill="#ffffff" font-weight="700" text-anchor="middle">≥19 GB</text>
+<text x="1203" y="719.248" font-size="10.6" fill="#5c677c" font-weight="400" text-anchor="end">21.78 / 29.61 GB</text>
+<text x="964" y="742.4480000000001" font-size="13.2" fill="#172033" font-weight="800" text-anchor="start">Unsloth UD-Q5_K_XL / Q8_0</text>
+<text x="964" y="762.6680000000001" font-size="11.6" fill="#5c677c" font-weight="400" text-anchor="start">10-domain Top-1: UD-Q5_K_XL 97.49% ·</text>
+<text x="964" y="779.8360000000001" font-size="11.6" fill="#5c677c" font-weight="400" text-anchor="start">Q8_0 98.60%</text>
+<rect x="1240" y="156" width="289" height="792.7159999999999" rx="14" fill="#ffffff" stroke="#d9dfeb" stroke-width="1"/>
+<text x="1252" y="184" font-size="16" fill="#172033" font-weight="800" text-anchor="start">Mistral 5 Nano 95B</text>
+<text x="1252" y="203.2" font-size="11.2" fill="#5c677c" font-weight="400" text-anchor="start">GSQ-RCO leads the whole 28–40GB range: 34GB</text>
+<text x="1252" y="219.44" font-size="11.2" fill="#5c677c" font-weight="400" text-anchor="start">IQ2_S reaches 98.7%, 40GB IQ3_S 99.9%;</text>
+<text x="1252" y="235.68" font-size="11.2" fill="#5c677c" font-weight="400" text-anchor="start">Unsloth 4-bit needs 53.4GB for 98.3%, so go to</text>
+<text x="1252" y="251.92000000000002" font-size="11.2" fill="#5c677c" font-weight="400" text-anchor="start">58GB only for lossless.</text>
+<line x1="1252" y1="262.96000000000004" x2="1517" y2="262.96000000000004" stroke="#d9dfeb" stroke-width="1" stroke-dasharray="3 4"/>
+<rect x="1252" y="272.96000000000004" width="265" height="112.15599999999999" rx="9" fill="#eef1ff" stroke="#d9dfeb" stroke-width="1"/>
+<rect x="1252" y="272.96000000000004" width="4" height="112.15599999999999" rx="2" fill="#4263eb"/>
+<rect x="1267" y="282.96000000000004" width="67.70400000000001" height="20" rx="10" fill="#4263eb"/>
+<text x="1300.852" y="297.16" font-size="11.4" fill="#ffffff" font-weight="700" text-anchor="middle">28–29 GB</text>
+<text x="1506" y="315.96000000000004" font-size="10.2" fill="#5c677c" font-weight="400" text-anchor="end">28.14 GB (On GPU 26.51 + emb 1.61)</text>
+<text x="1267" y="334.16" font-size="13.2" fill="#172033" font-weight="800" text-anchor="start">GSQ-RCO IQ2_XXS</text>
+<text x="1267" y="354.38000000000005" font-size="11.6" fill="#5c677c" font-weight="400" text-anchor="start">5-task retention 95.8% (vs release MXFP4</text>
+<text x="1267" y="371.54800000000006" font-size="11.6" fill="#5c677c" font-weight="400" text-anchor="start">baseline 85.88)</text>
+<rect x="1252" y="394.11600000000004" width="265" height="94.988" rx="9" fill="#eef1ff" stroke="#d9dfeb" stroke-width="1"/>
+<rect x="1252" y="394.11600000000004" width="4" height="94.988" rx="2" fill="#4263eb"/>
+<rect x="1267" y="404.11600000000004" width="67.70400000000001" height="20" rx="10" fill="#4263eb"/>
+<text x="1300.852" y="418.31600000000003" font-size="11.4" fill="#ffffff" font-weight="700" text-anchor="middle">31–34 GB</text>
+<text x="1506" y="437.11600000000004" font-size="10.2" fill="#5c677c" font-weight="400" text-anchor="end">34.05 GB (On GPU 32.42 + emb 1.61)</text>
+<text x="1267" y="455.31600000000003" font-size="13.2" fill="#172033" font-weight="800" text-anchor="start">GSQ-RCO IQ2_S</text>
+<text x="1267" y="475.53600000000006" font-size="11.6" fill="#5c677c" font-weight="400" text-anchor="start">5-task retention 98.7%</text>
+<rect x="1252" y="498.10400000000004" width="265" height="112.15599999999999" rx="9" fill="#eef1ff" stroke="#d9dfeb" stroke-width="1"/>
+<rect x="1252" y="498.10400000000004" width="4" height="112.15599999999999" rx="2" fill="#4263eb"/>
+<rect x="1267" y="508.10400000000004" width="67.70400000000001" height="20" rx="10" fill="#4263eb"/>
+<text x="1300.852" y="522.3040000000001" font-size="11.4" fill="#ffffff" font-weight="700" text-anchor="middle">37–40 GB</text>
+<text x="1506" y="541.104" font-size="10.2" fill="#5c677c" font-weight="400" text-anchor="end">39.97 GB (On GPU 38.34 + emb 1.61)</text>
+<text x="1267" y="559.3040000000001" font-size="13.2" fill="#172033" font-weight="800" text-anchor="start">GSQ-RCO IQ3_S</text>
+<text x="1267" y="579.5240000000001" font-size="11.6" fill="#5c677c" font-weight="400" text-anchor="start">5-task retention 99.9% · TB2.1 87.64 vs</text>
+<text x="1267" y="596.6920000000001" font-size="11.6" fill="#5c677c" font-weight="400" text-anchor="start">86.52 · DeepSWE 69.91 vs 70.80</text>
+<rect x="1252" y="619.26" width="265" height="98.80799999999999" rx="9" fill="#eef1ff" stroke="#d9dfeb" stroke-width="1"/>
+<rect x="1252" y="619.26" width="4" height="98.80799999999999" rx="2" fill="#4263eb"/>
+<rect x="1267" y="629.26" width="54.480000000000004" height="20" rx="10" fill="#4263eb"/>
+<text x="1294.24" y="643.46" font-size="11.4" fill="#ffffff" font-weight="700" text-anchor="middle">≥53 GB</text>
+<text x="1506" y="643.26" font-size="10.6" fill="#5c677c" font-weight="400" text-anchor="end">58.54 / 58.02 GB</text>
+<text x="1267" y="666.46" font-size="13.2" fill="#172033" font-weight="800" text-anchor="start">Magnitude MXFP4 / Unsloth</text>
+<text x="1267" y="684.2800000000001" font-size="13.2" fill="#172033" font-weight="800" text-anchor="start">UD-Q8_K_XL (lossless baseline)</text>
+<text x="1267" y="704.5000000000001" font-size="11.6" fill="#5c677c" font-weight="400" text-anchor="start">Top-1 100% · Magnitude MXFP4 FKL0</text>
+<line x1="28" y1="960.7159999999999" x2="1532" y2="960.7159999999999" stroke="#d9dfeb" stroke-width="1"/>
+<text x="28" y="978.7159999999999" font-size="11.2" fill="#5c677c" font-weight="400" text-anchor="start">How to read: lock a size band first, then read the pick and its evidence type; cross-protocol values are shown as ties/reference only and are never subtracted directly.</text>
+<text x="28" y="997.7159999999999" font-size="11" fill="#8a94a8" font-weight="400" text-anchor="start">Sources: QUASAR-QAT · Ora · ISTA-DASLab GSQ-RCO · Unsloth · KarLexAI · Magnitude · Meta / Mistral publisher panels; full evidence, licences and the interactive 67-tier matrix at quant.specul.com/en/#same-size</text>
+</svg>

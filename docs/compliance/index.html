@@ -24,7 +24,7 @@
 <link href="/assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
 <link href="/brand.css" rel="stylesheet"/>
 <link href="/site.css" rel="stylesheet"/>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"数据来源、许可与版权台账 · quant.specul.com","description":"quant.specul.com 全站数据来源与版权台账：86 个官方分数值全部来自 Qwen / Meta / Mistral 官方模型卡，67 个量化档逐项列明许可状态；已清除 9 个受限来源数值，并界定原创内容与第三方数据的许可边界。","url":"https://quant.specul.com/compliance/","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"Specul Quant","url":"https://quant.specul.com/"},"about":{"@type":"Dataset","name":"LLM Quantization Benchmark","license":"https://creativecommons.org/licenses/by/4.0/","sameAs":"https://github.com/speai/local-llm-quantization-benchmark"},"dateModified":"2026-12-22"}</script><link rel="stylesheet" href="/brand-compat.css"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"数据来源、许可与版权台账 · quant.specul.com","description":"quant.specul.com 全站数据来源与版权台账：86 个官方分数值全部来自 Qwen / Meta / Mistral 官方模型卡，67 个量化档逐项列明许可状态；已清除 9 个受限来源数值，并界定原创内容与第三方数据的许可边界。","url":"https://quant.specul.com/compliance/","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"Specul Quant","url":"https://quant.specul.com/"},"about":{"@type":"Dataset","name":"LLM Quantization Benchmark","license":"https://creativecommons.org/licenses/by/4.0/","sameAs":"https://github.com/speai/local-llm-quantization-benchmark"},"dateModified":"2026-12-26"}</script><link rel="stylesheet" href="/brand-compat.css"/>
 <link href="/benchmark/benchmark.css?v=c486c63cf069" rel="stylesheet"/>
 <link rel="alternate" hreflang="zh-CN" href="https://quant.specul.com/compliance/"/><link rel="alternate" hreflang="en" href="https://quant.specul.com/en/compliance/"/><link rel="alternate" hreflang="x-default" href="https://quant.specul.com/compliance/"/>
 </head>
@@ -104,7 +104,7 @@
 .cp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8em;margin-top:.7em}
 table.cp-tbl{min-width:1060px;table-layout:fixed}
 table.cp-tbl td,table.cp-tbl th{vertical-align:top}
-table.cp-tbl td a{overflow-wrap:anywhere;word-break:break-word}
+table.cp-tbl td a{overflow-wrap:anywhere;word-break:break-word;white-space:normal}
 table.cp-tbl td:nth-child(1){min-width:170px}
 .cp-box{border:1px solid var(--line);border-radius:10px;padding:.8em .95em;background:var(--plot-bg)}
 .cp-box b{display:block;font-size:.92em;margin-bottom:.3em}
@@ -112,12 +112,13 @@ table.cp-tbl td:nth-child(1){min-width:170px}
 @media(max-width:760px){.cp-grid{grid-template-columns:1fr}}
 </style>
 <div class="bw-crumb"><a href="/">量化选型矩阵 4D</a> · <a href="/benchmark/">量化基准专栏</a> · <b>数据来源与版权台账</b></div>
-<section class="bw-hero"><h1>数据来源、许可与版权台账</h1><p>全站每个官方分、每个量化保真度数值、每个模型与基准名称，都记录来源链接、发布方、许可 / 条款状态、版权归属、核验日期与使用边界。本站只做事实数据引用与独立重算，不复制第三方页面、表格版式或图片。</p><span class="bw-badge">86 个官方分数值 · 3 份官方模型卡 · 24 项基准 · 67 个量化档 · 核验 2026-12-22</span>
+<section class="bw-hero"><h1>数据来源、许可与版权台账</h1><p>全站每个官方分、每个量化保真度数值、每个模型与基准名称，都记录来源链接、发布方、许可 / 条款状态、版权归属、核验日期与使用边界。本站只做事实数据引用与独立重算，不复制第三方页面、表格版式或图片。</p><span class="bw-badge">86 个官方分数值 · 3 份官方模型卡 · 24 项基准 · 67 个量化档 · 核验 2026-12-26</span>
 <a class="bw-sib" href="/benchmark/#ledger">查看量化基准专栏的逐项来源台账 →</a></section>
 <nav class="bw-hubnav" aria-label="页内快捷导航">
 <a class="bw-btn bw-btn-main" href="/benchmark/">打开量化基准专栏（24 项独立页）→</a>
 <a class="bw-btn" href="#official">官方分来源</a>
 <a class="bw-btn" href="#fidelity">保真度来源</a>
+<a class="bw-btn" href="#same-size">同尺寸补充来源</a>
 <a class="bw-btn" href="#models">模型与商标</a>
 <a class="bw-btn" href="#original">原创内容</a>
 <a class="bw-btn" href="#risk">风险登记</a>
@@ -125,8 +126,8 @@ table.cp-tbl td:nth-child(1){min-width:170px}
 
 <section class="bw-card">
 <h2>先看结论：改了什么、边界在哪里</h2>
-<div class="cp-stats"><div class="cp-stat">86 个官方分数值</div><div class="cp-stat">3 份官方模型卡</div><div class="cp-stat">24 项基准</div><div class="cp-stat">67 个量化档 / 10 个面板</div><div class="cp-stat">清除 9 个受限数值</div><div class="cp-stat">0 项待确认阻塞</div></div>
-<p class="bw-sub" style="margin:.65em 0 0">已清除 Artificial Analysis 评测页 / 镜像（含 HyperAI、BenchLeader）的 9 个数值，并删除页面与数据中全部 artificialanalysis.ai、hyper.ai、benchleader.com 来源链接；保留的 86 个官方分数值全部可在 Qwen / Meta / Mistral 官方模型卡逐项核对（其中 Qwen4-35B-A3B 官方模型卡同时列出三款 Qwen 模型的 12 项分数）。</p><p class="bw-sub" style="margin:.65em 0 0">官方模型卡许可已逐个修正：Qwen4-35B-A3B、Qwen3.8-27B、Muse Glimmer 1.5 为 Apache-2.0；Qwen3.8-Flash-Next 为 Qwen Community License 1.0（此前误记为 Apache-2.0）；Mistral 5 Nano 为 Mistral 5 Ecosystem Open-Weight License。本站仅引用单个事实数值与基准名称，不复制模型卡全文或图片。</p><p class="bw-sub" style="margin:.65em 0 0">许可分层：本站原创的基准选择与分组、归一化与综合分算法、原创中英文说明与图表视觉设计按 CC BY 4.0 提供；build 脚本、模板、JS 与样式表按 MIT 提供。第三方原始分数、保真度数值、模型名称与商标、基准名称不因本站声明而被再许可；复用者须同时遵守原权利方许可。</p><p class="bw-sub" style="margin:.65em 0 0">Unsloth 文档站 44 个量化档的保真度数值未检索到明确内容许可，亦未检索到明确禁止本站引用的条款。按确认口径：无明确许可不视为使用障碍、无需另行申请授权，只有存在明确许可且禁止使用的来源才移除。本站只提取公开的单个事实数值并独立重算制图，已署名并链接原站；如出现明确禁止条款或权利方提出异议，核实后删除或替换并同步重算综合分。</p><p class="bw-sub" style="margin:.65em 0 0">数据准确性复核（2026-12-22）：逐项回查源站后，将 27B GSQ/UD、KarLex KLX、Flash GSQ 的自建几何平均改为源站 Recovery / 任务均分保持率；Flash-Next 的 Unsloth 面板由 token Top-1 单档改为官方对比图 12 项平均恢复率 4 档，统一对照档中 Flash-Next 改取 UD-IQ2_XS；总览 SVG 残留的“Artificial Analysis 评测页”来源脚注已删除。</p><p class="bw-sub" style="margin:.65em 0 0">本台账不构成律师意见，不承诺“零法律风险”。如发现来源或署名错误，请通过 GitHub Issues 联系更正。</p>
+<div class="cp-stats"><div class="cp-stat">86 个官方分数值</div><div class="cp-stat">3 份官方模型卡</div><div class="cp-stat">24 项基准</div><div class="cp-stat">67 个量化档 / 10 个面板</div><div class="cp-stat">清除 9 个受限数值</div><div class="cp-stat">0 项待确认阻塞</div><div class="cp-stat">4 个同尺寸补充来源</div></div>
+<p class="bw-sub" style="margin:.65em 0 0">已清除 Artificial Analysis 评测页 / 镜像（含 HyperAI、BenchLeader）的 9 个数值，并删除页面与数据中全部 artificialanalysis.ai、hyper.ai、benchleader.com 来源链接；保留的 86 个官方分数值全部可在 Qwen / Meta / Mistral 官方模型卡逐项核对（其中 Qwen4-35B-A3B 官方模型卡同时列出三款 Qwen 模型的 12 项分数）。</p><p class="bw-sub" style="margin:.65em 0 0">官方模型卡许可已逐个修正：Qwen4-35B-A3B、Qwen3.8-27B、Muse Glimmer 1.5 为 Apache-2.0；Qwen3.8-Flash-Next 为 Qwen Community License 1.0（此前误记为 Apache-2.0）；Mistral 5 Nano 为 Mistral 5 Ecosystem Open-Weight License。本站仅引用单个事实数值与基准名称，不复制模型卡全文或图片。</p><p class="bw-sub" style="margin:.65em 0 0">许可分层：本站原创的基准选择与分组、归一化与综合分算法、原创中英文说明与图表视觉设计按 CC BY 4.0 提供；build 脚本、模板、JS 与样式表按 MIT 提供。第三方原始分数、保真度数值、模型名称与商标、基准名称不因本站声明而被再许可；复用者须同时遵守原权利方许可。</p><p class="bw-sub" style="margin:.65em 0 0">Unsloth 文档站 44 个量化档的保真度数值未检索到明确内容许可，亦未检索到明确禁止本站引用的条款。按确认口径：无明确许可不视为使用障碍、无需另行申请授权，只有存在明确许可且禁止使用的来源才移除。本站只提取公开的单个事实数值并独立重算制图，已署名并链接原站；如出现明确禁止条款或权利方提出异议，核实后删除或替换并同步重算综合分。</p><p class="bw-sub" style="margin:.65em 0 0">数据准确性复核（2026-12-26）：逐项回查源站后，将 27B GSQ/UD、KarLex KLX、Flash GSQ 的自建几何平均改为源站 Recovery / 任务均分保持率；Flash-Next 的 Unsloth 面板由 token Top-1 单档改为官方对比图 12 项平均恢复率 4 档，统一对照档中 Flash-Next 改取 UD-IQ2_XS；总览 SVG 残留的“Artificial Analysis 评测页”来源脚注已删除。</p><p class="bw-sub" style="margin:.65em 0 0">同尺寸最高质量量化补充核验（2026-12-26）：新增 QUASAR-QAT、Ora、ISTA-DASLab Muse GSQ-RCO 与 ISTA-DASLab Nano GSQ-RCO 共 4 个补充来源，覆盖 5 个主打模型 22 个尺寸带的同尺寸首选；新档只进入首页/README 的同尺寸对照区，不并入 67 档综合散点主数据，原 67 档口径与统计保持不变。新增来源许可：QUASAR-QAT / Ora / ISTA Muse GSQ 为 Apache-2.0；ISTA Nano GSQ 随基础模型采用 Mistral 5 Ecosystem Open-Weight License。</p><p class="bw-sub" style="margin:.65em 0 0">本台账不构成律师意见，不承诺“零法律风险”。如发现来源或署名错误，请通过 GitHub Issues 联系更正。</p>
 <p class="bw-note">完整文本： <a href="https://github.com/speai/local-llm-quantization-benchmark/blob/main/docs/LICENSE-DATA.md" rel="noopener" target="_blank">LICENSE-DATA.md</a> · <a href="https://github.com/speai/local-llm-quantization-benchmark/blob/main/docs/LICENSE" rel="noopener" target="_blank">LICENSE</a> · <a href="https://github.com/speai/local-llm-quantization-benchmark/blob/main/docs/data/rights-ledger.json" rel="noopener" target="_blank">rights-ledger.json</a> · <a href="/benchmark/#ledger">差异与核验记录</a></p>
 </section>
 
@@ -158,38 +159,72 @@ table.cp-tbl td:nth-child(1){min-width:170px}
 <h2>② 量化保真度来源与许可（67 档 / 10 个面板）</h2>
 <p class="bw-scrollhint">← 左右滑动查看完整表格 →</p>
 <div class="bw-tblwrap"><table class="bw-tbl bw-ledger cp-tbl"><colgroup><col style="width:160px"><col style="width:105px"><col style="width:150px"><col style="width:130px"><col style="width:215px"><col style="width:300px"></colgroup><thead><tr><th>来源 / 发布方</th><th>档数 / 面板</th><th>许可与条款</th><th>版权声明</th><th>用于哪些数据</th><th>使用依据与边界</th></tr></thead><tbody><tr>
-<td><b>Unsloth 文档站量化保真度数值（Unsloth Dynamic v3.1 面板）</b><div class="lab-tiny">Unsloth AI</div><a href="https://unsloth.ai/docs/models/qwen4" rel="noopener" target="_blank">打开来源 ↗</a><div class="lab-tiny">核验 2026-12-22</div><div class="lab-tiny"><a href="https://unsloth.ai/docs/models/qwen3.8-next" rel="noopener" target="_blank">docs/qwen3.8-next ↗</a> · <a href="https://unsloth.ai/docs/models/muse-glimmer" rel="noopener" target="_blank">docs/muse-glimmer ↗</a> · <a href="https://unsloth.ai/docs/models/mistral-5-nemochonk" rel="noopener" target="_blank">docs/mistral-5-nemochonk ↗</a></div></td>
+<td><b>Unsloth 文档站量化保真度数值（Unsloth Dynamic v3.1 面板）</b><div class="lab-tiny">Unsloth AI</div><a href="https://unsloth.ai/docs/models/qwen4" rel="noopener" target="_blank">打开来源 ↗</a><div class="lab-tiny">核验 2026-12-26</div><div class="lab-tiny"><a href="https://unsloth.ai/docs/models/qwen3.8-next" rel="noopener" target="_blank">docs/qwen3.8-next ↗</a> · <a href="https://unsloth.ai/docs/models/muse-glimmer" rel="noopener" target="_blank">docs/muse-glimmer ↗</a> · <a href="https://unsloth.ai/docs/models/mistral-5-nemochonk" rel="noopener" target="_blank">docs/mistral-5-nemochonk ↗</a></div></td>
 <td class="num">44<div class="lab-tiny">qwen4-ud (21) · unsloth-muse (13) · unsloth-nano (6) · unsloth-flash (4)</div></td>
 <td>未检索到明确的内容许可 / 可引用 ToS（截至 2026-12-22）<div style="margin-top:.4em"><span class="bw-badge cp-badge cp-ok">事实引用 · 无需单独授权</span></div></td>
 <td class="lab-tiny bw-wrapcell">© Unsloth AI（文档与图表）；各模型名称归原厂</td>
-<td class="lab-tiny bw-wrapcell">44 个量化档的保真度百分比数值（单个标量）与量化档名称、体积 GB；面板包括 Qwen4 21 档、Muse 13 档、Nano 6 档、Flash-Next 4 档（UD-IQ1_S / IQ1_M / IQ2_XS / IQ3_XXS，12 项基准平均恢复率）。</td>
+<td class="lab-tiny bw-wrapcell">44 个量化档的保真度百分比数值（单个标量）与量化档名称、体积 GB；面板包括 Qwen4 21 档、Muse 13 档、Nano 6 档、Flash-Next 4 档（UD-IQ1_S / IQ1_M / IQ2_XS / IQ3_XXS，12 项基准平均恢复率）。 另用于 2026-12-26「同尺寸最高质量量化」区（同尺寸对比证据，不改变 67 档主数据计数）。</td>
 <td class="lab-tiny bw-wrapcell"><b>Unsloth 的开源代码包为 Apache-2.0 / AGPL-3.0 双许可，其 Hugging Face GGUF 仓库页为 Apache-2.0 或 Qwen Community License 1.0，但均未明确覆盖 unsloth.ai/docs 文档站文本。截至 2026-12-22 未检索到明确内容许可，亦未检索到明确禁止本站引用的条款。按站长确认口径，无明确许可不视为使用障碍、无需另行申请授权；只有存在明确许可且禁止使用的来源才移除。本站仅提取公开的单个事实测量值，独立重算与重绘图、未复制原表版式或大段文字，并注明来源链接。</b><br>不复制 Unsloth 的表格版式、图片或文案，不使用其 Logo，不暗示 Unsloth 认可或合作。该来源不作为待确认阻塞项；如出现明确禁止使用的许可条款或权利方提出异议，核实后删除 / 替换这 44 档并同步调整综合分与统一对照档。</td>
 </tr><tr>
-<td><b>ISTA-DASLab GSQ-RCO Hugging Face 仓库（3 个）</b><div class="lab-tiny">ISTA-DASLab</div><a href="https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF" rel="noopener" target="_blank">打开来源 ↗</a><div class="lab-tiny">核验 2026-12-22</div><div class="lab-tiny"><a href="https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF" rel="noopener" target="_blank">https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF ↗</a> · <a href="https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF" rel="noopener" target="_blank">https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF ↗</a></div></td>
+<td><b>ISTA-DASLab GSQ-RCO Hugging Face 仓库（3 个）</b><div class="lab-tiny">ISTA-DASLab</div><a href="https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF" rel="noopener" target="_blank">打开来源 ↗</a><div class="lab-tiny">核验 2026-12-26</div><div class="lab-tiny"><a href="https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF" rel="noopener" target="_blank">https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF ↗</a> · <a href="https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF" rel="noopener" target="_blank">https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF ↗</a></div></td>
 <td class="num">15<div class="lab-tiny">qwen4-gsq (4) · q27-gsq (4) · q27-gsq-ud (3) · flash-gsq (4)</div></td>
 <td><a href="https://www.apache.org/licenses/LICENSE-2.0" rel="noopener" target="_blank">Apache License 2.0 ↗</a><div style="margin-top:.4em"><span class="bw-badge cp-badge cp-ok">已核清 · 开放许可</span></div></td>
 <td class="lab-tiny bw-wrapcell">© 2026 ISTA-DASLab（仓库内容）；模型名称归原厂</td>
-<td class="lab-tiny bw-wrapcell">15 个量化档的保真度数值：Qwen4 GSQ 取官方 Recovery 列；27B GSQ/UD 与 Flash GSQ 取发布方任务均分相对 BF16 的保持率；不再使用自建多指标几何平均。</td>
+<td class="lab-tiny bw-wrapcell">15 个量化档的保真度数值：Qwen4 GSQ 取官方 Recovery 列；27B GSQ/UD 与 Flash GSQ 取发布方任务均分相对 BF16 的保持率；不再使用自建多指标几何平均。 另用于 2026-12-26「同尺寸最高质量量化」区（同尺寸对比证据，不改变 67 档主数据计数）。</td>
 <td class="lab-tiny bw-wrapcell"><b>Hugging Face 仓库标注 Apache-2.0；Apache-2.0 允许复制、改编与再分发，须保留版权与许可声明。本站引用事实数值并注明来源和计算口径。</b><br>仅引用数值与口径，不复制仓库全文或图片；模型名称仅作指代，不暗示 ISTA-DASLab 背书。</td>
 </tr><tr>
-<td><b>KarLexAI Qwen3.8-27B GGUF 仓库</b><div class="lab-tiny">KarLexAI (personal repository)</div><a href="https://huggingface.co/KarLexAI/Qwen3.8-27B-GGUF" rel="noopener" target="_blank">打开来源 ↗</a><div class="lab-tiny">核验 2026-12-22</div></td>
+<td><b>KarLexAI Qwen3.8-27B GGUF 仓库</b><div class="lab-tiny">KarLexAI (personal repository)</div><a href="https://huggingface.co/KarLexAI/Qwen3.8-27B-GGUF" rel="noopener" target="_blank">打开来源 ↗</a><div class="lab-tiny">核验 2026-12-26</div></td>
 <td class="num">5<div class="lab-tiny">q27-klx (5)</div></td>
 <td><a href="https://www.apache.org/licenses/LICENSE-2.0" rel="noopener" target="_blank">Apache License 2.0 ↗</a><div style="margin-top:.4em"><span class="bw-badge cp-badge cp-ok">已核清 · 开放许可</span></div></td>
 <td class="lab-tiny bw-wrapcell">© 2026 KarLexAI（仓库内容）；模型名称归原厂</td>
-<td class="lab-tiny bw-wrapcell">5 个 KLX 量化档的保真度数值：AIME / IFEval / MATH-500 三项均分 ÷ BF16 三项均分 96.2。</td>
+<td class="lab-tiny bw-wrapcell">5 个 KLX 量化档的保真度数值：AIME / IFEval / MATH-500 三项均分 ÷ BF16 三项均分 96.2。 另用于 2026-12-26「同尺寸最高质量量化」区（同尺寸对比证据，不改变 67 档主数据计数）。</td>
 <td class="lab-tiny bw-wrapcell"><b>Hugging Face 仓库标注 Apache-2.0，允许复制、改编与再分发，须保留版权与许可声明；本站将其标为非主档参照并注明小样本局限。</b><br>仅引用数值与口径，不暗示作者或模型方背书。</td>
 </tr><tr>
-<td><b>Magnitude GGUF 仓库（NemoChonk Nano）</b><div class="lab-tiny">Magnitude (magnitudedev)</div><a href="https://huggingface.co/magnitudedev/NemoChonk-Nano-95B-A7B-Preview-GGUF" rel="noopener" target="_blank">打开来源 ↗</a><div class="lab-tiny">核验 2026-12-22</div></td>
+<td><b>Magnitude GGUF 仓库（NemoChonk Nano）</b><div class="lab-tiny">Magnitude (magnitudedev)</div><a href="https://huggingface.co/magnitudedev/NemoChonk-Nano-95B-A7B-Preview-GGUF" rel="noopener" target="_blank">打开来源 ↗</a><div class="lab-tiny">核验 2026-12-26</div></td>
 <td class="num">3<div class="lab-tiny">magnitude-nano (3)</div></td>
 <td><a href="https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/blob/main/LICENSE.md" rel="noopener" target="_blank">Mistral 5 Ecosystem Open-Weight License ↗</a><div style="margin-top:.4em"><span class="bw-badge cp-badge cp-ok">已核清 · 模型许可</span></div></td>
 <td class="lab-tiny bw-wrapcell">© 2026 Magnitude（仓库内容）；Mistral / NemoChonk 名称与权重归 Mistral AI</td>
-<td class="lab-tiny bw-wrapcell">3 个 Magnitude 量化档的 Top-1 保真度数值（相对原生 MXFP4 参考）。</td>
+<td class="lab-tiny bw-wrapcell">3 个 Magnitude 量化档的 Top-1 保真度数值（相对原生 MXFP4 参考）。 另用于 2026-12-26「同尺寸最高质量量化」区（同尺寸对比证据，不改变 67 档主数据计数）。</td>
 <td class="lab-tiny bw-wrapcell"><b>Hugging Face 仓库标注 Mistral 5 Ecosystem Open-Weight License（许可链接指向 Mistral 原仓库）；该许可允许复制、分发与改编，须保留声明。本站仅引用事实数值并注明与 Unsloth 面板参考基线不同、只判方向。</b><br>仅引用数值与口径，不复制仓库全文或图片，不暗示背书。</td>
 </tr></tbody></table></div>
 </section>
 
+<section class="bw-card" id="same-size">
+<h2>③ 同尺寸最高质量量化补充来源（22 个尺寸带，不计入 67 档主数据）</h2>
+<p class="bw-scrollhint">← 左右滑动查看完整表格 →</p>
+<div class="bw-tblwrap"><table class="bw-tbl bw-ledger cp-tbl"><colgroup><col style="width:160px"><col style="width:105px"><col style="width:150px"><col style="width:130px"><col style="width:215px"><col style="width:300px"></colgroup><thead><tr><th>来源 / 发布方</th><th>档数 / 面板</th><th>许可与条款</th><th>版权声明</th><th>用于哪些数据</th><th>使用依据与边界</th></tr></thead><tbody><tr>
+<td><b>QUASAR-QAT Qwen4-35B-A3B GGUF（同尺寸对比补充来源）</b><div class="lab-tiny">QUASAR-QAT (Hugging Face)</div><a href="https://huggingface.co/QUASAR-QAT/Qwen4-35B-A3B-GGUF" rel="noopener" target="_blank">打开来源 ↗</a><div class="lab-tiny">核验 2026-12-26</div></td>
+<td class="num">13<div class="lab-tiny">same-size addendum (Qwen4)</div></td>
+<td><a href="https://www.apache.org/licenses/LICENSE-2.0" rel="noopener" target="_blank">Apache License 2.0 ↗</a><div style="margin-top:.4em"><span class="bw-badge cp-badge cp-ok">已核清 · 开放许可</span></div></td>
+<td class="lab-tiny bw-wrapcell">© 2026 QUASAR-QAT（仓库内容）；Qwen 模型名称归 Qwen Team / Alibaba Group</td>
+<td class="lab-tiny bw-wrapcell">同尺寸区引用：13 个 QUASAR-QAT 量化档的 Size / On GPU、Wiki-512 / Wiki-2048 / Chat KLD、Chat top-1，以及与同尺寸 ISTA GSQ / Unsloth UD 档的成对 KLD / AIME25 / GPQA-D 对比数值（包括 Q4_K_M 21.54GB 与 Q6_K 30.61GB 等）。这些数值未并入 67 档综合散点主数据。</td>
+<td class="lab-tiny bw-wrapcell"><b>Hugging Face 仓库标注 Apache-2.0，允许复制、分发、改编与再利用，须保留版权与许可声明；本站仅引用单个事实数值与同尺寸对比结论，按名义指代使用模型名称，不复制模型卡图片或全文。</b><br>仅作客观同尺寸对比，不暗示 QUASAR-QAT 对本站的背书；数据以原仓库最新版本为准，如权利方提出异议将核实后删除或替换。</td>
+</tr><tr>
+<td><b>Ora Qwen4-35B-A3B GGUF（同尺寸对比补充来源）</b><div class="lab-tiny">oracomputing (Hugging Face)</div><a href="https://huggingface.co/oracomputing/Qwen4-35B-A3B-Ora-GGUF" rel="noopener" target="_blank">打开来源 ↗</a><div class="lab-tiny">核验 2026-12-26</div></td>
+<td class="num">2<div class="lab-tiny">same-size addendum (Qwen4)</div></td>
+<td><a href="https://www.apache.org/licenses/LICENSE-2.0" rel="noopener" target="_blank">Apache License 2.0 ↗</a><div style="margin-top:.4em"><span class="bw-badge cp-badge cp-ok">已核清 · 开放许可</span></div></td>
+<td class="lab-tiny bw-wrapcell">© 2026 oracomputing（仓库内容）；Qwen 模型名称归 Qwen Team / Alibaba Group</td>
+<td class="lab-tiny bw-wrapcell">同尺寸区引用：2.6bpw（11.87GB）与 3.5bpw（15.49GB）两档的 5 基准平均保持率（97.9% / 99.7%），以及与同尺寸 Unsloth UD-IQ2_XXS / ISTA GSQ IQ3_XXS 的成对 5 基准分数。这些数值未并入 67 档综合散点主数据。</td>
+<td class="lab-tiny bw-wrapcell"><b>Hugging Face 仓库标注 Apache-2.0（继承自基座模型），允许复制、分发、改编与再利用，须保留版权与许可声明；本站仅引用单个事实数值与同尺寸对比结论，不复制模型卡图片或全文。</b><br>仅作客观同尺寸对比，不暗示 Ora 对本站的背书；数据以原仓库最新版本为准，如权利方提出异议将核实后删除或替换。</td>
+</tr><tr>
+<td><b>ISTA-DASLab Muse Glimmer 1.5-30B GSQ-RCO GGUF（同尺寸补充）</b><div class="lab-tiny">ISTA-DASLab</div><a href="https://huggingface.co/ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF" rel="noopener" target="_blank">打开来源 ↗</a><div class="lab-tiny">核验 2026-12-26</div></td>
+<td class="num">4<div class="lab-tiny">same-size addendum (Muse)</div></td>
+<td><a href="https://www.apache.org/licenses/LICENSE-2.0" rel="noopener" target="_blank">Apache License 2.0 ↗</a><div style="margin-top:.4em"><span class="bw-badge cp-badge cp-ok">已核清 · 开放许可</span></div></td>
+<td class="lab-tiny bw-wrapcell">© 2026 ISTA-DASLab（仓库内容）；Muse / Meta 模型名称归 Meta</td>
+<td class="lab-tiny bw-wrapcell">同尺寸区引用：Muse GSQ-RCO 4 档（IQ2_XS 10.99GB、IQ2_S 11.81GB、IQ3_XXS 12.63GB、IQ3_S 13.44GB）的 Size / On GPU、AIME25 / GPQA-D / LCB v6 任务均分与官方 Recovery、单次 DeepSWE 1.1 参考。这些数值未并入 67 档综合散点主数据。</td>
+<td class="lab-tiny bw-wrapcell"><b>Hugging Face 仓库标注 Apache-2.0，允许复制、分发、改编与再利用，须保留版权与许可声明；本站仅引用单个事实数值、口径说明与同尺寸结论，不复制模型卡图片或全文。</b><br>仅作客观同尺寸对比，不暗示 ISTA-DASLab 对本站的背书；卡片自警单次 DeepSWE 噪声大，本站已按原卡说明不把它混入任务均分。</td>
+</tr><tr>
+<td><b>ISTA-DASLab NemoChonk Nano 95B GSQ-RCO GGUF（同尺寸补充）</b><div class="lab-tiny">ISTA-DASLab</div><a href="https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF" rel="noopener" target="_blank">打开来源 ↗</a><div class="lab-tiny">核验 2026-12-26</div></td>
+<td class="num">5<div class="lab-tiny">same-size addendum (Nano)</div></td>
+<td><a href="https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF/blob/main/LICENSE.md" rel="noopener" target="_blank">Mistral 5 Ecosystem Open-Weight License ↗</a><div style="margin-top:.4em"><span class="bw-badge cp-badge cp-ok">已核清 · 模型许可</span></div></td>
+<td class="lab-tiny bw-wrapcell">© 2026 ISTA-DASLab（仓库内容）；NemoChonk / Mistral 模型名称与权重归 Mistral AI</td>
+<td class="lab-tiny bw-wrapcell">同尺寸区引用：Nano GSQ-RCO 5 档（IQ2_XXS 28.14GB 到 IQ3_S 39.97GB）的 Size / On GPU / Embedding、AIME25 / GPQA-D / LCB v6 / TB 2.1 / DeepSWE 1.1 任务均分与相对发布时 MXFP4 基线的官方 Recovery。这些数值未并入 67 档综合散点主数据。</td>
+<td class="lab-tiny bw-wrapcell"><b>Hugging Face 仓库与其基础模型同许可（Mistral 5 Ecosystem Open-Weight License），允许在遵守该模型许可及署名条件的前提下使用、复制与再分发；本站仅作事实性对比，不提供模型权重或服务，不暗示 Mistral AI 或 ISTA-DASLab 的背书。</b><br>如 Mistral 5 模型许可条款更新或权利方提出异议，本站将复核并删除或替换该补充数据；模型许可的商用/规模条件由模型使用者自行遵守。</td>
+</tr></tbody></table></div>
+</section>
+
 <section class="bw-card" id="models">
-<h2>③ 收录模型、权重许可与商标说明</h2>
+<h2>④ 收录模型、权重许可与商标说明</h2>
 <p class="bw-scrollhint">← 左右滑动查看完整表格 →</p>
 <div class="bw-tblwrap"><table class="bw-tbl bw-ledger cp-tbl"><colgroup><col style="width:130px"><col style="width:150px"><col style="width:170px"><col style="width:140px"><col style="width:120px"><col style="width:350px"></colgroup><thead><tr><th>模型</th><th>开发者</th><th>权重许可</th><th>版权声明</th><th>官方来源</th><th>商标与名义使用</th></tr></thead><tbody><tr>
 <td><b>Qwen4-35B-A3B</b></td>
@@ -230,7 +265,7 @@ table.cp-tbl td:nth-child(1){min-width:170px}
 </section>
 
 <section class="bw-card" id="original">
-<h2>④ 本站原创内容与许可边界</h2>
+<h2>⑤ 本站原创内容与许可边界</h2>
 <div class="cp-grid">
 <div class="cp-box"><b>代码许可（MIT）</b><p>docs/tools/ 下全部构建与校验脚本、docs/templates/ 模板、docs/assets/matrix4d.js、docs/brand.js 及全部样式表（site.css、brand.css、brand-compat.css、benchmark/benchmark.css 等）。</p><a href="https://github.com/speai/local-llm-quantization-benchmark/blob/main/docs/LICENSE" rel="noopener" target="_blank">MIT ↗</a></div>
 <div class="cp-box"><b>原创内容许可（CC BY 4.0）</b><p>本站原创的基准选择与分类、归一化与综合分算法、估算模型、原创中英文说明与图注、图表视觉设计及由此生成的 SVG/PNG 图表；署名须保留“speai/local-llm-quantization-benchmark / quant.specul.com”并注明是否修改。</p><a href="https://creativecommons.org/licenses/by/4.0/legalcode" rel="noopener" target="_blank">CC BY 4.0 ↗</a></div>
@@ -241,7 +276,7 @@ table.cp-tbl td:nth-child(1){min-width:170px}
 </section>
 
 <section class="bw-card" id="risk">
-<h2>⑤ 风险登记与处置</h2>
+<h2>⑥ 风险登记与处置</h2>
 <p class="bw-scrollhint">← 左右滑动查看完整表格 →</p>
 <div class="bw-tblwrap"><table class="bw-tbl bw-ledger cp-tbl"><colgroup><col style="width:44px"><col style="width:150px"><col style="width:100px"><col style="width:340px"><col style="width:426px"></colgroup><thead><tr><th>编号</th><th>事项</th><th>状态</th><th>已采取措施</th><th>剩余风险 / 后续</th></tr></thead><tbody><tr>
 <td><b>R1</b></td>

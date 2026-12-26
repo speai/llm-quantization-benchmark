@@ -97,6 +97,56 @@ function modelsForPk() {
   });
 }
 
+function sameSizeSection(lang) {
+  const en = lang === 'en';
+  const ss = data.sameSize;
+  if (!ss) return '';
+  const bold = (s) => escHtml(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+  const evLabel = {
+    'head-to-head': en ? 'Head-to-head' : '同协议头对头',
+    'co-leaders': en ? 'Co-leaders' : '并列候选',
+    'cross-protocol': en ? 'Cross-panel' : '跨口径参考',
+    'publisher': en ? 'Publisher panel' : '发布方面板',
+    'qat': en ? 'QAT path' : 'QAT 路线',
+  };
+  const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return 'source'; } };
+  const card = (m) => {
+    const bands = m.bands.map((b) => {
+      const links = (b.sources || []).map((u) => `<a href="${escHtml(u)}" rel="noopener" target="_blank">${escHtml(host(u))} ↗</a>`).join(' · ');
+      return `<li class="ss-band ss-ev-${escHtml(b.evidence)}">
+<div class="ss-top"><span class="ss-size">${escHtml(b.size)}</span><span class="ss-badge">${escHtml(b.badge[lang])}</span></div>
+<div class="ss-win"><b>${escHtml(en ? (b.winnerEn || b.winner) : b.winner)}</b><span class="ss-gb">${escHtml(en ? (b.gbEn || b.gb) : b.gb)}</span></div>
+<p class="ss-metric">${escHtml(b.metric[lang])}</p>
+<details class="ss-more"><summary>${en ? 'Verdict, evidence & sources' : '结论、对比与来源'}</summary>
+<p class="ss-verdict">${bold(b.verdict[lang])}</p>
+<p class="ss-compare">${escHtml(b.compare[lang])}</p>
+<p class="ss-src">${en ? 'Licence' : '许可'}：${escHtml(b.license)} · ${en ? 'Source' : '来源'}：${links}</p>
+</details>
+</li>`;
+    }).join('\n');
+    return `<article class="ss-card">
+<h3>${escHtml(m.model)}</h3>
+<p class="ss-headline">${bold(m.headline[lang])}</p>
+<ol class="ss-bands">${bands}</ol>
+<p class="ss-mnote">${escHtml(m.note[lang])}</p>
+</article>`;
+  };
+  const legend = en
+    ? '<span class="ss-legend"><i class="ss-dot ss-dot-h2h"></i>Head-to-head same protocol</span><span class="ss-legend"><i class="ss-dot ss-dot-cross"></i>Cross-panel / co-leaders</span><span class="ss-legend"><i class="ss-dot ss-dot-pub"></i>Publisher panel / QAT</span>'
+    : '<span class="ss-legend"><i class="ss-dot ss-dot-h2h"></i>同协议头对头</span><span class="ss-legend"><i class="ss-dot ss-dot-cross"></i>跨口径 / 并列候选</span><span class="ss-legend"><i class="ss-dot ss-dot-pub"></i>发布方自测 / QAT</span>';
+  return `<section class="bw-card bw-samesize" id="same-size">
+<div class="ss-head">
+<div><h2>${escHtml(ss.title[lang])} <span class="ss-date">${en ? 'checked' : '核验'} ${escHtml(ss.checked)}</span></h2>
+<p class="ss-lead">${bold(ss.lead[lang])}</p></div>
+<a class="bw-sib" href="/${en ? 'en/' : ''}compliance/">${en ? 'Sources & licences →' : '来源与许可见版权台账 →'}</a>
+</div>
+<div class="ss-legendrow">${legend}</div>
+<div class="ss-grid">${ss.models.map(card).join('\n')}</div>
+<p class="ss-method">${escHtml(ss.method[lang])}</p>
+<p class="ss-note">${escHtml(ss.note[lang])}</p>
+</section>`;
+}
+
 function pkData(lang) {
   const en = lang === 'en';
   const tiers = data.tiers.map((t) => ({
@@ -158,9 +208,11 @@ function build(lang, template, outFile) {
   if (!html.includes('<!--PK_DATA-->')) throw new Error('template missing <!--PK_DATA-->: ' + template);
   if (!html.includes('<!--PK_METRICS-->')) throw new Error('template missing <!--PK_METRICS-->: ' + template);
   if (!html.includes('<!--PK_MINI-->')) throw new Error('template missing <!--PK_MINI-->: ' + template);
+  if (!html.includes('<!--PK_SAME_SIZE-->')) throw new Error('template missing <!--PK_SAME_SIZE-->: ' + template);
   html = html.replace('<!--PK_DATA-->', `<script id="pkData" type="application/json">${pk}</script>`);
   html = html.replace('<!--PK_METRICS-->', metricButtons(lang));
   html = html.replace('<!--PK_MINI-->', miniCards(lang));
+  html = html.replace('<!--PK_SAME_SIZE-->', sameSizeSection(lang));
   html = addVersions(html);
   fs.mkdirSync(path.dirname(path.join(ROOT, outFile)), { recursive: true });
   fs.writeFileSync(path.join(ROOT, outFile), html);

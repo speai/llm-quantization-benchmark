@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 720" width="1320" height="720" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" role="img" aria-label="Five models · size × estimated composite">
 <rect width="1320" height="720" fill="#0d1117"/>
 <text x="40" y="42" font-size="24" font-weight="700" fill="#e6edf3">Five models · size × estimated composite</text>
-<text x="40" y="66" font-size="13" fill="#9aa4af">Estimated composite = composite (4 use cases equal-weight) × fidelity ÷ 100 · 67 quant tiers / 5 models / 24 benchmarks · data checked 2026-12-22</text>
+<text x="40" y="66" font-size="13" fill="#9aa4af">Estimated composite = composite (4 use cases equal-weight) × fidelity ÷ 100 · 67 quant tiers / 5 models / 24 benchmarks · data checked 2026-12-26</text>
 <text x="40" y="90" font-size="11.1" fill="#768390">● Primary 　◎ Fidelity ≥ 98% 　◌ Partial (Flash 18/24 · Muse 14/24 · Nano 9/24) 　Labels = unified Unsloth 2-bit (UD-Q2_K_XL / Flash UD-IQ2_XS): model · GB → est. composite</text>
 <circle cx="638.4" cy="32" r="4.3" fill="#e8590c"/>
 <text x="647.4" y="36" font-size="11.3" font-weight="600" fill="#9aa4af">Qwen4-35B-A3B</text>
@@ -246,5 +246,5 @@
 <text x="927.0" y="176.6" text-anchor="end" font-size="12.5" font-weight="600" fill="#e6edf3" paint-order="stroke" stroke="#0d1117" stroke-width="4" stroke-linejoin="round">Mistral 5 Nano 95B · 38.33GB → 87.6</text>
 <line x1="40" y1="690" x2="1280" y2="690" stroke="#1f2630" stroke-width="1"/>
 <text x="40" y="709" font-size="12.2" fill="#768390">github.com/speai/local-llm-quantization-benchmark · data data/matrix4d.json · method composite × fidelity ÷ 100</text>
-<text x="1280" y="709" text-anchor="end" font-size="12.2" fill="#768390">Data CC BY 4.0 · 2026-12-22</text>
+<text x="1280" y="709" text-anchor="end" font-size="12.2" fill="#768390">Data CC BY 4.0 · 2026-12-26</text>
 </svg>

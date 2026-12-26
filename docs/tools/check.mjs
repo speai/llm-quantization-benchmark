@@ -36,7 +36,7 @@ for (const k of ['gdp', 'tbs', 'hle', 'critpt', 'mmmu', 'omni_acc', 'omni_nh', '
 ok(!data.models.some((m) => /Inkling/i.test(m.name)), 'Inkling2 Mini must be removed from models');
 ok(!data.tiers.some((t) => /Inkling/i.test(t.model)), 'Inkling2 Mini tiers must be removed');
 ok(!JSON.stringify(data.composite.unifiedRef.tiers).includes('Inkling'), 'Inkling2 Mini must be removed from unifiedRef');
-ok(data.sourceVerified === data.dataChecked && data.dataChecked === '2026-12-22', 'source verification date missing/mismatch');
+ok(data.sourceVerified === data.dataChecked && data.dataChecked === '2026-12-26', 'source verification date missing/mismatch');
 ok(data.predecessor === 'https://github.com/lifeidle/llm-quant-benchmarks', 'predecessor note missing');
 ok(!data.models.some((m) => /Mistral 5 Flash|M5-Flash|422B/.test(m.name)), 'Mistral 5 Flash 422B must be removed');
 ok(!data.tiers.some((t) => /Mistral 5 Flash|M5-Flash|422B/.test(t.model)), 'M5-Flash tiers must be removed');
@@ -341,7 +341,9 @@ for (const [rel, lang, canonical] of [['index.html', 'zh', 'https://quant.specul
     }
   }
   ok(h.includes(`<link href="${canonical}" rel="canonical"/>`), rel + ': canonical wrong');
-  ok(h.indexOf('id="chart"') > 0 && h.indexOf('id="chart"') < h.indexOf('id="benchmarks"') && h.indexOf('id="benchmarks"') < h.indexOf('id="filters"') && h.indexOf('id="filters"') < h.indexOf('id="about"'), rel + ': homepage order must be chart → benchmark minis → collapsible deep-dive → about');
+  ok(h.indexOf('id="chart"') > 0 && h.indexOf('id="chart"') < h.indexOf('id="same-size"') && h.indexOf('id="same-size"') < h.indexOf('id="benchmarks"') && h.indexOf('id="benchmarks"') < h.indexOf('id="filters"') && h.indexOf('id="filters"') < h.indexOf('id="about"'), rel + ': homepage order must be chart → same-size picks → benchmark minis → collapsible deep-dive → about');
+  ok(!h.includes('<!--PK_SAME_SIZE-->') && h.includes('class="bw-card bw-samesize"') && (h.match(/class="ss-card"/g) || []).length === 5, rel + ': same-size section missing / placeholder unreplaced');
+  ok(h.includes('href="#same-size"'), rel + ': same-size anchor link missing');
   ok(h.indexOf('id="pkMetric"') > h.indexOf('id="chart"') && h.indexOf('id="pkMetric"') < h.indexOf('id="pkPlot"'), rel + ': benchmark task picker must sit above the main chart');
   ok(h.indexOf('id="pkModels"') > h.indexOf('id="chart"') && h.indexOf('id="pkModels"') < h.indexOf('id="pkPlot"'), rel + ': model picker must sit above the main chart');
   ok(h.includes('class="pk-chart-shell"') && h.includes('class="pk-taskcol"') && h.includes('class="pk-charthead"') && h.includes('id="pkChartTitle"') && h.includes('id="pkChartDesc"') && h.includes('class="pk-pick" id="pkPick"') && h.includes('id="pkMiniGrid"'), rel + ': chart shell / task column / chart desc / pick detail / mini grid missing');
@@ -382,7 +384,7 @@ const assets = ['brand.css', 'brand-compat.css', 'brand.js', 'site.css', 'assets
   'assets/brand/dandelion-favicon-site.png', 'assets/brand/dandelion-apple-touch-site.png', 'assets/brand/dandelion-mark-site.webp'];
 {
   const css = read('assets/matrix4d.css');
-  for (const k of ['.pk-charthead', '.pk-method', '.pk-details', '.bw-compact', '.bw-bench', '.pk-metric', '.pk-chart-shell', '.pk-taskcol', '.pk-mgroup-label', '.pk-mgroup-topics', '.pk-minicard', '.pk-minigrid', '.bw-deep', '@media(min-width:1400px)', '@media(max-width:760px)']) ok(css.includes(k), 'matrix4d.css missing layout rule ' + k);
+  for (const k of ['.pk-charthead', '.pk-method', '.pk-details', '.bw-compact', '.bw-bench', '.pk-metric', '.pk-chart-shell', '.pk-taskcol', '.pk-mgroup-label', '.pk-mgroup-topics', '.pk-minicard', '.pk-minigrid', '.bw-deep', '.bw-samesize', '.ss-grid', '.ss-band', '.ss-ev-head-to-head', '@media(min-width:1400px)', '@media(max-width:760px)']) ok(css.includes(k), 'matrix4d.css missing layout rule ' + k);
 }
 for (const a of assets) ok(exists(a), 'missing asset ' + a);
 const imgSpecs = [
@@ -404,6 +406,21 @@ for (const [n, w0, h0] of imgSpecs) {
     const buf = fs.readFileSync(path.join(ROOT, `assets/${n}.png`));
     const w = buf.readUInt32BE(16), h = buf.readUInt32BE(20);
     ok(w === w0 && h === h0, `${n}.png unexpected size ${w}x${h} (want ${w0}x${h0})`);
+  }
+}
+// same-size best-quantization README chart (SVG + PNG, zh/en × light/dark)
+for (const n of ['same-size', 'same-size-dark', 'same-size-en', 'same-size-en-dark']) {
+  ok(exists(`assets/${n}.svg`) && exists(`assets/${n}.png`), 'missing assets/' + n + '.svg/.png');
+  if (exists(`assets/${n}.svg`)) {
+    const svg = read(`assets/${n}.svg`);
+    ok(svg.includes('QUASAR-QAT') && svg.includes('GSQ-RCO') && svg.includes('Ora'), `assets/${n}.svg missing same-size sources`);
+    for (const m of data.models) ok(svg.includes(m.name), `assets/${n}.svg missing model ${m.name}`);
+    ok(!/Inkling|24GB|78 档|6 模型/.test(svg), `assets/${n}.svg still contains old copy`);
+  }
+  if (exists(`assets/${n}.png`)) {
+    const buf = fs.readFileSync(path.join(ROOT, `assets/${n}.png`));
+    const w = buf.readUInt32BE(16), h = buf.readUInt32BE(20);
+    ok(w === 1560 && h >= 900 && h <= 1150, `${n}.png unexpected size ${w}x${h} (want 1560×900–1150)`);
   }
 }
 // 24 benchmark thumbnails × 2 languages × 2 themes (SVG + PNG 880×470)
@@ -440,8 +457,9 @@ for (const rm of readmes) {
     ok(fs.existsSync(path.join(rm.imgBase, mm[1])), rm.rel + ': missing referenced image ' + mm[1]);
     reqImages++;
   }
-  ok(reqImages >= 6 + 2 * NB, rm.rel + `: expected 2 lead images + ${NB}×2 theme small images, got ${reqImages}`);
-  ok(t.length < 16000, rm.rel + ': README should stay image-first / compact (<16 KB), got ' + t.length);
+  ok(reqImages >= 8 + 2 * NB, rm.rel + `: expected 4 lead/same-size images + ${NB}×2 theme small images, got ${reqImages}`);
+  ok(t.length < 18000, rm.rel + ': README should stay image-first / compact (<18 KB), got ' + t.length);
+  ok(t.includes('same-size') && t.includes('#same-size') && (t.includes('同尺寸最高质量量化') || t.includes('Best quantization at the same size')), rm.rel + ': same-size section / image missing');
   ok(t.includes('https://quant.specul.com/'), rm.rel + ': live URL missing');
   ok(t.includes('67') && t.includes(String(NB)) && (t.includes('5 模型') || t.includes('5 models')), rm.rel + ': counts missing');
   ok(t.includes('5 模型') || t.includes('5 models'), rm.rel + ': 5-model count missing');
@@ -531,7 +549,7 @@ for (const rm of readmes) {
       ok(h.includes(`<h1>${escForCheck(b.name)}</h1>`), rel + ': h1 wrong');
       ok(h.includes('id="mtChart"') && h.includes('id="mtModels"') && h.includes('id="mtPanels"') && h.includes('id="mtVram"') && h.includes('id="mtRows"'), rel + ': interactive chart/table blocks missing');
       ok(h.includes('估算质量分') || h.includes('estimated quality score'), rel + ': metric heading missing');
-      ok(h.includes('2026-12-22'), rel + ': data check date missing');
+      ok(h.includes('2026-12-26'), rel + ': data check date missing');
       ok(h.includes('bw-srcbox') && h.includes('./index.html#ledger'), rel + ': page source box / ledger link missing');
       ok(h.includes('bw-navcard') && (h.includes('来源</th>') || h.includes('Source</th>')), rel + ': benchmark nav / source column missing');
       ok(!/Inkling/i.test(h), rel + ': removed Inkling2 Mini still mentioned');
@@ -563,6 +581,32 @@ for (const rm of readmes) {
   ok(sm.includes('https://quant.specul.com/benchmark/') && sm.includes('https://quant.specul.com/en/benchmark/'), 'sitemap missing benchmark hubs');
   ok(sm.includes('https://quant.specul.com/compliance/') && sm.includes('https://quant.specul.com/en/compliance/'), 'sitemap missing compliance pages');
 }
+// ---------- same-size best-quantization data & ledger ----------
+{
+  const ss = data.sameSize;
+  ok(!!ss && ss.checked === data.dataChecked && ss.title.zh && ss.title.en && ss.lead.zh && ss.lead.en && ss.method.zh && ss.method.en && ss.note.zh && ss.note.en, 'sameSize block incomplete');
+  ok(Array.isArray(ss.models) && ss.models.length === data.models.length, 'sameSize models count mismatch');
+  let bands = 0;
+  for (const m of ss.models) {
+    ok(data.models.some((x) => x.name === m.model), 'sameSize unknown model ' + m.model);
+    ok(m.headline.zh && m.headline.en && m.note.zh && m.note.en, 'sameSize model copy missing ' + m.model);
+    ok(Array.isArray(m.bands) && m.bands.length >= 2, 'sameSize bands missing ' + m.model);
+    for (const b of m.bands) {
+      bands++;
+      for (const k of ['size', 'gb', 'winner', 'license']) ok(typeof b[k] === 'string' && b[k].length > 0, `sameSize band missing ${k} (${m.model})`);
+      for (const k of ['badge', 'metric', 'compare', 'verdict']) ok(b[k] && b[k].zh && b[k].en, `sameSize band missing bilingual ${k} (${m.model})`);
+      ok(['head-to-head', 'co-leaders', 'cross-protocol', 'publisher', 'qat'].includes(b.evidence), 'sameSize band bad evidence ' + m.model);
+      ok(Array.isArray(b.sources) && b.sources.length > 0 && b.sources.every((u) => /^https:\/\/(huggingface\.co|unsloth\.ai)\//.test(u)), 'sameSize band sources bad ' + m.model);
+    }
+  }
+  ok(bands === 22, 'sameSize total bands must be 22, got ' + bands);
+  const ledger = JSON.parse(read('data/rights-ledger.json'));
+  ok(Array.isArray(ledger.sameSizeSources) && ledger.sameSizeSources.length === 4, 'sameSizeSources must have 4 entries');
+  ok(ledger.sameSizeSources.every((o) => o.name && o.name.zh && o.name.en && o.publisher && o.url && /^https:\/\/huggingface\.co\//.test(o.url) && o.checked === data.dataChecked && o.tiers > 0 && o.licenseName && o.licenseUrl && o.licenseStatus && o.copyright && o.dataUsed.zh && o.dataUsed.en && o.usageBasis.zh && o.usageBasis.en && o.boundaries.zh && o.boundaries.en), 'sameSizeSources entries incomplete');
+  ok(ledger.sameSizeSources.some((o) => o.id === 'quasar-qat' && o.licenseStatus === 'cleared') && ledger.sameSizeSources.some((o) => o.id === 'ista-daslab-nano-samesize' && o.licenseStatus === 'cleared-with-model-licence'), 'sameSizeSources licence status wrong');
+  ok(ledger.summary.sameSizeBands === 22 && ledger.summary.sameSizeSources === 4, 'rights-ledger sameSize summary mismatch');
+  ok(ledger.fidelitySources.reduce((n, o) => n + o.tiers, 0) === data.tiers.length, 'sameSize must not change fidelity ledger tier count (67)');
+}
 // ---------- compliance / rights ledger ----------
 {
   ok(exists('COMPLIANCE.md') && exists('data/rights-ledger.json'), 'missing COMPLIANCE.md or rights-ledger.json');
@@ -584,6 +628,7 @@ for (const rm of readmes) {
     ok(h.includes('https://huggingface.co/Qwen/Qwen4-35B-A3B') && h.includes('https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B') && h.includes('https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview'), rel + ': official source links missing');
     ok(h.includes('Unsloth') && h.includes('44') && (h.includes('0 项待确认阻塞') || h.includes('0 pending blockers')), rel + ': Unsloth non-blocking disclosure / zero pending blockers missing');
     ok(h.includes('CC BY 4.0') && h.includes('MIT'), rel + ': layered licence explanation missing');
+    ok(h.includes('id="same-size"') && h.includes('QUASAR-QAT') && h.includes('Ora') && h.includes('GSQ-RCO'), rel + ': same-size source table missing');
     ok(!/href="https?:\/\/(?:www\.)?(?:artificialanalysis\.ai|hyper\.ai|benchleader\.com)/i.test(h), rel + ': compliance page links to forbidden hosts');
     ok(h.includes('id="bwData"') === false && h.includes('/benchmark/benchmark.css'), rel + ': compliance page should be static with benchmark css');
     const ld = [...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
@@ -597,6 +642,7 @@ for (const rm of readmes) {
   const ldText = read('LICENSE-DATA.md');
   ok(ldText.includes('不再许可') && ldText.includes('Qwen Community License 1.0') && ldText.includes('Mistral 5 Ecosystem Open-Weight License') && ldText.includes('Unsloth'), 'LICENSE-DATA layered licence / corrections missing');
   ok(ldText.includes('不因本仓库的 CC BY 4.0 声明而被再许可') && !/^以下内容的许可为/s.test(ldText), 'LICENSE-DATA still implies blanket CC BY over third-party data');
+  ok(ldText.includes('QUASAR-QAT') && ldText.includes('Ora') && ldText.includes('same-size') && ldText.includes('2026-12-26'), 'LICENSE-DATA missing 2026-12-26 same-size addendum');
   ok(read('LICENSE').includes('benchmark.css'), 'LICENSE missing CSS coverage');
 }
 ok(read('CNAME').trim() === 'quant.specul.com', 'CNAME wrong');

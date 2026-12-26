@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1560 1240" width="1560" height="1240" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" role="img" aria-label="五模型 · 24 项基准 · 4 类使用场景选型总览">
 <rect width="1560" height="1240" fill="#ffffff"/>
 <text x="40" y="42" font-size="25.5" font-weight="700" fill="#1f2328">五模型 · 24 项基准 · 4 类使用场景选型总览</text>
-<text x="40" y="67" font-size="12.3" fill="#57606a">统一对照档 = Unsloth 2-bit 动态档（UD-Q2_K_XL；Flash-Next 为 UD-IQ2_XS）· 每项基准按全部 5 个收录模型最高官方分 = 100 归一化 · 柱高 = 官方分 × 保真度 ÷ 100 · 67 档 / 5 模型 / 24 项基准 · 核验 2026-12-22</text>
+<text x="40" y="67" font-size="12.3" fill="#57606a">统一对照档 = Unsloth 2-bit 动态档（UD-Q2_K_XL；Flash-Next 为 UD-IQ2_XS）· 每项基准按全部 5 个收录模型最高官方分 = 100 归一化 · 柱高 = 官方分 × 保真度 ÷ 100 · 67 档 / 5 模型 / 24 项基准 · 核验 2026-12-26</text>
 <text x="40" y="87" font-size="11.2" fill="#d9480f">⚠ 估算只判方向：Qwen4 为 4-Bench 汇总准确率 / 5 项 Recovery；27B 为 3 项任务均分保持率；Flash-Next 为下游任务保持率（3 项均值 / 12 项均值）；Muse / Nano 为 Top-1 一致率；跨模型不引用绝对分，缺项留空不补。</text>
 <text x="40" y="107" font-size="11.4" fill="#57606a">综合分 = 4 类使用场景等权（场景内已公布基准等权，空白不补零）；部分覆盖模型标 †，不与 24/24 模型直接横比</text>
 <circle cx="45.0" cy="132.0" r="5" fill="#e8590c"/>
@@ -353,11 +353,11 @@
 <rect x="156" y="1082.0" width="1300" height="16" rx="4" fill="#f1f3f5"/>
 <rect x="156" y="1082.0" width="582.1" height="16" rx="4" fill="#1c7ed6" opacity="0.78"/>
 <text x="746.1" y="1094.0" font-size="11.5" font-weight="700" fill="#1f2328">44.8</text>
-<text x="44" y="1124" font-size="11.2" fill="#7d8590">来源：Qwen / Meta / Mistral 官方模型卡 + ISTA-DASLab / Unsloth 官方页与 HF 仓库卡 + KarLexAI / Magnitude HF 卡；逐项来源与差异记录见站内 /benchmark/#ledger</text>
+<text x="44" y="1124" font-size="11.2" fill="#7d8590">来源：Qwen / Meta / Mistral 官方模型卡 + ISTA-DASLab / Unsloth 官方页与 HF 仓库卡 + KarLexAI / Magnitude HF 卡；同尺寸补充对比另含 QUASAR-QAT / Ora / ISTA GSQ-RCO；逐项来源与差异记录见站内 /benchmark/#ledger</text>
 <text x="44" y="1148" font-size="12.2" font-weight="600" fill="#57606a">统一对照档（Unsloth UD-Q2_K_XL；Flash-Next 为 UD-IQ2_XS）：</text>
 <text x="44" y="1168" font-size="11.8" fill="#7d8590">Qwen4 UD-Q2_K_XL 16.2GB (99.48%) · Flash-Next UD-IQ2_XS 75.83GB (99.40%) · 27B UD-Q2_K_XL 9.8GB (97.66%)</text>
 <text x="44" y="1186" font-size="11.8" fill="#7d8590">Muse UD-Q2_K_XL 12.44GB (91.30%) · Nano UD-Q2_K_XL 38.33GB (91.27%)</text>
 <line x1="40" y1="1208" x2="1520" y2="1208" stroke="#e6e8eb" stroke-width="1"/>
 <text x="40" y="1229" font-size="11.8" fill="#7d8590">github.com/speai/local-llm-quantization-benchmark · 数据 data/matrix4d.json · 最高官方分 = 100 → 场景内等权 → 4 场景等权 → × 保真度</text>
-<text x="1520" y="1229" text-anchor="end" font-size="11.8" fill="#7d8590">数据 CC BY 4.0 · 2026-12-22</text>
+<text x="1520" y="1229" text-anchor="end" font-size="11.8" fill="#7d8590">数据 CC BY 4.0 · 2026-12-26</text>
 </svg>

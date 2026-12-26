@@ -110,3 +110,10 @@
 - 更正、署名或删除请求：<https://github.com/speai/local-llm-quantization-benchmark/issues>
 
 **核验日：2026-12-22。**
+
+## 8. 2026-12-26 同尺寸补充来源复核
+
+- 为落实“在每个主打模型的相同体积下找最高质量量化”，复核并新增 4 个补充来源：QUASAR-QAT Qwen4-35B-A3B GGUF（13 档，Apache-2.0）、Ora Qwen4-35B-A3B GGUF（2 档，Apache-2.0）、ISTA-DASLab Muse Glimmer 1.5-30B GSQ-RCO GGUF（4 档，Apache-2.0）、ISTA-DASLab NemoChonk Nano 95B GSQ-RCO GGUF（5 档，Mistral 5 Ecosystem Open-Weight License）。
+- 新增数据仅用于首页/README 的“同尺寸最高质量量化”对照区，共覆盖 5 个模型 22 个尺寸带；未并入 67 档综合散点主数据，不改变原 67 档计数、保真度面板与风险登记。
+- 逐项来源、版权声明、许可链接、使用依据与边界已写入 `data/rights-ledger.json` 的 `sameSizeSources`，并在 `/compliance/` 与 `/en/compliance/` 第 ③ 节展示；`check.mjs` 新增数据完整性、许可状态、页面/README/图片一致性的断言。
+- 原 Unsloth 文档站 44 档事实引用口径不变；同尺寸区引用其数据时沿用原有署名与边界说明。

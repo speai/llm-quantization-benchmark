@@ -7,14 +7,14 @@
 <script defer src="/brand.js?v=806f83ec7a66"></script>
 
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Quant Selection Matrix 4D: 5 models · 67 tiers · official × fidelity = estimated | Specul</title>
-<meta content="5 locally deployable open models (Qwen4-35B-A3B, Qwen3.8-Flash-Next, Qwen3.8-27B, Muse Glimmer 1.5-30B, Mistral 5 Nano 95B) and 67 quantisation tiers; the default view is a 24-benchmark composite weighted equally across 4 use cases, filterable by size tier, quant family, bit width and publisher. The lead composite overview uses Unsloth 2-bit dynamic tiers (UD-Q2_K_XL, with Flash-Next using UD-IQ2_XS)." name="description"/>
+<title>Quant Selection Matrix 4D: best quantization at the same size · 5 models · 67 tiers · 24 benchmarks | Specul</title>
+<meta content="Find the highest-quality GGUF quantization at the same size: 5 locally deployable open models (Qwen4-35B-A3B, Qwen3.8-Flash-Next, Qwen3.8-27B, Muse Glimmer 1.5-30B, Mistral 5 Nano 95B), 67 quant tiers and 24 benchmarks. Start with the same-size best-quantization cards (with QUASAR-QAT / Ora / GSQ-RCO head-to-head evidence), then explore the interactive 24-benchmark composite and purpose mini-composites by size tier, quant family, bit width and publisher." name="description"/>
 <link href="https://quant.specul.com/en/" rel="canonical"/>
 <meta content="website" property="og:type"/>
 <meta content="Quant Selection Matrix 4D · Specul" property="og:site_name"/>
 <meta content="https://quant.specul.com/en/" property="og:url"/>
-<meta content="Quant Selection Matrix 4D: 5 models · 67 tiers · official × fidelity = estimated | Specul" property="og:title"/>
-<meta content="5 locally deployable open models, 67 quant tiers; default 24-benchmark composite across 4 equally weighted use cases, filterable by size tier, quant family, bit width and publisher." property="og:description"/>
+<meta content="Quant Selection Matrix 4D: best quantization at the same size · 5 models · 67 tiers | Specul" property="og:title"/>
+<meta content="5 open local models, 67 quant tiers, 24 benchmarks: find the best quantization at the same size (QUASAR-QAT / Ora / GSQ-RCO head-to-head evidence), then explore the composite and purpose mini-composites." property="og:description"/>
 <meta content="https://quant.specul.com/assets/overview-en.png" property="og:image"/>
 <meta content="1560" property="og:image:width"/>
 <meta content="1240" property="og:image:height"/>
@@ -25,8 +25,8 @@
 <link href="/assets/brand/dandelion-apple-touch-site.png" rel="apple-touch-icon"/>
 <link href="/brand.css?v=20dc97f2ae3a" rel="stylesheet"/>
 <link href="/site.css?v=1fdafe53b8d3" rel="stylesheet"/>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"Quant Selection Matrix 4D: 5 models · 67 tiers · official × fidelity = estimated | Specul","description":"5 locally deployable open models, 67 quantisation tiers; default 24-benchmark composite across 4 equally weighted use cases, filterable by size tier, quant family, bit width and publisher.","url":"https://quant.specul.com/en/","inLanguage":"en","license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"WebSite","name":"Specul Quant","url":"https://quant.specul.com/"},"sameAs":["https://github.com/speai/local-llm-quantization-benchmark"],"creator":{"@type":"Organization","name":"Specul","url":"https://specul.com/"},"dateModified":"2026-12-22"}</script><meta content="4D benchmark matrix: score, size, fidelity and VRAM" name="twitter:title"/><meta content="Compare estimated benchmark scores, model size and quantisation fidelity across model tiers in a filterable 4D scatter matrix." name="twitter:description"/><link rel="stylesheet" href="/brand-compat.css?v=67b460933ebc"/>
-<link href="/assets/matrix4d.css?v=48d54856bdbf" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"Quant Selection Matrix 4D: 5 models · 67 tiers · official × fidelity = estimated | Specul","description":"5 locally deployable open models, 67 quantisation tiers; default 24-benchmark composite across 4 equally weighted use cases, filterable by size tier, quant family, bit width and publisher.","url":"https://quant.specul.com/en/","inLanguage":"en","license":"https://creativecommons.org/licenses/by/4.0/","isPartOf":{"@type":"WebSite","name":"Specul Quant","url":"https://quant.specul.com/"},"sameAs":["https://github.com/speai/local-llm-quantization-benchmark"],"creator":{"@type":"Organization","name":"Specul","url":"https://specul.com/"},"dateModified":"2026-12-26"}</script><meta content="4D benchmark matrix: score, size, fidelity and VRAM" name="twitter:title"/><meta content="Compare estimated benchmark scores, model size and quantisation fidelity across model tiers in a filterable 4D scatter matrix." name="twitter:description"/><link rel="stylesheet" href="/brand-compat.css?v=67b460933ebc"/>
+<link href="/assets/matrix4d.css?v=4c2b166bebce" rel="stylesheet"/>
 <link rel="alternate" hreflang="zh-CN" href="https://quant.specul.com/"/><link rel="alternate" hreflang="en" href="https://quant.specul.com/en/"/><link rel="alternate" hreflang="x-default" href="https://quant.specul.com/"/>
 </head>
 <body class="brand-ambient has-tabbar">
@@ -107,9 +107,264 @@
 <svg class="pk-plot" id="pkPlot" role="img" viewbox="0 0 980 520"></svg>
 <div class="pk-legend" id="pkLegend"></div>
 <div class="pk-pick" id="pkPick" hidden></div>
-<div class="pk-ctrl" style="margin-top:.6em"><button class="bw-btn" id="pkReset">Reset Selection</button><label style="font-size:.85em;color:var(--ink-dim)"><input id="pkLabels" type="checkbox"/> Show Tier Labels</label><span class="pk-killctl" title="Cut line = frontier curve connecting the highest estimated score at each size; points on the curve are the best estimated score for that size"><label><input id="pkKillOn" type="checkbox" checked/> Cut line</label></span><a class="bw-btn" href="#filters">Filters & 67-tier table ↓</a><span class="pk-stat" id="pkChartStat"></span></div>
+<div class="pk-ctrl" style="margin-top:.6em"><button class="bw-btn" id="pkReset">Reset Selection</button><label style="font-size:.85em;color:var(--ink-dim)"><input id="pkLabels" type="checkbox"/> Show Tier Labels</label><span class="pk-killctl" title="Cut line = frontier curve connecting the highest estimated score at each size; points on the curve are the best estimated score for that size"><label><input id="pkKillOn" type="checkbox" checked/> Cut line</label></span><a class="bw-btn" href="#same-size">Same-size picks ↓</a><a class="bw-btn" href="#filters">Filters & 67-tier table ↓</a><span class="pk-stat" id="pkChartStat"></span></div>
 </div>
 </div>
+</section>
+<section class="bw-card bw-samesize" id="same-size">
+<div class="ss-head">
+<div><h2>Best quantization at the same size <span class="ss-date">checked 2026-12-26</span></h2>
+<p class="ss-lead">The core purpose of this site: for each flagship model, find the quantization that gives the <strong>highest quality at the same size</strong>. Only same-size tiers are compared, and evidence strength is labelled — same-protocol head-to-head first; cross-protocol results are reference only and never forced into a winner.</p></div>
+<a class="bw-sib" href="/en/compliance/">Sources & licences →</a>
+</div>
+<div class="ss-legendrow"><span class="ss-legend"><i class="ss-dot ss-dot-h2h"></i>Head-to-head same protocol</span><span class="ss-legend"><i class="ss-dot ss-dot-cross"></i>Cross-panel / co-leaders</span><span class="ss-legend"><i class="ss-dot ss-dot-pub"></i>Publisher panel / QAT</span></div>
+<div class="ss-grid"><article class="ss-card">
+<h3>Qwen4-35B-A3B</h3>
+<p class="ss-headline">QUASAR-QAT leads 13–38GB (15–17GB co-leads with Ora 3.5bpw); at ~12GB pick Ora 2.6bpw (a direct same-size win); under 10GB QUASAR and Unsloth are near-tied.</p>
+<ol class="ss-bands"><li class="ss-band ss-ev-head-to-head">
+<div class="ss-top"><span class="ss-size">≤10 GB</span><span class="ss-badge">Head-to-head, narrow win</span></div>
+<div class="ss-win"><b>QUASAR-QAT IQ1_S</b><span class="ss-gb">9.74 GB</span></div>
+<p class="ss-metric">Wiki-2048 KLD 0.2854 · Chat top-1 85.36%</p>
+<details class="ss-more"><summary>Verdict, evidence & sources</summary>
+<p class="ss-verdict">Near-tie under 10GB: prefer QUASAR IQ1_S for Wiki/English; either works for chat.</p>
+<p class="ss-compare">vs Unsloth UD-IQ1_S (9.75GB): Wiki-2048 KLD 0.2854 vs 0.2901 (-1.6%); Wiki-512 -0.6%; Chat KLD 0.2410 vs 0.2400 (+0.4%, slightly worse); Chat top-1 85.36% vs 85.11%.</p>
+<p class="ss-src">Licence：Apache-2.0 · Source：<a href="https://huggingface.co/QUASAR-QAT/Qwen4-35B-A3B-GGUF" rel="noopener" target="_blank">huggingface.co ↗</a> · <a href="https://unsloth.ai/docs/models/qwen4" rel="noopener" target="_blank">unsloth.ai ↗</a></p>
+</details>
+</li>
+<li class="ss-band ss-ev-head-to-head">
+<div class="ss-top"><span class="ss-size">11–13 GB</span><span class="ss-badge">Head-to-head win</span></div>
+<div class="ss-win"><b>Ora 2.6bpw</b><span class="ss-gb">11.87 GB</span></div>
+<p class="ss-metric">5-benchmark mean retention 97.9%</p>
+<details class="ss-more"><summary>Verdict, evidence & sources</summary>
+<p class="ss-verdict">At ~11.9GB, Ora 2.6bpw has a direct win and is the conservative pick. QUASAR IQ2_XXS (11.86GB) is a strong challenger, but its card has no same-protocol head-to-head vs Ora/Unsloth, so it stays co-candidate pending verification.</p>
+<p class="ss-compare">vs Unsloth UD-IQ2_XXS (11.88GB): 97.9% vs 95.9%; AIME25 87.9 vs 82.9, BFCL multi-turn 54.2 vs 50.7, MBPP+ 84.9 vs 84.4, IFEval 79.7 vs 80.4, BFCL single 79.2 vs 80.3.</p>
+<p class="ss-src">Licence：Apache-2.0 · Source：<a href="https://huggingface.co/oracomputing/Qwen4-35B-A3B-Ora-GGUF" rel="noopener" target="_blank">huggingface.co ↗</a> · <a href="https://unsloth.ai/docs/models/qwen4" rel="noopener" target="_blank">unsloth.ai ↗</a></p>
+</details>
+</li>
+<li class="ss-band ss-ev-head-to-head">
+<div class="ss-top"><span class="ss-size">13–15 GB</span><span class="ss-badge">Head-to-head, clear win vs GSQ</span></div>
+<div class="ss-win"><b>QUASAR-QAT IQ2_S</b><span class="ss-gb">13.38 GB</span></div>
+<p class="ss-metric">Wiki-2048 KLD 0.1460 (27.6% lower than same-size GSQ)</p>
+<details class="ss-more"><summary>Verdict, evidence & sources</summary>
+<p class="ss-verdict">At 13.4GB pick QUASAR IQ2_S; at 14GB pick QUASAR Q2_K_XL (GSQ trails on every KLD at the same size).</p>
+<p class="ss-compare">vs ISTA GSQ-RCO IQ2_S (13.39GB): Wiki-2048 KLD 0.1460 vs 0.2016 (-27.6%), Wiki-512 -26.3%, Chat KLD -26.9%. At 14.0GB, QUASAR Q2_K_XL also beats GSQ Q2_K_XL (14.46GB) by 12.1–13.4% on all three KLDs.</p>
+<p class="ss-src">Licence：Apache-2.0 · Source：<a href="https://huggingface.co/QUASAR-QAT/Qwen4-35B-A3B-GGUF" rel="noopener" target="_blank">huggingface.co ↗</a> · <a href="https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF" rel="noopener" target="_blank">huggingface.co ↗</a></p>
+</details>
+</li>
+<li class="ss-band ss-ev-co-leaders">
+<div class="ss-top"><span class="ss-size">15–17 GB</span><span class="ss-badge">Co-leaders (no direct H2H)</span></div>
+<div class="ss-win"><b>QUASAR-QAT IQ3_XXS / IQ3_S ≈ Ora 3.5bpw</b><span class="ss-gb">15.52 / 16.59 / 15.49 GB</span></div>
+<p class="ss-metric">QUASAR IQ3_XXS: Wiki-2048 KLD 0.0982; Ora 3.5bpw: 5-bench retention 99.7%</p>
+<details class="ss-more"><summary>Verdict, evidence & sources</summary>
+<p class="ss-verdict">Both beat same-size GSQ, but QUASAR vs Ora has no same-protocol head-to-head: pick QUASAR IQ3_XXS (or 16.6GB IQ3_S) for general KLD, Ora 3.5bpw for the 5-benchmark downstream retention (incl. tool calling).</p>
+<p class="ss-compare">QUASAR IQ3_XXS (15.52GB) vs GSQ IQ3_XXS (15.54GB): Wiki-2048 KLD -13.3%, Chat KLD -13.0%; QUASAR IQ3_S (16.59GB) is 6.5% lower than GSQ IQ3_S (16.61GB). Ora 3.5bpw (15.49GB) vs GSQ IQ3_XXS (15.54GB): 99.7% vs 98.3%.</p>
+<p class="ss-src">Licence：Apache-2.0 · Source：<a href="https://huggingface.co/QUASAR-QAT/Qwen4-35B-A3B-GGUF" rel="noopener" target="_blank">huggingface.co ↗</a> · <a href="https://huggingface.co/oracomputing/Qwen4-35B-A3B-Ora-GGUF" rel="noopener" target="_blank">huggingface.co ↗</a> · <a href="https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF" rel="noopener" target="_blank">huggingface.co ↗</a></p>
+</details>
+</li>
+<li class="ss-band ss-ev-head-to-head">
+<div class="ss-top"><span class="ss-size">20–24 GB</span><span class="ss-badge">Head-to-head win (24GB GPU sweet spot)</span></div>
+<div class="ss-win"><b>QUASAR-QAT Q4_K_M</b><span class="ss-gb">21.54 GB</span></div>
+<p class="ss-metric">Wiki-2048 KLD 0.0367 · AIME25 79.2% · GPQA-D 81.8%</p>
+<details class="ss-more"><summary>Verdict, evidence & sources</summary>
+<p class="ss-verdict">The sweet spot for a 24GB GPU budget: same size as UD-IQ4_NL with clearly better KLD, AIME25 and GPQA-D. Q4_K_XL at 23.6GB also beats UD-Q4_K_M, but the gain is smaller; save the 2GB.</p>
+<p class="ss-compare">vs Unsloth UD-IQ4_NL (21.58GB): Wiki-2048 KLD 0.0367 vs 0.0404 (-9.2%), Chat KLD -6.6%; AIME25 79.2% vs 73.3% (+5.8pp), GPQA-D 81.8% vs 76.3% (+5.6pp).</p>
+<p class="ss-src">Licence：Apache-2.0 · Source：<a href="https://huggingface.co/QUASAR-QAT/Qwen4-35B-A3B-GGUF" rel="noopener" target="_blank">huggingface.co ↗</a> · <a href="https://unsloth.ai/docs/models/qwen4" rel="noopener" target="_blank">unsloth.ai ↗</a></p>
+</details>
+</li>
+<li class="ss-band ss-ev-head-to-head">
+<div class="ss-top"><span class="ss-size">25–39 GB</span><span class="ss-badge">Head-to-head win (beats Unsloth Q8)</span></div>
+<div class="ss-win"><b>QUASAR-QAT Q6_K</b><span class="ss-gb">30.61 GB</span></div>
+<p class="ss-metric">Wiki-2048 KLD 0.0183 · AIME25 73.3% · GPQA-D 80.3%</p>
+<details class="ss-more"><summary>Verdict, evidence & sources</summary>
+<p class="ss-verdict">Best value for 32–48GB: Q6_K. Only for maximum quality step up to QUASAR Q8_0 (38.61GB; Wiki-2048 KLD 21.3% lower than Unsloth Q8_0 38.23GB).</p>
+<p class="ss-compare">vs Unsloth UD-Q6_K_XL (30.45GB): Wiki-2048 KLD 0.0183 vs 0.0216 (-15.1%), AIME25 73.3% vs 69.2%, GPQA-D 80.3% vs 78.3%. It even beats Unsloth Q8_0 (38.23GB) at 30.6GB: AIME25 73.3% vs 71.7%, GPQA 80.3% vs 80.8%, lower p99.9 tail KLD.</p>
+<p class="ss-src">Licence：Apache-2.0 · Source：<a href="https://huggingface.co/QUASAR-QAT/Qwen4-35B-A3B-GGUF" rel="noopener" target="_blank">huggingface.co ↗</a> · <a href="https://unsloth.ai/docs/models/qwen4" rel="noopener" target="_blank">unsloth.ai ↗</a></p>
+</details>
+</li></ol>
+<p class="ss-mnote">QUASAR-QAT and Ora are Apache-2.0; sizes are weight-file sizes excluding the shared n-gram table (~11.5GB in system RAM). QUASAR vs Ora has no public same-protocol head-to-head; the 13–17GB tiers are co-leaders on current evidence.</p>
+</article>
+<article class="ss-card">
+<h3>Qwen3.8-Flash-Next</h3>
+<p class="ss-headline">The closest call: GSQ and Unsloth tie at each size on their own published panels, with no same-protocol head-to-head; 76GB and 84GB are co-leaders.</p>
+<ol class="ss-bands"><li class="ss-band ss-ev-cross-protocol">
+<div class="ss-top"><span class="ss-size">66–70 GB</span><span class="ss-badge">No direct head-to-head</span></div>
+<div class="ss-win"><b>Unsloth UD-IQ1_S (reference lead)</b><span class="ss-gb">66.38 GB</span></div>
+<p class="ss-metric">12-benchmark mean recovery 97.9%</p>
+<details class="ss-more"><summary>Verdict, evidence & sources</summary>
+<p class="ss-verdict">On each publisher’s own panel, Unsloth 1-bit publishes higher retention; pick GSQ Q2_0 if speed matters most. No same-protocol evidence, so 97.9% and 95.65% are not subtracted directly.</p>
+<p class="ss-compare">GSQ Q2_0 66.4GB has 95.65% 3-task retention; GSQ IQ2_XS 68.0GB 95.75%; Unsloth UD-IQ1_M 68.01GB 97.4% (12-bench). Task sets differ, so no direct winner; GSQ Q2_0 wins on speed (decode 93.79 t/s vs 70.30 for IQ2_XS).</p>
+<p class="ss-src">Licence：Unsloth docs / GSQ Apache-2.0 · Source：<a href="https://unsloth.ai/docs/models/qwen3.8-next" rel="noopener" target="_blank">unsloth.ai ↗</a> · <a href="https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF" rel="noopener" target="_blank">huggingface.co ↗</a></p>
+</details>
+</li>
+<li class="ss-band ss-ev-cross-protocol">
+<div class="ss-top"><span class="ss-size">75–80 GB</span><span class="ss-badge">Tied (different panels)</span></div>
+<div class="ss-win"><b>GSQ IQ3_XXS ≈ Unsloth UD-IQ2_XS</b><span class="ss-gb">75.8 / 75.83 GB</span></div>
+<p class="ss-metric">GSQ 3-task retention 99.41% · Unsloth 12-bench recovery 99.4%</p>
+<details class="ss-more"><summary>Verdict, evidence & sources</summary>
+<p class="ss-verdict">At ~76GB they are tied: GSQ IQ3_XXS for speed/GSQ ecosystem, Unsloth UD-IQ2_XS for the Unsloth toolchain.</p>
+<p class="ss-compare">GSQ IQ3_XXS 75.8GB: task mean 92.57 ÷ BF16 93.12 = 99.41%, zero-shot 100.4%. Unsloth UD-IQ2_XS 75.83GB: 12-bench mean recovery 99.4%. Unsloth’s newer UD-Q2_K_XL 79.58GB publishes only KLD/top-1 (82.715% top-1, mean KLD 0.2246), not 12-bench recovery, so it is not mixed in.</p>
+<p class="ss-src">Licence：GSQ Apache-2.0 / Unsloth docs · Source：<a href="https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF" rel="noopener" target="_blank">huggingface.co ↗</a> · <a href="https://unsloth.ai/docs/models/qwen3.8-next" rel="noopener" target="_blank">unsloth.ai ↗</a></p>
+</details>
+</li>
+<li class="ss-band ss-ev-cross-protocol">
+<div class="ss-top"><span class="ss-size">83–90 GB</span><span class="ss-badge">Tied (different panels)</span></div>
+<div class="ss-win"><b>GSQ IQ3_S ≈ Unsloth UD-IQ3_XXS</b><span class="ss-gb">83.6 / 83.63 GB</span></div>
+<p class="ss-metric">GSQ 3-task retention 100.15% · Unsloth 12-bench recovery 99.9%</p>
+<details class="ss-more"><summary>Verdict, evidence & sources</summary>
+<p class="ss-verdict">Both are near-lossless on their own panels; with no direct head-to-head, either works. To save 5–7GB, step back to the 76GB co-leaders for only ~0.5–0.7pp less recovery.</p>
+<p class="ss-compare">GSQ IQ3_S 83.6GB: task mean 93.26 ÷ 93.12 = 100.15% (slightly above BF16 is noise), zero-shot 100.4%. Unsloth UD-IQ3_XXS 83.63GB: 12-bench mean recovery 99.9%. Unsloth’s new UD-Q3_K_XL 89.46GB gives only KLD/top-1, no 12-bench recovery.</p>
+<p class="ss-src">Licence：GSQ Apache-2.0 / Unsloth docs · Source：<a href="https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF" rel="noopener" target="_blank">huggingface.co ↗</a> · <a href="https://unsloth.ai/docs/models/qwen3.8-next" rel="noopener" target="_blank">unsloth.ai ↗</a></p>
+</details>
+</li></ol>
+<p class="ss-mnote">Flash-Next lacks a third-party same-protocol test: GSQ and Unsloth each publish only their own harness. Unsloth’s Nov 2026 V3.1 tiers (UD-Q2_0 / UD-Q2_K_XL / UD-Q3_K_XL etc.) are live in the repo, but only KLD/top-1 is published, not 12-benchmark mean recovery, so they are noted by size/KLD only and excluded from winner calls.</p>
+</article>
+<article class="ss-card">
+<h3>Qwen3.8-27B</h3>
+<p class="ss-headline">From 8.4GB GSQ has direct wins; 9.3GB ties Unsloth 9.8GB; 10.1GB IQ3_XXS is best under 12GB; at 6–8GB KLX leads on its narrow sample.</p>
+<ol class="ss-bands"><li class="ss-band ss-ev-publisher">
+<div class="ss-top"><span class="ss-size">≤7.5 GB</span><span class="ss-badge">Narrow-sample lead</span></div>
+<div class="ss-win"><b>KarLexAI KLX IQ1_S / IQ2_XXS</b><span class="ss-gb">6.19 / 7.21 GB</span></div>
+<p class="ss-metric">3-task narrow retention: IQ1_S 66.56% · IQ2_XXS 93.42%</p>
+<details class="ss-more"><summary>Verdict, evidence & sources</summary>
+<p class="ss-verdict">Pick KLX for 6–7.2GB extreme compression; because the sample is narrow, use it only when you must stay under 8GB.</p>
+<p class="ss-compare">The KLX card reports 6.2GB IQ1_S clearly better than same-size Unsloth UD-IQ1_S, and 7.2GB IQ2_XXS better than UD-IQ2_XXS. KLX is a personal repo with a narrow 3-task sample (AIME / IFEval / MATH-500).</p>
+<p class="ss-src">Licence：Apache-2.0 · Source：<a href="https://huggingface.co/KarLexAI/Qwen3.8-27B-GGUF" rel="noopener" target="_blank">huggingface.co ↗</a> · <a href="https://unsloth.ai/docs/models/qwen3.8" rel="noopener" target="_blank">unsloth.ai ↗</a></p>
+</details>
+</li>
+<li class="ss-band ss-ev-head-to-head">
+<div class="ss-top"><span class="ss-size">8–8.4 GB</span><span class="ss-badge">Head-to-head, big win vs UD</span></div>
+<div class="ss-win"><b>GSQ IQ2_XS (KLX IQ2_XS 8.0GB near-tie)</b><span class="ss-gb">8.42 / 8.0 GB</span></div>
+<p class="ss-metric">GSQ 3-task retention 93.64% · zero-shot 100.3%</p>
+<details class="ss-more"><summary>Verdict, evidence & sources</summary>
+<p class="ss-verdict">For a strict 8GB budget take KLX IQ2_XS (8.0GB); if 8.4GB fits, take the primary GSQ IQ2_XS, a big same-protocol winner over UD-IQ2_S.</p>
+<p class="ss-compare">GSQ IQ2_XS (8.42GB) vs Unsloth UD-IQ2_S (8.4GB): task mean 86.03 vs 78.31 (93.64% vs 85.24%), zero-shot 100.3%. KLX IQ2_XS (8.0GB) scores 97.26% on KLX’s narrow sample, roughly tied with GSQ IQ2_XS.</p>
+<p class="ss-src">Licence：Apache-2.0 · Source：<a href="https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF" rel="noopener" target="_blank">huggingface.co ↗</a> · <a href="https://huggingface.co/KarLexAI/Qwen3.8-27B-GGUF" rel="noopener" target="_blank">huggingface.co ↗</a></p>
+</details>
+</li>
+<li class="ss-band ss-ev-head-to-head">
+<div class="ss-top"><span class="ss-size">9.3–9.8 GB</span><span class="ss-badge">Near-tie (GSQ 0.5GB smaller)</span></div>
+<div class="ss-win"><b>GSQ IQ2_S ≈ Unsloth UD-Q2_K_XL</b><span class="ss-gb">9.26 / 9.95 GB</span></div>
+<p class="ss-metric">3-task mean 89.55 vs 89.72 · GSQ retention 97.47%</p>
+<details class="ss-more"><summary>Verdict, evidence & sources</summary>
+<p class="ss-verdict">For same-size priority pick GSQ IQ2_S (0.5GB smaller, stronger zero-shot); if 9.8GB fits and only task mean matters, UD-Q2_K_XL is equally valid within noise.</p>
+<p class="ss-compare">ISTA same-protocol re-test: GSQ IQ2_S (9.26GB / card 9.3GB) task mean 89.55 vs Unsloth UD-Q2_K_XL (9.95GB / card 9.8GB) 89.72 — UD leads by only 0.17; GSQ zero-shot 101.8% and is ~0.5GB smaller.</p>
+<p class="ss-src">Licence：Apache-2.0 · Source：<a href="https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF" rel="noopener" target="_blank">huggingface.co ↗</a> · <a href="https://unsloth.ai/docs/models/qwen3.8" rel="noopener" target="_blank">unsloth.ai ↗</a></p>
+</details>
+</li>
+<li class="ss-band ss-ev-head-to-head">
+<div class="ss-top"><span class="ss-size">10–12 GB</span><span class="ss-badge">Head-to-head win vs UD</span></div>
+<div class="ss-win"><b>GSQ IQ3_XXS / IQ3_S</b><span class="ss-gb">10.09 / 11.77 GB</span></div>
+<p class="ss-metric">3-task retention: IQ3_XXS 99.22% · IQ3_S 99.81%</p>
+<details class="ss-more"><summary>Verdict, evidence & sources</summary>
+<p class="ss-verdict">Under 12GB pick GSQ IQ3_XXS (10.1GB, saving nearly 2GB); for near-lossless pick GSQ IQ3_S (11.8GB, 99.81%).</p>
+<p class="ss-compare">GSQ IQ3_S (11.77GB) task mean 91.70 vs Unsloth UD-IQ3_S (12.04GB) 90.19 (98.17%); GSQ IQ3_XXS (10.09GB) hits 99.22%, matching/exceeding UD’s 12GB tier at 10.1GB. KLX IQ3_XXS (10.93GB) is near-tied with Unsloth UD-IQ3_XXS on its AIME/IFEval/MATH-500 small sample; its task set differs from GSQ’s AIME25/GPQA-D/LCB v6, so it is not compared directly.</p>
+<p class="ss-src">Licence：Apache-2.0 · Source：<a href="https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF" rel="noopener" target="_blank">huggingface.co ↗</a> · <a href="https://unsloth.ai/docs/models/qwen3.8" rel="noopener" target="_blank">unsloth.ai ↗</a> · <a href="https://huggingface.co/KarLexAI/Qwen3.8-27B-GGUF" rel="noopener" target="_blank">huggingface.co ↗</a></p>
+</details>
+</li></ol>
+<p class="ss-mnote">The GSQ card includes same-protocol re-tests against Unsloth, the strongest same-size evidence for this model; KLX is a personal repo with a narrow 3-task sample, used only as an extreme sub-8GB reference. At ~14GB, KLX IQ4_XS and Unsloth UD-IQ4_XS are roughly tied on the KLX card, so there is no clear same-size winner.</p>
+</article>
+<article class="ss-card">
+<h3>Muse Glimmer 1.5-30B</h3>
+<p class="ss-headline">From 10.7–13.5GB pick GSQ-RCO (near-lossless from 11.8GB, 99.7%); at 15.7GB on the Meta INT4 QAT path pick Unsloth UD-Q4_K_XL; above 19GB Unsloth UD-Q5/Q8 has no GSQ rival.</p>
+<ol class="ss-bands"><li class="ss-band ss-ev-publisher">
+<div class="ss-top"><span class="ss-size">≤11 GB</span><span class="ss-badge">Best low tier (cross-panel)</span></div>
+<div class="ss-win"><b>GSQ-RCO IQ2_XS</b><span class="ss-gb">10.99 GB (On GPU 8.30 + emb 2.69)</span></div>
+<p class="ss-metric">3-task retention 95.9% (vs BF16 93.93)</p>
+<details class="ss-more"><summary>Verdict, evidence & sources</summary>
+<p class="ss-verdict">Under 11GB pick GSQ IQ2_XS: the only tier here with a documented 3-task retention of 95.9%; Unsloth is 0.25GB smaller but has only token Top-1, weaker evidence.</p>
+<p class="ss-compare">GSQ IQ2_XS 10.99GB: AIME25 97.50 / GPQA-D 86.87 / LCB v6 85.90, task mean 90.09. Unsloth UD-IQ2_XXS 10.74GB has 88.87% 10-domain Top-1 on a different metric, not directly comparable.</p>
+<p class="ss-src">Licence：Apache-2.0 · Source：<a href="https://huggingface.co/ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF" rel="noopener" target="_blank">huggingface.co ↗</a> · <a href="https://unsloth.ai/docs/models/muse-glimmer" rel="noopener" target="_blank">unsloth.ai ↗</a></p>
+</details>
+</li>
+<li class="ss-band ss-ev-publisher">
+<div class="ss-top"><span class="ss-size">11.5–12.5 GB</span><span class="ss-badge">Same-panel win</span></div>
+<div class="ss-win"><b>GSQ-RCO IQ2_S</b><span class="ss-gb">11.81 GB (On GPU 9.12 + emb 2.69)</span></div>
+<p class="ss-metric">3-task retention 98.1%</p>
+<details class="ss-more"><summary>Verdict, evidence & sources</summary>
+<p class="ss-verdict">The safest pick under 12GB: GSQ IQ2_S delivers 98.1% 3-task retention at 11.81GB, clearly above GSQ IQ2_XS at the same size.</p>
+<p class="ss-compare">Same-panel vs GSQ IQ2_XS (10.99GB) 95.9%: IQ2_S costs +0.82GB for +2.2pp, task mean 92.15; Unsloth UD-Q2_K_XL 12.44GB only reports 10-domain Top-1 91.30%, a different metric.</p>
+<p class="ss-src">Licence：Apache-2.0 · Source：<a href="https://huggingface.co/ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF" rel="noopener" target="_blank">huggingface.co ↗</a> · <a href="https://unsloth.ai/docs/models/muse-glimmer" rel="noopener" target="_blank">unsloth.ai ↗</a></p>
+</details>
+</li>
+<li class="ss-band ss-ev-publisher">
+<div class="ss-top"><span class="ss-size">12.5–13.5 GB</span><span class="ss-badge">Near-lossless (same panel)</span></div>
+<div class="ss-win"><b>GSQ-RCO IQ3_XXS / IQ3_S</b><span class="ss-gb">12.63 / 13.44 GB (incl. emb 2.69)</span></div>
+<p class="ss-metric">3-task retention: IQ3_XXS 99.7% · IQ3_S 98.8% · single-run DeepSWE 69.03 / 72.57</p>
+<details class="ss-more"><summary>Verdict, evidence & sources</summary>
+<p class="ss-verdict">Best quality under 13GB: IQ3_XXS reaches 99.7% at 12.63GB; for long-horizon agents step up to IQ3_S (13.44GB) with higher single-run DeepSWE while 3-task retention stays within noise.</p>
+<p class="ss-compare">IQ3_XXS (12.63GB) task mean 93.66, IQ3_S (13.44GB) 92.80 vs BF16 93.93; single-run DeepSWE baseline 67.26, IQ3_XXS 69.03, IQ3_S 72.57 (card warns single runs are noisy and excludes them from the mean).</p>
+<p class="ss-src">Licence：Apache-2.0 · Source：<a href="https://huggingface.co/ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF" rel="noopener" target="_blank">huggingface.co ↗</a> · <a href="https://unsloth.ai/docs/models/muse-glimmer" rel="noopener" target="_blank">unsloth.ai ↗</a></p>
+</details>
+</li>
+<li class="ss-band ss-ev-qat">
+<div class="ss-top"><span class="ss-size">15.7 GB</span><span class="ss-badge">Best QAT 4-bit</span></div>
+<div class="ss-win"><b>Unsloth UD-Q4_K_XL (QAT path)</b><span class="ss-gb">15.69 GB</span></div>
+<p class="ss-metric">Weight match 99.90% vs Meta’s own GGUF 96.59% · mean KLD 0.00231 vs 0.00247</p>
+<details class="ss-more"><summary>Verdict, evidence & sources</summary>
+<p class="ss-verdict">If you need the Meta INT4 QAT path / DFlash drafter, pick UD-Q4_K_XL at 15.7GB (clearly better than Meta’s own GGUF at the same size). For general “downstream quality per GB”, 13.4GB GSQ IQ3_XXS/IQ3_S is already near-lossless and preferred.</p>
+<p class="ss-compare">At the same 15.69GB as Meta’s INT4 GGUF: UD-Q4_K_XL exactly matches 99.90% of Meta INT4 trained weights (Meta’s own 96.59%, ~34× fewer mismatches), 99% KLD 0.0335 vs 0.0398, Top-1 99.31% vs 99.29%. It is converted from Meta INT4 QAT, not re-quantized from BF16, so do not mix it with BF16-path UD-IQ4_XS (15.68GB, 94.86% 10-domain Top-1).</p>
+<p class="ss-src">Licence：Unsloth docs / GSQ Apache-2.0 · Source：<a href="https://unsloth.ai/docs/models/muse-glimmer" rel="noopener" target="_blank">unsloth.ai ↗</a> · <a href="https://huggingface.co/ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF" rel="noopener" target="_blank">huggingface.co ↗</a></p>
+</details>
+</li>
+<li class="ss-band ss-ev-publisher">
+<div class="ss-top"><span class="ss-size">≥19 GB</span><span class="ss-badge">Large-tier lead</span></div>
+<div class="ss-win"><b>Unsloth UD-Q5_K_XL / Q8_0</b><span class="ss-gb">21.78 / 29.61 GB</span></div>
+<p class="ss-metric">10-domain Top-1: UD-Q5_K_XL 97.49% · Q8_0 98.60%</p>
+<details class="ss-more"><summary>Verdict, evidence & sources</summary>
+<p class="ss-verdict">For 19–22GB choose UD-Q5_K_XL; 26GB UD-Q6_K_XL; 30GB full-quality Q8_0.</p>
+<p class="ss-compare">Unsloth same-panel: UD-Q5_K_M (19.19GB) 96.96%, UD-Q5_K_XL (21.78GB) 97.49%, UD-Q6_K_XL (26.25GB) 98.33%, Q8_0 (29.61GB) 98.60%. GSQ-RCO tops out at 13.44GB with no same-size rival.</p>
+<p class="ss-src">Licence：Unsloth docs · Source：<a href="https://unsloth.ai/docs/models/muse-glimmer" rel="noopener" target="_blank">unsloth.ai ↗</a></p>
+</details>
+</li></ol>
+<p class="ss-mnote">GSQ-RCO sizes are card “Size” (including 2.69GB embeddings, excluding the 3.85GB mmproj); Unsloth sizes are card GB (also excluding mmproj). GSQ reports 3-task downstream retention while Unsloth reports 10-domain token Top-1; compare evidence strength at the same size, never subtract the percentages. Unsloth NVFP4 16.36GB is also QAT-path and needs Blackwell/vLLM, so it is not mixed into the GGUF size ranking.</p>
+</article>
+<article class="ss-card">
+<h3>Mistral 5 Nano 95B</h3>
+<p class="ss-headline">GSQ-RCO leads the whole 28–40GB range: 34GB IQ2_S reaches 98.7%, 40GB IQ3_S 99.9%; Unsloth 4-bit needs 53.4GB for 98.3%, so go to 58GB only for lossless.</p>
+<ol class="ss-bands"><li class="ss-band ss-ev-publisher">
+<div class="ss-top"><span class="ss-size">28–29 GB</span><span class="ss-badge">Best low tier (cross-panel)</span></div>
+<div class="ss-win"><b>GSQ-RCO IQ2_XXS</b><span class="ss-gb">28.14 GB (On GPU 26.51 + emb 1.61)</span></div>
+<p class="ss-metric">5-task retention 95.8% (vs release MXFP4 baseline 85.88)</p>
+<details class="ss-more"><summary>Verdict, evidence & sources</summary>
+<p class="ss-verdict">At 28GB pick GSQ IQ2_XXS: the only tier with a documented 5-task downstream retention (95.8%); Unsloth is 1.4GB smaller but reports only Top-1, weaker evidence.</p>
+<p class="ss-compare">GSQ IQ2_XXS 28.14GB: AIME25 93.33 / GPQA-D 88.89 / LCB v6 89.71 / TB2.1 82.02 / DeepSWE 57.52, mean 82.29 = 95.8% of the release MXFP4 baseline 85.88. Unsloth UD-IQ2_XXS 26.76GB reports 81.84% Top-1 and Magnitude IQ2_XXS 29.72GB 91.10% Top-1, different metrics not directly comparable.</p>
+<p class="ss-src">Licence：Mistral 5 Ecosystem Open-Weight License · Source：<a href="https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF" rel="noopener" target="_blank">huggingface.co ↗</a> · <a href="https://unsloth.ai/docs/models/mistral-5-nemochonk" rel="noopener" target="_blank">unsloth.ai ↗</a> · <a href="https://huggingface.co/magnitudedev/NemoChonk-Nano-95B-A7B-Preview-GGUF" rel="noopener" target="_blank">huggingface.co ↗</a></p>
+</details>
+</li>
+<li class="ss-band ss-ev-publisher">
+<div class="ss-top"><span class="ss-size">31–34 GB</span><span class="ss-badge">Range sweet spot</span></div>
+<div class="ss-win"><b>GSQ-RCO IQ2_S</b><span class="ss-gb">34.05 GB (On GPU 32.42 + emb 1.61)</span></div>
+<p class="ss-metric">5-task retention 98.7%</p>
+<details class="ss-more"><summary>Verdict, evidence & sources</summary>
+<p class="ss-verdict">The 34GB sweet spot: GSQ IQ2_S reaches 98.7% 5-task retention at 34.05GB; 31.09GB IQ2_XS drops 3.7pp, so either step up to IQ2_S or back to 28.14GB IQ2_XXS.</p>
+<p class="ss-compare">GSQ same-panel: IQ2_XS (31.09GB) 95.0%, IQ2_S (34.05GB) 98.7% (+3.7pp for +2.96GB, task mean 84.77); Unsloth UD-Q2_K_XL 38.33GB reports only 91.27% Top-1 (different metric).</p>
+<p class="ss-src">Licence：Mistral 5 Ecosystem Open-Weight License · Source：<a href="https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF" rel="noopener" target="_blank">huggingface.co ↗</a> · <a href="https://unsloth.ai/docs/models/mistral-5-nemochonk" rel="noopener" target="_blank">unsloth.ai ↗</a></p>
+</details>
+</li>
+<li class="ss-band ss-ev-publisher">
+<div class="ss-top"><span class="ss-size">37–40 GB</span><span class="ss-badge">Best under 40GB</span></div>
+<div class="ss-win"><b>GSQ-RCO IQ3_S</b><span class="ss-gb">39.97 GB (On GPU 38.34 + emb 1.61)</span></div>
+<p class="ss-metric">5-task retention 99.9% · TB2.1 87.64 vs 86.52 · DeepSWE 69.91 vs 70.80</p>
+<details class="ss-more"><summary>Verdict, evidence & sources</summary>
+<p class="ss-verdict">Under 40GB pick GSQ IQ3_S (39.97GB, 99.9% 5-task retention); to save 3GB take IQ3_XXS (37.01GB, 99.8%). Unsloth 4-bit needs 53.38GB for 98.3% and clearly trails at the same size.</p>
+<p class="ss-compare">GSQ IQ3_S (39.97GB) mean 85.76 = 99.9% of the release MXFP4 baseline 85.88; same-panel IQ3_XXS (37.01GB) 99.8%. vs Unsloth UD-Q4_K_XL (53.38GB) 98.28% Top-1 and Magnitude MXFP4 (58.54GB) 100% Top-1; metrics differ, yet GSQ reaches near-baseline at 40GB, 13–18GB smaller.</p>
+<p class="ss-src">Licence：Mistral 5 Ecosystem Open-Weight License · Source：<a href="https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF" rel="noopener" target="_blank">huggingface.co ↗</a> · <a href="https://unsloth.ai/docs/models/mistral-5-nemochonk" rel="noopener" target="_blank">unsloth.ai ↗</a> · <a href="https://huggingface.co/magnitudedev/NemoChonk-Nano-95B-A7B-Preview-GGUF" rel="noopener" target="_blank">huggingface.co ↗</a></p>
+</details>
+</li>
+<li class="ss-band ss-ev-publisher">
+<div class="ss-top"><span class="ss-size">≥53 GB</span><span class="ss-badge">Only for lossless</span></div>
+<div class="ss-win"><b>Magnitude MXFP4 / Unsloth UD-Q8_K_XL (lossless baseline)</b><span class="ss-gb">58.54 / 58.02 GB</span></div>
+<p class="ss-metric">Top-1 100% · Magnitude MXFP4 FKL0</p>
+<details class="ss-more"><summary>Verdict, evidence & sources</summary>
+<p class="ss-verdict">Go to 58GB only if bit-exact native MXFP4 is required; otherwise GSQ IQ3_S already reaches 99.9% at 39.97GB — 18GB more for the last 0.1pp.</p>
+<p class="ss-compare">Unsloth UD-Q8_K_XL (58.02GB) keeps native MXFP4 experts + BF16 elsewhere, 100% Top-1; Magnitude MXFP4 (58.54GB) is 100% Top-1 / FKL0 vs native MXFP4; Unsloth UD-Q4_K_XL (53.38GB) 98.28%.</p>
+<p class="ss-src">Licence：Mistral 5 Ecosystem Open-Weight License · Source：<a href="https://unsloth.ai/docs/models/mistral-5-nemochonk" rel="noopener" target="_blank">unsloth.ai ↗</a> · <a href="https://huggingface.co/magnitudedev/NemoChonk-Nano-95B-A7B-Preview-GGUF" rel="noopener" target="_blank">huggingface.co ↗</a></p>
+</details>
+</li></ol>
+<p class="ss-mnote">Nano’s GSQ retention is relative to the released MXFP4 weights (56.46GB, 5-task mean 85.88), not BF16; Unsloth reports Top-1 vs lossless UD-Q8_K_XL, Magnitude Top-1 vs native MXFP4. Never subtract across these panels; still, GSQ gives 95.8–99.9% downstream retention at 28–40GB, the strongest same-size evidence for this model.</p>
+</article></div>
+<p class="ss-method">Method: (1) Size = weight-file size (card “Size” or first weight shard; excludes shared n-gram, mmproj and MTP). GSQ sizes for Muse / Nano use the card’s “Size” including embeddings, with “On GPU” noted. (2) “Head-to-head” means the publisher compared two same-size tiers under one harness; when task sets differ we mark “cross-protocol” or “tied” and never subtract percentages directly. (3) This is the 2026-12-26 same-size addendum; the 67-tier composite scatter keeps its original scope.</p>
+<p class="ss-note">Licences: new sources cited here — QUASAR-QAT, Ora and ISTA-DASLab Muse GSQ — are Apache-2.0; ISTA-DASLab Nano GSQ and Magnitude use the Mistral 5 Ecosystem Open-Weight License. Per-source licences and boundaries are in the rights ledger.</p>
 </section>
 <section class="bw-minis" id="benchmarks">
 <div class="bw-minihead">
@@ -167,14 +422,14 @@
 <th>Quantization setting</th><th>Model</th><th>Organisation / panel</th><th class="num">Size (GB)</th><th class="num">Fidelity</th><th class="num">Estimated score</th><th class="num">Share of official</th><th>Source</th>
 </tr></thead><tbody id="pkRows"></tbody></table></div>
 <p class="bw-note"><b>Scope caveat</b>: Fidelity comes from each publisher's own panel, so protocols differ across models. Use it for direction only, never as an absolute score to cite; a share above 100% of official should be read as variance around parity, not as surpassing the original weights. Estimated scores are directional results stitched across protocols; official benchmarks and quantisation self-tests share no common task subset and are not citable measured scores.</p>
-<p class="bw-note">"Recommended tier" means the tier flagged as preferred within a model by the publisher or ledger (such as an ISTA recommendation, a publisher pick or a sweet spot), not an overall cross-model ranking. This site has not independently reproduced these scores; all are publisher self-tests or secondary processing of public data. Data checked: 2026-12-22.</p>
+<p class="bw-note">"Recommended tier" means the tier flagged as preferred within the 67-tier chart dataset by the publisher or ledger (such as an ISTA recommendation, a publisher pick or a sweet spot), used as the chart’s representative tier — not an overall cross-model ranking. For the latest same-size picks (including QUASAR-QAT / Ora / GSQ-RCO tiers not in the 67-tier scatter), see the same-size best-quantization section above. This site has not independently reproduced these scores; all are publisher self-tests or secondary processing of public data. Data checked: 2026-12-26.</p>
 </section>
 </div>
 </details>
 <section class="bw-card bw-about" id="about">
 <h2>About this matrix</h2>
-<p class="bw-sub">Filter quant tiers by size, quant family and bit width; see the 24-benchmark composite across 4 equally weighted use cases first, pick a purpose mini-composite below it, or switch to any single benchmark. Official score × Fidelity = estimated score.</p>
-<p class="bw-aboutmeta"><span class="bw-badge">5 models · 67 quant tiers · 24 benchmarks / 4 use cases · checked 2026-12-22</span><a class="bw-sib" href="/en/benchmark/">Benchmark column · 24 standalone pages →</a></p>
+<p class="bw-sub">Core purpose: find the highest-quality quantization at the same size for each flagship model. The same-size best-quantization cards above give the per-size picks across all 5 models (including newly checked QUASAR-QAT / Ora / GSQ-RCO sources, checked 2026-12-26). The interactive chart below then filters all 67 tiers by size, quant family and bit width, starting from the 24-benchmark composite across 4 equally weighted use cases, with purpose mini-composites and individual benchmarks one click away.</p>
+<p class="bw-aboutmeta"><span class="bw-badge">5 models · 67 quant tiers · 24 benchmarks / 4 use cases · same-size check 2026-12-26</span><a class="bw-sib" href="/en/benchmark/">Benchmark column · 24 standalone pages →</a></p>
 <div class="pk-method" id="method">
 <div class="pk-method-top"><span class="bw-formula">Estimated score (M, Q, T) = Official score (M, T) × Fidelity (Q) ÷ 100</span><span class="pk-method-tag">Composite = 4 use cases equal-weight (24 benchmarks)</span></div>
 <p class="pk-method-p"><b>Composite (use-case weighted)</b>: the 24 benchmarks are grouped by intended use into 4 use cases. Each benchmark is normalised so that the highest official score among all covered models = 100 (Elo is ratio-scaled for direction only); within each use case, reported benchmarks are averaged with equal weights, then the 4 use-case scores are averaged with equal weights. Coverage: Qwen4-35B-A3B 24/24, Qwen3.8-27B 21/24, Qwen3.8-Flash-Next 18/24, Muse Glimmer 1.5-30B 14/24, Mistral 5 Nano 95B 9/24 (86 official-score values in total, all from Qwen / Meta / Mistral official model cards). Blanks are never zero-filled; models below 24/24 are marked † and must be read with their coverage count, never compared directly against 24/24 models. The common-3 (TB / FC / Auto) composite stays comparable across all five models.</p>
@@ -183,7 +438,7 @@
 <details class="pk-details"><summary>Expand full method, scope caveats and sources</summary>
 <p class="pk-method-p">All official scores come from three official model cards (86 values in total): (1) Qwen's Qwen4-35B-A3B official card benchmark chart provides the shared-protocol 12 items for Qwen4 / Qwen3.8-Flash-Next / Qwen3.8-27B (36 values); (2) Meta's official model card provides 14 comparison-table values for Muse plus Qwen4 / 27B values for GDP.pdf, TBS 0.1, HLE-Diamond, MMMU-Pro, MLCR-AA, OSWorld v2.1, Agents’ Last Exam v1.1, VideoMME v2 and Omnilingual GAIA (uniform xhigh self-run in the same table; 29 values); (3) Mistral AI's official model card provides 9 main-table values for Nano plus shared-table values for Qwen4 / Flash-Next on GDP.pdf, TBS 0.1, HLE-Diamond, CritPt v2 Hard and both AA-Omniscience splits (21 values). Nine values that appeared only on third-party evaluation pages/mirrors were removed for licence compliance; blanks are never zero-filled. Fidelity comes from each publisher's measured downstream retention for its own quant tiers (source-published Recovery / task-mean retention, or task means converted relative to BF16 — no self-built multi-metric geometric means; Muse / Nano use Top-1 agreement, a different layer; Flash-Next's four Unsloth UD tiers use 12-benchmark average recovery, the same downstream-retention layer as ISTA's 3-task means but on a different task set). The two layers come from different evaluations, so the result is a directional estimate, not a measured score.</p>
 <p class="pk-method-p"><b>Source ledger &amp; copyright</b>: every official score and fidelity value links to its publisher, licence status, method layer and verification note — see the <a href="/en/benchmark/#ledger">Benchmark Column · Source ledger</a> and the <a href="/en/compliance/">Data Sources &amp; Copyright Ledger</a>. This site's original selection, methods and charts are CC BY 4.0; third-party data and marks are not relicensed by this site.</p>
-<p class="pk-method-p"><b>Scope caveat</b>: Fidelity comes from each publisher's own panel, so protocols differ across models. Use it for direction only, never as an absolute score to cite; a share above 100% of official should be read as variance around parity, not as surpassing the original weights. Estimated scores are directional results stitched across protocols; official benchmarks and quantisation self-tests share no common task subset and are not citable measured scores. This site has not independently reproduced these scores; all are publisher self-tests or secondary processing of public data. Data checked: 2026-12-22.</p>
+<p class="pk-method-p"><b>Scope caveat</b>: Fidelity comes from each publisher's own panel, so protocols differ across models. Use it for direction only, never as an absolute score to cite; a share above 100% of official should be read as variance around parity, not as surpassing the original weights. Estimated scores are directional results stitched across protocols; official benchmarks and quantisation self-tests share no common task subset and are not citable measured scores. This site has not independently reproduced these scores; all are publisher self-tests or secondary processing of public data. Data checked: 2026-12-26.</p>
 </details>
 </div>
 </section>

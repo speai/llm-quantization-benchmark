@@ -1,9 +1,9 @@
 {
   "schema": "rights-ledger/1.0",
-  "checked": "2026-12-22",
+  "checked": "2026-12-26",
   "scope": {
-    "zh": "quant.specul.com（GitHub: speai/local-llm-quantization-benchmark，docs/ 目录）全站展示的官方基准分、量化保真度数值、模型名称、基准名称、图表、文字与代码。",
-    "en": "All official benchmark scores, quantization-fidelity values, model and benchmark names, charts, text and code displayed on quant.specul.com (GitHub: speai/local-llm-quantization-benchmark, docs/)."
+    "zh": "quant.specul.com（GitHub: speai/local-llm-quantization-benchmark，docs/ 目录）全站展示的官方基准分、量化保真度数值、同尺寸最高质量量化对照数值、模型名称、基准名称、图表、文字与代码。",
+    "en": "All official benchmark scores, quantization-fidelity values, same-size best-quantization comparison values, model and benchmark names, charts, text and code displayed on quant.specul.com (GitHub: speai/local-llm-quantization-benchmark, docs/)."
   },
   "disclaimer": {
     "zh": "本台账是对公开来源、许可文本与使用边界的内部核查记录，不构成律师意见，也不承诺“零法律风险”。第三方许可文本可能更新，以原始权利方最新文本为准；如权利方提出异议，本站将核实后删除或替换相关内容。",
@@ -21,7 +21,9 @@
       "hyper.ai",
       "benchleader.com"
     ],
-    "residualRiskItems": 0
+    "residualRiskItems": 0,
+    "sameSizeBands": 22,
+    "sameSizeSources": 4
   },
   "officialScoreSources": [
     {
@@ -132,8 +134,8 @@
       "licenseStatus": "no-explicit-content-licence-found",
       "copyright": "© Unsloth AI（文档与图表）；各模型名称归原厂",
       "dataUsed": {
-        "zh": "44 个量化档的保真度百分比数值（单个标量）与量化档名称、体积 GB；面板包括 Qwen4 21 档、Muse 13 档、Nano 6 档、Flash-Next 4 档（UD-IQ1_S / IQ1_M / IQ2_XS / IQ3_XXS，12 项基准平均恢复率）。",
-        "en": "Fidelity percentage values (single scalars), tier names and GB sizes for 44 quant tiers: Qwen4 21, Muse 13, Nano 6 and Flash-Next 4 (UD-IQ1_S / IQ1_M / IQ2_XS / IQ3_XXS, 12-benchmark avg recovery)."
+        "zh": "44 个量化档的保真度百分比数值（单个标量）与量化档名称、体积 GB；面板包括 Qwen4 21 档、Muse 13 档、Nano 6 档、Flash-Next 4 档（UD-IQ1_S / IQ1_M / IQ2_XS / IQ3_XXS，12 项基准平均恢复率）。 另用于 2026-12-26「同尺寸最高质量量化」区（同尺寸对比证据，不改变 67 档主数据计数）。",
+        "en": "Fidelity percentage values (single scalars), tier names and GB sizes for 44 quant tiers: Qwen4 21, Muse 13, Nano 6 and Flash-Next 4 (UD-IQ1_S / IQ1_M / IQ2_XS / IQ3_XXS, 12-benchmark avg recovery). Also used in the 2026-12-26 same-size best-quantization section (same-size evidence only; does not change the 67-tier dataset count)."
       },
       "usageBasis": {
         "zh": "Unsloth 的开源代码包为 Apache-2.0 / AGPL-3.0 双许可，其 Hugging Face GGUF 仓库页为 Apache-2.0 或 Qwen Community License 1.0，但均未明确覆盖 unsloth.ai/docs 文档站文本。截至 2026-12-22 未检索到明确内容许可，亦未检索到明确禁止本站引用的条款。按站长确认口径，无明确许可不视为使用障碍、无需另行申请授权；只有存在明确许可且禁止使用的来源才移除。本站仅提取公开的单个事实测量值，独立重算与重绘图、未复制原表版式或大段文字，并注明来源链接。",
@@ -144,7 +146,7 @@
         "en": "No Unsloth table layout, images, prose or logo is copied, and no endorsement or partnership is implied. This source is not treated as a pending blocker; if an explicit prohibiting licence term appears or the rights holder objects, the 44 tiers will be removed/replaced after verification and composites and the unified reference updated."
       },
       "risk": "accepted-factual-citation",
-      "checked": "2026-12-22"
+      "checked": "2026-12-26"
     },
     {
       "id": "ista-daslab",
@@ -170,8 +172,8 @@
       "licenseStatus": "cleared",
       "copyright": "© 2026 ISTA-DASLab（仓库内容）；模型名称归原厂",
       "dataUsed": {
-        "zh": "15 个量化档的保真度数值：Qwen4 GSQ 取官方 Recovery 列；27B GSQ/UD 与 Flash GSQ 取发布方任务均分相对 BF16 的保持率；不再使用自建多指标几何平均。",
-        "en": "Fidelity values for 15 quant tiers: Qwen4 GSQ uses the official Recovery column; 27B GSQ/UD and Flash GSQ use publisher task-mean retention vs BF16; self-built multi-metric geometric means are no longer used."
+        "zh": "15 个量化档的保真度数值：Qwen4 GSQ 取官方 Recovery 列；27B GSQ/UD 与 Flash GSQ 取发布方任务均分相对 BF16 的保持率；不再使用自建多指标几何平均。 另用于 2026-12-26「同尺寸最高质量量化」区（同尺寸对比证据，不改变 67 档主数据计数）。",
+        "en": "Fidelity values for 15 quant tiers: Qwen4 GSQ uses the official Recovery column; 27B GSQ/UD and Flash GSQ use publisher task-mean retention vs BF16; self-built multi-metric geometric means are no longer used. Also used in the 2026-12-26 same-size best-quantization section (same-size evidence only; does not change the 67-tier dataset count)."
       },
       "usageBasis": {
         "zh": "Hugging Face 仓库标注 Apache-2.0；Apache-2.0 允许复制、改编与再分发，须保留版权与许可声明。本站引用事实数值并注明来源和计算口径。",
@@ -182,7 +184,7 @@
         "en": "Only values and methods are cited; no repository full text or images are copied. Model names are used nominatively and imply no ISTA-DASLab endorsement."
       },
       "risk": "cleared",
-      "checked": "2026-12-22"
+      "checked": "2026-12-26"
     },
     {
       "id": "karlex",
@@ -203,8 +205,8 @@
       "licenseStatus": "cleared",
       "copyright": "© 2026 KarLexAI（仓库内容）；模型名称归原厂",
       "dataUsed": {
-        "zh": "5 个 KLX 量化档的保真度数值：AIME / IFEval / MATH-500 三项均分 ÷ BF16 三项均分 96.2。",
-        "en": "Fidelity values for 5 KLX tiers: 3-task mean (AIME / IFEval / MATH-500) divided by the BF16 3-task mean 96.2."
+        "zh": "5 个 KLX 量化档的保真度数值：AIME / IFEval / MATH-500 三项均分 ÷ BF16 三项均分 96.2。 另用于 2026-12-26「同尺寸最高质量量化」区（同尺寸对比证据，不改变 67 档主数据计数）。",
+        "en": "Fidelity values for 5 KLX tiers: 3-task mean (AIME / IFEval / MATH-500) divided by the BF16 3-task mean 96.2. Also used in the 2026-12-26 same-size best-quantization section (same-size evidence only; does not change the 67-tier dataset count)."
       },
       "usageBasis": {
         "zh": "Hugging Face 仓库标注 Apache-2.0，允许复制、改编与再分发，须保留版权与许可声明；本站将其标为非主档参照并注明小样本局限。",
@@ -215,7 +217,7 @@
         "en": "Values and method cited only; no endorsement by the author or model publisher is implied."
       },
       "risk": "cleared",
-      "checked": "2026-12-22"
+      "checked": "2026-12-26"
     },
     {
       "id": "magnitude",
@@ -236,8 +238,8 @@
       "licenseStatus": "cleared-with-model-licence",
       "copyright": "© 2026 Magnitude（仓库内容）；Mistral / NemoChonk 名称与权重归 Mistral AI",
       "dataUsed": {
-        "zh": "3 个 Magnitude 量化档的 Top-1 保真度数值（相对原生 MXFP4 参考）。",
-        "en": "Top-1 fidelity values for 3 Magnitude tiers (vs the native MXFP4 reference)."
+        "zh": "3 个 Magnitude 量化档的 Top-1 保真度数值（相对原生 MXFP4 参考）。 另用于 2026-12-26「同尺寸最高质量量化」区（同尺寸对比证据，不改变 67 档主数据计数）。",
+        "en": "Top-1 fidelity values for 3 Magnitude tiers (vs the native MXFP4 reference). Also used in the 2026-12-26 same-size best-quantization section (same-size evidence only; does not change the 67-tier dataset count)."
       },
       "usageBasis": {
         "zh": "Hugging Face 仓库标注 Mistral 5 Ecosystem Open-Weight License（许可链接指向 Mistral 原仓库）；该许可允许复制、分发与改编，须保留声明。本站仅引用事实数值并注明与 Unsloth 面板参考基线不同、只判方向。",
@@ -248,7 +250,7 @@
         "en": "Values and method cited only; no full text or images copied, no endorsement implied."
       },
       "risk": "cleared-with-model-licence",
-      "checked": "2026-12-22"
+      "checked": "2026-12-26"
     }
   ],
   "models": [
@@ -412,5 +414,143 @@
   "corrections": {
     "channel": "GitHub Issues",
     "url": "https://github.com/speai/local-llm-quantization-benchmark/issues"
-  }
+  },
+  "sameSizeSources": [
+    {
+      "id": "quasar-qat",
+      "name": {
+        "zh": "QUASAR-QAT Qwen4-35B-A3B GGUF（同尺寸对比补充来源）",
+        "en": "QUASAR-QAT Qwen4-35B-A3B GGUF (same-size comparison source)"
+      },
+      "publisher": "QUASAR-QAT (Hugging Face)",
+      "urls": [
+        "https://huggingface.co/QUASAR-QAT/Qwen4-35B-A3B-GGUF"
+      ],
+      "url": "https://huggingface.co/QUASAR-QAT/Qwen4-35B-A3B-GGUF",
+      "tiers": 13,
+      "panels": [
+        "same-size addendum (Qwen4)"
+      ],
+      "licenseName": "Apache License 2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "licenseStatus": "cleared",
+      "risk": "cleared",
+      "checked": "2026-12-26",
+      "copyright": "© 2026 QUASAR-QAT（仓库内容）；Qwen 模型名称归 Qwen Team / Alibaba Group",
+      "dataUsed": {
+        "zh": "同尺寸区引用：13 个 QUASAR-QAT 量化档的 Size / On GPU、Wiki-512 / Wiki-2048 / Chat KLD、Chat top-1，以及与同尺寸 ISTA GSQ / Unsloth UD 档的成对 KLD / AIME25 / GPQA-D 对比数值（包括 Q4_K_M 21.54GB 与 Q6_K 30.61GB 等）。这些数值未并入 67 档综合散点主数据。",
+        "en": "Same-size section only: 13 QUASAR-QAT tiers’ Size / On GPU, Wiki-512 / Wiki-2048 / Chat KLD, Chat top-1, plus paired same-size comparisons against ISTA GSQ and Unsloth UD tiers (e.g. Q4_K_M 21.54GB and Q6_K 30.61GB). These values are not merged into the 67-tier composite scatter dataset."
+      },
+      "usageBasis": {
+        "zh": "Hugging Face 仓库标注 Apache-2.0，允许复制、分发、改编与再利用，须保留版权与许可声明；本站仅引用单个事实数值与同尺寸对比结论，按名义指代使用模型名称，不复制模型卡图片或全文。",
+        "en": "The Hugging Face repository declares Apache-2.0, permitting copying, distribution, adaptation and reuse with copyright and licence notices. The site cites individual factual values and same-size comparisons only, uses model names nominatively, and copies neither model-card images nor full text."
+      },
+      "boundaries": {
+        "zh": "仅作客观同尺寸对比，不暗示 QUASAR-QAT 对本站的背书；数据以原仓库最新版本为准，如权利方提出异议将核实后删除或替换。",
+        "en": "Used for objective same-size comparison only, with no endorsement implied. The source repository’s current version prevails; on objection we will verify and remove or replace."
+      }
+    },
+    {
+      "id": "oracomputing",
+      "name": {
+        "zh": "Ora Qwen4-35B-A3B GGUF（同尺寸对比补充来源）",
+        "en": "Ora Qwen4-35B-A3B GGUF (same-size comparison source)"
+      },
+      "publisher": "oracomputing (Hugging Face)",
+      "urls": [
+        "https://huggingface.co/oracomputing/Qwen4-35B-A3B-Ora-GGUF"
+      ],
+      "url": "https://huggingface.co/oracomputing/Qwen4-35B-A3B-Ora-GGUF",
+      "tiers": 2,
+      "panels": [
+        "same-size addendum (Qwen4)"
+      ],
+      "licenseName": "Apache License 2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "licenseStatus": "cleared",
+      "risk": "cleared",
+      "checked": "2026-12-26",
+      "copyright": "© 2026 oracomputing（仓库内容）；Qwen 模型名称归 Qwen Team / Alibaba Group",
+      "dataUsed": {
+        "zh": "同尺寸区引用：2.6bpw（11.87GB）与 3.5bpw（15.49GB）两档的 5 基准平均保持率（97.9% / 99.7%），以及与同尺寸 Unsloth UD-IQ2_XXS / ISTA GSQ IQ3_XXS 的成对 5 基准分数。这些数值未并入 67 档综合散点主数据。",
+        "en": "Same-size section only: 5-benchmark mean retention for 2.6bpw (11.87GB, 97.9%) and 3.5bpw (15.49GB, 99.7%), with paired 5-benchmark scores against same-size Unsloth UD-IQ2_XXS and ISTA GSQ IQ3_XXS. These values are not merged into the 67-tier composite scatter dataset."
+      },
+      "usageBasis": {
+        "zh": "Hugging Face 仓库标注 Apache-2.0（继承自基座模型），允许复制、分发、改编与再利用，须保留版权与许可声明；本站仅引用单个事实数值与同尺寸对比结论，不复制模型卡图片或全文。",
+        "en": "The Hugging Face repository declares Apache-2.0 (inherited from the base model), permitting copying, distribution, adaptation and reuse with notices. The site cites individual factual values and same-size comparisons only and copies neither images nor full text."
+      },
+      "boundaries": {
+        "zh": "仅作客观同尺寸对比，不暗示 Ora 对本站的背书；数据以原仓库最新版本为准，如权利方提出异议将核实后删除或替换。",
+        "en": "Used for objective same-size comparison only, with no endorsement implied. The source repository’s current version prevails; on objection we will verify and remove or replace."
+      }
+    },
+    {
+      "id": "ista-daslab-muse-samesize",
+      "name": {
+        "zh": "ISTA-DASLab Muse Glimmer 1.5-30B GSQ-RCO GGUF（同尺寸补充）",
+        "en": "ISTA-DASLab Muse Glimmer 1.5-30B GSQ-RCO GGUF (same-size addendum)"
+      },
+      "publisher": "ISTA-DASLab",
+      "urls": [
+        "https://huggingface.co/ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF"
+      ],
+      "url": "https://huggingface.co/ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF",
+      "tiers": 4,
+      "panels": [
+        "same-size addendum (Muse)"
+      ],
+      "licenseName": "Apache License 2.0",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "licenseStatus": "cleared",
+      "risk": "cleared",
+      "checked": "2026-12-26",
+      "copyright": "© 2026 ISTA-DASLab（仓库内容）；Muse / Meta 模型名称归 Meta",
+      "dataUsed": {
+        "zh": "同尺寸区引用：Muse GSQ-RCO 4 档（IQ2_XS 10.99GB、IQ2_S 11.81GB、IQ3_XXS 12.63GB、IQ3_S 13.44GB）的 Size / On GPU、AIME25 / GPQA-D / LCB v6 任务均分与官方 Recovery、单次 DeepSWE 1.1 参考。这些数值未并入 67 档综合散点主数据。",
+        "en": "Same-size section only: Muse GSQ-RCO 4 tiers (IQ2_XS 10.99GB, IQ2_S 11.81GB, IQ3_XXS 12.63GB, IQ3_S 13.44GB) Size / On GPU, AIME25 / GPQA-D / LCB v6 task means and official Recovery, plus single-run DeepSWE 1.1 for reference. These values are not merged into the 67-tier composite scatter dataset."
+      },
+      "usageBasis": {
+        "zh": "Hugging Face 仓库标注 Apache-2.0，允许复制、分发、改编与再利用，须保留版权与许可声明；本站仅引用单个事实数值、口径说明与同尺寸结论，不复制模型卡图片或全文。",
+        "en": "The Hugging Face repository declares Apache-2.0, permitting copying, distribution, adaptation and reuse with notices. The site cites individual factual values, methodology notes and same-size conclusions only and copies neither images nor full text."
+      },
+      "boundaries": {
+        "zh": "仅作客观同尺寸对比，不暗示 ISTA-DASLab 对本站的背书；卡片自警单次 DeepSWE 噪声大，本站已按原卡说明不把它混入任务均分。",
+        "en": "Used for objective same-size comparison only, with no endorsement implied. The card warns single-run DeepSWE is noisy; the site follows the card and does not mix it into task means."
+      }
+    },
+    {
+      "id": "ista-daslab-nano-samesize",
+      "name": {
+        "zh": "ISTA-DASLab NemoChonk Nano 95B GSQ-RCO GGUF（同尺寸补充）",
+        "en": "ISTA-DASLab NemoChonk Nano 95B GSQ-RCO GGUF (same-size addendum)"
+      },
+      "publisher": "ISTA-DASLab",
+      "urls": [
+        "https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF"
+      ],
+      "url": "https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF",
+      "tiers": 5,
+      "panels": [
+        "same-size addendum (Nano)"
+      ],
+      "licenseName": "Mistral 5 Ecosystem Open-Weight License",
+      "licenseUrl": "https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF/blob/main/LICENSE.md",
+      "licenseStatus": "cleared-with-model-licence",
+      "risk": "cleared-with-model-licence",
+      "checked": "2026-12-26",
+      "copyright": "© 2026 ISTA-DASLab（仓库内容）；NemoChonk / Mistral 模型名称与权重归 Mistral AI",
+      "dataUsed": {
+        "zh": "同尺寸区引用：Nano GSQ-RCO 5 档（IQ2_XXS 28.14GB 到 IQ3_S 39.97GB）的 Size / On GPU / Embedding、AIME25 / GPQA-D / LCB v6 / TB 2.1 / DeepSWE 1.1 任务均分与相对发布时 MXFP4 基线的官方 Recovery。这些数值未并入 67 档综合散点主数据。",
+        "en": "Same-size section only: Nano GSQ-RCO 5 tiers (IQ2_XXS 28.14GB to IQ3_S 39.97GB) Size / On GPU / Embedding, AIME25 / GPQA-D / LCB v6 / TB 2.1 / DeepSWE 1.1 task means and official Recovery vs the release MXFP4 baseline. These values are not merged into the 67-tier composite scatter dataset."
+      },
+      "usageBasis": {
+        "zh": "Hugging Face 仓库与其基础模型同许可（Mistral 5 Ecosystem Open-Weight License），允许在遵守该模型许可及署名条件的前提下使用、复制与再分发；本站仅作事实性对比，不提供模型权重或服务，不暗示 Mistral AI 或 ISTA-DASLab 的背书。",
+        "en": "The Hugging Face repository carries the base model’s Mistral 5 Ecosystem Open-Weight License, permitting use, copying and redistribution subject to that licence and attribution; the site only compares facts, serves no weights or model service, and implies no endorsement by Mistral AI or ISTA-DASLab."
+      },
+      "boundaries": {
+        "zh": "如 Mistral 5 模型许可条款更新或权利方提出异议，本站将复核并删除或替换该补充数据；模型许可的商用/规模条件由模型使用者自行遵守。",
+        "en": "If the Mistral 5 licence changes or a rights holder objects, we will review and remove or replace this addendum; users of the model remain responsible for the licence’s commercial/scale conditions."
+      }
+    }
+  ]
 }

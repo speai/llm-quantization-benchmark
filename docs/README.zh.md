@@ -2,17 +2,26 @@
 
 # LLM Quantization Benchmark
 
-**官方原权重分 × 量化保真度 = 估算分 · 5 模型 / 67 个量化档 / 24 项基准 / 4 类使用场景**
+**在每个主打模型的相同体积下找最高质量量化 · 官方原权重分 × 量化保真度 = 估算分 · 5 模型 / 67 个量化档 / 24 项基准 / 4 类使用场景**
 
-[![Live site](https://img.shields.io/badge/Live%20site-quant.specul.com-4c6ef5?style=flat-square)](https://quant.specul.com/) [![Benchmark pages](https://img.shields.io/badge/Benchmark%20pages-24%20pages-0ca678?style=flat-square)](https://quant.specul.com/benchmark/) [![Source ledger](https://img.shields.io/badge/Source%20ledger-checked%202026.12.22-e8590c?style=flat-square)](https://quant.specul.com/benchmark/#ledger) [![Models](https://img.shields.io/badge/Models-5-1c7ed6?style=flat-square)](#lead-chart) [![Quant tiers](https://img.shields.io/badge/Quant%20tiers-67-7048e8?style=flat-square)](#size-composite) [![Data](https://img.shields.io/badge/Data-Original%20CC%20BY%204.0-868e96?style=flat-square)](LICENSE-DATA.md)
+[![Live site](https://img.shields.io/badge/Live%20site-quant.specul.com-4c6ef5?style=flat-square)](https://quant.specul.com/) [![Benchmark pages](https://img.shields.io/badge/Benchmark%20pages-24%20pages-0ca678?style=flat-square)](https://quant.specul.com/benchmark/) [![Source ledger](https://img.shields.io/badge/Source%20ledger-checked%202026.12.26-e8590c?style=flat-square)](https://quant.specul.com/benchmark/#ledger) [![同尺寸档位](https://img.shields.io/badge/%E5%90%8C%E5%B0%BA%E5%AF%B8%E6%A1%A3%E4%BD%8D-22-0ca678?style=flat-square)](#same-size) [![Models](https://img.shields.io/badge/Models-5-1c7ed6?style=flat-square)](#lead-chart) [![Quant tiers](https://img.shields.io/badge/Quant%20tiers-67-7048e8?style=flat-square)](#size-composite) [![Data](https://img.shields.io/badge/Data-Original%20CC%20BY%204.0-868e96?style=flat-square)](LICENSE-DATA.md)
 
 [English](../README.md) · 简体中文 · [在线站](https://quant.specul.com/) · [英文站](https://quant.specul.com/en/) · [基准专栏](https://quant.specul.com/benchmark/) · [来源台账](https://quant.specul.com/benchmark/#ledger) · [版权台账](https://quant.specul.com/compliance/) · [GitHub](https://github.com/speai/local-llm-quantization-benchmark)
 
 </div>
 
-`GGUF` `量化` `量化基准` `llm-quantization-benchmark` `llm-quant-benchmarks` `本地部署` `模型选型` `保真度` `Qwen4` `Muse-Glimmer` `Mistral-5`
+`GGUF` `量化` `量化基准` `同尺寸最优量化` `llm-quantization-benchmark` `llm-quant-benchmarks` `本地部署` `模型选型` `保真度` `Qwen4` `Muse-Glimmer` `Mistral-5`
 
 ---
+
+<a id="same-size"></a>
+## 同尺寸最高质量量化
+
+<p align="center">
+<a href="https://quant.specul.com/#same-size"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/same-size-dark.png"><source media="(prefers-color-scheme: light)" srcset="assets/same-size.png"><img src="assets/same-size.png" alt="5 个主打模型、22 个尺寸带的同尺寸最高质量量化首选" width="100%"></picture></a>
+</p>
+
+读图：先锁定体积档位，再看该档首选与证据类型（绿 = 同协议头对头；橙 = 跨口径 / 并列候选；蓝 = 发布方面板 / QAT 路线）；跨口径只列并列或参考，不直接相减。点击图片进入[在线站看完整证据、对比与来源](https://quant.specul.com/#same-size)。
 
 <a id="lead-chart"></a>
 ## 首图 · 5 模型 × 24 项基准综合总览
@@ -155,7 +164,7 @@
 
 - **[在线交互首页](https://quant.specul.com/)** — 切换基准任务 / 模型，4D 筛选并锁定任意量化档。
 - **[基准专栏](https://quant.specul.com/benchmark/)** — 24 项独立页、显存矩阵、机构共同性与[来源台账](https://quant.specul.com/benchmark/#ledger)。
-- **[数据来源与核验](https://quant.specul.com/benchmark/#ledger)** — 每个官方分与保真度面板逐条对应发布方 URL；核验日 2026-12-22；含 11 条差异记录。
+- **[数据来源与核验](https://quant.specul.com/benchmark/#ledger)** — 每个官方分与保真度面板逐条对应发布方 URL；核验日 2026-12-26；含 11 条差异记录。
 - **[数据来源、许可与版权台账](https://quant.specul.com/compliance/)** — 逐来源许可、版权声明、使用边界与风险登记；官方分全部来自 Qwen / Meta / Mistral 官方模型卡（86 个值），已移除 9 个仅见第三方页面的数值。
 - **[原始数据](data/matrix4d.json)** · [版权台账 JSON](data/rights-ledger.json) · [构建脚本](tools/) · [数据许可](LICENSE-DATA.md) · [代码许可](LICENSE)。
 
@@ -170,4 +179,4 @@
 
 Qwen4-35B-A3B · Qwen3.8-Flash-Next · Qwen3.8-27B · Muse Glimmer 1.5-30B · Mistral 5 Nano 95B
 
-数据核验 **2026-12-22** · 本仓接续 [lifeidle/llm-quant-benchmarks](https://github.com/lifeidle/llm-quant-benchmarks)（同一作者）；自 2026-12-22 起，模型、基准、量化档与来源台账均在本仓更新。
+数据核验 **2026-12-26** · 本仓接续 [lifeidle/llm-quant-benchmarks](https://github.com/lifeidle/llm-quant-benchmarks)（同一作者）；自 2026-12-26 起，模型、基准、量化档与来源台账均在本仓更新。

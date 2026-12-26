@@ -53,6 +53,7 @@ const T = {
       `${L.summary.tiers} 个量化档 / ${L.summary.tierPanels} 个面板`,
       `清除 ${L.summary.removedCells} 个受限数值`,
       `${L.summary.residualRiskItems} 项待确认阻塞`,
+      `${L.summary.sameSizeSources || 0} 个同尺寸补充来源`,
     ],
     noticeH: '先看结论：改了什么、边界在哪里',
     noticeBody: [
@@ -60,7 +61,8 @@ const T = {
       '官方模型卡许可已逐个修正：Qwen4-35B-A3B、Qwen3.8-27B、Muse Glimmer 1.5 为 Apache-2.0；Qwen3.8-Flash-Next 为 Qwen Community License 1.0（此前误记为 Apache-2.0）；Mistral 5 Nano 为 Mistral 5 Ecosystem Open-Weight License。本站仅引用单个事实数值与基准名称，不复制模型卡全文或图片。',
       '许可分层：本站原创的基准选择与分组、归一化与综合分算法、原创中英文说明与图表视觉设计按 CC BY 4.0 提供；build 脚本、模板、JS 与样式表按 MIT 提供。第三方原始分数、保真度数值、模型名称与商标、基准名称不因本站声明而被再许可；复用者须同时遵守原权利方许可。',
       `Unsloth 文档站 ${UNS_TIERS} 个量化档的保真度数值未检索到明确内容许可，亦未检索到明确禁止本站引用的条款。按确认口径：无明确许可不视为使用障碍、无需另行申请授权，只有存在明确许可且禁止使用的来源才移除。本站只提取公开的单个事实数值并独立重算制图，已署名并链接原站；如出现明确禁止条款或权利方提出异议，核实后删除或替换并同步重算综合分。`,
-      '数据准确性复核（2026-12-22）：逐项回查源站后，将 27B GSQ/UD、KarLex KLX、Flash GSQ 的自建几何平均改为源站 Recovery / 任务均分保持率；Flash-Next 的 Unsloth 面板由 token Top-1 单档改为官方对比图 12 项平均恢复率 4 档，统一对照档中 Flash-Next 改取 UD-IQ2_XS；总览 SVG 残留的“Artificial Analysis 评测页”来源脚注已删除。',
+      '数据准确性复核（2026-12-26）：逐项回查源站后，将 27B GSQ/UD、KarLex KLX、Flash GSQ 的自建几何平均改为源站 Recovery / 任务均分保持率；Flash-Next 的 Unsloth 面板由 token Top-1 单档改为官方对比图 12 项平均恢复率 4 档，统一对照档中 Flash-Next 改取 UD-IQ2_XS；总览 SVG 残留的“Artificial Analysis 评测页”来源脚注已删除。',
+      '同尺寸最高质量量化补充核验（2026-12-26）：新增 QUASAR-QAT、Ora、ISTA-DASLab Muse GSQ-RCO 与 ISTA-DASLab Nano GSQ-RCO 共 4 个补充来源，覆盖 5 个主打模型 22 个尺寸带的同尺寸首选；新档只进入首页/README 的同尺寸对照区，不并入 67 档综合散点主数据，原 67 档口径与统计保持不变。新增来源许可：QUASAR-QAT / Ora / ISTA Muse GSQ 为 Apache-2.0；ISTA Nano GSQ 随基础模型采用 Mistral 5 Ecosystem Open-Weight License。',
       '本台账不构成律师意见，不承诺“零法律风险”。如发现来源或署名错误，请通过 GitHub Issues 联系更正。',
     ],
     linkRow: '完整文本：LICENSE-DATA.md · LICENSE · rights-ledger.json · 差异与核验记录',
@@ -68,15 +70,17 @@ const T = {
     thOfficial: '<tr><th>来源 / 发布方</th><th>许可与条款</th><th>版权声明</th><th>用于哪些数据</th><th>使用依据与边界</th></tr>',
     secFidelity: `② 量化保真度来源与许可（${L.summary.tiers} 档 / ${L.summary.tierPanels} 个面板）`,
     thFidelity: '<tr><th>来源 / 发布方</th><th>档数 / 面板</th><th>许可与条款</th><th>版权声明</th><th>用于哪些数据</th><th>使用依据与边界</th></tr>',
-    secModels: '③ 收录模型、权重许可与商标说明',
+    secSameSize: `③ 同尺寸最高质量量化补充来源（${L.summary.sameSizeBands || 0} 个尺寸带，不计入 67 档主数据）`,
+    thSameSize: '<tr><th>来源 / 发布方</th><th>档数 / 面板</th><th>许可与条款</th><th>版权声明</th><th>用于哪些数据</th><th>使用依据与边界</th></tr>',
+    secModels: '④ 收录模型、权重许可与商标说明',
     thModels: '<tr><th>模型</th><th>开发者</th><th>权重许可</th><th>版权声明</th><th>官方来源</th><th>商标与名义使用</th></tr>',
-    secOriginal: '④ 本站原创内容与许可边界',
+    secOriginal: '⑤ 本站原创内容与许可边界',
     codeScope: '代码许可（MIT）',
     contentScope: '原创内容许可（CC BY 4.0）',
     exclusions: '不包含 / 不再许可',
     brand: '品牌资产',
     benchNames: '基准名称与定义',
-    secRisk: '⑤ 风险登记与处置',
+    secRisk: '⑥ 风险登记与处置',
     thRisk: '<tr><th>编号</th><th>事项</th><th>状态</th><th>已采取措施</th><th>剩余风险 / 后续</th></tr>',
     contact: '更正与联系：通过 GitHub Issues 提交来源、署名或删除请求',
     checked: '核验日',
@@ -100,6 +104,7 @@ const T = {
       `${L.summary.tiers} quant tiers / ${L.summary.tierPanels} panels`,
       `${L.summary.removedCells} restricted values removed`,
       `${L.summary.residualRiskItems} pending blockers`,
+      `${L.summary.sameSizeSources || 0} same-size addendum sources`,
     ],
     noticeH: 'Bottom line: what changed and where the boundary is',
     noticeBody: [
@@ -107,7 +112,8 @@ const T = {
       'Model-card licences corrected one by one: Qwen4-35B-A3B, Qwen3.8-27B and Muse Glimmer 1.5 are Apache-2.0; Qwen3.8-Flash-Next is under the Qwen Community License 1.0 (previously mislabelled Apache-2.0); Mistral 5 Nano is under the Mistral 5 Ecosystem Open-Weight License. This site quotes individual factual values and benchmark names only, not full model cards or images.',
       'Layered licensing: this site’s original benchmark selection/grouping, normalisation and composite algorithm, original Chinese/English copy and chart visual design are CC BY 4.0; build scripts, templates, JS and stylesheets are MIT. Third-party raw scores, fidelity values, model names/trademarks and benchmark names are not relicensed by this site’s statement; reusers must also follow the original rights holders’ licences.',
       `${UNS_TIERS} quant-tier fidelity values come from Unsloth’s documentation site, where no explicit content licence was found, nor any clause prohibiting this site’s citation. Per the confirmed policy: absence of an explicit licence is not treated as a usage barrier and no separate permission is sought; only sources with an explicit licence that prohibits use are removed. This site extracts only individual public factual values, recomputes and charts them independently, with attribution and links; if an explicit prohibition or rights-holder objection appears, the affected tiers will be removed or replaced after verification and composites recalculated.`,
-      'Data-accuracy recheck (2026-12-22): after rechecking every source, self-built geometric means in 27B GSQ/UD, KarLex KLX and Flash GSQ were replaced with source-published Recovery / task-mean retention; the Flash-Next Unsloth panel was changed from the single token Top-1 tier to four tiers of the official chart’s 12-benchmark average recovery, and Flash-Next’s unified reference tier became UD-IQ2_XS; the stale “Artificial Analysis evaluations” source footnote in the overview SVG was removed.',
+      'Data-accuracy recheck (2026-12-26): after rechecking every source, self-built geometric means in 27B GSQ/UD, KarLex KLX and Flash GSQ were replaced with source-published Recovery / task-mean retention; the Flash-Next Unsloth panel was changed from the single token Top-1 tier to four tiers of the official chart’s 12-benchmark average recovery, and Flash-Next’s unified reference tier became UD-IQ2_XS; the stale “Artificial Analysis evaluations” source footnote in the overview SVG was removed.',
+      'Same-size best-quantization addendum (2026-12-26): added 4 addendum sources — QUASAR-QAT, Ora, ISTA-DASLab Muse GSQ-RCO and ISTA-DASLab Nano GSQ-RCO — covering 22 size bands across the 5 flagship models. New tiers appear only in the home/README same-size comparison section and are not merged into the 67-tier composite scatter; the 67-tier scope and counts are unchanged. New-source licences: QUASAR-QAT, Ora and ISTA Muse GSQ are Apache-2.0; ISTA Nano GSQ follows the base model under the Mistral 5 Ecosystem Open-Weight License.',
       'This ledger is not legal advice and does not promise “zero legal risk”. If you spot a source or attribution error, please contact us via GitHub Issues.',
     ],
     linkRow: 'Full texts: LICENSE-DATA.md · LICENSE · rights-ledger.json · verification log',
@@ -115,15 +121,17 @@ const T = {
     thOfficial: '<tr><th>Source / publisher</th><th>Licence & terms</th><th>Copyright notice</th><th>Data used</th><th>Usage basis & boundaries</th></tr>',
     secFidelity: `② Quantization-fidelity sources and licences (${L.summary.tiers} tiers / ${L.summary.tierPanels} panels)`,
     thFidelity: '<tr><th>Source / publisher</th><th>Tiers / panels</th><th>Licence & terms</th><th>Copyright notice</th><th>Data used</th><th>Usage basis & boundaries</th></tr>',
-    secModels: '③ Models, weight licences and trademark notes',
+    secSameSize: `③ Same-size best-quantization addendum sources (${L.summary.sameSizeBands || 0} size bands; not part of the 67-tier main data)`, 
+    thSameSize: '<tr><th>Source / publisher</th><th>Tiers / panels</th><th>Licence & terms</th><th>Copyright notice</th><th>Data used</th><th>Usage basis & boundaries</th></tr>',
+    secModels: '④ Models, weight licences and trademark notes',
     thModels: '<tr><th>Model</th><th>Developer</th><th>Weight licence</th><th>Copyright notice</th><th>Official source</th><th>Trademark & nominative use</th></tr>',
-    secOriginal: '④ Original work and licence boundaries',
+    secOriginal: '⑤ Original work and licence boundaries',
     codeScope: 'Code licence (MIT)',
     contentScope: 'Original-content licence (CC BY 4.0)',
     exclusions: 'Excluded / not relicensed',
     brand: 'Brand assets',
     benchNames: 'Benchmark names & definitions',
-    secRisk: '⑤ Risk register and actions',
+    secRisk: '⑥ Risk register and actions',
     thRisk: '<tr><th>ID</th><th>Item</th><th>Status</th><th>Action taken</th><th>Residual risk / next step</th></tr>',
     contact: 'Corrections & contact: file source, attribution or removal requests via GitHub Issues',
     checked: 'Checked',
@@ -198,6 +206,15 @@ for (const lang of ['zh', 'en']) {
 <td class="lab-tiny bw-wrapcell"><b>${esc(o.usageBasis[lang])}</b><br>${esc(o.boundaries[lang])}</td>
 </tr>`).join('');
 
+  const sameRows = (L.sameSizeSources || []).map((o) => `<tr>
+<td>${sourceCell(o, lang)}</td>
+<td class="num">${o.tiers}<div class="lab-tiny">${esc(o.panels.join(' · '))}</div></td>
+<td>${licenceCell(o, lang)}</td>
+<td class="lab-tiny bw-wrapcell">${esc(o.copyright)}</td>
+<td class="lab-tiny bw-wrapcell">${esc(o.dataUsed[lang])}</td>
+<td class="lab-tiny bw-wrapcell"><b>${esc(o.usageBasis[lang])}</b><br>${esc(o.boundaries[lang])}</td>
+</tr>`).join('');
+
   const modelRows = L.models.map((m) => `<tr>
 <td><b>${esc(m.name)}</b></td>
 <td>${esc(m.developer)}</td>
@@ -229,7 +246,7 @@ for (const lang of ['zh', 'en']) {
 .cp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8em;margin-top:.7em}
 table.cp-tbl{min-width:1060px;table-layout:fixed}
 table.cp-tbl td,table.cp-tbl th{vertical-align:top}
-table.cp-tbl td a{overflow-wrap:anywhere;word-break:break-word}
+table.cp-tbl td a{overflow-wrap:anywhere;word-break:break-word;white-space:normal}
 table.cp-tbl td:nth-child(1){min-width:170px}
 .cp-box{border:1px solid var(--line);border-radius:10px;padding:.8em .95em;background:var(--plot-bg)}
 .cp-box b{display:block;font-size:.92em;margin-bottom:.3em}
@@ -243,6 +260,7 @@ table.cp-tbl td:nth-child(1){min-width:170px}
 <a class="bw-btn bw-btn-main" href="/${en ? 'en/' : ''}benchmark/">${t.openHub}</a>
 <a class="bw-btn" href="#official">${en ? 'Official-score sources' : '官方分来源'}</a>
 <a class="bw-btn" href="#fidelity">${en ? 'Fidelity sources' : '保真度来源'}</a>
+<a class="bw-btn" href="#same-size">${en ? 'Same-size addendum' : '同尺寸补充来源'}</a>
 <a class="bw-btn" href="#models">${en ? 'Models & marks' : '模型与商标'}</a>
 <a class="bw-btn" href="#original">${en ? 'Original work' : '原创内容'}</a>
 <a class="bw-btn" href="#risk">${en ? 'Risk register' : '风险登记'}</a>
@@ -265,6 +283,12 @@ ${t.noticeBody.map((p) => `<p class="bw-sub" style="margin:.65em 0 0">${esc(p)}<
 <h2>${t.secFidelity}</h2>
 <p class="bw-scrollhint">${en ? '← Swipe left or right to view the full table →' : '← 左右滑动查看完整表格 →'}</p>
 <div class="bw-tblwrap"><table class="bw-tbl bw-ledger cp-tbl"><colgroup><col style="width:160px"><col style="width:105px"><col style="width:150px"><col style="width:130px"><col style="width:215px"><col style="width:300px"></colgroup><thead>${t.thFidelity}</thead><tbody>${fidRows}</tbody></table></div>
+</section>
+
+<section class="bw-card" id="same-size">
+<h2>${t.secSameSize}</h2>
+<p class="bw-scrollhint">${en ? '← Swipe left or right to view the full table →' : '← 左右滑动查看完整表格 →'}</p>
+<div class="bw-tblwrap"><table class="bw-tbl bw-ledger cp-tbl"><colgroup><col style="width:160px"><col style="width:105px"><col style="width:150px"><col style="width:130px"><col style="width:215px"><col style="width:300px"></colgroup><thead>${t.thSameSize}</thead><tbody>${sameRows}</tbody></table></div>
 </section>
 
 <section class="bw-card" id="models">
@@ -295,4 +319,4 @@ ${t.noticeBody.map((p) => `<p class="bw-sub" style="margin:.65em 0 0">${esc(p)}<
   const html = page(lang, { rel: en ? 'en/index.html' : 'index.html', title: t.title, desc: t.desc, main });
   write(en ? 'en/compliance/index.html' : 'compliance/index.html', html);
 }
-console.log(`compliance pages built: zh + en · ${L.officialScoreSources.length} official sources · ${L.fidelitySources.length} fidelity sources · ${L.models.length} models · ${L.riskRegister.length} risks`);
+console.log(`compliance pages built: zh + en · ${L.officialScoreSources.length} official sources · ${L.fidelitySources.length} fidelity sources · ${(L.sameSizeSources || []).length} same-size sources · ${L.models.length} models · ${L.riskRegister.length} risks`);

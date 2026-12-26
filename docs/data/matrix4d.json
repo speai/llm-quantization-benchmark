@@ -7,9 +7,9 @@
   "site": "https://quant.specul.com/",
   "repo": "https://github.com/speai/local-llm-quantization-benchmark",
   "upstream": "https://models.specul.com/benchmark/",
-  "dataChecked": "2026-12-22",
-  "pageUpdated": "2026-12-22",
-  "generated": "2026-12-22",
+  "dataChecked": "2026-12-26",
+  "pageUpdated": "2026-12-26",
+  "generated": "2026-12-26",
   "license": {
     "code": "MIT",
     "data": "CC BY 4.0"
@@ -3072,9 +3072,9 @@
       }
     }
   },
-  "sourceVerified": "2026-12-22",
+  "sourceVerified": "2026-12-26",
   "verification": {
-    "date": "2026-12-22",
+    "date": "2026-12-26",
     "summary": {
       "zh": "官方原分共 86 个数值（5 模型 × 24 项中已公布项），全部取自三份官方模型卡：Qwen4-35B-A3B（Qwen 官方，Apache-2.0，含三款 Qwen 模型基准图）、Muse Glimmer 1.5（Meta 官方，Apache-2.0）、Mistral 5 Nano（Mistral AI 官方，Mistral 5 Ecosystem Open-Weight License）。原仅在 Artificial Analysis 评测页或镜像出现的 9 个数值已移除，不再直接转载 AA 页面数据；Qwen 三款与 Muse 的原始基准记录见各模型卡。保真度 67 档来自 10 个发布方面板，其中 44 档为 Unsloth 文档公开的单个数值（事实数据引用，未检索到明确内容许可或禁止性条款；按无明确许可不视为障碍的口径处理，无需单独授权），23 档来自 Apache-2.0 / Mistral 5 许可的 HF 仓库表。本轮逐项复核源站后统一保真度口径：Qwen4 GSQ 改用官方 Recovery；27B GSQ/UD 与 KLX、Flash GSQ 改用任务均分相对 BF16 的保持率；Flash-Next 的 UD 面板改用 Unsloth 对比图 12 项基准平均恢复率 4 档（替换 token Top-1 的 UD-Q2_K_XL 单档）。全部来源链接均于 2026-12-22 核对；核验只保证转录与口径标注一致，不代表本站独立复现。",
       "en": "86 official-score values (published cells across 5 models × 24 benchmarks) are all taken from three official model cards: Qwen4-35B-A3B (Qwen, Apache-2.0, benchmark chart covering all three Qwen models), Muse Glimmer 1.5 (Meta, Apache-2.0) and Mistral 5 Nano (Mistral AI, Mistral 5 Ecosystem Open-Weight License). Nine values that appeared only on Artificial Analysis evaluation pages or mirrors were removed; no AA page data is redistributed directly. Original benchmark records for the three Qwen models and Muse are on their model cards. 67 fidelity tiers come from 10 publisher panels: 44 are individual values published in Unsloth docs (factual citation; no explicit content licence or prohibition found; treated as not a blocker—no separate permission sought) and 23 come from HF repositories under Apache-2.0 / Mistral 5 terms. After rechecking every source on 2026-12-22, fidelity methods were aligned: Qwen4 GSQ uses the official Recovery column; 27B GSQ/UD and KLX, plus Flash GSQ, use task-mean retention vs BF16; Flash-Next UD now uses four tiers of Unsloth's 12-benchmark average recovery (replacing the single token-level Top-1 UD-Q2_K_XL tier). Verification means accurate transcription and labelling, not independent reproduction."
@@ -3210,6 +3210,699 @@
           "en": "The former T88 UD-Q2_K_XL fidelity 82.72 came from Unsloth's token-level Top-1 agreement (82.715% vs Q8_0 reference 188.2GB), while the four GSQ tiers in the same panel were downstream task retention (95–100); mixing two layers created the apparent cliff in the chart. After checking Unsloth's official comparison chart, the panel now uses four UD tiers from its 'Average recovery over 12 benchmarks' chart: UD-IQ1_S 97.9% (66.38GB), UD-IQ1_M 97.4% (68.01GB), UD-IQ2_XS 99.4% (75.83GB) and UD-IQ3_XXS 99.9% (83.63GB), with sizes taken from full Hugging Face repo downloads including n-gram shards (decimal GB). UD-Q2_K_XL has no recovery value in that chart and is no longer in the main comparison; the unified reference for Flash-Next is now the 2-bit UD-IQ2_XS (99.4%), while the other four models keep UD-Q2_K_XL."
         },
         "url": "https://unsloth.ai/docs/models/qwen3.8-next"
+      }
+    ]
+  },
+  "sameSize": {
+    "checked": "2026-12-26",
+    "title": {
+      "zh": "同尺寸最高质量量化",
+      "en": "Best quantization at the same size"
+    },
+    "lead": {
+      "zh": "本站的核心目的：在每个主打模型的**相同体积**下，帮你找到质量最高的那一款量化。下面只比较同尺寸档位，并标明证据强度——同协议头对头优先，跨口径只做参考、不硬分胜负。",
+      "en": "The core purpose of this site: for each flagship model, find the quantization that gives the **highest quality at the same size**. Only same-size tiers are compared, and evidence strength is labelled — same-protocol head-to-head first; cross-protocol results are reference only and never forced into a winner."
+    },
+    "method": {
+      "zh": "口径：① 体积统一按权重文件大小（下载卡上的 Size 或首个权重分片；不含共享 n-gram、mmproj 与 MTP）；Muse / Nano 的 GSQ 取卡上含 embedding 的 Size，并注明 On GPU。② “同协议头对头”指发布方在同一评测设置下直接对比两个同尺寸档；不同发布方的任务集不同时标“跨口径”或“并列”，不把百分比直接相减。③ 本区是 2026-12-26 的同尺寸补充核验；主图 67 档综合散点保持原口径不变。",
+      "en": "Method: (1) Size = weight-file size (card “Size” or first weight shard; excludes shared n-gram, mmproj and MTP). GSQ sizes for Muse / Nano use the card’s “Size” including embeddings, with “On GPU” noted. (2) “Head-to-head” means the publisher compared two same-size tiers under one harness; when task sets differ we mark “cross-protocol” or “tied” and never subtract percentages directly. (3) This is the 2026-12-26 same-size addendum; the 67-tier composite scatter keeps its original scope."
+    },
+    "note": {
+      "zh": "许可：本区引用的新增来源 QUASAR-QAT、Ora、ISTA-DASLab Muse GSQ 均为 Apache-2.0；ISTA-DASLab Nano GSQ 与 Magnitude 同为 Mistral 5 Ecosystem Open-Weight License。逐条许可证与使用边界见版权台账。",
+      "en": "Licences: new sources cited here — QUASAR-QAT, Ora and ISTA-DASLab Muse GSQ — are Apache-2.0; ISTA-DASLab Nano GSQ and Magnitude use the Mistral 5 Ecosystem Open-Weight License. Per-source licences and boundaries are in the rights ledger."
+    },
+    "models": [
+      {
+        "model": "Qwen4-35B-A3B",
+        "headline": {
+          "zh": "13–38GB 基本由 QUASAR-QAT 领先（15–17GB 与 Ora 3.5bpw 并列候选）；约 12GB 选 Ora 2.6bpw（有同尺寸胜绩）；10GB 内 QUASAR 与 Unsloth 近乎平手。",
+          "en": "QUASAR-QAT leads 13–38GB (15–17GB co-leads with Ora 3.5bpw); at ~12GB pick Ora 2.6bpw (a direct same-size win); under 10GB QUASAR and Unsloth are near-tied."
+        },
+        "bands": [
+          {
+            "size": "≤10 GB",
+            "winner": "QUASAR-QAT IQ1_S",
+            "gb": "9.74 GB",
+            "evidence": "head-to-head",
+            "badge": {
+              "zh": "同协议略胜",
+              "en": "Head-to-head, narrow win"
+            },
+            "metric": {
+              "zh": "Wiki-2048 KLD 0.2854 · Chat top-1 85.36%",
+              "en": "Wiki-2048 KLD 0.2854 · Chat top-1 85.36%"
+            },
+            "compare": {
+              "zh": "对比 Unsloth UD-IQ1_S（9.75GB）：Wiki-2048 KLD 0.2854 vs 0.2901（-1.6%）；Wiki-512 -0.6%；Chat KLD 0.2410 vs 0.2400（+0.4%，略差）；Chat top-1 85.36% vs 85.11%。",
+              "en": "vs Unsloth UD-IQ1_S (9.75GB): Wiki-2048 KLD 0.2854 vs 0.2901 (-1.6%); Wiki-512 -0.6%; Chat KLD 0.2410 vs 0.2400 (+0.4%, slightly worse); Chat top-1 85.36% vs 85.11%."
+            },
+            "verdict": {
+              "zh": "10GB 内近乎平手：偏 Wiki/英文可优先 QUASAR IQ1_S；重 Chat 两者任选。",
+              "en": "Near-tie under 10GB: prefer QUASAR IQ1_S for Wiki/English; either works for chat."
+            },
+            "sources": [
+              "https://huggingface.co/QUASAR-QAT/Qwen4-35B-A3B-GGUF",
+              "https://unsloth.ai/docs/models/qwen4"
+            ],
+            "license": "Apache-2.0"
+          },
+          {
+            "size": "11–13 GB",
+            "winner": "Ora 2.6bpw",
+            "gb": "11.87 GB",
+            "evidence": "head-to-head",
+            "badge": {
+              "zh": "同协议胜出",
+              "en": "Head-to-head win"
+            },
+            "metric": {
+              "zh": "5 基准平均保持率 97.9%",
+              "en": "5-benchmark mean retention 97.9%"
+            },
+            "compare": {
+              "zh": "对比 Unsloth UD-IQ2_XXS（11.88GB）：97.9% vs 95.9%；AIME25 87.9 vs 82.9，BFCL multi-turn 54.2 vs 50.7，MBPP+ 84.9 vs 84.4，IFEval 79.7 vs 80.4，BFCL single 79.2 vs 80.3。",
+              "en": "vs Unsloth UD-IQ2_XXS (11.88GB): 97.9% vs 95.9%; AIME25 87.9 vs 82.9, BFCL multi-turn 54.2 vs 50.7, MBPP+ 84.9 vs 84.4, IFEval 79.7 vs 80.4, BFCL single 79.2 vs 80.3."
+            },
+            "verdict": {
+              "zh": "同约 11.9GB，Ora 2.6bpw 有直接胜绩，保守首选。QUASAR IQ2_XXS（11.86GB）也是强候选，但官方卡未给与 Ora/Unsloth 的同协议头对头，暂列并列待验证。",
+              "en": "At ~11.9GB, Ora 2.6bpw has a direct win and is the conservative pick. QUASAR IQ2_XXS (11.86GB) is a strong challenger, but its card has no same-protocol head-to-head vs Ora/Unsloth, so it stays co-candidate pending verification."
+            },
+            "sources": [
+              "https://huggingface.co/oracomputing/Qwen4-35B-A3B-Ora-GGUF",
+              "https://unsloth.ai/docs/models/qwen4"
+            ],
+            "license": "Apache-2.0"
+          },
+          {
+            "size": "13–15 GB",
+            "winner": "QUASAR-QAT IQ2_S",
+            "gb": "13.38 GB",
+            "evidence": "head-to-head",
+            "badge": {
+              "zh": "同协议大胜 GSQ",
+              "en": "Head-to-head, clear win vs GSQ"
+            },
+            "metric": {
+              "zh": "Wiki-2048 KLD 0.1460（较同尺寸 GSQ 低 27.6%）",
+              "en": "Wiki-2048 KLD 0.1460 (27.6% lower than same-size GSQ)"
+            },
+            "compare": {
+              "zh": "对比 ISTA GSQ-RCO IQ2_S（13.39GB）：Wiki-2048 KLD 0.1460 vs 0.2016（-27.6%），Wiki-512 -26.3%，Chat KLD -26.9%。14.0GB 的 QUASAR Q2_K_XL 对 GSQ Q2_K_XL（14.46GB）三项 KLD 也低 12.1–13.4%。",
+              "en": "vs ISTA GSQ-RCO IQ2_S (13.39GB): Wiki-2048 KLD 0.1460 vs 0.2016 (-27.6%), Wiki-512 -26.3%, Chat KLD -26.9%. At 14.0GB, QUASAR Q2_K_XL also beats GSQ Q2_K_XL (14.46GB) by 12.1–13.4% on all three KLDs."
+            },
+            "verdict": {
+              "zh": "13.4GB 档首选 QUASAR IQ2_S；若要 14GB 档，选 QUASAR Q2_K_XL（同尺寸 GSQ 全面落后）。",
+              "en": "At 13.4GB pick QUASAR IQ2_S; at 14GB pick QUASAR Q2_K_XL (GSQ trails on every KLD at the same size)."
+            },
+            "sources": [
+              "https://huggingface.co/QUASAR-QAT/Qwen4-35B-A3B-GGUF",
+              "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF"
+            ],
+            "license": "Apache-2.0"
+          },
+          {
+            "size": "15–17 GB",
+            "winner": "QUASAR-QAT IQ3_XXS / IQ3_S ≈ Ora 3.5bpw",
+            "gb": "15.52 / 16.59 / 15.49 GB",
+            "evidence": "co-leaders",
+            "badge": {
+              "zh": "并列候选（无相互头对头）",
+              "en": "Co-leaders (no direct H2H)"
+            },
+            "metric": {
+              "zh": "QUASAR IQ3_XXS：Wiki-2048 KLD 0.0982；Ora 3.5bpw：5 基准保持率 99.7%",
+              "en": "QUASAR IQ3_XXS: Wiki-2048 KLD 0.0982; Ora 3.5bpw: 5-bench retention 99.7%"
+            },
+            "compare": {
+              "zh": "QUASAR IQ3_XXS（15.52GB）对比 GSQ IQ3_XXS（15.54GB）：Wiki-2048 KLD -13.3%，Chat KLD -13.0%；QUASAR IQ3_S（16.59GB）比 GSQ IQ3_S（16.61GB）低 6.5%。Ora 3.5bpw（15.49GB）对比 GSQ IQ3_XXS（15.54GB）：99.7% vs 98.3%。",
+              "en": "QUASAR IQ3_XXS (15.52GB) vs GSQ IQ3_XXS (15.54GB): Wiki-2048 KLD -13.3%, Chat KLD -13.0%; QUASAR IQ3_S (16.59GB) is 6.5% lower than GSQ IQ3_S (16.61GB). Ora 3.5bpw (15.49GB) vs GSQ IQ3_XXS (15.54GB): 99.7% vs 98.3%."
+            },
+            "verdict": {
+              "zh": "两者都直接赢过同尺寸 GSQ，但 QUASAR 与 Ora 没有同协议头对头：重通用 KLD 选 QUASAR IQ3_XXS（或 16.6GB IQ3_S），重 5 项下游任务保持（含工具调用）选 Ora 3.5bpw。",
+              "en": "Both beat same-size GSQ, but QUASAR vs Ora has no same-protocol head-to-head: pick QUASAR IQ3_XXS (or 16.6GB IQ3_S) for general KLD, Ora 3.5bpw for the 5-benchmark downstream retention (incl. tool calling)."
+            },
+            "sources": [
+              "https://huggingface.co/QUASAR-QAT/Qwen4-35B-A3B-GGUF",
+              "https://huggingface.co/oracomputing/Qwen4-35B-A3B-Ora-GGUF",
+              "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF"
+            ],
+            "license": "Apache-2.0"
+          },
+          {
+            "size": "20–24 GB",
+            "winner": "QUASAR-QAT Q4_K_M",
+            "gb": "21.54 GB",
+            "evidence": "head-to-head",
+            "badge": {
+              "zh": "同协议胜出（24GB GPU 甜点）",
+              "en": "Head-to-head win (24GB GPU sweet spot)"
+            },
+            "metric": {
+              "zh": "Wiki-2048 KLD 0.0367 · AIME25 79.2% · GPQA-D 81.8%",
+              "en": "Wiki-2048 KLD 0.0367 · AIME25 79.2% · GPQA-D 81.8%"
+            },
+            "compare": {
+              "zh": "对比 Unsloth UD-IQ4_NL（21.58GB）：Wiki-2048 KLD 0.0367 vs 0.0404（-9.2%），Chat KLD -6.6%；AIME25 79.2% vs 73.3%（+5.8pp），GPQA-D 81.8% vs 76.3%（+5.6pp）。",
+              "en": "vs Unsloth UD-IQ4_NL (21.58GB): Wiki-2048 KLD 0.0367 vs 0.0404 (-9.2%), Chat KLD -6.6%; AIME25 79.2% vs 73.3% (+5.8pp), GPQA-D 81.8% vs 76.3% (+5.6pp)."
+            },
+            "verdict": {
+              "zh": "24GB 显存预算的甜点档：与 UD-IQ4_NL 几乎同尺寸，但 KLD 与 AIME/GPQA 都明确更高；23.6GB 的 Q4_K_XL 也胜 UD-Q4_K_M，但提升有限，优先省 2GB。",
+              "en": "The sweet spot for a 24GB GPU budget: same size as UD-IQ4_NL with clearly better KLD, AIME25 and GPQA-D. Q4_K_XL at 23.6GB also beats UD-Q4_K_M, but the gain is smaller; save the 2GB."
+            },
+            "sources": [
+              "https://huggingface.co/QUASAR-QAT/Qwen4-35B-A3B-GGUF",
+              "https://unsloth.ai/docs/models/qwen4"
+            ],
+            "license": "Apache-2.0"
+          },
+          {
+            "size": "25–39 GB",
+            "winner": "QUASAR-QAT Q6_K",
+            "gb": "30.61 GB",
+            "evidence": "head-to-head",
+            "badge": {
+              "zh": "同协议胜出（可越级打 Q8）",
+              "en": "Head-to-head win (beats Unsloth Q8)"
+            },
+            "metric": {
+              "zh": "Wiki-2048 KLD 0.0183 · AIME25 73.3% · GPQA-D 80.3%",
+              "en": "Wiki-2048 KLD 0.0183 · AIME25 73.3% · GPQA-D 80.3%"
+            },
+            "compare": {
+              "zh": "对比 Unsloth UD-Q6_K_XL（30.45GB）：Wiki-2048 KLD 0.0183 vs 0.0216（-15.1%），AIME25 73.3% vs 69.2%，GPQA-D 80.3% vs 78.3%。它甚至以 30.6GB 对 Unsloth Q8_0（38.23GB）：AIME25 73.3% vs 71.7%，GPQA 80.3% vs 80.8%，p99.9 tail KLD 更低。",
+              "en": "vs Unsloth UD-Q6_K_XL (30.45GB): Wiki-2048 KLD 0.0183 vs 0.0216 (-15.1%), AIME25 73.3% vs 69.2%, GPQA-D 80.3% vs 78.3%. It even beats Unsloth Q8_0 (38.23GB) at 30.6GB: AIME25 73.3% vs 71.7%, GPQA 80.3% vs 80.8%, lower p99.9 tail KLD."
+            },
+            "verdict": {
+              "zh": "32–48GB 预算首选 Q6_K；要极限质量再上 QUASAR Q8_0（38.61GB，对 Unsloth Q8_0 38.23GB 的 Wiki-2048 KLD 低 21.3%）。",
+              "en": "Best value for 32–48GB: Q6_K. Only for maximum quality step up to QUASAR Q8_0 (38.61GB; Wiki-2048 KLD 21.3% lower than Unsloth Q8_0 38.23GB)."
+            },
+            "sources": [
+              "https://huggingface.co/QUASAR-QAT/Qwen4-35B-A3B-GGUF",
+              "https://unsloth.ai/docs/models/qwen4"
+            ],
+            "license": "Apache-2.0"
+          }
+        ],
+        "note": {
+          "zh": "QUASAR-QAT 与 Ora 均为 Apache-2.0；体积为权重文件大小，不含共享 n-gram 表（约 11.5GB，驻留系统内存）。QUASAR 与 Ora 没有公开同协议头对头；13–17GB 档按证据并列。",
+          "en": "QUASAR-QAT and Ora are Apache-2.0; sizes are weight-file sizes excluding the shared n-gram table (~11.5GB in system RAM). QUASAR vs Ora has no public same-protocol head-to-head; the 13–17GB tiers are co-leaders on current evidence."
+        }
+      },
+      {
+        "model": "Qwen3.8-Flash-Next",
+        "headline": {
+          "zh": "最难分胜负：GSQ 与 Unsloth 在各尺寸几乎打平，但只有各自官方口径，缺同协议头对头；76GB 与 84GB 两档并列。",
+          "en": "The closest call: GSQ and Unsloth tie at each size on their own published panels, with no same-protocol head-to-head; 76GB and 84GB are co-leaders."
+        },
+        "bands": [
+          {
+            "size": "66–70 GB",
+            "winner": "Unsloth UD-IQ1_S（参考领先）",
+            "gb": "66.38 GB",
+            "evidence": "cross-protocol",
+            "badge": {
+              "zh": "无同协议头对头",
+              "en": "No direct head-to-head"
+            },
+            "metric": {
+              "zh": "12 项基准平均恢复率 97.9%",
+              "en": "12-benchmark mean recovery 97.9%"
+            },
+            "compare": {
+              "zh": "GSQ Q2_0 66.4GB 为 3 项任务保持率 95.65%；GSQ IQ2_XS 68.0GB 为 95.75%；Unsloth UD-IQ1_M 68.01GB 为 97.4%（12 项）。任务集不同，不能直接判胜负；GSQ Q2_0 的优势是速度（decode 93.79 t/s vs IQ2_XS 70.30）。",
+              "en": "GSQ Q2_0 66.4GB has 95.65% 3-task retention; GSQ IQ2_XS 68.0GB 95.75%; Unsloth UD-IQ1_M 68.01GB 97.4% (12-bench). Task sets differ, so no direct winner; GSQ Q2_0 wins on speed (decode 93.79 t/s vs 70.30 for IQ2_XS)."
+            },
+            "verdict": {
+              "zh": "按各自官方口径，Unsloth 1-bit 公布的恢复率更高；若最看重速度选 GSQ Q2_0。没有同协议证据，不把 97.9% 与 95.65% 直接相减。",
+              "en": "On each publisher’s own panel, Unsloth 1-bit publishes higher retention; pick GSQ Q2_0 if speed matters most. No same-protocol evidence, so 97.9% and 95.65% are not subtracted directly."
+            },
+            "sources": [
+              "https://unsloth.ai/docs/models/qwen3.8-next",
+              "https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF"
+            ],
+            "license": "Unsloth docs / GSQ Apache-2.0",
+            "winnerEn": "Unsloth UD-IQ1_S (reference lead)"
+          },
+          {
+            "size": "75–80 GB",
+            "winner": "GSQ IQ3_XXS ≈ Unsloth UD-IQ2_XS",
+            "gb": "75.8 / 75.83 GB",
+            "evidence": "cross-protocol",
+            "badge": {
+              "zh": "并列（口径不同）",
+              "en": "Tied (different panels)"
+            },
+            "metric": {
+              "zh": "GSQ 3 项保持率 99.41% · Unsloth 12 项恢复率 99.4%",
+              "en": "GSQ 3-task retention 99.41% · Unsloth 12-bench recovery 99.4%"
+            },
+            "compare": {
+              "zh": "GSQ IQ3_XXS 75.8GB：任务均分 92.57 ÷ BF16 93.12 = 99.41%，zero-shot 100.4%。Unsloth UD-IQ2_XS 75.83GB：12 项平均恢复率 99.4%。Unsloth 新档 UD-Q2_K_XL 79.58GB 目前只公布 KLD/top-1（top-1 82.715%、mean KLD 0.2246），没有 12 项恢复率，不混入。",
+              "en": "GSQ IQ3_XXS 75.8GB: task mean 92.57 ÷ BF16 93.12 = 99.41%, zero-shot 100.4%. Unsloth UD-IQ2_XS 75.83GB: 12-bench mean recovery 99.4%. Unsloth’s newer UD-Q2_K_XL 79.58GB publishes only KLD/top-1 (82.715% top-1, mean KLD 0.2246), not 12-bench recovery, so it is not mixed in."
+            },
+            "verdict": {
+              "zh": "约 76GB 预算两者并列：要速度/GSQ 生态选 GSQ IQ3_XXS；要 Unsloth 工具链选 UD-IQ2_XS。",
+              "en": "At ~76GB they are tied: GSQ IQ3_XXS for speed/GSQ ecosystem, Unsloth UD-IQ2_XS for the Unsloth toolchain."
+            },
+            "sources": [
+              "https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
+              "https://unsloth.ai/docs/models/qwen3.8-next"
+            ],
+            "license": "GSQ Apache-2.0 / Unsloth docs"
+          },
+          {
+            "size": "83–90 GB",
+            "winner": "GSQ IQ3_S ≈ Unsloth UD-IQ3_XXS",
+            "gb": "83.6 / 83.63 GB",
+            "evidence": "cross-protocol",
+            "badge": {
+              "zh": "并列（口径不同）",
+              "en": "Tied (different panels)"
+            },
+            "metric": {
+              "zh": "GSQ 3 项保持率 100.15% · Unsloth 12 项恢复率 99.9%",
+              "en": "GSQ 3-task retention 100.15% · Unsloth 12-bench recovery 99.9%"
+            },
+            "compare": {
+              "zh": "GSQ IQ3_S 83.6GB：任务均分 93.26 ÷ 93.12 = 100.15%（略超 BF16 属评测噪声），zero-shot 100.4%。Unsloth UD-IQ3_XXS 83.63GB：12 项平均恢复率 99.9%。Unsloth 新档 UD-Q3_K_XL 89.46GB 只公布 KLD/top-1，无 12 项恢复率。",
+              "en": "GSQ IQ3_S 83.6GB: task mean 93.26 ÷ 93.12 = 100.15% (slightly above BF16 is noise), zero-shot 100.4%. Unsloth UD-IQ3_XXS 83.63GB: 12-bench mean recovery 99.9%. Unsloth’s new UD-Q3_K_XL 89.46GB gives only KLD/top-1, no 12-bench recovery."
+            },
+            "verdict": {
+              "zh": "两者在各自面板都已接近无损；没有同协议头对头，任选。想省 5–7GB 可回退到 76GB 并列档，恢复率只低约 0.5–0.7pp。",
+              "en": "Both are near-lossless on their own panels; with no direct head-to-head, either works. To save 5–7GB, step back to the 76GB co-leaders for only ~0.5–0.7pp less recovery."
+            },
+            "sources": [
+              "https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
+              "https://unsloth.ai/docs/models/qwen3.8-next"
+            ],
+            "license": "GSQ Apache-2.0 / Unsloth docs"
+          }
+        ],
+        "note": {
+          "zh": "Flash-Next 当前缺少第三方同协议复测：GSQ 与 Unsloth 都只公开各自协议的结果。Unsloth 2026-11 的 V3.1 新档（UD-Q2_0 / UD-Q2_K_XL / UD-Q3_K_XL 等）已出现在仓库，但只公布了 KLD/top-1，未公布 12 项基准平均恢复率，故本区只作尺寸/KLD 注记，不纳入胜者比较。",
+          "en": "Flash-Next lacks a third-party same-protocol test: GSQ and Unsloth each publish only their own harness. Unsloth’s Nov 2026 V3.1 tiers (UD-Q2_0 / UD-Q2_K_XL / UD-Q3_K_XL etc.) are live in the repo, but only KLD/top-1 is published, not 12-benchmark mean recovery, so they are noted by size/KLD only and excluded from winner calls."
+        }
+      },
+      {
+        "model": "Qwen3.8-27B",
+        "headline": {
+          "zh": "8.4GB 起 GSQ 有同协议胜绩；9.3GB 与 Unsloth 9.8GB 几乎打平；10.1GB IQ3_XXS 是 12GB 内最优；6–8GB 极限档 KLX 更强（小样本）。",
+          "en": "From 8.4GB GSQ has direct wins; 9.3GB ties Unsloth 9.8GB; 10.1GB IQ3_XXS is best under 12GB; at 6–8GB KLX leads on its narrow sample."
+        },
+        "bands": [
+          {
+            "size": "≤7.5 GB",
+            "winner": "KarLexAI KLX IQ1_S / IQ2_XXS",
+            "gb": "6.19 / 7.21 GB",
+            "evidence": "publisher",
+            "badge": {
+              "zh": "小样本领先",
+              "en": "Narrow-sample lead"
+            },
+            "metric": {
+              "zh": "3 项小样本保持率：IQ1_S 66.56% · IQ2_XXS 93.42%",
+              "en": "3-task narrow retention: IQ1_S 66.56% · IQ2_XXS 93.42%"
+            },
+            "compare": {
+              "zh": "KLX 卡称 6.2GB IQ1_S 明显优于同尺寸 Unsloth UD-IQ1_S；7.2GB IQ2_XXS 优于 UD-IQ2_XXS。KLX 是个人仓库，仅 AIME / IFEval / MATH-500 三项小样本。",
+              "en": "The KLX card reports 6.2GB IQ1_S clearly better than same-size Unsloth UD-IQ1_S, and 7.2GB IQ2_XXS better than UD-IQ2_XXS. KLX is a personal repo with a narrow 3-task sample (AIME / IFEval / MATH-500)."
+            },
+            "verdict": {
+              "zh": "6–7.2GB 极限压缩选 KLX；因样本窄，只建议在必须压到 8GB 内时采用。",
+              "en": "Pick KLX for 6–7.2GB extreme compression; because the sample is narrow, use it only when you must stay under 8GB."
+            },
+            "sources": [
+              "https://huggingface.co/KarLexAI/Qwen3.8-27B-GGUF",
+              "https://unsloth.ai/docs/models/qwen3.8"
+            ],
+            "license": "Apache-2.0"
+          },
+          {
+            "size": "8–8.4 GB",
+            "winner": "GSQ IQ2_XS（KLX IQ2_XS 8.0GB 近似并列）",
+            "gb": "8.42 / 8.0 GB",
+            "evidence": "head-to-head",
+            "badge": {
+              "zh": "同协议大胜 UD",
+              "en": "Head-to-head, big win vs UD"
+            },
+            "metric": {
+              "zh": "GSQ 3 项保持率 93.64% · zero-shot 100.3%",
+              "en": "GSQ 3-task retention 93.64% · zero-shot 100.3%"
+            },
+            "compare": {
+              "zh": "GSQ IQ2_XS（8.42GB）对比 Unsloth UD-IQ2_S（8.4GB）：任务均分 86.03 vs 78.31（93.64% vs 85.24%），zero-shot 100.3%。KLX IQ2_XS（8.0GB）在 KLX 小样本上 97.26%，与 GSQ IQ2_XS 近似打平。",
+              "en": "GSQ IQ2_XS (8.42GB) vs Unsloth UD-IQ2_S (8.4GB): task mean 86.03 vs 78.31 (93.64% vs 85.24%), zero-shot 100.3%. KLX IQ2_XS (8.0GB) scores 97.26% on KLX’s narrow sample, roughly tied with GSQ IQ2_XS."
+            },
+            "verdict": {
+              "zh": "严格 8GB 预算选 KLX IQ2_XS（8.0GB）；能到 8.4GB 选主档 GSQ IQ2_XS，同协议大幅胜过 UD-IQ2_S。",
+              "en": "For a strict 8GB budget take KLX IQ2_XS (8.0GB); if 8.4GB fits, take the primary GSQ IQ2_XS, a big same-protocol winner over UD-IQ2_S."
+            },
+            "sources": [
+              "https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
+              "https://huggingface.co/KarLexAI/Qwen3.8-27B-GGUF"
+            ],
+            "license": "Apache-2.0",
+            "winnerEn": "GSQ IQ2_XS (KLX IQ2_XS 8.0GB near-tie)"
+          },
+          {
+            "size": "9.3–9.8 GB",
+            "winner": "GSQ IQ2_S ≈ Unsloth UD-Q2_K_XL",
+            "gb": "9.26 / 9.95 GB",
+            "evidence": "head-to-head",
+            "badge": {
+              "zh": "几乎打平（GSQ 小 0.5GB）",
+              "en": "Near-tie (GSQ 0.5GB smaller)"
+            },
+            "metric": {
+              "zh": "3 项任务均分 89.55 vs 89.72 · GSQ 保持率 97.47%",
+              "en": "3-task mean 89.55 vs 89.72 · GSQ retention 97.47%"
+            },
+            "compare": {
+              "zh": "ISTA 同协议复测：GSQ IQ2_S（9.26GB / 卡标 9.3GB）任务均分 89.55，Unsloth UD-Q2_K_XL（9.95GB / 卡标 9.8GB）89.72，UD 仅高 0.17；GSQ zero-shot 101.8%，且小约 0.5GB。",
+              "en": "ISTA same-protocol re-test: GSQ IQ2_S (9.26GB / card 9.3GB) task mean 89.55 vs Unsloth UD-Q2_K_XL (9.95GB / card 9.8GB) 89.72 — UD leads by only 0.17; GSQ zero-shot 101.8% and is ~0.5GB smaller."
+            },
+            "verdict": {
+              "zh": "按同尺寸优先选 GSQ IQ2_S（省 0.5GB，零样本更强）；若 9.8GB 放得下且只看任务均分，UD-Q2_K_XL 也可，差距在噪声内。",
+              "en": "For same-size priority pick GSQ IQ2_S (0.5GB smaller, stronger zero-shot); if 9.8GB fits and only task mean matters, UD-Q2_K_XL is equally valid within noise."
+            },
+            "sources": [
+              "https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
+              "https://unsloth.ai/docs/models/qwen3.8"
+            ],
+            "license": "Apache-2.0"
+          },
+          {
+            "size": "10–12 GB",
+            "winner": "GSQ IQ3_XXS / IQ3_S",
+            "gb": "10.09 / 11.77 GB",
+            "evidence": "head-to-head",
+            "badge": {
+              "zh": "同协议胜 UD",
+              "en": "Head-to-head win vs UD"
+            },
+            "metric": {
+              "zh": "3 项保持率：IQ3_XXS 99.22% · IQ3_S 99.81%",
+              "en": "3-task retention: IQ3_XXS 99.22% · IQ3_S 99.81%"
+            },
+            "compare": {
+              "zh": "GSQ IQ3_S（11.77GB）任务均分 91.70，对比 Unsloth UD-IQ3_S（12.04GB）90.19（98.17%）；GSQ IQ3_XXS（10.09GB）99.22%，10.1GB 就达到 UD 12GB 档以上的保持率。KLX IQ3_XXS（10.93GB）在其 AIME/IFEval/MATH-500 小样本上与 Unsloth UD-IQ3_XXS 近似打平；其任务集与 GSQ 的 AIME25/GPQA-D/LCB v6 不同，未作直接比较。",
+              "en": "GSQ IQ3_S (11.77GB) task mean 91.70 vs Unsloth UD-IQ3_S (12.04GB) 90.19 (98.17%); GSQ IQ3_XXS (10.09GB) hits 99.22%, matching/exceeding UD’s 12GB tier at 10.1GB. KLX IQ3_XXS (10.93GB) is near-tied with Unsloth UD-IQ3_XXS on its AIME/IFEval/MATH-500 small sample; its task set differs from GSQ’s AIME25/GPQA-D/LCB v6, so it is not compared directly."
+            },
+            "verdict": {
+              "zh": "12GB 预算首选 GSQ IQ3_XXS（10.1GB，省近 2GB）；追求接近满血选 GSQ IQ3_S（11.8GB，99.81%）。",
+              "en": "Under 12GB pick GSQ IQ3_XXS (10.1GB, saving nearly 2GB); for near-lossless pick GSQ IQ3_S (11.8GB, 99.81%)."
+            },
+            "sources": [
+              "https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
+              "https://unsloth.ai/docs/models/qwen3.8",
+              "https://huggingface.co/KarLexAI/Qwen3.8-27B-GGUF"
+            ],
+            "license": "Apache-2.0"
+          }
+        ],
+        "note": {
+          "zh": "GSQ 卡提供与 Unsloth 的同协议复测，是本模型最硬的同尺寸证据；KLX 为个人仓库 3 项小样本，仅作 8GB 以内的极限参照。14GB 级 KLX IQ4_XS 与 Unsloth UD-IQ4_XS 在 KLX 卡上近似打平，未有同尺寸胜者。",
+          "en": "The GSQ card includes same-protocol re-tests against Unsloth, the strongest same-size evidence for this model; KLX is a personal repo with a narrow 3-task sample, used only as an extreme sub-8GB reference. At ~14GB, KLX IQ4_XS and Unsloth UD-IQ4_XS are roughly tied on the KLX card, so there is no clear same-size winner."
+        }
+      },
+      {
+        "model": "Muse Glimmer 1.5-30B",
+        "headline": {
+          "zh": "10.7–13.5GB 首选 GSQ-RCO（11.8GB 起接近无损，99.7%）；15.7GB 若走 Meta INT4 QAT 路线，选 Unsloth UD-Q4_K_XL；19GB 以上无 GSQ 对手，选 Unsloth UD-Q5/UD-Q8。",
+          "en": "From 10.7–13.5GB pick GSQ-RCO (near-lossless from 11.8GB, 99.7%); at 15.7GB on the Meta INT4 QAT path pick Unsloth UD-Q4_K_XL; above 19GB Unsloth UD-Q5/Q8 has no GSQ rival."
+        },
+        "bands": [
+          {
+            "size": "≤11 GB",
+            "winner": "GSQ-RCO IQ2_XS",
+            "gb": "10.99 GB（On GPU 8.30 + emb 2.69）",
+            "evidence": "publisher",
+            "badge": {
+              "zh": "低档最强（跨口径）",
+              "en": "Best low tier (cross-panel)"
+            },
+            "metric": {
+              "zh": "3 项任务保持率 95.9%（vs BF16 93.93）",
+              "en": "3-task retention 95.9% (vs BF16 93.93)"
+            },
+            "compare": {
+              "zh": "GSQ IQ2_XS 10.99GB：AIME25 97.50 / GPQA-D 86.87 / LCB v6 85.90，任务均分 90.09。Unsloth UD-IQ2_XXS 10.74GB 的 10 域 Top-1 为 88.87%，口径不同不可直接相减。",
+              "en": "GSQ IQ2_XS 10.99GB: AIME25 97.50 / GPQA-D 86.87 / LCB v6 85.90, task mean 90.09. Unsloth UD-IQ2_XXS 10.74GB has 88.87% 10-domain Top-1 on a different metric, not directly comparable."
+            },
+            "verdict": {
+              "zh": "11GB 内优先 GSQ IQ2_XS：它是该尺寸唯一给出 3 项下游保持率 95.9% 的档；Unsloth 小 0.25GB 但只有 token Top-1，证据弱一档。",
+              "en": "Under 11GB pick GSQ IQ2_XS: the only tier here with a documented 3-task retention of 95.9%; Unsloth is 0.25GB smaller but has only token Top-1, weaker evidence."
+            },
+            "sources": [
+              "https://huggingface.co/ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF",
+              "https://unsloth.ai/docs/models/muse-glimmer"
+            ],
+            "license": "Apache-2.0",
+            "gbEn": "10.99 GB (On GPU 8.30 + emb 2.69)"
+          },
+          {
+            "size": "11.5–12.5 GB",
+            "winner": "GSQ-RCO IQ2_S",
+            "gb": "11.81 GB（On GPU 9.12 + emb 2.69）",
+            "evidence": "publisher",
+            "badge": {
+              "zh": "同协议档内胜出",
+              "en": "Same-panel win"
+            },
+            "metric": {
+              "zh": "3 项任务保持率 98.1%",
+              "en": "3-task retention 98.1%"
+            },
+            "compare": {
+              "zh": "同协议对比 GSQ IQ2_XS（10.99GB）95.9%：IQ2_S 多 0.82GB，换来 +2.2pp，任务均分 92.15；Unsloth UD-Q2_K_XL 12.44GB 只有 10 域 Top-1 91.30%，口径不同。",
+              "en": "Same-panel vs GSQ IQ2_XS (10.99GB) 95.9%: IQ2_S costs +0.82GB for +2.2pp, task mean 92.15; Unsloth UD-Q2_K_XL 12.44GB only reports 10-domain Top-1 91.30%, a different metric."
+            },
+            "verdict": {
+              "zh": "12GB 内最稳选择：GSQ IQ2_S 以 11.81GB 达到 98.1% 三项保持，明显优于同尺寸 GSQ IQ2_XS。",
+              "en": "The safest pick under 12GB: GSQ IQ2_S delivers 98.1% 3-task retention at 11.81GB, clearly above GSQ IQ2_XS at the same size."
+            },
+            "sources": [
+              "https://huggingface.co/ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF",
+              "https://unsloth.ai/docs/models/muse-glimmer"
+            ],
+            "license": "Apache-2.0",
+            "gbEn": "11.81 GB (On GPU 9.12 + emb 2.69)"
+          },
+          {
+            "size": "12.5–13.5 GB",
+            "winner": "GSQ-RCO IQ3_XXS / IQ3_S",
+            "gb": "12.63 / 13.44 GB（含 emb 2.69）",
+            "evidence": "publisher",
+            "badge": {
+              "zh": "接近无损（同协议）",
+              "en": "Near-lossless (same panel)"
+            },
+            "metric": {
+              "zh": "3 项保持率：IQ3_XXS 99.7% · IQ3_S 98.8% · 单次 DeepSWE 69.03 / 72.57",
+              "en": "3-task retention: IQ3_XXS 99.7% · IQ3_S 98.8% · single-run DeepSWE 69.03 / 72.57"
+            },
+            "compare": {
+              "zh": "IQ3_XXS（12.63GB）任务均分 93.66，IQ3_S（13.44GB）92.80，BF16 93.93；单次 DeepSWE 基线 67.26，IQ3_XXS 69.03、IQ3_S 72.57（卡自警单次噪声大，未计入平均）。",
+              "en": "IQ3_XXS (12.63GB) task mean 93.66, IQ3_S (13.44GB) 92.80 vs BF16 93.93; single-run DeepSWE baseline 67.26, IQ3_XXS 69.03, IQ3_S 72.57 (card warns single runs are noisy and excludes them from the mean)."
+            },
+            "verdict": {
+              "zh": "13GB 内质量最高：IQ3_XXS 以 12.63GB 达 99.7%；若跑长程 Agent 可上 IQ3_S（13.44GB），单次 DeepSWE 更高，3 项保持仍在噪声内。",
+              "en": "Best quality under 13GB: IQ3_XXS reaches 99.7% at 12.63GB; for long-horizon agents step up to IQ3_S (13.44GB) with higher single-run DeepSWE while 3-task retention stays within noise."
+            },
+            "sources": [
+              "https://huggingface.co/ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF",
+              "https://unsloth.ai/docs/models/muse-glimmer"
+            ],
+            "license": "Apache-2.0",
+            "gbEn": "12.63 / 13.44 GB (incl. emb 2.69)"
+          },
+          {
+            "size": "15.7 GB",
+            "winner": "Unsloth UD-Q4_K_XL（QAT 路线）",
+            "gb": "15.69 GB",
+            "evidence": "qat",
+            "badge": {
+              "zh": "QAT 4-bit 最佳",
+              "en": "Best QAT 4-bit"
+            },
+            "metric": {
+              "zh": "权重匹配 99.90% vs Meta 自家 GGUF 96.59% · mean KLD 0.00231 vs 0.00247",
+              "en": "Weight match 99.90% vs Meta’s own GGUF 96.59% · mean KLD 0.00231 vs 0.00247"
+            },
+            "compare": {
+              "zh": "与 Meta INT4 GGUF 同为 15.69GB：UD-Q4_K_XL 精确匹配 Meta INT4 训练权重 99.90%（Meta 自家 96.59%，约 34× 更少失配），99% KLD 0.0335 vs 0.0398，Top-1 99.31% vs 99.29%。注意它从 Meta INT4 QAT 转换，不是 BF16 重压缩，不能与 BF16 路线 UD-IQ4_XS（15.68GB，94.86% 10 域 Top-1）混比。",
+              "en": "At the same 15.69GB as Meta’s INT4 GGUF: UD-Q4_K_XL exactly matches 99.90% of Meta INT4 trained weights (Meta’s own 96.59%, ~34× fewer mismatches), 99% KLD 0.0335 vs 0.0398, Top-1 99.31% vs 99.29%. It is converted from Meta INT4 QAT, not re-quantized from BF16, so do not mix it with BF16-path UD-IQ4_XS (15.68GB, 94.86% 10-domain Top-1)."
+            },
+            "verdict": {
+              "zh": "若明确要走 Meta INT4 QAT 路线/需要 DFlash drafter，15.7GB 选 UD-Q4_K_XL（同尺寸明显优于 Meta 自家 GGUF）；若按“每 GB 下游质量”通用目标，13.4GB 的 GSQ IQ3_XXS/IQ3_S 已接近无损，优先 GSQ。",
+              "en": "If you need the Meta INT4 QAT path / DFlash drafter, pick UD-Q4_K_XL at 15.7GB (clearly better than Meta’s own GGUF at the same size). For general “downstream quality per GB”, 13.4GB GSQ IQ3_XXS/IQ3_S is already near-lossless and preferred."
+            },
+            "sources": [
+              "https://unsloth.ai/docs/models/muse-glimmer",
+              "https://huggingface.co/ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF"
+            ],
+            "license": "Unsloth docs / GSQ Apache-2.0",
+            "winnerEn": "Unsloth UD-Q4_K_XL (QAT path)"
+          },
+          {
+            "size": "≥19 GB",
+            "winner": "Unsloth UD-Q5_K_XL / Q8_0",
+            "gb": "21.78 / 29.61 GB",
+            "evidence": "publisher",
+            "badge": {
+              "zh": "大档位领先",
+              "en": "Large-tier lead"
+            },
+            "metric": {
+              "zh": "10 域 Top-1：UD-Q5_K_XL 97.49% · Q8_0 98.60%",
+              "en": "10-domain Top-1: UD-Q5_K_XL 97.49% · Q8_0 98.60%"
+            },
+            "compare": {
+              "zh": "Unsloth 同协议面板：UD-Q5_K_M（19.19GB）96.96%，UD-Q5_K_XL（21.78GB）97.49%，UD-Q6_K_XL（26.25GB）98.33%，Q8_0（29.61GB）98.60%。GSQ-RCO 最大仅 13.44GB，无同尺寸对手。",
+              "en": "Unsloth same-panel: UD-Q5_K_M (19.19GB) 96.96%, UD-Q5_K_XL (21.78GB) 97.49%, UD-Q6_K_XL (26.25GB) 98.33%, Q8_0 (29.61GB) 98.60%. GSQ-RCO tops out at 13.44GB with no same-size rival."
+            },
+            "verdict": {
+              "zh": "19–22GB 选 UD-Q5_K_XL；26GB 选 UD-Q6_K_XL；30GB 满血选 Q8_0。",
+              "en": "For 19–22GB choose UD-Q5_K_XL; 26GB UD-Q6_K_XL; 30GB full-quality Q8_0."
+            },
+            "sources": [
+              "https://unsloth.ai/docs/models/muse-glimmer"
+            ],
+            "license": "Unsloth docs"
+          }
+        ],
+        "note": {
+          "zh": "GSQ-RCO 4 档体积为卡上 Size（含 embedding 2.69GB，不含 3.85GB mmproj）；Unsloth 文件大小按卡上 GB（同样不含 mmproj）。GSQ 是 3 项下游保持率，Unsloth 是 10 域 token Top-1，二者只做同尺寸下的证据强弱对比，不能直接相减。Unsloth NVFP4 16.36GB 同为 QAT 路线，需 Blackwell/vLLM 生态，未并入 GGUF 同尺寸排序。",
+          "en": "GSQ-RCO sizes are card “Size” (including 2.69GB embeddings, excluding the 3.85GB mmproj); Unsloth sizes are card GB (also excluding mmproj). GSQ reports 3-task downstream retention while Unsloth reports 10-domain token Top-1; compare evidence strength at the same size, never subtract the percentages. Unsloth NVFP4 16.36GB is also QAT-path and needs Blackwell/vLLM, so it is not mixed into the GGUF size ranking."
+        }
+      },
+      {
+        "model": "Mistral 5 Nano 95B",
+        "headline": {
+          "zh": "28–40GB 由 GSQ-RCO 全面领先：34GB IQ2_S 达 98.7%，40GB IQ3_S 达 99.9%；Unsloth 4-bit 53.4GB 才 98.3%，只有要 lossless 才上 58GB 档。",
+          "en": "GSQ-RCO leads the whole 28–40GB range: 34GB IQ2_S reaches 98.7%, 40GB IQ3_S 99.9%; Unsloth 4-bit needs 53.4GB for 98.3%, so go to 58GB only for lossless."
+        },
+        "bands": [
+          {
+            "size": "28–29 GB",
+            "winner": "GSQ-RCO IQ2_XXS",
+            "gb": "28.14 GB（On GPU 26.51 + emb 1.61）",
+            "evidence": "publisher",
+            "badge": {
+              "zh": "低档最佳（跨口径）",
+              "en": "Best low tier (cross-panel)"
+            },
+            "metric": {
+              "zh": "5 项任务保持率 95.8%（vs 发布时 MXFP4 基线 85.88）",
+              "en": "5-task retention 95.8% (vs release MXFP4 baseline 85.88)"
+            },
+            "compare": {
+              "zh": "GSQ IQ2_XXS 28.14GB：AIME25 93.33 / GPQA-D 88.89 / LCB v6 89.71 / TB2.1 82.02 / DeepSWE 57.52，均分 82.29，相对发布时 MXFP4 基线 85.88 为 95.8%。Unsloth UD-IQ2_XXS 26.76GB 为 81.84% Top-1，Magnitude IQ2_XXS 29.72GB 为 91.10% Top-1，口径不同不可直接相减。",
+              "en": "GSQ IQ2_XXS 28.14GB: AIME25 93.33 / GPQA-D 88.89 / LCB v6 89.71 / TB2.1 82.02 / DeepSWE 57.52, mean 82.29 = 95.8% of the release MXFP4 baseline 85.88. Unsloth UD-IQ2_XXS 26.76GB reports 81.84% Top-1 and Magnitude IQ2_XXS 29.72GB 91.10% Top-1, different metrics not directly comparable."
+            },
+            "verdict": {
+              "zh": "28GB 档首选 GSQ IQ2_XXS：是唯一给出同尺寸 5 项下游恢复（95.8%）的档；Unsloth 小 1.4GB 但只有 Top-1，证据弱。",
+              "en": "At 28GB pick GSQ IQ2_XXS: the only tier with a documented 5-task downstream retention (95.8%); Unsloth is 1.4GB smaller but reports only Top-1, weaker evidence."
+            },
+            "sources": [
+              "https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF",
+              "https://unsloth.ai/docs/models/mistral-5-nemochonk",
+              "https://huggingface.co/magnitudedev/NemoChonk-Nano-95B-A7B-Preview-GGUF"
+            ],
+            "license": "Mistral 5 Ecosystem Open-Weight License",
+            "gbEn": "28.14 GB (On GPU 26.51 + emb 1.61)"
+          },
+          {
+            "size": "31–34 GB",
+            "winner": "GSQ-RCO IQ2_S",
+            "gb": "34.05 GB（On GPU 32.42 + emb 1.61）",
+            "evidence": "publisher",
+            "badge": {
+              "zh": "档内甜点",
+              "en": "Range sweet spot"
+            },
+            "metric": {
+              "zh": "5 项任务保持率 98.7%",
+              "en": "5-task retention 98.7%"
+            },
+            "compare": {
+              "zh": "GSQ 同协议：IQ2_XS（31.09GB）95.0%，IQ2_S（34.05GB）98.7%（多 2.96GB 换 +3.7pp，任务均分 84.77）；Unsloth UD-Q2_K_XL 38.33GB 只有 91.27% Top-1（口径不同）。",
+              "en": "GSQ same-panel: IQ2_XS (31.09GB) 95.0%, IQ2_S (34.05GB) 98.7% (+3.7pp for +2.96GB, task mean 84.77); Unsloth UD-Q2_K_XL 38.33GB reports only 91.27% Top-1 (different metric)."
+            },
+            "verdict": {
+              "zh": "34GB 档最甜点：GSQ IQ2_S 在 34.05GB 达到 98.7% 五项保持；31.09GB 的 IQ2_XS 恢复率反而降 3.7pp，不如直接上 IQ2_S 或退到 28.14GB IQ2_XXS。",
+              "en": "The 34GB sweet spot: GSQ IQ2_S reaches 98.7% 5-task retention at 34.05GB; 31.09GB IQ2_XS drops 3.7pp, so either step up to IQ2_S or back to 28.14GB IQ2_XXS."
+            },
+            "sources": [
+              "https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF",
+              "https://unsloth.ai/docs/models/mistral-5-nemochonk"
+            ],
+            "license": "Mistral 5 Ecosystem Open-Weight License",
+            "gbEn": "34.05 GB (On GPU 32.42 + emb 1.61)"
+          },
+          {
+            "size": "37–40 GB",
+            "winner": "GSQ-RCO IQ3_S",
+            "gb": "39.97 GB（On GPU 38.34 + emb 1.61）",
+            "evidence": "publisher",
+            "badge": {
+              "zh": "40GB 内最优",
+              "en": "Best under 40GB"
+            },
+            "metric": {
+              "zh": "5 项任务保持率 99.9% · TB2.1 87.64 vs 86.52 · DeepSWE 69.91 vs 70.80",
+              "en": "5-task retention 99.9% · TB2.1 87.64 vs 86.52 · DeepSWE 69.91 vs 70.80"
+            },
+            "compare": {
+              "zh": "GSQ IQ3_S（39.97GB）均分 85.76，对发布时 MXFP4 基线 85.88 为 99.9%；同协议 IQ3_XXS（37.01GB）99.8%。对比 Unsloth UD-Q4_K_XL（53.38GB）98.28% Top-1、Magnitude MXFP4（58.54GB）100% Top-1；口径不同，但 GSQ 以 40GB 达到接近基线且小 13–18GB。",
+              "en": "GSQ IQ3_S (39.97GB) mean 85.76 = 99.9% of the release MXFP4 baseline 85.88; same-panel IQ3_XXS (37.01GB) 99.8%. vs Unsloth UD-Q4_K_XL (53.38GB) 98.28% Top-1 and Magnitude MXFP4 (58.54GB) 100% Top-1; metrics differ, yet GSQ reaches near-baseline at 40GB, 13–18GB smaller."
+            },
+            "verdict": {
+              "zh": "40GB 以内首选 GSQ IQ3_S（39.97GB，99.9% 五项保持）；要省 3GB 选 IQ3_XXS（37.01GB，99.8%）。Unsloth 4-bit 要 53.38GB 才 98.3%，同尺寸明显落后。",
+              "en": "Under 40GB pick GSQ IQ3_S (39.97GB, 99.9% 5-task retention); to save 3GB take IQ3_XXS (37.01GB, 99.8%). Unsloth 4-bit needs 53.38GB for 98.3% and clearly trails at the same size."
+            },
+            "sources": [
+              "https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF",
+              "https://unsloth.ai/docs/models/mistral-5-nemochonk",
+              "https://huggingface.co/magnitudedev/NemoChonk-Nano-95B-A7B-Preview-GGUF"
+            ],
+            "license": "Mistral 5 Ecosystem Open-Weight License",
+            "gbEn": "39.97 GB (On GPU 38.34 + emb 1.61)"
+          },
+          {
+            "size": "≥53 GB",
+            "winner": "Magnitude MXFP4 / Unsloth UD-Q8_K_XL（无损基线）",
+            "gb": "58.54 / 58.02 GB",
+            "evidence": "publisher",
+            "badge": {
+              "zh": "仅需无损时选择",
+              "en": "Only for lossless"
+            },
+            "metric": {
+              "zh": "Top-1 100% · Magnitude MXFP4 FKL0",
+              "en": "Top-1 100% · Magnitude MXFP4 FKL0"
+            },
+            "compare": {
+              "zh": "Unsloth UD-Q8_K_XL（58.02GB）保留原生 MXFP4 experts + 其余 BF16，Top-1 100%；Magnitude MXFP4（58.54GB）相对原生 MXFP4 为 100% Top-1 / FKL0；Unsloth UD-Q4_K_XL（53.38GB）98.28%。",
+              "en": "Unsloth UD-Q8_K_XL (58.02GB) keeps native MXFP4 experts + BF16 elsewhere, 100% Top-1; Magnitude MXFP4 (58.54GB) is 100% Top-1 / FKL0 vs native MXFP4; Unsloth UD-Q4_K_XL (53.38GB) 98.28%."
+            },
+            "verdict": {
+              "zh": "只有必须 bit-exact 保留原生 MXFP4 时才上 58GB 档；否则 GSQ IQ3_S 39.97GB 已 99.9%，多花 18GB 只换最后 0.1pp。",
+              "en": "Go to 58GB only if bit-exact native MXFP4 is required; otherwise GSQ IQ3_S already reaches 99.9% at 39.97GB — 18GB more for the last 0.1pp."
+            },
+            "sources": [
+              "https://unsloth.ai/docs/models/mistral-5-nemochonk",
+              "https://huggingface.co/magnitudedev/NemoChonk-Nano-95B-A7B-Preview-GGUF"
+            ],
+            "license": "Mistral 5 Ecosystem Open-Weight License",
+            "winnerEn": "Magnitude MXFP4 / Unsloth UD-Q8_K_XL (lossless baseline)"
+          }
+        ],
+        "note": {
+          "zh": "Nano 的 GSQ 恢复率基准是“发布时 MXFP4 权重”（56.46GB，5 项均分 85.88），不是 BF16；Unsloth 是 Top-1 vs 无损 UD-Q8_K_XL，Magnitude 是 Top-1 vs 原生 MXFP4。三种口径不能直接相减；但 GSQ 在 28–40GB 以更小体积给出 95.8–99.9% 的下游恢复，是这一模型最硬的同尺寸证据。",
+          "en": "Nano’s GSQ retention is relative to the released MXFP4 weights (56.46GB, 5-task mean 85.88), not BF16; Unsloth reports Top-1 vs lossless UD-Q8_K_XL, Magnitude Top-1 vs native MXFP4. Never subtract across these panels; still, GSQ gives 95.8–99.9% downstream retention at 28–40GB, the strongest same-size evidence for this model."
+        }
       }
     ]
   }

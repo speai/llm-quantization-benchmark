@@ -47,17 +47,22 @@ const meta = {
     toolsDir: 'docs/tools/',
     page: (slug) => `${EN}benchmark/${slug}.html`,
     title: 'LLM Quantization Benchmark',
-    subtitle: `Official original-weight score × quantization fidelity = estimated score · ${NM} models / ${NT} tiers / ${NB} benchmarks / 4 use cases`,
+    subtitle: `Find the highest-quality quantization at the same size · official original-weight score × quantization fidelity = estimated score · ${NM} models / ${NT} tiers / ${NB} benchmarks / 4 use cases`,
     badges: [
       ['Live site', 'quant.specul.com', '4c6ef5', EN],
       ['Benchmark column', `${NB} pages`, '0ca678', `${EN}benchmark/`],
       ['Source ledger', `checked ${CHECKED.replace(/-/g, '.')}`, 'e8590c', `${EN}benchmark/#ledger`],
+      ['Same-size bands', `${data.sameSize ? data.sameSize.models.reduce((a, m) => a + m.bands.length, 0) : 0}`, '0ca678', '#same-size'],
       ['Models', String(NM), '1c7ed6', '#lead-chart'],
       ['Quant tiers', String(NT), '7048e8', '#size-composite'],
       ['Data', 'Original CC BY 4.0', '868e96', 'docs/LICENSE-DATA.md'],
     ],
     topLinks: `English · [简体中文](docs/README.zh.md) · [Live site](${EN}) · [Chinese site](${ZH}) · [Benchmark column](${EN}benchmark/) · [Source ledger](${EN}benchmark/#ledger) · [Rights ledger](${EN}compliance/) · [GitHub](https://github.com/speai/local-llm-quantization-benchmark)`,
-    tags: '`GGUF` `quantization` `quantization-benchmark` `llm-quantization-benchmark` `llm-quant-benchmarks` `model-selection` `fidelity` `local-llm` `Qwen4` `Muse-Glimmer` `Mistral-5`',
+    tags: '`GGUF` `quantization` `quantization-benchmark` `same-size-quantization` `llm-quantization-benchmark` `llm-quant-benchmarks` `model-selection` `fidelity` `local-llm` `Qwen4` `Muse-Glimmer` `Mistral-5`',
+    sameId: 'same-size',
+    sameH: 'Best quantization at the same size',
+    sameAlt: 'Same-size highest-quality quantization picks across the 5 flagship models and 22 size bands',
+    sameCap: `How to read: lock a size band, then read the pick and its evidence type (green = head-to-head same protocol; orange = cross-panel / co-leaders; blue = publisher panel / QAT). Cross-protocol values are shown as ties or reference only, never subtracted directly. Click the chart for full evidence, comparisons, licences and sources on the [live site](${EN}#same-size).`,
     leadId: 'lead-chart',
     leadH: `Lead chart · ${NM} models × ${NB} benchmarks`,
     leadAlt: `${NM}-model ${NB}-benchmark composite selection overview at unified Unsloth 2-bit tiers (${REFQ}; Flash-Next ${REF_FLASH_Q})`,
@@ -86,17 +91,22 @@ const meta = {
     toolsDir: 'tools/',
     page: (slug) => `${ZH}benchmark/${slug}.html`,
     title: 'LLM Quantization Benchmark',
-    subtitle: `官方原权重分 × 量化保真度 = 估算分 · ${NM} 模型 / ${NT} 个量化档 / ${NB} 项基准 / 4 类使用场景`,
+    subtitle: `在每个主打模型的相同体积下找最高质量量化 · 官方原权重分 × 量化保真度 = 估算分 · ${NM} 模型 / ${NT} 个量化档 / ${NB} 项基准 / 4 类使用场景`,
     badges: [
       ['Live site', 'quant.specul.com', '4c6ef5', ZH],
       ['Benchmark pages', `${NB} pages`, '0ca678', `${ZH}benchmark/`],
       ['Source ledger', `checked ${CHECKED.replace(/-/g, '.')}`, 'e8590c', `${ZH}benchmark/#ledger`],
+      ['同尺寸档位', `${data.sameSize ? data.sameSize.models.reduce((a, m) => a + m.bands.length, 0) : 0}`, '0ca678', '#same-size'],
       ['Models', String(NM), '1c7ed6', '#lead-chart'],
       ['Quant tiers', String(NT), '7048e8', '#size-composite'],
       ['Data', 'Original CC BY 4.0', '868e96', 'LICENSE-DATA.md'],
     ],
     topLinks: `[English](../README.md) · 简体中文 · [在线站](${ZH}) · [英文站](${EN}) · [基准专栏](${ZH}benchmark/) · [来源台账](${ZH}benchmark/#ledger) · [版权台账](${ZH}compliance/) · [GitHub](https://github.com/speai/local-llm-quantization-benchmark)`,
-    tags: '`GGUF` `量化` `量化基准` `llm-quantization-benchmark` `llm-quant-benchmarks` `本地部署` `模型选型` `保真度` `Qwen4` `Muse-Glimmer` `Mistral-5`',
+    tags: '`GGUF` `量化` `量化基准` `同尺寸最优量化` `llm-quantization-benchmark` `llm-quant-benchmarks` `本地部署` `模型选型` `保真度` `Qwen4` `Muse-Glimmer` `Mistral-5`',
+    sameId: 'same-size',
+    sameH: '同尺寸最高质量量化',
+    sameAlt: '5 个主打模型、22 个尺寸带的同尺寸最高质量量化首选',
+    sameCap: `读图：先锁定体积档位，再看该档首选与证据类型（绿 = 同协议头对头；橙 = 跨口径 / 并列候选；蓝 = 发布方面板 / QAT 路线）；跨口径只列并列或参考，不直接相减。点击图片进入[在线站看完整证据、对比与来源](${ZH}#same-size)。`,
     leadId: 'lead-chart',
     leadH: `首图 · ${NM} 模型 × ${NB} 项基准综合总览`,
     leadAlt: `${NM} 模型 ${NB} 项基准综合选型总览，统一 Unsloth 2-bit 动态档（${REFQ}；Flash-Next 为 ${REF_FLASH_Q}）`,
@@ -148,6 +158,8 @@ function build(m, lang) {
   const ovL = `${m.img}/overview${lang === 'en' ? '-en' : ''}.png`;
   const scD = `${m.img}/overview-scatter${lang === 'en' ? '-en' : ''}-dark.png`;
   const scL = `${m.img}/overview-scatter${lang === 'en' ? '-en' : ''}.png`;
+  const ssD = `${m.img}/same-size${lang === 'en' ? '-en' : ''}-dark.png`;
+  const ssL = `${m.img}/same-size${lang === 'en' ? '-en' : ''}.png`;
   const badgeStr = m.badges.map(([label, msg, color, link]) => {
     const l = encodeURIComponent(label).replace(/%20/g, '%20');
     const v = encodeURIComponent(msg).replace(/%20/g, '%20');
@@ -169,6 +181,15 @@ ${m.topLinks}
 ${m.tags}
 
 ---
+
+<a id="${m.sameId}"></a>
+## ${m.sameH}
+
+<p align="center">
+<a href="${m.site}#same-size"><picture><source media="(prefers-color-scheme: dark)" srcset="${ssD}"><source media="(prefers-color-scheme: light)" srcset="${ssL}"><img src="${ssL}" alt="${esc(m.sameAlt)}" width="100%"></picture></a>
+</p>
+
+${m.sameCap}
 
 <a id="${m.leadId}"></a>
 ## ${m.leadH}

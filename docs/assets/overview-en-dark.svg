@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1560 1240" width="1560" height="1240" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" role="img" aria-label="Five models · 24 benchmarks · 4 use-case selection overview">
 <rect width="1560" height="1240" fill="#0d1117"/>
 <text x="40" y="42" font-size="25.5" font-weight="700" fill="#e6edf3">Five models · 24 benchmarks · 4 use-case selection overview</text>
-<text x="40" y="67" font-size="12.3" fill="#9aa4af">Unified tier = Unsloth 2-bit (UD-Q2_K_XL / Flash-Next UD-IQ2_XS) · normalised to top official score = 100 · bar = official × fidelity ÷ 100 · 67 tiers / 5 models / 24 benchmarks · checked 2026-12-22</text>
+<text x="40" y="67" font-size="12.3" fill="#9aa4af">Unified tier = Unsloth 2-bit (UD-Q2_K_XL / Flash-Next UD-IQ2_XS) · normalised to top official score = 100 · bar = official × fidelity ÷ 100 · 67 tiers / 5 models / 24 benchmarks · checked 2026-12-26</text>
 <text x="40" y="87" font-size="11.2" fill="#ffa94d">⚠ Directional only: Qwen4 4-Bench / 5-task Recovery; 27B 3-task mean; Flash-Next downstream retention (3-task / 12-bench); Muse / Nano Top-1; no absolute cross-model claims; blanks stay blank.</text>
 <text x="40" y="107" font-size="11.4" fill="#9aa4af">Composite = equal-weight mean of 4 use-case scores (reported benchmarks equal-weight within each case; no zero-fill); † = partial coverage, not directly comparable with 24/24 models</text>
 <circle cx="45.0" cy="132.0" r="5" fill="#e8590c"/>
@@ -353,11 +353,11 @@
 <rect x="156" y="1082.0" width="1300" height="16" rx="4" fill="#161b22"/>
 <rect x="156" y="1082.0" width="582.1" height="16" rx="4" fill="#1c7ed6" opacity="0.78"/>
 <text x="746.1" y="1094.0" font-size="11.5" font-weight="700" fill="#e6edf3">44.8</text>
-<text x="44" y="1124" font-size="11.2" fill="#768390">Sources: Qwen / Meta / Mistral official model cards + ISTA-DASLab / Unsloth pages &amp; HF cards + KarLexAI / Magnitude HF cards; per-item ledger &amp; discrepancies at /benchmark/#ledger</text>
+<text x="44" y="1124" font-size="11.2" fill="#768390">Sources: Qwen / Meta / Mistral official model cards + ISTA-DASLab / Unsloth pages &amp; HF cards + KarLexAI / Magnitude HF cards; same-size addendum also cites QUASAR-QAT / Ora / ISTA GSQ-RCO; per-item ledger &amp; discrepancies at /benchmark/#ledger</text>
 <text x="44" y="1148" font-size="12.2" font-weight="600" fill="#9aa4af">Unified reference tier (Unsloth UD-Q2_K_XL; Flash-Next UD-IQ2_XS):</text>
 <text x="44" y="1168" font-size="11.8" fill="#768390">Qwen4 UD-Q2_K_XL 16.2GB (99.48%) · Flash-Next UD-IQ2_XS 75.83GB (99.40%) · 27B UD-Q2_K_XL 9.8GB (97.66%)</text>
 <text x="44" y="1186" font-size="11.8" fill="#768390">Muse UD-Q2_K_XL 12.44GB (91.30%) · Nano UD-Q2_K_XL 38.33GB (91.27%)</text>
 <line x1="40" y1="1208" x2="1520" y2="1208" stroke="#1f2630" stroke-width="1"/>
 <text x="40" y="1229" font-size="11.8" fill="#768390">github.com/speai/local-llm-quantization-benchmark · data data/matrix4d.json · max official = 100 → within-case mean → 4 cases equal-weight → × fidelity</text>
-<text x="1520" y="1229" text-anchor="end" font-size="11.8" fill="#768390">Data CC BY 4.0 · 2026-12-22</text>
+<text x="1520" y="1229" text-anchor="end" font-size="11.8" fill="#768390">Data CC BY 4.0 · 2026-12-26</text>
 </svg>
